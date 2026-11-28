@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeDesk Consolidações</title>
+<style>
+  :root{
+    --bg:#0a0e14; --panel:#111823; --panel-2:#0d141d; --line:#1e2a38;
+    --ink:#e6edf3; --muted:#6b7d92; --up:#3fb950; --down:#f0603a;
+    --accent:#58a6ff; --gold:#e3b341;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"SFMono-Regular",Consolas,"Courier New",monospace}
+  header{padding:16px 24px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0c121b,transparent)}
+  .toprow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  header .sub{font-size:12px;color:var(--muted)}
+  .spacer{flex:1}
+  .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  select,.btn{font-size:12px;font-family:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:6px;cursor:pointer}
+  select:hover,.btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:#04121f;border-color:var(--accent);font-weight:700}
+  .btn.primary:disabled{opacity:.5;cursor:not-allowed}
+  .btn.ghost{color:var(--muted)}
+  .statusbar{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);min-height:20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .dot.run{background:var(--gold);animation:blink 1s infinite}
+  .dot.ok{background:var(--up)} .dot.err{background:var(--down)}
+  @keyframes blink{50%{opacity:.3}}
+  .wrap{max-width:1500px;margin:0 auto;padding:0 24px}
+  .regras{font-size:12px;color:var(--muted);line-height:1.6;padding-top:14px}
+  .regras b{color:var(--ink)}
+  .meta{font-size:12px;color:var(--muted);padding:10px 0}
+  .meta b{color:var(--ink)}
+  .secao{margin-top:20px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-size:13px;color:var(--muted);line-height:1.5}
+  .secao h2{margin:0 0 3px;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+  .secao.rompeu{border-color:rgba(63,185,80,.5);border-left:4px solid var(--up);background:rgba(63,185,80,.07)}
+  .secao.rompeu h2{color:var(--up)}
+  .secao.form{border-color:rgba(88,166,255,.45);border-left:4px solid var(--accent);background:rgba(88,166,255,.06)}
+  .secao.form h2{color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;padding:14px 0 0}
+  .card{border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:12px 14px;min-width:0}
+  .card.rompeu{border-color:rgba(63,185,80,.45)}
+  .card:hover{background:var(--panel)}
+  .chead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .tk a{color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+  .tk a:hover{color:var(--accent)}
+  .mkt{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+  .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:5px;text-transform:uppercase}
+  .t-fig{background:rgba(88,166,255,.16);color:var(--accent);border:1px solid rgba(88,166,255,.5)}
+  .t-romp{background:linear-gradient(135deg,#2ea043,#3fb950);color:#04210c}
+  .t-forca{background:linear-gradient(135deg,#e6a817,#d29922);color:#1a1200}
+  .t-fraco{background:rgba(240,96,58,.14);color:var(--down);border:1px solid rgba(240,96,58,.45)}
+  .nota{font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;background:rgba(107,125,146,.18);color:#aab7c6}
+  .nota.alta{background:rgba(63,185,80,.18);color:var(--up)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0}
+  .stat{background:var(--panel-2);padding:6px 8px}
+  .stat .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .stat .v{font-size:14px;font-weight:700;margin-top:1px}
+  .up{color:var(--up)} .down{color:var(--down)}
+  .det{font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:6px}
+  .det b{color:var(--ink);font-weight:600}
+  svg.ch{display:block;width:100%;height:150px}
+  .legenda{font-size:10px;color:var(--muted);margin-top:2px}
+  .legenda i{display:inline-block;width:10px;height:2px;vertical-align:middle;margin:0 3px 0 8px}
+  .vazio{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+  footer{padding:18px 24px 26px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center;line-height:1.6;margin-top:24px}
+  dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0;max-width:460px;width:92%}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  .dlg-h{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:700}
+  .dlg-b{padding:16px 18px;font-size:13px;line-height:1.6;color:var(--muted)}
+  .dlg-b input{width:100%;margin-top:10px;padding:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:6px;font-family:monospace}
+  .dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+  @media (max-width:900px){.wrap{padding:0 16px}header{padding:14px 16px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="toprow">
+    <h1>TradeDesk · Consolidações</h1>
+    <span class="sub">Bandeira, flâmula, retângulo e triângulo em formação · acima da EMA200 subindo</span>
+    <span class="spacer"></span>
+    <div class="controls">
+      <select id="mercado" title="Mercado">
+        <option value="all">Ambos</option>
+        <option value="us">EUA</option>
+        <option value="b3">B3</option>
+      </select>
+      <select id="tipo" title="Figura">
+        <option value="all">Todas as figuras</option>
+        <option value="BANDEIRA">Bandeira</option>
+        <option value="FLAMULA">Flâmula</option>
+        <option value="CUNHA">Cunha</option>
+        <option value="RETANGULO">Retângulo</option>
+        <option value="TRIANGULO_ASC">Triângulo ascendente</option>
+        <option value="TRIANGULO_DESC">Triângulo descendente</option>
+      </select>
+      <button class="btn primary" id="runBtn">Rodar scanner agora</button>
+      <button class="btn ghost" id="reloadBtn" title="Recarregar dados já publicados">Recarregar</button>
+      <a href="TradeDesk.html" class="btn ghost" style="text-decoration:none">← Agulhada</a>
+      <a href="TradeDeskCompressao.html" class="btn ghost" style="text-decoration:none">Compressão DIDI →</a>
+      <button class="btn ghost" id="cfgBtn" title="Configurar repositório e token">⚙</button>
+    </div>
+  </div>
+  <div class="statusbar"><span class="dot" id="dot"></span><span id="status">Pronto.</span></div>
+</header>
+<!-- [humor_sp500_web] painel de humor do S&P 500 -->
+<div id="humorSP" style="max-width:1200px;margin:14px auto 0 auto;padding:0 16px"></div>
+<script>
+(function(){
+  fetch('painel_humor.json?'+Date.now()).then(r=>r.ok?r.json():null).then(function(h){
+    var el=document.getElementById('humorSP'); if(!el||!h) return;
+    var linhas=h.tabela.map(function(t){
+      var bg=t.hoje?t.cor2:'transparent';
+      var txt=t.hoje?'#222':'inherit';       // linha de hoje tem fundo claro -> texto escuro
+      var marca=t.hoje?('<span style="background:'+t.cor+';color:#fff;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px">HOJE</span>'):'';
+      var peso=t.hoje?'700':'500';
+      return '<tr style="background:'+bg+';color:'+txt+'">'
+        +'<td style="padding:6px 10px;border-bottom:1px solid rgba(128,128,128,.2)"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+t.cor+';margin-right:7px"></span><b style="color:'+t.cor+';font-weight:'+peso+'">'+t.nome+'</b>'+marca+'</td>'
+        +'<td style="padding:6px 10px;border-bottom:1px solid rgba(128,128,128,.2);font-family:monospace">'+t.faixa+'</td>'
+        +'<td style="padding:6px 10px;border-bottom:1px solid rgba(128,128,128,.2);font-weight:'+peso+'">'+t.risco+'</td>'
+        +'<td style="padding:6px 10px;border-bottom:1px solid rgba(128,128,128,.2);opacity:.8">'+t.exp+'</td></tr>';
+    }).join('');
+    var d3=(h.didi3!=null)?((h.didi3>=0?'+':'')+h.didi3.toFixed(2)):'—';
+    var quando=h.data_sp?(' · '+h.data_sp):'';
+    var dirtxt=h.dir_txt||'';
+    var comboCor=h.combo_cor||h.cor, comboTit=h.combo_titulo||'', comboMsg=h.combo_msg||'';
+    var combo=(comboTit? '  <div style="background:'+comboCor+';color:#fff;padding:9px 18px;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
+      +'<span style="background:rgba(255,255,255,.22);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:800;letter-spacing:.5px">'+comboTit+'</span>'
+      +'<span>'+comboMsg+'</span></div>' : '');
+    el.innerHTML=''
+      +'<div style="border:1px solid rgba(128,128,128,.28);border-radius:12px;overflow:hidden;font-family:inherit">'
+      +'  <div style="background:'+h.cor+';color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">'
+      +'    <div style="display:flex;align-items:center;gap:12px"><span style="font-size:24px;line-height:1">'+h.emoji+'</span>'
+      +'      <div><div style="font-size:11px;opacity:.85;letter-spacing:.5px">HUMOR DO S&amp;P 500 HOJE'+quando+'</div><div style="font-size:19px;font-weight:800">'+h.nome+'</div></div></div>'
+      +'    <div style="text-align:right"><div style="font-size:11px;opacity:.85">DIDI do S&amp;P (média 3 vs 8) · '+dirtxt+'</div><div style="font-size:21px;font-weight:800;font-family:monospace">'+d3+'</div></div>'
+      +'  </div>'
+      +combo
+      +'  <div style="background:'+h.cor2+';color:#222;padding:9px 18px;font-size:13px;border-bottom:1px solid rgba(128,128,128,.2)"><b>Posição:</b> '+h.nome+' — '+h.risco+'</div>'
+      +'  <table style="width:100%;border-collapse:collapse;font-size:13px">'
+      +'    <thead><tr style="text-align:left;opacity:.65">'
+      +'      <th style="padding:6px 10px;border-bottom:2px solid rgba(128,128,128,.3)">Zona</th><th style="padding:6px 10px;border-bottom:2px solid rgba(128,128,128,.3)">didi3 S&amp;P</th>'
+      +'      <th style="padding:6px 10px;border-bottom:2px solid rgba(128,128,128,.3)">Tamanho da posição</th><th style="padding:6px 10px;border-bottom:2px solid rgba(128,128,128,.3)">Expectância</th></tr></thead>'
+      +'    <tbody>'+linhas+'</tbody></table>'
+      +'  <div style="padding:7px 18px;font-size:11px;opacity:.6">Termômetro validado em 3 cestas. Não é filtro de entrada; é acelerador de tamanho: entre em todo sinal válido, pise fundo no risco só na maré cheia.</div>'
+      +'</div>';
+  }).catch(function(){});
+})();
+</script>
+<!-- [/humor_sp500_web] -->
+<div class="wrap">
+<div class="regras">
+<b>Tendência:</b> fechamento acima da EMA200 com ela subindo · a consolidação volta para perto da <b>EMA20</b> e pode descer até a <b>EMA50</b>, sem perdê-la.
+<b>Figura:</b> uma reta nas máximas e outra nas mínimas dos últimos 7 a 30 pregões; a inclinação das duas classifica o padrão, e a figura tem que ser mais apertada e com menos volume que a alta que veio antes.
+<b>Gatilho:</b> preço da linha superior no próximo pregão — é onde o rompimento acontece.
+</div>
+<div class="meta" id="meta">Carregando dados publicados…</div>
+
+<section class="secao rompeu" id="headR"></section>
+<div class="grid" id="gridR"></div>
+
+<section class="secao form" id="headF"></section>
+<div class="grid" id="gridF"></div>
+</div>
+
+<footer>
+Radar de acompanhamento, não é sinal de entrada. A detecção é automática e aproximada: confira a figura no gráfico antes de decidir.<br>
+No teste histórico (225 ativos), comprar o rompimento com stop no fundo da figura, metade em 2R e o resto em 3R, rendeu +0,10R por trade de 2017 a 2022 e +0,29R de 2022 a 2026, acertando 38% a 43%.
+</footer>
+<dialog id="cfg">
+  <div class="dlg-h">Configuração</div>
+  <div class="dlg-b">
+    Para <b>rodar o scanner na nuvem</b>, informe seu repositório e um token fine-grained com permissão de <b>Actions: write</b>.
+    <input id="repo" placeholder="usuario/repositorio (ex.: cassio/tradedesk)">
+    <input id="token" type="password" placeholder="token fine-grained (github_pat_...)">
+  </div>
+  <div class="dlg-f">
+    <button class="btn ghost" id="cfgCancel">Cancelar</button>
+    <button class="btn primary" id="cfgSave">Salvar</button>
+  </div>
+</dialog>
+<script>
+"use strict";
+const LS_REPO="td_repo", LS_TOK="td_token";
+const WORKFLOW_FILE="scan.yml";
+const $=id=>document.getElementById(id);
+function setStatus(msg, kind){ $("status").textContent=msg; const d=$("dot"); d.className="dot"+(kind?(" "+kind):""); }
+function fmt(v,d){return v==null?"—":Number(v).toFixed(d==null?2:d);}
+function sinal(v,d){ if(v==null) return "—"; return (v>0?"+":"")+Number(v).toFixed(d==null?1:d); }
+
+const NOME={BANDEIRA:"Bandeira",FLAMULA:"Flâmula",CUNHA:"Cunha de baixa",RETANGULO:"Retângulo",
+            TRIANGULO_ASC:"Triângulo ascendente",TRIANGULO_DESC:"Triângulo descendente",TRIANGULO_SIM:"Triângulo simétrico"};
+const DESC={
+  BANDEIRA:"Máximas e mínimas caindo juntas, num canal inclinado para baixo depois de uma alta forte.",
+  FLAMULA:"Máximas caindo e mínimas subindo: o preço converge rápido depois de uma alta forte.",
+  CUNHA:"As duas linhas caem, mas as máximas bem mais rápido — a figura vai se fechando.",
+  RETANGULO:"Máximas e mínimas de lado: o preço anda numa faixa horizontal.",
+  TRIANGULO_ASC:"Topo horizontal com fundos subindo — a pressão compradora empurra contra a resistência.",
+  TRIANGULO_DESC:"Topos caindo contra um fundo horizontal. É o mais fraco dos quatro numa tendência de alta.",
+  TRIANGULO_SIM:"Máximas caindo e mínimas subindo por mais de 20 pregões."};
+
+// candles + EMA20/50 + as duas linhas da figura
+function grafico(a){
+  const W=340,H=150,P=6, c=a.c||[], n=c.length;
+  if(!n) return "";
+  const vals=[].concat(a.h||[],a.l||[],a.e20s||[],a.e50s||[]).filter(v=>v!=null);
+  let lo=Math.min(...vals), hi=Math.max(...vals);
+  if(!(hi>lo)) {hi=lo+1;}
+  const pad=(hi-lo)*0.06; lo-=pad; hi+=pad;
+  const X=i=>P+(n<=1?0:(i/(n-1))*(W-2*P));
+  const Y=v=>P+(H-2*P)*(1-(v-lo)/(hi-lo));
+  const linha=(s,off)=>{let d="";(s||[]).forEach((v,i)=>{if(v==null)return;const x=X(i+(off||0));d+=(d?"L":"M")+x.toFixed(1)+" "+Y(v).toFixed(1)+" ";});return d;};
+  let s="";
+  // faixa da figura
+  if(a.x_ini!=null && a.linha_sup && a.linha_sup.length){
+    const x0=X(a.x_ini), x1=X(a.x_ini+a.linha_sup.length-1);
+    s+=`<rect x="${x0.toFixed(1)}" y="0" width="${Math.max(1,x1-x0).toFixed(1)}" height="${H}" fill="var(--accent)" opacity=".06"/>`;
+  }
+  s+=`<path d="${linha(a.e50s)}" fill="none" stroke="#7c6cd6" stroke-width="1"/>`;
+  s+=`<path d="${linha(a.e20s)}" fill="none" stroke="#d29922" stroke-width="1.1"/>`;
+  const cw=Math.max(1.4,(W-2*P)/n*0.62);
+  for(let i=0;i<n;i++){
+    if(c[i]==null||a.o[i]==null) continue;
+    const up=c[i]>=a.o[i], col=up?"var(--up)":"var(--down)", x=X(i);
+    s+=`<line x1="${x.toFixed(1)}" y1="${Y(a.h[i]).toFixed(1)}" x2="${x.toFixed(1)}" y2="${Y(a.l[i]).toFixed(1)}" stroke="${col}" stroke-width=".9"/>`;
+    const yo=Y(a.o[i]),yc=Y(c[i]);
+    s+=`<rect x="${(x-cw/2).toFixed(1)}" y="${Math.min(yo,yc).toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(1,Math.abs(yc-yo)).toFixed(1)}" fill="${col}"/>`;
+  }
+  if(a.linha_sup) s+=`<path d="${linha(a.linha_sup,a.x_ini)}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  if(a.linha_inf) s+=`<path d="${linha(a.linha_inf,a.x_ini)}" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".75"/>`;
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Candles e linhas da figura">${s}</svg>
+    <div class="legenda"><i style="background:#d29922"></i>EMA20<i style="background:#7c6cd6"></i>EMA50<i style="background:var(--accent)"></i>linhas da figura</div>`;
+}
+
+function card(a){
+  const romp=a.status==="ROMPEU";
+  const nota=`<span class="nota ${a.nota>=70?"alta":""}" title="Aperto da figura 30%, ajuste das linhas 30%, contração da amplitude 15%, contração do volume 15%, duração 10%">${a.nota}</span>`;
+  const forca=a.forca?`<span class="tag t-forca" title="Candle de força compradora hoje: ${(a.forca_det||[]).join(", ")}">CANDLE DE FORÇA</span>`:"";
+  const fraco=a.tipo==="TRIANGULO_DESC"?`<span class="tag t-fraco" title="Topos caindo contra fundo horizontal: o mais fraco dos padrões numa tendência de alta">PADRÃO FRACO</span>`:"";
+  return `<div class="card ${romp?"rompeu":""}">
+    <div class="chead">
+      <span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span>
+      <span class="mkt">${a.market||""}</span>
+      <span class="tag ${romp?"t-romp":"t-fig"}" title="${DESC[a.tipo]||""}">${romp?"ROMPEU HOJE · ":""}${NOME[a.tipo]||a.tipo}</span>
+      ${forca}${fraco}${nota}
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">Preço</div><div class="v mono">${fmt(a.close)}</div></div>
+      <div class="stat"><div class="k">${romp?"Linha rompida":"Gatilho"}</div><div class="v mono up">${fmt(a.gatilho)}</div></div>
+      <div class="stat"><div class="k">Stop sugerido</div><div class="v mono down">${fmt(a.stop_sugerido)}</div></div>
+    </div>
+    ${grafico(a)}
+    <div class="det">
+      <span title="Pregões que a figura já tem">${a.dur} pregões</span>
+      <span title="Altura da figura em % do preço">altura <b>${fmt(a.altura,1)}%</b></span>
+      <span title="${romp?"Quanto o fechamento ficou acima da linha":"Quanto falta até a linha superior"}">${romp?"saiu":"falta"} <b class="${romp?"up":""}">${sinal(a.dist_gatilho)}%</b></span>
+      ${(a.topo>a.close)?`<span title="Máxima da figura: só acima dela o rompimento fica completo">topo <b>${fmt(a.topo)}</b></span>`:""}
+      <span title="Alta acumulada nos 25 pregões antes da figura">mastro <b>${sinal(a.mastro)}%</b></span>
+      <span title="Volume médio na figura dividido pelo volume antes dela: abaixo de 1 é bom">vol <b>${a.vol_contracao==null?"—":Math.round(a.vol_contracao*100)+"%"}</b></span>
+      <span title="Distância do fechamento até a EMA20">EMA20 <b>${sinal(a.dist_ema20)}%</b></span>
+      <span title="Distância do fechamento até a EMA200">EMA200 <b>${sinal(a.dist_ema200)}%</b></span>
+      <span title="Variação em 3 meses">3M <b>${a.mom3==null?"—":sinal(a.mom3,0)+"%"}</b></span>
+    </div>
+  </div>`;
+}
+
+async function loadData(){
+  const mk=$("mercado").value, tp=$("tipo").value;
+  let ativos=[], gerado=null, achou=false;
+  try{
+    const r=await fetch("painel_consolidacao.json?t="+Date.now(),{cache:"no-store"});
+    if(r.ok){const d=await r.json(); achou=true; gerado=d.gerado_utc||d.gerado||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
+  }catch(e){}
+  if(mk==="us") ativos=ativos.filter(a=>a.market!=="B3");
+  else if(mk==="b3") ativos=ativos.filter(a=>a.market==="B3");
+  if(tp!=="all") ativos=ativos.filter(a=>a.tipo===tp);
+  const ord=(x,y)=>((y.forca?1:0)-(x.forca?1:0))||(y.nota-x.nota);
+  const R=ativos.filter(a=>a.status==="ROMPEU").sort(ord);
+  const F=ativos.filter(a=>a.status!=="ROMPEU").sort(ord);
+  $("headR").innerHTML=`<h2>🚀 Rompeu hoje · ${R.length}</h2>O fechamento de hoje saiu acima da linha superior da figura (ontem ainda estava dentro). Aparece só no dia do rompimento.`;
+  $("headF").innerHTML=`<h2>⏳ Em formação · ${F.length}</h2>O preço ainda está dentro da figura. Acompanhe até aparecer o candle de força compradora e confira a conjuntura antes de comprar.`;
+  $("gridR").innerHTML = R.length?R.map(card).join(""):`<div class="vazio">Nenhum rompimento hoje.</div>`;
+  $("gridF").innerHTML = F.length?F.map(card).join(""):`<div class="vazio">${achou?"Nenhuma figura em formação com esses filtros.":"O radar ainda não foi publicado. Ele aparece depois da próxima rodada do scan diário."}</div>`;
+  $("meta").innerHTML = achou
+    ? `<b>${R.length}</b> rompendo hoje · <b>${F.length}</b> em formação · dados de <b>${gerado||"—"}</b> · ordem: candle de força primeiro, depois pela nota`
+    : `Sem dados publicados ainda. Rode o scanner (opção <b>consolidacao</b> no workflow).`;
+  return ativos.length;
+}
+function cfg(){return {repo:localStorage.getItem(LS_REPO)||"", token:localStorage.getItem(LS_TOK)||""};}
+async function ghDispatch(){
+  const {repo,token}=cfg();
+  if(!repo||!token){ openCfg(); setStatus("Configure repositório e token primeiro.","err"); return; }
+  setStatus("Disparando scan na nuvem…","run"); $("runBtn").disabled=true;
+  try{
+    const url=`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
+    const res=await fetch(url,{method:"POST",headers:{
+      "Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"},
+      body:JSON.stringify({ref:"main",inputs:{mercado:"consolidacao",quick:false}})});
+    if(res.status===204){ setStatus("Scan disparado. Rodando na nuvem — isso leva alguns minutos.","run"); pollRun(repo,token); }
+    else{ const t=await res.text(); setStatus("Falha ao disparar ("+res.status+"). Verifique repo/token/branch.","err"); console.error(t); $("runBtn").disabled=false; }
+  }catch(e){ setStatus("Erro de rede ao disparar: "+e.message,"err"); $("runBtn").disabled=false; }
+}
+async function pollRun(repo,token){
+  const headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
+  let tries=0;
+  const timer=setInterval(async()=>{
+    tries++;
+    try{
+      const r=await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=1`,{headers,cache:"no-store"});
+      const d=await r.json(); const run=(d.workflow_runs||[])[0];
+      if(run){
+        if(run.status==="completed"){
+          clearInterval(timer); $("runBtn").disabled=false;
+          if(run.conclusion==="success"){ setStatus("Scan concluído. Atualizando painel…","ok"); setTimeout(loadData,4000); }
+          else setStatus("Scan terminou com status: "+run.conclusion,"err");
+        }else setStatus("Rodando na nuvem… ("+run.status+", "+tries+")","run");
+      }
+    }catch(e){}
+    if(tries>60){ clearInterval(timer); $("runBtn").disabled=false; setStatus("Tempo excedido acompanhando o scan. Use Recarregar em alguns minutos.","err"); }
+  },10000);
+}
+
+function openCfg(){const c=cfg();$("repo").value=c.repo;$("token").value=c.token;$("cfg").showModal();}
+$("cfgBtn").onclick=openCfg;
+$("cfgCancel").onclick=()=>$("cfg").close();
+$("cfgSave").onclick=()=>{localStorage.setItem(LS_REPO,$("repo").value.trim());localStorage.setItem(LS_TOK,$("token").value.trim());$("cfg").close();setStatus("Configuração salva.","ok");};
+
+$("runBtn").onclick=ghDispatch;
+$("reloadBtn").onclick=()=>{setStatus("Recarregando…","run");loadData().then(n=>setStatus(n?"Atualizado.":"Sem dados publicados ainda.","ok"));};
+$("mercado").onchange=loadData; $("tipo").onchange=loadData;
+loadData().then(n=>setStatus(n?"Dados carregados.":"Sem dados ainda — rode o scanner.","ok"));
+</script>
+</body>
+</html>
