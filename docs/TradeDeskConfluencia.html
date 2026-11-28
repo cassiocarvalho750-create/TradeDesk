@@ -78,7 +78,7 @@
 <div class="legenda">
   <span class="lg"><span class="prio p1">★★★</span> DIDI entrou + Qullamäggie</span>
   <span class="lg"><span class="prio p2">★★</span> DIDI entrou + figura de consolidação</span>
-  <span class="lg"><span class="prio p3">★</span> Só DIDI entrou</span>
+  <span class="lg"><span class="prio p3">★</span> Só DIDI entrou (gatilho fresco)</span>
   <span class="lg"><span class="prio p4">—</span> Só Qullamäggie rompeu</span>
 </div>
 
@@ -98,7 +98,7 @@
 
 <footer>
   Confluência dos setups. ★★★ = DIDI e Qullamäggie confirmam juntos; ★★ = DIDI dentro de uma figura de consolidação; ★ = só o DIDI.
-  O Qullamäggie e as figuras de consolidação são sempre do gráfico diário. As duas e três estrelas ainda não foram testadas juntas em backtest.
+  O Qullamäggie e as figuras de consolidação são sempre do gráfico diário. O DIDI escondido na página dele (gatilho atrasado ou cruzamento há 6 a 10 pregões) entra aqui quando há confluência, com a etiqueta correspondente. As duas e três estrelas ainda não foram testadas juntas em backtest.
   Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
 
@@ -177,7 +177,10 @@ async function loadData(){
   const linhas=[];
   tickers.forEach(tk=>{
     const q=qulla[tk], co=cons[tk]; let d=didi[tk];
-    if(d && d._atrasado && !q) d=null;       // atrasado sem Qulla: fica de fora
+    // DIDI escondido na pagina (gatilho atrasado ou cruzamento ha 6-10 pregoes) CONTA aqui:
+    // forma confluencia com o Qullamaggie (★★★) e com a figura de consolidacao (★★).
+    // Sozinho continua de fora — para isso existe a pagina do DIDI.
+    if(d && d._atrasado && !q && !co) d=null;
     const temDidi=!!d, didiAtrasado=!!(d&&d._atrasado), didiCruz=(d&&d.cruz_antigo)?d.didi_ago:null;
     if(!d && !q) return;
     const qRompeu = q&&q.rompendo;

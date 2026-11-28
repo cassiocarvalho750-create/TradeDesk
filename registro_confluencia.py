@@ -10,6 +10,8 @@ prioridade / posicao na fila rende mais.
 
 Replica EXATAMENTE a logica de docs/TradeDeskConfluencia.html:
   - DIDI aprovado: confluencia OR bb_primeira OR adx_ago==0
+    (o DIDI escondido na pagina — atrasado ou cruz 6-10d — entra aqui quando ha
+     confluencia com o Qullamaggie ou com uma figura de consolidacao)
   - prioridades = ESTRELAS (desde 28/11/2026):
       1 = ★★★ DIDI + Qullamaggie (rompendo ou consolidando)
       2 = ★★  DIDI + figura de consolidacao (bandeira/flamula/retangulo/triangulo)
@@ -142,8 +144,9 @@ def montar_confluencia(didi_ativos, qulla_ativos, cons_ativos=None):
     linhas = []
     for tk in tickers:
         d = didi.get(tk); q = qulla.get(tk); co = cons.get(tk)
-        if d is not None and tk in atrasado and q is None:
-            continue   # atrasado sem Qulla: fica de fora
+        if d is not None and tk in atrasado and q is None and co is None:
+            continue   # DIDI escondido (atrasado/cruz antigo) sozinho: fica de fora.
+                       # Junto com o Qulla (★★★) ou com uma figura (★★) ele conta.
         tem_didi = d is not None
         q_rompeu = bool(q and q.get("rompendo"))
         q_cons = bool(q and not q.get("rompendo"))
