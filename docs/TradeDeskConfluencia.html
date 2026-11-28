@@ -55,7 +55,7 @@
 <header>
   <div class="toprow">
     <h1>TradeDesk · Confluência</h1>
-    <span class="sub" id="subtit">DIDI (Agulhada) × Qullamäggie (momentum) — prioridade de entrada</span>
+    <span class="sub" id="subtit">DIDI (Agulhada) × Qullamäggie × figuras de consolidação — prioridade de entrada</span>
     <span class="spacer"></span>
     <div class="controls">
       <select id="tfSel" class="btn" title="Tempo gráfico do DIDI (o Qullamäggie é sempre do diário)">
@@ -68,6 +68,7 @@
       <a href="TradeDeskQulla.html" class="btn ghost">Qullamäggie →</a>
       <a href="TradeDeskPullback.html" class="btn ghost">Pullback EMA20 →</a>
       <a href="TradeDeskCompressao.html" class="btn ghost">Compressão DIDI →</a>
+      <a href="TradeDeskConsolidacao.html" class="btn ghost">Consolidações →</a>
       <button class="btn" id="reloadBtn">Recarregar</button>
     </div>
   </div>
@@ -75,10 +76,10 @@
 </header>
 
 <div class="legenda">
-  <span class="lg"><span class="prio p1">🥇 1</span> DIDI entrou + Qullamäggie rompeu</span>
-  <span class="lg"><span class="prio p2">🔵 2</span> DIDI entrou + Qullamäggie consolidando</span>
-  <span class="lg"><span class="prio p3">🥈 3</span> Só DIDI entrou</span>
-  <span class="lg"><span class="prio p4">4</span> Só Qullamäggie rompeu</span>
+  <span class="lg"><span class="prio p1">★★★</span> DIDI entrou + Qullamäggie</span>
+  <span class="lg"><span class="prio p2">★★</span> DIDI entrou + figura de consolidação</span>
+  <span class="lg"><span class="prio p3">★</span> Só DIDI entrou</span>
+  <span class="lg"><span class="prio p4">—</span> Só Qullamäggie rompeu</span>
 </div>
 
 <div class="meta" id="tfNota" style="display:none"></div>
@@ -87,7 +88,7 @@
 <div class="wrap">
   <table>
     <thead><tr>
-      <th>Prioridade</th><th>Ativo</th><th>Merc</th><th>Nota</th><th>Sinais</th>
+      <th>Estrelas</th><th>Ativo</th><th>Merc</th><th>Nota</th><th>Sinais</th>
       <th>Preço</th><th>Entrada</th><th>Stop</th><th>Alvo 3R</th><th>R%</th>
       <th>1M</th><th>3M</th><th>6M</th>
     </tr></thead>
@@ -96,7 +97,8 @@
 </div>
 
 <footer>
-  Confluência dos dois setups principais. Prioridade 1 = os dois confirmam (probabilidade máxima).
+  Confluência dos setups. ★★★ = DIDI e Qullamäggie confirmam juntos; ★★ = DIDI dentro de uma figura de consolidação; ★ = só o DIDI.
+  O Qullamäggie e as figuras de consolidação são sempre do gráfico diário. As duas e três estrelas ainda não foram testadas juntas em backtest.
   Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
 
@@ -140,8 +142,8 @@ function aplicaTF(){
   $("tfSel").value=TF;
   $("didiLink").href=t.pag;
   $("subtit").textContent= TF==="1d"
-    ? "DIDI (Agulhada) × Qullamäggie (momentum) — prioridade de entrada"
-    : `DIDI no ${t.nome} × Qullamäggie no diário — prioridade de entrada`;
+    ? "DIDI (Agulhada) × Qullamäggie × figuras de consolidação — prioridade de entrada"
+    : `DIDI no ${t.nome} × Qullamäggie e consolidação no diário — prioridade de entrada`;
   const nota=$("tfNota");
   if(TF==="1d"){ nota.style.display="none"; }
   else{
@@ -155,8 +157,9 @@ function aplicaTF(){
 async function loadData(){
   aplicaTF();
   setStatus("Carregando os dois setups…");
-  const [dus,db3,dq] = await Promise.all([
-    getJson("painel_us"+TF_INFO[TF].suf+".json"), getJson("painel_b3"+TF_INFO[TF].suf+".json"), getJson("painel_qulla.json")
+  const [dus,db3,dq,dc] = await Promise.all([
+    getJson("painel_us"+TF_INFO[TF].suf+".json"), getJson("painel_b3"+TF_INFO[TF].suf+".json"),
+    getJson("painel_qulla.json"), getJson("painel_consolidacao.json")
   ]);
   // mapa DIDI: ticker normalizado -> dado (so os aprovados)
   const didi={};
@@ -165,28 +168,36 @@ async function loadData(){
   // mapa Qulla
   const qulla={};
   if(dq&&dq.ativos) dq.ativos.forEach(a=>{ qulla[norm(a.ticker)]=a; });
+  // mapa das figuras de consolidacao (bandeira, flamula, retangulo, triangulo) — sempre do diario
+  const cons={};
+  if(dc&&dc.ativos) dc.ativos.forEach(a=>{ cons[norm(a.ticker)]=a; });
 
   // une todos os tickers dos dois lados
-  const tickers=new Set([...Object.keys(didi), ...Object.keys(qulla)]);
+  const tickers=new Set([...Object.keys(didi), ...Object.keys(qulla), ...Object.keys(cons)]);
   const linhas=[];
   tickers.forEach(tk=>{
-    const q=qulla[tk]; let d=didi[tk];
+    const q=qulla[tk], co=cons[tk]; let d=didi[tk];
     if(d && d._atrasado && !q) d=null;       // atrasado sem Qulla: fica de fora
     const temDidi=!!d, didiAtrasado=!!(d&&d._atrasado), didiCruz=(d&&d.cruz_antigo)?d.didi_ago:null;
     if(!d && !q) return;
     const qRompeu = q&&q.rompendo;
     const qCons   = q&&!q.rompendo;
+    const temCons = !!co;
+    // ESTRELAS (nov/2026, definidas pelo usuario):
+    //  ★★★ DIDI (setup completo) + Qullamaggie      ★★ DIDI + figura de consolidacao
+    //  ★   so DIDI                                   —  so Qullamaggie rompeu
     let prio, rot;
-    if(temDidi && qRompeu){ prio=1; rot="🥇 1"; }
-    else if(temDidi && qCons){ prio=2; rot="🔵 2"; }
-    else if(temDidi){ prio=3; rot="🥈 3"; }
-    else if(!temDidi && qRompeu){ prio=4; rot="4"; }
-    else { return; } // so consolidando no qulla sem DIDI -> nao entra na lista de acao
+    if(temDidi && q){ prio=1; rot="★★★"; }
+    else if(temDidi && temCons){ prio=2; rot="★★"; }
+    else if(temDidi){ prio=3; rot="★"; }
+    else if(!temDidi && qRompeu){ prio=4; rot="—"; }
+    else { return; } // so consolidando (Qulla ou figura) sem DIDI -> nao entra na lista de acao
     const base = q || d;  // dados de entrada: prefere o qulla (tem entrada/alvo), senao DIDI
     linhas.push({
       tk, prio, rot,
       market: (q&&q.market)||(d&&d.market)||"",
       temDidi, didiAtrasado, didiCruz, qRompeu, qCons, puro: q&&q.puro,
+      temCons, consTipo: co?co.tipo:null, consStatus: co?co.status:null, consDur: co?co.dur:null,
       nota: d?(d.quality==null?null:d.quality):null,
       bbFraca: (function(){ const b=bbAbre(d); return b!=null&&b<5; })(), candleVerm: !!(d&&d.candle_vermelho),
       // execucao validada: com rompimento (P1/P3) usa entrada/stop do Qulla;
@@ -222,7 +233,10 @@ async function loadData(){
   // do grupo. A prioridade 4 (so Qulla rompeu) nao tem nota do DIDI e segue como antes.
   const noFim=(x)=>(x.bbFraca||x.candleVerm)?1:0;
   const notaDesc=(a,b)=>((b.nota==null?-1:b.nota)-(a.nota==null?-1:a.nota));
+  // dentro das 3 estrelas, o Qullamaggie ROMPENDO vem antes do consolidando (era a antiga P1 x P2)
+  const qOrd=(x)=>(x.prio===1 && !x.qRompeu)?1:0;
   linhas.sort((a,b)=> a.prio-b.prio
+    || (qOrd(a)-qOrd(b))
     || ((a.prio<=3 && b.prio<=3) ? ((noFim(a)-noFim(b)) || notaDesc(a,b)) : 0)
     || chaveMom(a)-chaveMom(b)
     || ((a.rpct==null?1e9:a.rpct)-(b.rpct==null?1e9:b.rpct))
@@ -238,6 +252,9 @@ function sinaisTags(x){
   else if(x.temDidi) t+= x.didiAtrasado ? '<span class="tag cons" title="DIDI sem gatilho novo hoje (disparou em dias anteriores)">DIDI atrasado</span>' : '<span class="tag didi">DIDI</span>';
   if(x.candleVerm) t+='<span class="tag cons" style="color:#f0603a" title="Candle do gatilho do DIDI fechou abaixo da abertura (mas acima de ontem). Vai para o fim do grupo.">candle verm.</span>';
   if(x.bbFraca) t+='<span class="tag cons" style="color:#f0603a" title="A Bollinger abriu menos de 5% no dia do sinal do DIDI. Vai para o fim do grupo.">BB fraca</span>';
+  if(x.temCons){ const NM={BANDEIRA:"bandeira",FLAMULA:"flâmula",CUNHA:"cunha",RETANGULO:"retângulo",TRIANGULO_ASC:"triângulo asc.",TRIANGULO_DESC:"triângulo desc.",TRIANGULO_SIM:"triângulo"};
+    const r=(x.consStatus==="ROMPEU");
+    t+=`<span class="tag cons" style="color:${r?"var(--up)":"#9aa7b8"};border:1px solid ${r?"rgba(63,185,80,.5)":"var(--line)"}" title="Figura de consolidação detectada no diário: ${NM[x.consTipo]||x.consTipo}, ${x.consDur} pregões, ${r?"rompida hoje":"ainda em formação"}. Veja a aba Consolidações.">${NM[x.consTipo]||x.consTipo}${r?" rompeu":""}</span>`; }
   if(x.qRompeu) t+='<span class="tag romp">rompeu</span>';
   if(x.qCons)   t+='<span class="tag cons">consolidando</span>';
   if(x.puro)    t+='<span class="tag elite">★</span>';
@@ -252,7 +269,7 @@ function render(list){
     return;
   }
   const n1=list.filter(x=>x.prio===1).length, n2=list.filter(x=>x.prio===2).length, n3=list.filter(x=>x.prio===3).length, n4=list.filter(x=>x.prio===4).length;
-  $("meta").innerHTML=`<b>${list.length}</b> ativo(s) · <b style="color:var(--up)">${n1} prioridade 1</b> · <b style="color:var(--accent)">${n2} prio 2</b> · <b style="color:var(--gold)">${n3} prio 3</b> · <b>${n4} prio 4</b> · ★ = elite Qullamäggie`;
+  $("meta").innerHTML=`<b>${list.length}</b> ativo(s) · <b style="color:var(--up)">${n1} ★★★ DIDI+Qullamäggie</b> · <b style="color:var(--accent)">${n2} ★★ DIDI+consolidação</b> · <b style="color:var(--gold)">${n3} ★ só DIDI</b> · <b>${n4} só Qullamäggie</b>`;
   tb.innerHTML=list.map(x=>`<tr>
     <td><span class="prio p${x.prio}">${x.rot}</span></td>
     <td class="tk"><a href="${x.tv}" target="_blank" rel="noopener">${x.tk} ↗</a></td>

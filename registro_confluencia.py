@@ -10,8 +10,13 @@ prioridade / posicao na fila rende mais.
 
 Replica EXATAMENTE a logica de docs/TradeDeskConfluencia.html:
   - DIDI aprovado: confluencia OR bb_primeira OR adx_ago==0
-  - prioridades: 1 (DIDI+rompeu) / 2 (DIDI+consolidando) / 3 (so DIDI) / 4 (so rompeu)
-    (ate 26/09/2026 o 3 e o 4 eram invertidos; o backtest recalcula pelas colunas de sinais)
+  - prioridades = ESTRELAS (desde 28/11/2026):
+      1 = ★★★ DIDI + Qullamaggie (rompendo ou consolidando)
+      2 = ★★  DIDI + figura de consolidacao (bandeira/flamula/retangulo/triangulo)
+      3 = ★   so DIDI
+      4 = —   so Qullamaggie rompeu
+    (de 26/09 a 28/11/2026: 1 = DIDI+rompeu, 2 = DIDI+consolidando, 3 = so DIDI, 4 = so rompeu;
+     antes de 26/09 o 3 e o 4 eram invertidos. O backtest recalcula pelas colunas de sinais.)
   - ordem: prioridade -> faixa de momentum (forte>=30 / medio 10-30 / fraco<10 /
     sem dado) -> menor R% -> elite -> maior mom3
   - registra ordem_geral (posicao na lista toda) e ordem_subgrupo (dentro da prioridade)
@@ -48,6 +53,8 @@ CAMPOS = [
     "didi_tipo", "quality",
     # contexto Qulla (quando aplicavel):
     "consol_dias", "acima_ema20",
+    # figura de consolidacao (quando aplicavel):
+    "tem_cons", "cons_tipo", "cons_status",
 ]
 
 
@@ -113,7 +120,7 @@ def _le_painel(path):
         return []
 
 
-def montar_confluencia(didi_ativos, qulla_ativos):
+def montar_confluencia(didi_ativos, qulla_ativos, cons_ativos=None):
     """Reproduz a lista ordenada da aba Confluencia. Retorna lista de dicts ja
     na ordem final, com prioridade e campos calculados."""
     # DIDI fresco entra sempre; ATRASADO (sem gatilho novo hoje) so junto com o Qulla (P1/P2)
@@ -127,21 +134,26 @@ def montar_confluencia(didi_ativos, qulla_ativos):
     qulla = {}
     for a in qulla_ativos:
         qulla[_norm(a.get("ticker"))] = a
+    cons = {}
+    for a in (cons_ativos or []):
+        cons[_norm(a.get("ticker"))] = a
 
-    tickers = set(didi) | set(qulla)
+    tickers = set(didi) | set(qulla) | set(cons)
     linhas = []
     for tk in tickers:
-        d = didi.get(tk); q = qulla.get(tk)
+        d = didi.get(tk); q = qulla.get(tk); co = cons.get(tk)
         if d is not None and tk in atrasado and q is None:
             continue   # atrasado sem Qulla: fica de fora
         tem_didi = d is not None
         q_rompeu = bool(q and q.get("rompendo"))
         q_cons = bool(q and not q.get("rompendo"))
-        if tem_didi and q_rompeu:      prio = 1
-        elif tem_didi and q_cons:      prio = 2
-        elif tem_didi:                 prio = 3   # so DIDI
-        elif q_rompeu:                 prio = 4   # so Qulla rompeu
-        else:                          continue  # so consolidando sem DIDI: fora
+        tem_cons = co is not None
+        # ESTRELAS (nov/2026): 1 = DIDI+Qulla, 2 = DIDI+figura, 3 = so DIDI, 4 = so Qulla rompeu
+        if tem_didi and q is not None: prio = 1
+        elif tem_didi and tem_cons:    prio = 2
+        elif tem_didi:                 prio = 3
+        elif q_rompeu:                 prio = 4
+        else:                          continue  # so consolidando (Qulla ou figura) sem DIDI: fora
 
         # entrada: do Qulla quando existe (rompimento), senao o close do DIDI
         # (assim a prioridade 4 tambem fica backtestavel no forward test).
@@ -177,6 +189,9 @@ def montar_confluencia(didi_ativos, qulla_ativos):
             "quality": d.get("quality") if d else None,
             # vai para o fim do grupo: Bollinger quase nao abriu (<5%) ou candle vermelho no gatilho
             "_no_fim": bool(d and (d.get("candle_vermelho") or (d.get("bb_abre_pct") is not None and d.get("bb_abre_pct") < 5))),
+            "tem_cons": tem_cons,
+            "cons_tipo": co.get("tipo") if co else "",
+            "cons_status": co.get("status") if co else "",
             "consol_dias": q.get("consol_dias") if q else None,
             "acima_ema20": (bool(q.get("acima_ema20")) if q else None),
             "forming": bool(q.get("forming")) if q else False,
@@ -199,8 +214,10 @@ def montar_confluencia(didi_ativos, qulla_ativos):
     # ORDEM (out/2026, igual a pagina): nas prioridades com DIDI (1, 2 e 3) vale a NOTA de qualidade,
     # da maior para a menor, com "Bollinger quase nao abriu"/"candle vermelho" no fim do grupo.
     # A prioridade 4 (so rompeu) segue como antes.
+    # dentro das 3 estrelas, o Qulla ROMPENDO vem antes do consolidando (igual a pagina)
     linhas.sort(key=lambda x: (
         x["prioridade"],
+        (0 if x["q_rompeu"] else 1) if x["prioridade"] == 1 else 0,
         (1 if x["_no_fim"] else 0) if x["prioridade"] <= 3 else 0,
         (-(x["quality"]) if x["quality"] is not None else 1.0) if x["prioridade"] <= 3 else 0,
         _chave_mom(x),
@@ -220,7 +237,25 @@ def _painel(nome):
     return _le_painel(os.path.join(DIR, "docs", nome))
 
 
-def registrar(didi_ativos=None, qulla_ativos=None, data=None, agora=None):
+def _migra_cabecalho():
+    """Se o CSV foi criado com menos colunas, reescreve com o cabecalho atual
+    (linhas antigas ficam com as colunas novas em branco). Roda uma vez so."""
+    if not os.path.exists(CSV_PATH):
+        return
+    with open(CSV_PATH, newline="", encoding="utf-8") as f:
+        r = csv.DictReader(f)
+        if r.fieldnames and all(c in r.fieldnames for c in CAMPOS):
+            return
+        linhas = list(r)
+    with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=CAMPOS, extrasaction="ignore")
+        w.writeheader()
+        for ln in linhas:
+            w.writerow({c: ln.get(c, "") for c in CAMPOS})
+    print(f"  [registro Confluencia] CSV migrado para {len(CAMPOS)} colunas")
+
+
+def registrar(didi_ativos=None, qulla_ativos=None, cons_ativos=None, data=None, agora=None):
     """Tira a foto da Confluencia e grava no CSV. Se os painels nao forem
     passados, le painel_us/painel_b3/painel_qulla (raiz, ou docs/ como fallback)."""
     data = data or str(datetime.date.today())
@@ -228,8 +263,10 @@ def registrar(didi_ativos=None, qulla_ativos=None, data=None, agora=None):
         didi_ativos = _painel("painel_us.json") + _painel("painel_b3.json")
     if qulla_ativos is None:
         qulla_ativos = _painel("painel_qulla.json")
+    if cons_ativos is None:
+        cons_ativos = _painel("painel_consolidacao.json")
 
-    linhas = montar_confluencia(didi_ativos, qulla_ativos)
+    linhas = montar_confluencia(didi_ativos, qulla_ativos, cons_ativos)
     if not linhas:
         print("  [registro Confluencia] nada a registrar (lista vazia)")
         return 0
@@ -245,6 +282,7 @@ def registrar(didi_ativos=None, qulla_ativos=None, data=None, agora=None):
         print("  [registro Confluencia] pulado: ha ativo em formacao (candle provisorio)")
         return 0
 
+    _migra_cabecalho()
     ja = _carrega_chaves(CSV_PATH)
     # numera ordem geral e ordem no subgrupo
     sub = {}
@@ -266,6 +304,7 @@ def registrar(didi_ativos=None, qulla_ativos=None, data=None, agora=None):
             "mom1": ln["mom1"], "mom3": ln["mom3"], "mom6": ln["mom6"], "faixa_mom": ln["faixa_mom"],
             "didi_tipo": ln["didi_tipo"], "quality": ln["quality"],
             "consol_dias": ln["consol_dias"], "acima_ema20": ln["acima_ema20"],
+            "tem_cons": ln["tem_cons"], "cons_tipo": ln["cons_tipo"], "cons_status": ln["cons_status"],
         })
 
     if not registros:

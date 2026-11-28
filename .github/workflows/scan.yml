@@ -73,6 +73,10 @@ jobs:
           if [ "$TF" = "1d" ] && { [ "$MERCADO" = "insidebar" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_insidebar.py || echo "scanner_insidebar falhou (seguindo)"
           fi
+          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "consolidacao" ] || [ "$MERCADO" = "ambos" ]; }; then
+            python scanner_consolidacao.py || echo "scanner_consolidacao falhou (seguindo)"
+          fi
+          # o qulla vem depois: ele grava o historico da Confluencia, que usa o painel da consolidacao
           if [ "$TF" = "1d" ] && { [ "$MERCADO" = "qulla" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_qulla.py || echo "scanner_qulla falhou (seguindo)"
           fi
@@ -81,9 +85,6 @@ jobs:
           fi
           if [ "$TF" = "1d" ] && { [ "$MERCADO" = "compressao" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_compressao.py || echo "scanner_compressao falhou (seguindo)"
-          fi
-          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "consolidacao" ] || [ "$MERCADO" = "ambos" ]; }; then
-            python scanner_consolidacao.py || echo "scanner_consolidacao falhou (seguindo)"
           fi
           python humor_sp500.py --json || echo "humor_sp500 falhou (seguindo)"
 
