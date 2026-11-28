@@ -1,6 +1,6 @@
 {
   "gerado": "2026-11-28",
-  "gerado_utc": "2026-11-28 21:18 UTC",
+  "gerado_utc": "2026-11-28 21:59 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -18,75 +18,12 @@
     }
   },
   "funil": {
-    "total": 1132,
-    "liquidos": 1083,
-    "sinais": 4
+    "total": 690,
+    "liquidos": 658,
+    "sinais": 1
   },
-  "n": 4,
+  "n": 1,
   "ativos": [
-    {
-      "data_sinal": "2026-11-27",
-      "entrada": 86.62,
-      "stop": 84.86,
-      "alvo_3r": 91.9,
-      "r_pct": 2.03,
-      "preco": 86.61,
-      "ema20": 85.5,
-      "mom3": 6.0,
-      "mom_fraco": false,
-      "status": "ORDEM",
-      "ordem_dia": "próximo pregão",
-      "execucao": "aguardando",
-      "stop_tocado": false,
-      "mercado_ok": false,
-      "indice": "QQQ",
-      "ticker": "GSAT",
-      "market": "EUA",
-      "tv": "https://www.tradingview.com/chart/?symbol=GSAT",
-      "forming": false
-    },
-    {
-      "data_sinal": "2026-11-27",
-      "entrada": 136.59,
-      "stop": 131.16,
-      "alvo_3r": 152.88,
-      "r_pct": 3.98,
-      "preco": 136.21,
-      "ema20": 131.19,
-      "mom3": 21.0,
-      "mom_fraco": true,
-      "status": "ORDEM",
-      "ordem_dia": "próximo pregão",
-      "execucao": "aguardando",
-      "stop_tocado": false,
-      "mercado_ok": false,
-      "indice": "QQQ",
-      "ticker": "MIDD",
-      "market": "EUA",
-      "tv": "https://www.tradingview.com/chart/?symbol=MIDD",
-      "forming": false
-    },
-    {
-      "data_sinal": "2026-11-27",
-      "entrada": 28.12,
-      "stop": 26.44,
-      "alvo_3r": 33.16,
-      "r_pct": 5.97,
-      "preco": 28.09,
-      "ema20": 26.54,
-      "mom3": 12.0,
-      "mom_fraco": true,
-      "status": "ORDEM",
-      "ordem_dia": "próximo pregão",
-      "execucao": "aguardando",
-      "stop_tocado": false,
-      "mercado_ok": false,
-      "indice": "QQQ",
-      "ticker": "SARO",
-      "market": "EUA",
-      "tv": "https://www.tradingview.com/chart/?symbol=SARO",
-      "forming": false
-    },
     {
       "data_sinal": "2026-11-27",
       "entrada": 104.16,
