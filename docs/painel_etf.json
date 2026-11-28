@@ -1,6 +1,6 @@
 {
   "gerado": "2026-11-28",
-  "captura": "27/11/2026 21:47",
+  "captura": "28/11/2026 18:15",
   "timeframe": "1d",
   "n": 3,
   "ativos": [
@@ -22,7 +22,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 2036.8,
       "tv": "https://www.tradingview.com/chart/?symbol=XLP",
-      "vol_qtd": 12214847.0,
+      "vol_qtd": 12214800.0,
       "var_dia_pct": 0.73,
       "mom1": 7.0,
       "mom3": 9.0,
@@ -741,7 +741,7 @@
       "adx_ago": 0,
       "vol_fin_mi": 1416.5,
       "tv": "https://www.tradingview.com/chart/?symbol=XBI",
-      "vol_qtd": 5009609.0,
+      "vol_qtd": 5009600.0,
       "var_dia_pct": 0.37,
       "mom1": 1.0,
       "mom3": -2.0,
@@ -1460,7 +1460,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 229.2,
       "tv": "https://www.tradingview.com/chart/?symbol=XHB",
-      "vol_qtd": 716969.0,
+      "vol_qtd": 717000.0,
       "var_dia_pct": 0.91,
       "mom1": 7.0,
       "mom3": 0.0,
@@ -1469,11 +1469,11 @@
       "acima_ema70": true,
       "ema70": 100.7658,
       "ema70_incl": "lado",
-      "quality": 62.3,
+      "quality": 61.5,
       "didi_dist": 0.348,
-      "pos_range": 0.961,
-      "dist_max_pct": 0.05,
-      "adx_var_pct": -5.3,
+      "pos_range": 0.912,
+      "dist_max_pct": 0.11,
+      "adx_var_pct": -5.0,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
@@ -1486,7 +1486,7 @@
       "candle_vermelho": false,
       "radar": false,
       "adx_falta": null,
-      "high": 104.57,
+      "high": 104.64,
       "dates": [
         "2026-10-02",
         "2026-10-05",
@@ -1653,7 +1653,7 @@
         99.9,
         101.98,
         104.49,
-        104.57
+        104.64
       ],
       "l": [
         96.11,
@@ -1947,7 +1947,7 @@
         28.1855,
         25.5537,
         26.1249,
-        26.7028
+        26.77
       ],
       "dip": [
         25.3171,
@@ -1989,7 +1989,7 @@
         11.8721,
         18.8645,
         24.8064,
-        23.829
+        24.0455
       ],
       "dim": [
         26.0443,
@@ -2031,7 +2031,7 @@
         18.5569,
         16.353,
         13.3211,
-        12.6213
+        12.5854
       ],
       "bb_sup": [
         98.2995,
