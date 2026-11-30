@@ -1,25 +1,25 @@
 {
-  "gerado": "2026-11-28",
-  "gerado_utc": "2026-11-28 22:22 UTC",
+  "gerado": "2026-11-30",
+  "gerado_utc": "2026-11-30 15:38 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
       "ok": false,
-      "close": 650.99,
-      "mm200": 682.74,
+      "close": 656.7,
+      "mm200": 683.03,
       "validado": true
     },
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 176573.0,
-      "mm200": 180817.7,
+      "close": 178061.84,
+      "mm200": 180776.81,
       "validado": false
     }
   },
   "funil": {
-    "total": 1051,
-    "liquidos": 1006,
+    "total": 1131,
+    "liquidos": 1082,
     "sinais": 4
   },
   "n": 4,
@@ -35,15 +35,15 @@
       "mom3": 6.0,
       "mom_fraco": false,
       "status": "ORDEM",
-      "ordem_dia": "próximo pregão",
-      "execucao": "aguardando",
+      "ordem_dia": "hoje",
+      "execucao": "abriu acima",
       "stop_tocado": false,
       "mercado_ok": false,
       "indice": "QQQ",
       "ticker": "GSAT",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=GSAT",
-      "forming": false
+      "forming": true
     },
     {
       "data_sinal": "2026-11-27",
@@ -51,12 +51,12 @@
       "stop": 131.16,
       "alvo_3r": 152.88,
       "r_pct": 3.98,
-      "preco": 136.21,
+      "preco": 131.78,
       "ema20": 131.19,
       "mom3": 21.0,
       "mom_fraco": true,
       "status": "ORDEM",
-      "ordem_dia": "próximo pregão",
+      "ordem_dia": "hoje",
       "execucao": "aguardando",
       "stop_tocado": false,
       "mercado_ok": false,
@@ -64,7 +64,7 @@
       "ticker": "MIDD",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=MIDD",
-      "forming": false
+      "forming": true
     },
     {
       "data_sinal": "2026-11-27",
@@ -72,20 +72,20 @@
       "stop": 26.44,
       "alvo_3r": 33.16,
       "r_pct": 5.97,
-      "preco": 28.09,
+      "preco": 28.02,
       "ema20": 26.54,
       "mom3": 12.0,
       "mom_fraco": true,
       "status": "ORDEM",
-      "ordem_dia": "próximo pregão",
-      "execucao": "aguardando",
+      "ordem_dia": "hoje",
+      "execucao": "abriu acima",
       "stop_tocado": false,
       "mercado_ok": false,
       "indice": "QQQ",
       "ticker": "SARO",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=SARO",
-      "forming": false
+      "forming": true
     },
     {
       "data_sinal": "2026-11-27",
@@ -93,12 +93,12 @@
       "stop": 99.24,
       "alvo_3r": 118.92,
       "r_pct": 4.72,
-      "preco": 103.54,
+      "preco": 101.84,
       "ema20": 99.26,
       "mom3": 11.0,
       "mom_fraco": true,
       "status": "ORDEM",
-      "ordem_dia": "próximo pregão",
+      "ordem_dia": "hoje",
       "execucao": "aguardando",
       "stop_tocado": false,
       "mercado_ok": false,
@@ -106,7 +106,7 @@
       "ticker": "FWONA",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=FWONA",
-      "forming": false
+      "forming": true
     }
   ]
 }
