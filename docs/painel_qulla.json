@@ -1,15 +1,15 @@
 {
   "gerado": "2026-11-30",
-  "n": 2,
+  "n": 1,
   "ativos": [
     {
       "entrada": 22.42,
       "stop": 20.58,
       "alvo_3r": 27.94,
-      "preco": 22.11,
+      "preco": 22.15,
       "r_pct": 8.21,
-      "mom1": 43.0,
-      "mom3": 43.0,
+      "mom1": 44.0,
+      "mom3": 44.0,
       "mom6": 73.0,
       "consol_dias": 8,
       "rompendo": false,
@@ -19,24 +19,6 @@
       "ticker": "TUPY3.SA",
       "market": "B3",
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:TUPY3"
-    },
-    {
-      "entrada": 54.26,
-      "stop": 50.15,
-      "alvo_3r": 66.61,
-      "preco": 51.07,
-      "r_pct": 7.58,
-      "mom1": 30.0,
-      "mom3": 21.0,
-      "mom6": 59.0,
-      "consol_dias": 15,
-      "rompendo": false,
-      "acima_ema20": true,
-      "puro": true,
-      "forming": true,
-      "ticker": "U",
-      "market": "EUA",
-      "tv": "https://www.tradingview.com/chart/?symbol=U"
     }
   ]
 }

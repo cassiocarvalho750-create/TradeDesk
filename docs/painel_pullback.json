@@ -1,25 +1,25 @@
 {
   "gerado": "2026-11-30",
-  "gerado_utc": "2026-11-30 19:45 UTC",
+  "gerado_utc": "2026-11-30 20:35 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
       "ok": false,
-      "close": 658.91,
+      "close": 659.42,
       "mm200": 683.05,
       "validado": true
     },
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 177880.25,
-      "mm200": 180775.9,
+      "close": 178336.28,
+      "mm200": 180778.18,
       "validado": false
     }
   },
   "funil": {
     "total": 1131,
-    "liquidos": 1082,
+    "liquidos": 1083,
     "sinais": 4
   },
   "n": 4,
@@ -30,7 +30,7 @@
       "stop": 84.86,
       "alvo_3r": 91.9,
       "r_pct": 2.03,
-      "preco": 86.58,
+      "preco": 86.65,
       "ema20": 85.5,
       "mom3": 6.0,
       "mom_fraco": false,
@@ -51,7 +51,7 @@
       "stop": 131.16,
       "alvo_3r": 152.88,
       "r_pct": 3.98,
-      "preco": 133.04,
+      "preco": 133.64,
       "ema20": 131.19,
       "mom3": 21.0,
       "mom_fraco": true,
@@ -72,7 +72,7 @@
       "stop": 26.44,
       "alvo_3r": 33.16,
       "r_pct": 5.97,
-      "preco": 27.88,
+      "preco": 28.01,
       "ema20": 26.54,
       "mom3": 12.0,
       "mom_fraco": true,
@@ -93,7 +93,7 @@
       "stop": 99.24,
       "alvo_3r": 118.92,
       "r_pct": 4.72,
-      "preco": 103.83,
+      "preco": 103.85,
       "ema20": 99.26,
       "mom3": 11.0,
       "mom_fraco": true,
