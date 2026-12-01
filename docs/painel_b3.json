@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-01",
-  "captura": "01/12/2026 17:26",
+  "captura": "01/12/2026 20:25",
   "timeframe": "1d",
   "n": 3,
   "ativos": [
@@ -730,35 +730,35 @@
       "par": "",
       "classe": "",
       "lado": "compra",
-      "close": 13.31,
+      "close": 13.11,
       "stop": 10.2,
-      "r_pct": 23.37,
+      "r_pct": 22.2,
       "forming": true,
       "date": "2026-12-01",
       "ult_candle": "2026-12-01",
       "timeframe": "1d",
       "didi_ago": 3,
       "adx_ago": 2,
-      "vol_fin_mi": 11.2,
+      "vol_fin_mi": 11.3,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:SEER3",
-      "vol_qtd": 1052400.0,
-      "var_dia_pct": 1.91,
-      "mom1": 22.0,
-      "mom3": 13.0,
-      "mom6": 20.0,
-      "alvo_2r": 19.53,
+      "vol_qtd": 1337000.0,
+      "var_dia_pct": 0.38,
+      "mom1": 20.0,
+      "mom3": 11.0,
+      "mom6": 19.0,
+      "alvo_2r": 18.93,
       "acima_ema70": true,
-      "ema70": 12.7037,
+      "ema70": 12.698,
       "ema70_incl": "desce",
-      "quality": 65.8,
+      "quality": 59.4,
       "didi_dist": 0.006,
-      "pos_range": 0.77,
-      "dist_max_pct": 1.48,
+      "pos_range": 0.54,
+      "dist_max_pct": 2.96,
       "adx_var_pct": 7.3,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 22.5,
+      "bb_abre_pct": 18.2,
       "medias_alinhadas": false,
       "figura": null,
       "figura_toques": null,
@@ -850,7 +850,7 @@
         11.82,
         12.09,
         13.0,
-        13.31
+        13.11
       ],
       "o": [
         14.35,
@@ -1018,7 +1018,7 @@
         11.0567,
         11.5033,
         12.3033,
-        12.8
+        12.7333
       ],
       "ma8": [
         13.8338,
@@ -1060,7 +1060,7 @@
         10.9838,
         11.1038,
         11.3138,
-        11.595
+        11.57
       ],
       "ma20": [
         13.885,
@@ -1102,7 +1102,7 @@
         11.056,
         11.105,
         11.209,
-        11.339
+        11.329
       ],
       "didi_curta": [
         2.4547,
@@ -1144,7 +1144,7 @@
         0.6639,
         3.5986,
         8.7467,
-        10.3924
+        10.0547
       ],
       "didi_longa": [
         0.3705,
@@ -1186,7 +1186,7 @@
         0.6578,
         0.0113,
         -0.9259,
-        -2.2078
+        -2.083
       ],
       "adx": [
         27.7563,
@@ -1354,7 +1354,7 @@
         11.887,
         12.3026,
         13.1203,
-        13.8627
+        13.7541
       ],
       "bb_mid": [
         13.8338,
@@ -1396,7 +1396,7 @@
         10.9838,
         11.1038,
         11.3138,
-        11.595
+        11.57
       ],
       "bb_inf": [
         12.7281,
@@ -1438,7 +1438,7 @@
         10.0805,
         9.9049,
         9.5072,
-        9.3273
+        9.3859
       ],
       "atrasado": true
     },
@@ -1449,35 +1449,35 @@
       "par": "",
       "classe": "",
       "lado": "compra",
-      "close": 1.52,
+      "close": 1.54,
       "stop": 0.97,
-      "r_pct": 36.18,
+      "r_pct": 37.01,
       "forming": true,
       "date": "2026-12-01",
       "ult_candle": "2026-12-01",
       "timeframe": "1d",
       "didi_ago": 4,
       "adx_ago": 2,
-      "vol_fin_mi": 6.5,
+      "vol_fin_mi": 6.6,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:LJQQ3",
-      "vol_qtd": 6379500.0,
-      "var_dia_pct": 2.7,
-      "mom1": 62.0,
-      "mom3": 30.0,
-      "mom6": 7.0,
-      "alvo_2r": 2.62,
+      "vol_qtd": 7070700.0,
+      "var_dia_pct": 4.05,
+      "mom1": 64.0,
+      "mom3": 32.0,
+      "mom6": 8.0,
+      "alvo_2r": 2.68,
       "acima_ema70": true,
-      "ema70": 1.4431,
+      "ema70": 1.4437,
       "ema70_incl": "desce",
-      "quality": 54.7,
+      "quality": 57.1,
       "didi_dist": 0.094,
-      "pos_range": 0.304,
-      "dist_max_pct": 9.52,
+      "pos_range": 0.391,
+      "dist_max_pct": 8.33,
       "adx_var_pct": 24.8,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 8.9,
+      "bb_abre_pct": 10.7,
       "medias_alinhadas": false,
       "figura": null,
       "figura_toques": null,
@@ -1569,7 +1569,7 @@
         1.27,
         1.48,
         1.45,
-        1.52
+        1.54
       ],
       "o": [
         1.48,
@@ -1737,7 +1737,7 @@
         1.15,
         1.2867,
         1.4,
-        1.4833
+        1.49
       ],
       "ma8": [
         1.385,
@@ -1779,7 +1779,7 @@
         1.0888,
         1.1525,
         1.1913,
-        1.2463
+        1.2488
       ],
       "ma20": [
         1.3395,
@@ -1821,7 +1821,7 @@
         1.074,
         1.095,
         1.1205,
-        1.149
+        1.15
       ],
       "didi_curta": [
         8.5439,
@@ -1863,7 +1863,7 @@
         5.6257,
         11.6414,
         17.5236,
-        19.0237
+        19.3193
       ],
       "didi_longa": [
         -3.2852,
@@ -1905,7 +1905,7 @@
         -1.3548,
         -4.9892,
         -5.9391,
-        -7.8034
+        -7.9079
       ],
       "adx": [
         33.2765,
@@ -2073,7 +2073,7 @@
         1.2681,
         1.4575,
         1.5609,
-        1.6675
+        1.6776
       ],
       "bb_mid": [
         1.385,
@@ -2115,7 +2115,7 @@
         1.0888,
         1.1525,
         1.1913,
-        1.2463
+        1.2488
       ],
       "bb_inf": [
         1.1651,
@@ -2157,7 +2157,7 @@
         0.9094,
         0.8475,
         0.8216,
-        0.825
+        0.8199
       ],
       "atrasado": true
     }
