@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-11-30",
-  "gerado_utc": "2026-11-30 22:31 UTC",
+  "gerado": "2026-12-01",
+  "gerado_utc": "2026-12-01 08:03 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -12,14 +12,14 @@
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 178348.23,
+      "close": 178348.0,
       "mm200": 180778.24,
       "validado": false
     }
   },
   "funil": {
-    "total": 1132,
-    "liquidos": 1084
+    "total": 796,
+    "liquidos": 760
   },
   "n": 0,
   "ativos": []

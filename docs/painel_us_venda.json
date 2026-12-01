@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-11-30",
-  "captura": "30/11/2026 19:26",
+  "gerado": "2026-12-01",
+  "captura": "01/12/2026 04:59",
   "timeframe": "1d",
   "n": 4,
   "ativos": [
@@ -14,7 +14,7 @@
       "close": 44.48,
       "stop": 47.06,
       "r_pct": 5.8,
-      "forming": true,
+      "forming": false,
       "date": "2026-11-30",
       "ult_candle": "2026-11-30",
       "timeframe": "1d",
@@ -22,8 +22,8 @@
       "adx_ago": 0,
       "vol_fin_mi": 46.3,
       "tv": "https://www.tradingview.com/chart/?symbol=RRR",
-      "vol_qtd": 1614758.0,
-      "var_dia_pct": -5.38,
+      "vol_qtd": 1614900.0,
+      "var_dia_pct": -5.36,
       "mom1": -10.0,
       "mom3": -20.0,
       "mom6": -24.0,
@@ -173,7 +173,7 @@
         47.68,
         47.47,
         47.44,
-        47.01
+        47.0
       ],
       "h": [
         52.24,
@@ -731,28 +731,28 @@
       "classe": "",
       "lado": "venda",
       "close": 34.11,
-      "stop": 35.54,
-      "r_pct": 4.19,
-      "forming": true,
+      "stop": 35.56,
+      "r_pct": 4.25,
+      "forming": false,
       "date": "2026-11-30",
       "ult_candle": "2026-11-30",
       "timeframe": "1d",
       "didi_ago": 0,
       "adx_ago": 0,
-      "vol_fin_mi": 860.5,
+      "vol_fin_mi": 861.2,
       "tv": "https://www.tradingview.com/chart/?symbol=KDP",
-      "vol_qtd": 35694324.0,
-      "var_dia_pct": -3.9,
+      "vol_qtd": 36091500.0,
+      "var_dia_pct": -3.92,
       "mom1": -3.0,
       "mom3": 8.0,
       "mom6": 15.0,
-      "alvo_2r": 31.25,
+      "alvo_2r": 31.21,
       "acima_ema70": true,
       "ema70": 33.7219,
       "ema70_incl": "sobe",
-      "quality": 67.2,
+      "quality": 67.3,
       "didi_dist": 0.944,
-      "pos_range": 0.302,
+      "pos_range": 0.3,
       "dist_max_pct": 1.82,
       "adx_var_pct": -5.8,
       "confluencia": true,
@@ -767,7 +767,7 @@
       "candle_vermelho": false,
       "radar": false,
       "adx_falta": null,
-      "high": 35.54,
+      "high": 35.56,
       "dates": [
         "2026-10-05",
         "2026-10-06",
@@ -892,7 +892,7 @@
         35.51,
         35.86,
         35.5,
-        35.495
+        35.5
       ],
       "h": [
         30.96,
@@ -934,7 +934,7 @@
         36.24,
         36.06,
         35.76,
-        35.54
+        35.56
       ],
       "l": [
         30.2,
@@ -1270,7 +1270,7 @@
         24.3362,
         22.6874,
         21.364,
-        16.6294
+        16.5935
       ],
       "dim": [
         21.862,
@@ -1312,7 +1312,7 @@
         19.9767,
         18.6232,
         19.7243,
-        34.704
+        34.6291
       ],
       "bb_sup": [
         31.8803,
@@ -1450,9 +1450,9 @@
       "classe": "",
       "lado": "venda",
       "close": 241.56,
-      "stop": 248.84,
-      "r_pct": 3.01,
-      "forming": true,
+      "stop": 248.99,
+      "r_pct": 3.08,
+      "forming": false,
       "date": "2026-11-30",
       "ult_candle": "2026-11-30",
       "timeframe": "1d",
@@ -1460,20 +1460,20 @@
       "adx_ago": 2,
       "vol_fin_mi": 560.9,
       "tv": "https://www.tradingview.com/chart/?symbol=ADSK",
-      "vol_qtd": 3335571.0,
+      "vol_qtd": 3335800.0,
       "var_dia_pct": -2.64,
       "mom1": -0.0,
       "mom3": -7.0,
       "mom6": -3.0,
-      "alvo_2r": 227.0,
+      "alvo_2r": 226.7,
       "acima_ema70": false,
       "ema70": 242.8015,
       "ema70_incl": "sobe",
-      "quality": 56.8,
+      "quality": 56.5,
       "didi_dist": 1.531,
-      "pos_range": 0.084,
-      "dist_max_pct": 0.28,
-      "adx_var_pct": 8.1,
+      "pos_range": 0.102,
+      "dist_max_pct": 0.35,
+      "adx_var_pct": 8.2,
       "confluencia": false,
       "bb_primeira": true,
       "cruz_antigo": false,
@@ -1486,7 +1486,7 @@
       "candle_vermelho": false,
       "radar": false,
       "adx_falta": null,
-      "high": 248.84,
+      "high": 248.99,
       "dates": [
         "2026-10-05",
         "2026-10-06",
@@ -1653,7 +1653,7 @@
         262.98,
         253.04,
         253.71,
-        248.84
+        248.99
       ],
       "l": [
         218.21,
@@ -1695,7 +1695,7 @@
         253.64,
         233.01,
         244.55,
-        240.89
+        240.72
       ],
       "ma3": [
         214.9567,
@@ -1947,7 +1947,7 @@
         24.2257,
         24.8556,
         25.1833,
-        26.1905
+        26.2212
       ],
       "dip": [
         37.7689,
@@ -1989,7 +1989,7 @@
         29.424,
         21.8652,
         20.3234,
-        17.7451
+        17.7103
       ],
       "dim": [
         21.6105,
@@ -2031,7 +2031,7 @@
         22.3394,
         39.9575,
         35.7235,
-        35.4164
+        35.5429
       ],
       "bb_sup": [
         221.148,
@@ -2171,15 +2171,15 @@
       "close": 5.62,
       "stop": 5.79,
       "r_pct": 3.02,
-      "forming": true,
+      "forming": false,
       "date": "2026-11-30",
       "ult_candle": "2026-11-30",
       "timeframe": "1d",
       "didi_ago": 4,
       "adx_ago": null,
-      "vol_fin_mi": 92.3,
+      "vol_fin_mi": 92.4,
       "tv": "https://www.tradingview.com/chart/?symbol=IBRX",
-      "vol_qtd": 12646620.0,
+      "vol_qtd": 12655300.0,
       "var_dia_pct": -0.53,
       "mom1": -36.0,
       "mom3": -29.0,
