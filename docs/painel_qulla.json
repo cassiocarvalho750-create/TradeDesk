@@ -1,12 +1,30 @@
 {
   "gerado": "2026-12-01",
-  "n": 3,
+  "n": 2,
   "ativos": [
+    {
+      "entrada": 58.89,
+      "stop": 56.51,
+      "alvo_3r": 66.03,
+      "preco": 58.96,
+      "r_pct": 4.04,
+      "mom1": 31.0,
+      "mom3": -12.0,
+      "mom6": 7.0,
+      "consol_dias": 7,
+      "rompendo": true,
+      "acima_ema20": true,
+      "puro": true,
+      "forming": true,
+      "ticker": "LQDA",
+      "market": "EUA",
+      "tv": "https://www.tradingview.com/chart/?symbol=LQDA"
+    },
     {
       "entrada": 53.78,
       "stop": 51.76,
       "alvo_3r": 59.87,
-      "preco": 52.95,
+      "preco": 52.86,
       "r_pct": 3.77,
       "mom1": 40.0,
       "mom3": 29.0,
@@ -19,42 +37,6 @@
       "ticker": "U",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=U"
-    },
-    {
-      "entrada": 122.0,
-      "stop": 116.23,
-      "alvo_3r": 139.31,
-      "preco": 120.66,
-      "r_pct": 4.73,
-      "mom1": 30.0,
-      "mom3": 15.0,
-      "mom6": 43.0,
-      "consol_dias": 11,
-      "rompendo": false,
-      "acima_ema20": true,
-      "puro": true,
-      "forming": true,
-      "ticker": "RYTM",
-      "market": "EUA",
-      "tv": "https://www.tradingview.com/chart/?symbol=RYTM"
-    },
-    {
-      "entrada": 4.72,
-      "stop": 4.57,
-      "alvo_3r": 5.17,
-      "preco": 4.63,
-      "r_pct": 3.18,
-      "mom1": 30.0,
-      "mom3": -3.0,
-      "mom6": 12.0,
-      "consol_dias": 5,
-      "rompendo": false,
-      "acima_ema20": true,
-      "puro": true,
-      "forming": true,
-      "ticker": "GMAT3.SA",
-      "market": "B3",
-      "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:GMAT3"
     }
   ]
 }

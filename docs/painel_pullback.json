@@ -1,49 +1,26 @@
 {
   "gerado": "2026-12-01",
-  "gerado_utc": "2026-12-01 16:34 UTC",
+  "gerado_utc": "2026-12-01 20:28 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
       "ok": false,
-      "close": 667.24,
-      "mm200": 683.38,
+      "close": 670.04,
+      "mm200": 683.39,
       "validado": true
     },
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 176346.45,
-      "mm200": 180730.33,
+      "close": 174933.5,
+      "mm200": 180723.26,
       "validado": false
     }
   },
   "funil": {
-    "total": 1132,
-    "liquidos": 1083,
-    "sinais": 1
+    "total": 1133,
+    "liquidos": 1085
   },
-  "n": 1,
-  "ativos": [
-    {
-      "data_sinal": "2026-12-01",
-      "entrada": 27.07,
-      "stop": 25.77,
-      "alvo_3r": 30.97,
-      "r_pct": 4.8,
-      "preco": 26.93,
-      "ema20": 25.83,
-      "mom3": 13.0,
-      "mom_fraco": true,
-      "status": "FORMANDO",
-      "ordem_dia": "amanhã, se confirmar",
-      "execucao": "—",
-      "stop_tocado": false,
-      "mercado_ok": false,
-      "indice": "QQQ",
-      "ticker": "ELAN",
-      "market": "EUA",
-      "tv": "https://www.tradingview.com/chart/?symbol=ELAN",
-      "forming": true
-    }
-  ]
+  "n": 0,
+  "ativos": []
 }
