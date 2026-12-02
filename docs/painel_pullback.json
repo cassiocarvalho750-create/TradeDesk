@@ -1,28 +1,28 @@
 {
   "gerado": "2026-12-02",
-  "gerado_utc": "2026-12-02 17:33 UTC",
+  "gerado_utc": "2026-12-02 19:27 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
       "ok": false,
-      "close": 667.6,
-      "mm200": 683.73,
+      "close": 668.27,
+      "mm200": 683.74,
       "validado": true
     },
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 173499.89,
-      "mm200": 180640.75,
+      "close": 173949.3,
+      "mm200": 180643.0,
       "validado": false
     }
   },
   "funil": {
     "total": 1132,
     "liquidos": 1084,
-    "sinais": 2
+    "sinais": 3
   },
-  "n": 2,
+  "n": 3,
   "ativos": [
     {
       "data_sinal": "2026-12-02",
@@ -30,8 +30,8 @@
       "stop": 271.36,
       "alvo_3r": 303.64,
       "r_pct": 2.89,
-      "preco": 278.35,
-      "ema20": 271.59,
+      "preco": 278.43,
+      "ema20": 271.6,
       "mom3": 8.0,
       "mom_fraco": false,
       "status": "FORMANDO",
@@ -47,13 +47,34 @@
     },
     {
       "data_sinal": "2026-12-02",
+      "entrada": 59.28,
+      "stop": 58.82,
+      "alvo_3r": 60.66,
+      "r_pct": 0.78,
+      "preco": 59.2,
+      "ema20": 58.82,
+      "mom3": 3.0,
+      "mom_fraco": false,
+      "status": "FORMANDO",
+      "ordem_dia": "amanhã, se confirmar",
+      "execucao": "—",
+      "stop_tocado": false,
+      "mercado_ok": false,
+      "indice": "QQQ",
+      "ticker": "TXNM",
+      "market": "EUA",
+      "tv": "https://www.tradingview.com/chart/?symbol=TXNM",
+      "forming": true
+    },
+    {
+      "data_sinal": "2026-12-02",
       "entrada": 25.54,
       "stop": 24.63,
       "alvo_3r": 28.27,
       "r_pct": 3.56,
-      "preco": 25.46,
+      "preco": 25.44,
       "ema20": 25.14,
-      "mom3": -1.0,
+      "mom3": -2.0,
       "mom_fraco": false,
       "status": "FORMANDO",
       "ordem_dia": "amanhã, se confirmar",

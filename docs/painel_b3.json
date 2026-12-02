@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-02",
-  "captura": "02/12/2026 14:30",
+  "captura": "02/12/2026 16:23",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -11,35 +11,35 @@
       "par": "",
       "classe": "",
       "lado": "compra",
-      "close": 6.84,
+      "close": 6.88,
       "stop": 6.0,
-      "r_pct": 12.28,
+      "r_pct": 12.79,
       "forming": true,
       "date": "2026-12-02",
       "ult_candle": "2026-12-02",
       "timeframe": "1d",
       "didi_ago": 3,
       "adx_ago": 0,
-      "vol_fin_mi": 6.9,
+      "vol_fin_mi": 7.0,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:WIZC3",
-      "vol_qtd": 9358600.0,
-      "var_dia_pct": 0.15,
+      "vol_qtd": 9597800.0,
+      "var_dia_pct": 0.73,
       "mom1": 17.0,
       "mom3": -14.0,
-      "mom6": -13.0,
-      "alvo_2r": 8.52,
+      "mom6": -12.0,
+      "alvo_2r": 8.64,
       "acima_ema70": false,
-      "ema70": 7.0936,
+      "ema70": 7.0948,
       "ema70_incl": "desce",
-      "quality": 51.5,
+      "quality": 54.1,
       "didi_dist": 1.388,
-      "pos_range": 0.29,
-      "dist_max_pct": 3.12,
+      "pos_range": 0.419,
+      "dist_max_pct": 2.55,
       "adx_var_pct": -9.5,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 102.1,
+      "bb_abre_pct": 113.3,
       "medias_alinhadas": false,
       "figura": null,
       "figura_toques": null,
@@ -131,7 +131,7 @@
         6.36,
         6.27,
         6.4,
-        6.84
+        6.88
       ],
       "o": [
         8.41,
@@ -299,7 +299,7 @@
         6.3167,
         6.3233,
         6.3433,
-        6.5033
+        6.5167
       ],
       "ma8": [
         7.9337,
@@ -341,7 +341,7 @@
         6.2563,
         6.2463,
         6.2613,
-        6.345
+        6.35
       ],
       "ma20": [
         7.9365,
@@ -383,7 +383,7 @@
         6.1505,
         6.1735,
         6.2,
-        6.255
+        6.257
       ],
       "didi_curta": [
         2.9778,
@@ -425,7 +425,7 @@
         0.9657,
         1.2341,
         1.311,
-        2.4954
+        2.6247
       ],
       "didi_longa": [
         0.0347,
@@ -467,7 +467,7 @@
         -1.6903,
         -1.1647,
         -0.9782,
-        -1.4184
+        -1.4646
       ],
       "adx": [
         29.2474,
@@ -635,7 +635,7 @@
         6.461,
         6.4375,
         6.4812,
-        6.7955
+        6.8258
       ],
       "bb_mid": [
         7.9337,
@@ -677,7 +677,7 @@
         6.2563,
         6.2463,
         6.2613,
-        6.345
+        6.35
       ],
       "bb_inf": [
         7.4552,
@@ -719,7 +719,7 @@
         6.0515,
         6.055,
         6.0413,
-        5.8945
+        5.8742
       ],
       "atrasado": false
     }
