@@ -1,26 +1,70 @@
 {
   "gerado": "2026-12-02",
-  "gerado_utc": "2026-12-02 14:46 UTC",
+  "gerado_utc": "2026-12-02 17:33 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
       "ok": false,
-      "close": 664.61,
-      "mm200": 683.72,
+      "close": 667.6,
+      "mm200": 683.73,
       "validado": true
     },
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 173758.17,
-      "mm200": 180642.05,
+      "close": 173499.89,
+      "mm200": 180640.75,
       "validado": false
     }
   },
   "funil": {
     "total": 1132,
-    "liquidos": 1083
+    "liquidos": 1084,
+    "sinais": 2
   },
-  "n": 0,
-  "ativos": []
+  "n": 2,
+  "ativos": [
+    {
+      "data_sinal": "2026-12-02",
+      "entrada": 279.43,
+      "stop": 271.36,
+      "alvo_3r": 303.64,
+      "r_pct": 2.89,
+      "preco": 278.35,
+      "ema20": 271.59,
+      "mom3": 8.0,
+      "mom_fraco": false,
+      "status": "FORMANDO",
+      "ordem_dia": "amanhã, se confirmar",
+      "execucao": "—",
+      "stop_tocado": false,
+      "mercado_ok": false,
+      "indice": "QQQ",
+      "ticker": "ERIE",
+      "market": "EUA",
+      "tv": "https://www.tradingview.com/chart/?symbol=ERIE",
+      "forming": true
+    },
+    {
+      "data_sinal": "2026-12-02",
+      "entrada": 25.54,
+      "stop": 24.63,
+      "alvo_3r": 28.27,
+      "r_pct": 3.56,
+      "preco": 25.46,
+      "ema20": 25.14,
+      "mom3": -1.0,
+      "mom_fraco": false,
+      "status": "FORMANDO",
+      "ordem_dia": "amanhã, se confirmar",
+      "execucao": "—",
+      "stop_tocado": false,
+      "mercado_ok": false,
+      "indice": "QQQ",
+      "ticker": "KHC",
+      "market": "EUA",
+      "tv": "https://www.tradingview.com/chart/?symbol=KHC",
+      "forming": true
+    }
+  ]
 }
