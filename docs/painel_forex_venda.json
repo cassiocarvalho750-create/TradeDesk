@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-03",
-  "captura": "03/12/2026 14:12",
+  "captura": "03/12/2026 16:09",
   "timeframe": "1d",
   "n": 3,
   "ativos": [
@@ -11,9 +11,9 @@
       "par": "CHF/JPY — Franco Suíço / Iene",
       "classe": "Forex",
       "lado": "venda",
-      "close": 188.71,
+      "close": 188.74,
       "stop": 189.4,
-      "r_pct": 0.37,
+      "r_pct": 0.35,
       "forming": true,
       "date": "2026-12-03",
       "ult_candle": "2026-12-03",
@@ -23,28 +23,28 @@
       "vol_fin_mi": 0.0,
       "tv": "https://www.tradingview.com/chart/?symbol=CHFJPY=X",
       "vol_qtd": 0.0,
-      "var_dia_pct": -0.32,
+      "var_dia_pct": -0.31,
       "mom1": -2.0,
       "mom3": -2.0,
       "mom6": -6.0,
-      "alvo_2r": 187.32,
+      "alvo_2r": 187.41,
       "acima_ema70": false,
-      "ema70": 191.9234,
+      "ema70": 191.9242,
       "ema70_incl": "desce",
-      "quality": 63.8,
+      "quality": 60.9,
       "didi_dist": 0.094,
-      "pos_range": 0.057,
-      "dist_max_pct": 0.02,
-      "adx_var_pct": 2.0,
+      "pos_range": 0.223,
+      "dist_max_pct": 0.1,
+      "adx_var_pct": 2.8,
       "confluencia": false,
       "bb_primeira": true,
       "cruz_antigo": false,
-      "bb_abre_pct": 5.1,
+      "bb_abre_pct": 4.4,
       "medias_alinhadas": null,
       "figura": "LTA",
-      "figura_toques": 5,
-      "figura_dur": 46,
-      "figura_linha": 188.73,
+      "figura_toques": 4,
+      "figura_dur": 40,
+      "figura_linha": 189.27,
       "candle_vermelho": false,
       "radar": false,
       "adx_falta": null,
@@ -131,7 +131,7 @@
         190.7181,
         189.651,
         189.7171,
-        188.709
+        188.731
       ],
       "o": [
         190.067,
@@ -257,7 +257,7 @@
         189.283,
         188.7334,
         189.2747,
-        188.667
+        188.548
       ],
       "ma3": [
         189.9767,
@@ -299,7 +299,7 @@
         191.0255,
         190.401,
         190.0287,
-        189.359
+        189.3664
       ],
       "ma8": [
         189.708,
@@ -341,7 +341,7 @@
         189.9529,
         190.0406,
         190.1097,
-        190.0783
+        190.081
       ],
       "ma20": [
         189.9551,
@@ -383,7 +383,7 @@
         191.2045,
         191.0428,
         190.8598,
-        190.5987
+        190.5998
       ],
       "didi_curta": [
         0.1416,
@@ -425,7 +425,7 @@
         0.5646,
         0.1896,
         -0.0426,
-        -0.3784
+        -0.376
       ],
       "didi_longa": [
         0.1302,
@@ -467,7 +467,7 @@
         0.6589,
         0.5273,
         0.3946,
-        0.2738
+        0.2729
       ],
       "adx": [
         22.0827,
@@ -509,7 +509,7 @@
         26.3332,
         26.024,
         25.7534,
-        26.8628
+        27.083
       ],
       "dip": [
         21.4638,
@@ -551,7 +551,7 @@
         18.8955,
         15.6882,
         14.2402,
-        12.87
+        12.7311
       ],
       "dim": [
         20.6008,
@@ -593,7 +593,7 @@
         25.0759,
         25.5202,
         23.1648,
-        26.5048
+        27.2976
       ],
       "bb_sup": [
         191.1452,
@@ -635,7 +635,7 @@
         192.0648,
         192.0158,
         191.9808,
-        192.0436
+        192.0376
       ],
       "bb_mid": [
         189.708,
@@ -677,7 +677,7 @@
         189.9529,
         190.0406,
         190.1097,
-        190.0783
+        190.081
       ],
       "bb_inf": [
         188.2708,
@@ -719,7 +719,7 @@
         187.841,
         188.0655,
         188.2385,
-        188.113
+        188.1244
       ],
       "atrasado": false
     },
@@ -732,7 +732,7 @@
       "lado": "venda",
       "close": 1.08,
       "stop": 1.08,
-      "r_pct": 0.23,
+      "r_pct": 0.21,
       "forming": true,
       "date": "2026-12-03",
       "ult_candle": "2026-12-03",
@@ -742,7 +742,7 @@
       "vol_fin_mi": 0.0,
       "tv": "https://www.tradingview.com/chart/?symbol=EURUSD=X",
       "vol_qtd": 0.0,
-      "var_dia_pct": -0.19,
+      "var_dia_pct": -0.17,
       "mom1": -3.0,
       "mom3": -7.0,
       "mom6": -6.0,
@@ -750,15 +750,15 @@
       "acima_ema70": false,
       "ema70": 1.1199,
       "ema70_incl": "desce",
-      "quality": 62.6,
+      "quality": 60.8,
       "didi_dist": 0.936,
-      "pos_range": 0.322,
-      "dist_max_pct": 0.11,
+      "pos_range": 0.386,
+      "dist_max_pct": 0.13,
       "adx_var_pct": 19.5,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 25.0,
+      "bb_abre_pct": 23.8,
       "medias_alinhadas": null,
       "figura": null,
       "figura_toques": null,
@@ -850,7 +850,7 @@
         1.0933,
         1.0883,
         1.0858,
-        1.0823
+        1.0825
       ],
       "o": [
         1.1213,
@@ -1144,7 +1144,7 @@
         0.0101,
         -0.1536,
         -0.3731,
-        -0.5414
+        -0.5369
       ],
       "didi_longa": [
         1.0835,
@@ -1186,7 +1186,7 @@
         0.9463,
         0.9078,
         0.8767,
-        0.8599
+        0.8583
       ],
       "adx": [
         69.7199,
@@ -1354,7 +1354,7 @@
         1.1005,
         1.1015,
         1.1022,
-        1.1025
+        1.1024
       ],
       "bb_mid": [
         1.1257,
@@ -1438,7 +1438,7 @@
         1.091,
         1.0877,
         1.0843,
-        1.0802
+        1.0804
       ],
       "atrasado": true
     },
@@ -1451,7 +1451,7 @@
       "lado": "venda",
       "close": 1.3,
       "stop": 1.3,
-      "r_pct": 0.35,
+      "r_pct": 0.3,
       "forming": true,
       "date": "2026-12-03",
       "ult_candle": "2026-12-03",
@@ -1461,7 +1461,7 @@
       "vol_fin_mi": 0.0,
       "tv": "https://www.tradingview.com/chart/?symbol=GBPUSD=X",
       "vol_qtd": 0.0,
-      "var_dia_pct": -0.31,
+      "var_dia_pct": -0.27,
       "mom1": -3.0,
       "mom3": -4.0,
       "mom6": -3.0,
@@ -1469,15 +1469,15 @@
       "acima_ema70": false,
       "ema70": 1.3281,
       "ema70_incl": "desce",
-      "quality": 61.7,
+      "quality": 58.3,
       "didi_dist": 1.039,
-      "pos_range": 0.294,
-      "dist_max_pct": 0.15,
+      "pos_range": 0.389,
+      "dist_max_pct": 0.19,
       "adx_var_pct": 9.9,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 33.5,
+      "bb_abre_pct": 29.9,
       "medias_alinhadas": null,
       "figura": "SUPORTE",
       "figura_toques": 4,
@@ -1569,7 +1569,7 @@
         1.3096,
         1.3041,
         1.3015,
-        1.2973
+        1.2979
       ],
       "o": [
         1.3229,
@@ -1737,7 +1737,7 @@
         1.3106,
         1.3082,
         1.3051,
-        1.301
+        1.3012
       ],
       "ma8": [
         1.3234,
@@ -1863,7 +1863,7 @@
         0.0514,
         -0.0308,
         -0.1976,
-        -0.3963
+        -0.3874
       ],
       "didi_longa": [
         0.5577,
@@ -1905,7 +1905,7 @@
         1.0899,
         1.0509,
         0.9594,
-        0.8839
+        0.8807
       ],
       "adx": [
         36.6788,
@@ -2073,7 +2073,7 @@
         1.3162,
         1.3147,
         1.3156,
-        1.3167
+        1.3166
       ],
       "bb_mid": [
         1.3234,
@@ -2157,7 +2157,7 @@
         1.3036,
         1.3024,
         1.2998,
-        1.2956
+        1.2959
       ],
       "atrasado": true
     }
