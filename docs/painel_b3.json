@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-03",
-  "captura": "03/12/2026 16:09",
+  "captura": "03/12/2026 17:39",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -11,35 +11,35 @@
       "par": "",
       "classe": "",
       "lado": "compra",
-      "close": 17.5,
+      "close": 17.58,
       "stop": 16.73,
-      "r_pct": 4.4,
+      "r_pct": 4.84,
       "forming": true,
       "date": "2026-12-03",
       "ult_candle": "2026-12-03",
       "timeframe": "1d",
       "didi_ago": 1,
       "adx_ago": 0,
-      "vol_fin_mi": 38.3,
+      "vol_fin_mi": 38.7,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:SLCE3",
-      "vol_qtd": 2007700.0,
-      "var_dia_pct": 3.31,
-      "mom1": 5.0,
-      "mom3": 7.0,
+      "vol_qtd": 2391600.0,
+      "var_dia_pct": 3.78,
+      "mom1": 6.0,
+      "mom3": 8.0,
       "mom6": 17.0,
-      "alvo_2r": 19.04,
+      "alvo_2r": 19.28,
       "acima_ema70": true,
-      "ema70": 16.7955,
+      "ema70": 16.7978,
       "ema70_incl": "sobe",
-      "quality": 88.7,
-      "didi_dist": 0.646,
-      "pos_range": 0.846,
-      "dist_max_pct": 0.68,
+      "quality": 91.7,
+      "didi_dist": 0.512,
+      "pos_range": 0.949,
+      "dist_max_pct": 0.23,
       "adx_var_pct": 11.7,
       "confluencia": false,
       "bb_primeira": true,
       "cruz_antigo": false,
-      "bb_abre_pct": 67.2,
+      "bb_abre_pct": 81.8,
       "medias_alinhadas": true,
       "figura": null,
       "figura_toques": null,
@@ -131,7 +131,7 @@
         16.78,
         16.98,
         16.95,
-        17.5
+        17.58
       ],
       "o": [
         17.02,
@@ -299,7 +299,7 @@
         16.9133,
         16.8333,
         16.9033,
-        17.1433
+        17.17
       ],
       "ma8": [
         16.9713,
@@ -341,7 +341,7 @@
         17.085,
         16.9725,
         16.9,
-        16.97
+        16.98
       ],
       "ma20": [
         17.454,
@@ -383,7 +383,7 @@
         17.1955,
         17.1935,
         17.208,
-        17.253
+        17.257
       ],
       "didi_curta": [
         1.0336,
@@ -425,7 +425,7 @@
         -1.0048,
         -0.82,
         0.0197,
-        1.0214
+        1.119
       ],
       "didi_longa": [
         2.8445,
@@ -467,7 +467,7 @@
         0.6468,
         1.3021,
         1.8225,
-        1.6676
+        1.6313
       ],
       "adx": [
         29.0412,
@@ -635,7 +635,7 @@
         17.9302,
         17.5217,
         17.2166,
-        17.5016
+        17.5582
       ],
       "bb_mid": [
         16.9713,
@@ -677,7 +677,7 @@
         17.085,
         16.9725,
         16.9,
-        16.97
+        16.98
       ],
       "bb_inf": [
         16.4427,
@@ -719,7 +719,7 @@
         16.2398,
         16.4233,
         16.5834,
-        16.4384
+        16.4018
       ],
       "atrasado": false
     }
