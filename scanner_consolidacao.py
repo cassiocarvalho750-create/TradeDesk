@@ -11,8 +11,10 @@ Filtros de tendencia (pedidos pelo usuario):
   - durante a consolidacao os candles voltam para perto da EMA20 e podem
     descer ate a EMA50, mas nao perdem a EMA50
 
-Como a figura e achada: para cada tamanho de janela (6 a 30 pregoes terminando
-hoje) ajusta-se uma reta nas MAXIMAS e outra nas MINIMAS. A janela com melhor
+Como a figura e achada: para cada tamanho de janela (7 a 30 pregoes terminando
+hoje) a regressao da a INCLINACAO das maximas e das minimas, e a reta e entao
+deslocada ate ENCOSTAR nos topos (linha de cima) e nos fundos (linha de baixo) —
+a linha de tendencia que se desenha a mao, nao uma media que passa no meio. A janela com melhor
 ajuste e mais aperto vence. A inclinacao das duas retas classifica a figura:
 
   FLAMULA ........ maximas caindo + minimas subindo (converge rapido, curta)
@@ -44,7 +46,8 @@ LB_MIN, LB_MAX = 7, 30     # tamanho da consolidacao, em pregoes
 POLE_LB = 25               # pregoes antes da figura para medir o mastro (impulso)
 INCL_LB = 10               # inclinacao da EMA200: hoje vs 10 pregoes atras
 INCL_MIN = 0.10            # inclinacao minima da EMA200 nesses 10 pregoes (%)
-ALT_MAX = 10.0             # altura maxima da figura, em % do preco
+ALT_MAX = 6.0              # altura maxima da figura, em % do preco (com a linha-envelope,
+                           # a altura e a faixa inteira; 6% ficou melhor que 8 ou 10 no teste)
 ALT_MIN = 0.8              # altura minima (abaixo disso nao e figura, e ruido)
 PLANO = 0.15               # |inclinacao| <= 0.15 %/pregao conta como "de lado"
 TOL_EMA20 = 1.02           # a minima da figura tem que chegar a 2% da EMA20
@@ -107,14 +110,18 @@ def _tenta(p, i_fim, i_hoje):
         a_i, b_i, aj_i = _reta(lw)
         ajuste = 0.5*(aj_s + aj_i)
         if ajuste < AJUSTE_MIN: continue
+        # ENVELOPE (dez/2026): a regressao da a INCLINACAO, mas a reta passa no meio
+        # das maximas — e nao e isso que se desenha num grafico. Deslocamos a reta de
+        # cima ate encostar nas maximas e a de baixo ate encostar nas minimas, que e a
+        # linha de tendencia de verdade. Sem isso, um topo destacado (o inicio de um
+        # triangulo, por exemplo) ficava "acima da propria linha" e matava a figura.
+        x = np.arange(L, dtype=float)
+        b_s = float(np.max(hw - a_s*x))
+        b_i = float(np.min(lw - a_i*x))
         sup_f = a_s*(L-1) + b_s; inf_f = a_i*(L-1) + b_i      # valor das retas no ultimo candle
         if sup_f <= inf_f: continue
         altura = (sup_f - inf_f)/px*100.0
         if not (ALT_MIN <= altura <= ALT_MAX): continue
-        # as retas tem que conter o preco: nenhuma maxima muito acima, nenhuma minima muito abaixo
-        x = np.arange(L, dtype=float)
-        if np.max(hw - (a_s*x + b_s)) > 0.02*px: continue
-        if np.min(lw - (a_i*x + b_i)) < -0.02*px: continue
         # localizacao: voltou para a EMA20 e nao perdeu a EMA50
         pmin = float(np.min(lw))
         if pmin > float(e20[i_fim])*TOL_EMA20: continue
