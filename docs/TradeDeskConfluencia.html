@@ -3,13 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TradeDesk Confluência · DIDI + Qullamäggie</title>
+<title>TradeDesk Confluência</title>
 <style>
-  :root{
-    --bg:#0a0e14; --panel:#111823; --panel-2:#0d141d; --line:#1e2a38;
-    --ink:#e6edf3; --muted:#6b7d92; --up:#3fb950; --down:#f0603a;
-    --accent:#4aa8ff; --gold:#e6a817;
-  }
+  :root{--bg:#0a0e14;--panel:#111823;--panel-2:#0d141d;--line:#1e2a38;--ink:#e6edf3;
+        --muted:#6b7d92;--up:#3fb950;--down:#f0603a;--accent:#58a6ff;--gold:#e3b341;--roxo:#8957e5}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   .mono{font-family:"SFMono-Regular",Consolas,"Courier New",monospace}
@@ -19,35 +16,69 @@
   header .sub{font-size:12px;color:var(--muted)}
   .spacer{flex:1}
   .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .btn{font-size:12px;font-family:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:6px;cursor:pointer;text-decoration:none}
-  .btn:hover{border-color:var(--accent)} .btn.ghost{color:var(--muted)}
+  select,.btn{font-size:12px;font-family:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:6px;cursor:pointer}
+  select:hover,.btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:#04121f;border-color:var(--accent);font-weight:700}
+  .btn.primary:disabled{opacity:.5;cursor:not-allowed}
+  .btn.ghost{color:var(--muted)}
   .statusbar{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);min-height:20px}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)} .dot.ok{background:var(--up)} .dot.err{background:var(--down)}
-  .meta{padding:10px 24px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .dot.run{background:var(--gold);animation:blink 1s infinite}
+  .dot.ok{background:var(--up)} .dot.err{background:var(--down)}
+  @keyframes blink{50%{opacity:.3}}
+  .wrap{max-width:1500px;margin:0 auto;padding:0 24px}
+  .crit{padding-top:14px;font-size:12px;color:var(--muted);line-height:1.7}
+  .crit b{color:var(--ink)}
+  .crit .n{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:4px;background:var(--panel);border:1px solid var(--line);font-weight:700;color:var(--ink);font-size:10px;margin-right:4px}
+  .meta{font-size:12px;color:var(--muted);padding:10px 0}
   .meta b{color:var(--ink)}
-  .legenda{max-width:1200px;margin:14px auto 0;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px}
-  .lg{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
-  .wrap{max-width:1200px;margin:0 auto;padding:14px 24px}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  thead th{position:sticky;top:0;background:var(--panel-2);color:var(--muted);text-align:right;padding:10px;border-bottom:2px solid var(--line);font-weight:600;text-transform:uppercase;font-size:11px}
-  thead th:first-child,thead th:nth-child(2),thead th:nth-child(3){text-align:left}
-  tbody td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
-  tbody td:first-child,tbody td:nth-child(2),tbody td:nth-child(3){text-align:left}
-  tbody tr:hover{background:var(--panel)}
-  .tk a{color:#fff;text-decoration:none;font-weight:700;font-size:15px} .tk a:hover{color:var(--accent)}
-  .mkt{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 5px;border-radius:4px;margin-left:6px}
-  .prio{font-weight:800;font-size:13px;padding:3px 10px;border-radius:6px;white-space:nowrap}
-  .p1{background:linear-gradient(135deg,#3fb950,#2ea043);color:#fff;box-shadow:0 0 10px rgba(63,185,80,.4)}
-  .p2{background:linear-gradient(135deg,#4aa8ff,#1f6feb);color:#fff}
-  .p3{background:linear-gradient(135deg,#e6a817,#d29922);color:#1a1200}
-  .p4{background:rgba(107,125,146,.2);color:var(--muted)}
-  .tag{font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-left:4px}
-  .tag.didi{background:rgba(74,168,255,.16);color:var(--accent)}
-  .tag.romp{background:rgba(230,168,23,.18);color:var(--gold)}
-  .tag.cons{background:rgba(107,125,146,.16);color:var(--muted)}
-  .tag.elite{background:linear-gradient(135deg,#e6a817,#b8860b);color:#1a1200}
-  .empty{text-align:center;color:var(--muted);padding:50px 20px;font-size:13px;line-height:1.7}
-  footer{padding:16px 24px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center}
+  .secao{margin-top:20px;padding:11px 16px;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;background:var(--panel-2);font-size:12px;color:var(--muted)}
+  .secao h2{margin:0 0 2px;font-size:15px;letter-spacing:.06em}
+  .s4{border-left-color:var(--up)} .s4 h2{color:var(--up)}
+  .s3{border-left-color:var(--accent)} .s3 h2{color:var(--accent)}
+  .s2{border-left-color:var(--gold)} .s2 h2{color:var(--gold)}
+  .s1{border-left-color:var(--muted)} .s1 h2{color:#aab7c6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:14px;padding:12px 0 0}
+  .card{border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:12px 14px;min-width:0}
+  .card:hover{background:var(--panel)}
+  .card.e4{border-color:rgba(63,185,80,.45)}
+  .chead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+  .tk a{color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+  .tk a:hover{color:var(--accent)}
+  .mkt{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 5px;border-radius:4px}
+  .est{font-size:14px;letter-spacing:1px;color:var(--gold)}
+  .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:5px;text-transform:uppercase}
+  .t-fig{background:rgba(88,166,255,.16);color:var(--accent);border:1px solid rgba(88,166,255,.5)}
+  .t-romp{background:linear-gradient(135deg,#2ea043,#3fb950);color:#04210c}
+  .t-forca{background:linear-gradient(135deg,#e6a817,#d29922);color:#1a1200}
+  .t-eng{background:linear-gradient(135deg,#8957e5,#6e40c9);color:#fff}
+  .t-off{background:rgba(240,96,58,.14);color:var(--down);border:1px solid rgba(240,96,58,.45)}
+  .t-neu{background:rgba(107,125,146,.16);color:#aab7c6;border:1px solid rgba(107,125,146,.35)}
+  .nota{font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;background:rgba(107,125,146,.18);color:#aab7c6}
+  .nota.alta{background:rgba(63,185,80,.18);color:var(--up)}
+  .checks{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+  .ck{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;border:1px solid var(--line);color:var(--muted);background:var(--panel-2)}
+  .ck.on{color:var(--up);border-color:rgba(63,185,80,.5);background:rgba(63,185,80,.10)}
+  .ck.off{color:#55637a;opacity:.65}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:8px;overflow:hidden;margin:7px 0}
+  .stat{background:var(--panel-2);padding:6px 8px}
+  .stat .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .stat .v{font-size:14px;font-weight:700;margin-top:1px}
+  .up{color:var(--up)} .down{color:var(--down)}
+  .det{font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:6px}
+  .det b{color:var(--ink);font-weight:600}
+  svg.ch{display:block;width:100%;height:148px}
+  .legenda{font-size:10px;color:var(--muted);margin-top:2px}
+  .legenda i{display:inline-block;width:10px;height:2px;vertical-align:middle;margin:0 3px 0 8px}
+  .vazio{padding:24px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+  footer{padding:18px 24px 26px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center;line-height:1.6;margin-top:24px}
+  dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0;max-width:460px;width:92%}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  .dlg-h{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:700}
+  .dlg-b{padding:16px 18px;font-size:13px;line-height:1.6;color:var(--muted)}
+  .dlg-b input{width:100%;margin-top:10px;padding:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:6px;font-family:monospace}
+  .dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+  @media (max-width:900px){.wrap{padding:0 16px}header{padding:14px 16px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -55,253 +86,267 @@
 <header>
   <div class="toprow">
     <h1>TradeDesk · Confluência</h1>
-    <span class="sub" id="subtit">DIDI (Agulhada) × Qullamäggie × figuras de consolidação — prioridade de entrada</span>
+    <span class="sub">Tendência + retração + figura + DIDI + 4h — por estrelas</span>
     <span class="spacer"></span>
     <div class="controls">
-      <select id="tfSel" class="btn" title="Tempo gráfico do DIDI (o Qullamäggie é sempre do diário)">
-        <option value="1d">Diário</option>
-        <option value="2h">2h</option>
-        <option value="4h">4h</option>
-        <option value="1wk">Semanal</option>
+      <select id="mercado" title="Mercado">
+        <option value="all">Ambos</option><option value="us">EUA</option><option value="b3">B3</option>
       </select>
-      <a href="TradeDesk.html" class="btn ghost" id="didiLink">DIDI →</a>
-      <a href="TradeDeskQulla.html" class="btn ghost">Qullamäggie →</a>
-      <a href="TradeDeskPullback.html" class="btn ghost">Pullback EMA20 →</a>
-      <a href="TradeDeskCompressao.html" class="btn ghost">Compressão DIDI →</a>
-      <a href="TradeDeskConsolidacao.html" class="btn ghost">Consolidações →</a>
-      <button class="btn" id="reloadBtn">Recarregar</button>
+      <select id="minEst" title="Mínimo de estrelas">
+        <option value="1">Todas as estrelas</option>
+        <option value="2">2★ ou mais</option>
+        <option value="3">3★ ou mais</option>
+        <option value="4">Só 4★</option>
+      </select>
+      <button class="btn primary" id="runBtn">Rodar scanner agora</button>
+      <button class="btn ghost" id="reloadBtn">Recarregar</button>
+      <a href="TradeDesk.html" class="btn ghost" style="text-decoration:none">DIDI →</a>
+      <a href="TradeDeskConsolidacao.html" class="btn ghost" style="text-decoration:none">Consolidações →</a>
+      <a href="TradeDeskQulla.html" class="btn ghost" style="text-decoration:none">Qullamäggie →</a>
+      <button class="btn ghost" id="cfgBtn" title="Configurar repositório e token">⚙</button>
     </div>
   </div>
-  <div class="statusbar"><span class="dot" id="dot"></span><span id="status">Carregando…</span></div>
+  <div class="statusbar"><span class="dot" id="dot"></span><span id="status">Pronto.</span></div>
 </header>
-
-<div class="legenda">
-  <span class="lg"><span class="prio p1">★★★</span> DIDI entrou + Qullamäggie</span>
-  <span class="lg"><span class="prio p2">★★</span> DIDI entrou + figura de consolidação</span>
-  <span class="lg"><span class="prio p3">★</span> Só DIDI entrou (gatilho fresco)</span>
-  <span class="lg"><span class="prio p4">—</span> Só Qullamäggie rompeu</span>
-</div>
-
-<div class="meta" id="tfNota" style="display:none"></div>
-<div class="meta" id="meta">Cruzando os dois setups…</div>
-
+<!-- [humor_sp500_web] painel de humor do S&P 500 -->
+<div id="humorSP" style="max-width:1200px;margin:14px auto 0 auto;padding:0 16px"></div>
+<script>
+(function(){
+  fetch('painel_humor.json?'+Date.now()).then(r=>r.ok?r.json():null).then(function(h){
+    var el=document.getElementById('humorSP'); if(!el||!h) return;
+    var linhas=h.tabela.map(function(t){
+      var bg=t.hoje?t.cor2:'transparent';
+      var txt=t.hoje?'#222':'inherit';       // linha de hoje tem fundo claro -> texto escuro
+      var marca=t.hoje?('<span style="background:'+t.cor+';color:#fff;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px">HOJE</span>'):'';
+      var peso=t.hoje?'700':'500';
+      return '<tr style="background:'+bg+';color:'+txt+'">'
+        +'<td style="padding:6px 10px;border-bottom:1px solid rgba(128,128,128,.2)"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+t.cor+';margin-right:7px"></span><b style="color:'+t.cor+';font-weight:'+peso+'">'+t.nome+'</b>'+marca+'</td>'
+        +'<td style="padding:6px 10px;border-bottom:1px solid rgba(128,128,128,.2);font-family:monospace">'+t.faixa+'</td>'
+        +'<td style="padding:6px 10px;border-bottom:1px solid rgba(128,128,128,.2);font-weight:'+peso+'">'+t.risco+'</td>'
+        +'<td style="padding:6px 10px;border-bottom:1px solid rgba(128,128,128,.2);opacity:.8">'+t.exp+'</td></tr>';
+    }).join('');
+    var d3=(h.didi3!=null)?((h.didi3>=0?'+':'')+h.didi3.toFixed(2)):'—';
+    var quando=h.data_sp?(' · '+h.data_sp):'';
+    var dirtxt=h.dir_txt||'';
+    var comboCor=h.combo_cor||h.cor, comboTit=h.combo_titulo||'', comboMsg=h.combo_msg||'';
+    var combo=(comboTit? '  <div style="background:'+comboCor+';color:#fff;padding:9px 18px;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">'
+      +'<span style="background:rgba(255,255,255,.22);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:800;letter-spacing:.5px">'+comboTit+'</span>'
+      +'<span>'+comboMsg+'</span></div>' : '');
+    el.innerHTML=''
+      +'<div style="border:1px solid rgba(128,128,128,.28);border-radius:12px;overflow:hidden;font-family:inherit">'
+      +'  <div style="background:'+h.cor+';color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">'
+      +'    <div style="display:flex;align-items:center;gap:12px"><span style="font-size:24px;line-height:1">'+h.emoji+'</span>'
+      +'      <div><div style="font-size:11px;opacity:.85;letter-spacing:.5px">HUMOR DO S&amp;P 500 HOJE'+quando+'</div><div style="font-size:19px;font-weight:800">'+h.nome+'</div></div></div>'
+      +'    <div style="text-align:right"><div style="font-size:11px;opacity:.85">DIDI do S&amp;P (média 3 vs 8) · '+dirtxt+'</div><div style="font-size:21px;font-weight:800;font-family:monospace">'+d3+'</div></div>'
+      +'  </div>'
+      +combo
+      +'  <div style="background:'+h.cor2+';color:#222;padding:9px 18px;font-size:13px;border-bottom:1px solid rgba(128,128,128,.2)"><b>Posição:</b> '+h.nome+' — '+h.risco+'</div>'
+      +'  <table style="width:100%;border-collapse:collapse;font-size:13px">'
+      +'    <thead><tr style="text-align:left;opacity:.65">'
+      +'      <th style="padding:6px 10px;border-bottom:2px solid rgba(128,128,128,.3)">Zona</th><th style="padding:6px 10px;border-bottom:2px solid rgba(128,128,128,.3)">didi3 S&amp;P</th>'
+      +'      <th style="padding:6px 10px;border-bottom:2px solid rgba(128,128,128,.3)">Tamanho da posição</th><th style="padding:6px 10px;border-bottom:2px solid rgba(128,128,128,.3)">Expectância</th></tr></thead>'
+      +'    <tbody>'+linhas+'</tbody></table>'
+      +'  <div style="padding:7px 18px;font-size:11px;opacity:.6">Termômetro validado em 3 cestas. Não é filtro de entrada; é acelerador de tamanho: entre em todo sinal válido, pise fundo no risco só na maré cheia.</div>'
+      +'</div>';
+  }).catch(function(){});
+})();
+</script>
+<!-- [/humor_sp500_web] -->
 <div class="wrap">
-  <table>
-    <thead><tr>
-      <th>Estrelas</th><th>Ativo</th><th>Merc</th><th>Nota</th><th>Sinais</th>
-      <th>Preço</th><th>Entrada</th><th>Stop</th><th>Alvo 3R</th><th>R%</th>
-      <th>1M</th><th>3M</th><th>6M</th>
-    </tr></thead>
-    <tbody id="tbody"><tr><td colspan="13" class="empty">Carregando…</td></tr></tbody>
-  </table>
+<div class="crit">
+<span class="n">1</span>fechamento acima da <b>EMA200</b> ·
+<span class="n">2</span><b>retração</b>: a mínima encostou na EMA20 ou EMA50 nos últimos 10 pregões ·
+<span class="n">3</span><b>MME70 subindo</b> ·
+<span class="n">4</span><b>rompendo</b> figura de consolidação ·
+<span class="n">5</span><b>DIDI</b> de compra no diário ·
+<span class="n">6</span>no <b>4h</b>: DIDI comprado, ADX subindo e Bollinger abrindo ·
+<span class="n">7</span>figura <b>em andamento</b><br>
+Os critérios 1, 2 e 3 são obrigatórios. ★★★★ = 4+5+6 · ★★★ = 4+6 · ★★ = 4+5 ou 7+5+6 · ★ = 7+5, 7+6 ou só o DIDI sem figura.
+</div>
+<div class="meta" id="meta">Carregando…</div>
+<div id="blocos"></div>
 </div>
 
 <footer>
-  Confluência dos setups. ★★★ = DIDI e Qullamäggie confirmam juntos; ★★ = DIDI dentro de uma figura de consolidação; ★ = só o DIDI.
-  Com notas na mesma faixa de 5 pontos, quem vem de um engolfo de alta no semanal passa na frente.
-  O Qullamäggie e as figuras de consolidação são sempre do gráfico diário. O DIDI escondido na página dele (gatilho atrasado ou cruzamento há 6 a 10 pregões) entra aqui quando há confluência, com a etiqueta correspondente. As duas e três estrelas ainda não foram testadas juntas em backtest.
-  Sinais técnicos para análise própria. Não é recomendação de investimento.
+Leitura técnica para análise própria, não é recomendação. A ordem das estrelas foi definida por você; ela ainda não passou
+por backtest como conjunto. O que já está medido: DIDI sozinho rende cerca de +0,27R por trade e o rompimento de figura
+cerca de +0,29R. O critério do 4h nunca foi testado em histórico.
 </footer>
-
+<dialog id="cfg">
+  <div class="dlg-h">Configuração</div>
+  <div class="dlg-b">
+    Para <b>rodar o scanner na nuvem</b>, informe seu repositório e um token fine-grained com permissão de <b>Actions: write</b>.
+    <input id="repo" placeholder="usuario/repositorio (ex.: cassio/tradedesk)">
+    <input id="token" type="password" placeholder="token fine-grained (github_pat_...)">
+  </div>
+  <div class="dlg-f">
+    <button class="btn ghost" id="cfgCancel">Cancelar</button>
+    <button class="btn primary" id="cfgSave">Salvar</button>
+  </div>
+</dialog>
 <script>
 "use strict";
+const LS_REPO="td_repo", LS_TOK="td_token";
+const WORKFLOW_FILE="scan.yml";
 const $=id=>document.getElementById(id);
 function setStatus(m,k){ $("status").textContent=m; $("dot").className="dot"+(k?" "+k:""); }
-function fmt(v){ return v==null?"—":Number(v).toFixed(2); }
-function pct(v){ if(v==null) return "—"; const s=(v>0?"+":"")+Math.round(v)+"%"; const c=v>=75?'style="color:var(--up);font-weight:700"':(v<0?'style="color:var(--down)"':''); return `<span ${c}>${s}</span>`; }
-function norm(tk){ return (tk||"").replace(".SA","").toUpperCase(); }
+function fmt(v,d){return v==null?"—":Number(v).toFixed(d==null?2:d);}
+function sinal(v,d){ if(v==null) return "—"; return (v>0?"+":"")+Number(v).toFixed(d==null?1:d); }
+const NM={BANDEIRA:"bandeira",FLAMULA:"flâmula",CUNHA:"cunha",RETANGULO:"retângulo",
+          TRIANGULO_ASC:"triângulo asc.",TRIANGULO_DESC:"triângulo desc.",TRIANGULO_SIM:"triângulo"};
 
-// filtro do DIDI: mesmo criterio da pagina DIDI (gatilho fresco hoje)
-function didiAprovado(a){
-  const prim=!!a.bb_primeira, conf=!!a.confluencia, adxHoje=(a.adx_ago===0);
-  return conf||prim||adxHoje;   // rank<9 na pagina DIDI
-}
-
-// abertura da Bollinger no candle do sinal do DIDI: valor gravado pelo scanner ou calculado das series
-function bbAbre(a){
-  if(!a) return null;
-  if(a.bb_abre_pct!=null) return a.bb_abre_pct;
-  const n=(a.bb_mid||[]).length; if(!n) return null;
-  let i=(a.dates||[]).indexOf(String(a.date)); if(i<1||i>=n) i=n-1;
-  const w=(k)=>{const sp=a.bb_sup&&a.bb_sup[k],nf=a.bb_inf&&a.bb_inf[k],md=a.bb_mid&&a.bb_mid[k]; return (sp!=null&&nf!=null&&md)?(sp-nf)/md:null;};
-  const w1=w(i), w0=w(i-1); return (w1!=null&&w0)?(w1/w0-1)*100:null;
-}
-
-async function getJson(f){ try{ const r=await fetch(f+"?t="+Date.now(),{cache:"no-store"}); return r.ok?await r.json():null; }catch(e){ return null; } }
-
-// ---- tempo grafico do DIDI (o Qullamaggie e sempre do diario) ----
-const TF_INFO={
-  "1d":{suf:"",     nome:"Diário",  pag:"TradeDesk.html"},
-  "2h":{suf:"_2h",  nome:"2h",      pag:"TradeDesk2h.html"},
-  "4h":{suf:"_4h",  nome:"4h",      pag:"TradeDesk4h.html"},
-  "1wk":{suf:"_1wk",nome:"Semanal", pag:"TradeDeskSemanal.html"},
-};
-let TF=(new URLSearchParams(location.search).get("tf")||"1d");
-if(!TF_INFO[TF]) TF="1d";
-function aplicaTF(){
-  const t=TF_INFO[TF];
-  $("tfSel").value=TF;
-  $("didiLink").href=t.pag;
-  $("subtit").textContent= TF==="1d"
-    ? "DIDI (Agulhada) × Qullamäggie × figuras de consolidação — prioridade de entrada"
-    : `DIDI no ${t.nome} × Qullamäggie e consolidação no diário — prioridade de entrada`;
-  const nota=$("tfNota");
-  if(TF==="1d"){ nota.style.display="none"; }
-  else{
-    nota.style.display="block";
-    nota.innerHTML = (TF==="1wk"
-      ? "<b>Semanal:</b> o DIDI vem do gráfico semanal; o Qullamäggie e o momentum são sempre do diário. P1/P2 = tendência forte nos dois prazos."
-      : `<b>${t.nome}:</b> o DIDI vem do gráfico de ${t.nome}; o Qullamäggie e o momentum são sempre do diário. P2 (DIDI ${t.nome} + consolidando no diário) funciona como entrada antecipada dentro da base; P1 (+ rompendo no diário) confirma o rompimento.`)
-      + " <span style='color:var(--gold)'>Ainda não validado por backtest — as expectativas da estratégia valem para o diário.</span>";
+function grafico(a){
+  const W=350,H=148,P=6,c=a.c||[],n=c.length;
+  if(!n) return "";
+  const vals=[].concat(a.h||[],a.l||[],a.e20s||[],a.e50s||[]).filter(v=>v!=null);
+  let lo=Math.min(...vals),hi=Math.max(...vals); if(!(hi>lo)) hi=lo+1;
+  const pad=(hi-lo)*0.06; lo-=pad; hi+=pad;
+  const X=i=>P+(n<=1?0:(i/(n-1))*(W-2*P)), Y=v=>P+(H-2*P)*(1-(v-lo)/(hi-lo));
+  const linha=(s,off)=>{let d="";(s||[]).forEach((v,i)=>{if(v==null)return;d+=(d?"L":"M")+X(i+(off||0)).toFixed(1)+" "+Y(v).toFixed(1)+" ";});return d;};
+  let s="";
+  if(a.x_ini!=null&&a.linha_sup&&a.linha_sup.length){
+    const x0=X(a.x_ini),x1=X(a.x_ini+a.linha_sup.length-1);
+    s+=`<rect x="${x0.toFixed(1)}" y="0" width="${Math.max(1,x1-x0).toFixed(1)}" height="${H}" fill="var(--accent)" opacity=".06"/>`;
   }
+  s+=`<path d="${linha(a.e50s)}" fill="none" stroke="#7c6cd6" stroke-width="1"/>`;
+  s+=`<path d="${linha(a.e20s)}" fill="none" stroke="#d29922" stroke-width="1.1"/>`;
+  const cw=Math.max(1.4,(W-2*P)/n*0.62);
+  for(let i=0;i<n;i++){
+    if(c[i]==null||a.o[i]==null) continue;
+    const up=c[i]>=a.o[i],col=up?"var(--up)":"var(--down)",x=X(i);
+    s+=`<line x1="${x.toFixed(1)}" y1="${Y(a.h[i]).toFixed(1)}" x2="${x.toFixed(1)}" y2="${Y(a.l[i]).toFixed(1)}" stroke="${col}" stroke-width=".9"/>`;
+    const yo=Y(a.o[i]),yc=Y(c[i]);
+    s+=`<rect x="${(x-cw/2).toFixed(1)}" y="${Math.min(yo,yc).toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(1,Math.abs(yc-yo)).toFixed(1)}" fill="${col}"/>`;
+  }
+  if(a.linha_sup) s+=`<path d="${linha(a.linha_sup,a.x_ini)}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  if(a.linha_inf) s+=`<path d="${linha(a.linha_inf,a.x_ini)}" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" opacity=".75"/>`;
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Candles">${s}</svg>
+   <div class="legenda"><i style="background:#d29922"></i>EMA20<i style="background:#7c6cd6"></i>EMA50${a.linha_sup?'<i style="background:var(--accent)"></i>figura':''}</div>`;
 }
+
+function checks(a){
+  const h=a.h4det||{};
+  const t4=h.ok?"No 4h: DIDI comprado, ADX subindo e Bollinger abrindo"
+    :("No 4h falta: "+[!h.didi?"DIDI comprado":null,!h.adx?"ADX subindo":null,!h.bb?"Bollinger abrindo":null,!h.dip?"DI+ acima do DI-":null].filter(Boolean).join(", ")||"sem dado de 4h");
+  const c=[["1","acima da EMA200",true,`Fechamento ${fmt(a.close)} contra EMA200 ${fmt(a.ema200)} (${sinal(a.dist_ema200)}%)`],
+           ["2","retração",true,`A mínima encostou na EMA${a.retr_ma} há ${a.retr_dias===0?"0 pregões (hoje)":a.retr_dias+" pregão(ões)"}`],
+           ["3","MME70 subindo",true,`MME70 ${sinal(a.incl_ema70,2)}% em 5 pregões`],
+           ["4","rompendo figura",!!a.rompe,a.rompe?`${NM[a.fig_tipo]||a.fig_tipo} de ${a.fig_dur} pregões rompida hoje`:"Não está rompendo figura hoje"],
+           ["5","DIDI diário",!!a.tem_didi,a.tem_didi?"Setup do DIDI disparou no diário":"Sem sinal do DIDI hoje"],
+           ["6","4h",!!a.c6,t4],
+           ["7","figura em andamento",!!a.forma,a.forma?`${NM[a.fig_tipo]||a.fig_tipo} de ${a.fig_dur} pregões em formação`:"Sem figura em formação"]];
+  return `<div class="checks">`+c.map(([n,rot,on,ti])=>`<span class="ck ${on?"on":"off"}" title="${ti}">${on?"✓":"·"} ${n} ${rot}</span>`).join("")+`</div>`;
+}
+
+function card(a){
+  const nota=(a.didi_nota!=null?a.didi_nota:a.fig_nota);
+  const ent=a.entrada!=null?a.entrada:a.close, stp=a.stop!=null?a.stop:a.fig_stop;
+  const alvo=(ent!=null&&stp!=null&&ent>stp)?(ent+3*(ent-stp)):null;
+  let tags="";
+  if(a.fig_tipo) tags+=`<span class="tag ${a.rompe?"t-romp":"t-fig"}" title="Figura detectada no radar de consolidações">${NM[a.fig_tipo]||a.fig_tipo}${a.rompe?" rompeu":""}</span>`;
+  if(a.fig_forca) tags+=`<span class="tag t-forca" title="Candle de força compradora hoje">candle de força</span>`;
+  if(a.engolfo_sem) tags+=`<span class="tag t-eng" title="Uma semana com engolfo de alta em retração fechou há ${a.engolfo_sem} pregão(ões). No backtest esses sinais do DIDI renderam +0,35R contra +0,27R, mas com poucos trades a diferença não é conclusiva.">engolfo semanal</span>`;
+  if(a.qulla) tags+=`<span class="tag t-neu" title="O Qullamäggie também pegou este ativo (não conta para as estrelas)">qulla ${a.qulla}${a.qulla_elite?" ★":""}</span>`;
+  if(a.didi_cruz_antigo) tags+=`<span class="tag t-neu" title="O cruzamento da média 3 na 8 foi há ${a.didi_ago} pregões, fora da janela normal de 5">cruz. há ${a.didi_ago}d</span>`;
+  else if(a.didi_atrasado) tags+=`<span class="tag t-neu" title="O DIDI e o ADX dispararam em dias anteriores: sem gatilho novo hoje">DIDI atrasado</span>`;
+  if(a.candle_vermelho) tags+=`<span class="tag t-off" title="O candle do gatilho fechou abaixo da abertura, mas acima do fechamento de ontem">candle verm.</span>`;
+  if(a.bb_fraca) tags+=`<span class="tag t-off" title="A Bollinger abriu menos de 5% no dia do sinal">BB fraca</span>`;
+  return `<div class="card ${a.estrelas===4?"e4":""}">
+   <div class="chead">
+     <span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span>
+     <span class="mkt">${a.market||""}</span><span class="est" title="Critérios ${a.combo}">${"★".repeat(a.estrelas)}</span>
+     ${nota!=null?`<span class="nota ${nota>=70?"alta":""}" title="Nota do DIDI quando existe; senão a nota da figura. Ordena dentro do grupo.">${Math.round(nota)}</span>`:""}
+     ${tags}
+   </div>
+   ${checks(a)}
+   <div class="stats">
+     <div class="stat"><div class="k">${a.tem_didi?"Entrada (DIDI)":"Preço"}</div><div class="v mono">${fmt(ent)}</div></div>
+     <div class="stat"><div class="k">Stop</div><div class="v mono down">${fmt(stp)}</div></div>
+     <div class="stat"><div class="k">Alvo 3R</div><div class="v mono up">${fmt(alvo)}</div></div>
+   </div>
+   ${grafico(a)}
+   <div class="det">
+     <span title="Distância do fechamento até a EMA200">EMA200 <b>${sinal(a.dist_ema200)}%</b></span>
+     <span title="Inclinação da MME70 em 5 pregões">MME70 <b class="up">${sinal(a.incl_ema70,2)}%</b></span>
+     <span title="Qual média a retração encostou e há quantos pregões">retração <b>EMA${a.retr_ma}</b> há ${a.retr_dias}d</span>
+     ${a.fig_gatilho?`<span title="Preço da linha superior da figura">gatilho <b>${fmt(a.fig_gatilho)}</b></span>`:""}
+     ${a.h4det&&a.h4det.data?`<span title="Último candle de 4h usado">4h: ${a.h4det.data}</span>`:""}
+   </div>
+  </div>`;
+}
+
+const TIT={4:["★★★★","Rompendo a figura, DIDI no diário e o 4h confirmando. É o encaixe completo dos sete critérios."],
+           3:["★★★","Rompendo a figura com o 4h confirmando, mas sem o setup do DIDI no diário."],
+           2:["★★","Rompendo a figura com o DIDI (4h não confirma), ou figura em andamento com DIDI e 4h."],
+           1:["★","Figura em andamento com o DIDI ou com o 4h, ou só o DIDI sem figura nenhuma."]};
+
 async function loadData(){
-  aplicaTF();
-  setStatus("Carregando os dois setups…");
-  const [dus,db3,dq,dc] = await Promise.all([
-    getJson("painel_us"+TF_INFO[TF].suf+".json"), getJson("painel_b3"+TF_INFO[TF].suf+".json"),
-    getJson("painel_qulla.json"), getJson("painel_consolidacao.json")
-  ]);
-  // mapa DIDI: ticker normalizado -> dado (so os aprovados)
-  const didi={};
-  // DIDI com gatilho fresco entra sempre; o ATRASADO (sem gatilho novo hoje) so conta junto com o Qulla (P1/P2)
-  [dus,db3].forEach(d=>{ if(d&&d.ativos) d.ativos.forEach(a=>{ const x=Object.assign({},a,{_atrasado:(!didiAprovado(a)||!!a.cruz_antigo)}); const k=norm(a.ticker); if(!didi[k]||didi[k]._atrasado) didi[k]=x; }); });
-  // mapa Qulla
-  const qulla={};
-  if(dq&&dq.ativos) dq.ativos.forEach(a=>{ qulla[norm(a.ticker)]=a; });
-  // mapa das figuras de consolidacao (bandeira, flamula, retangulo, triangulo) — sempre do diario
-  const cons={};
-  if(dc&&dc.ativos) dc.ativos.forEach(a=>{ cons[norm(a.ticker)]=a; });
-
-  // une todos os tickers dos dois lados
-  const tickers=new Set([...Object.keys(didi), ...Object.keys(qulla), ...Object.keys(cons)]);
-  const linhas=[];
-  tickers.forEach(tk=>{
-    const q=qulla[tk], co=cons[tk]; let d=didi[tk];
-    // DIDI escondido na pagina (gatilho atrasado ou cruzamento ha 6-10 pregoes) CONTA aqui:
-    // forma confluencia com o Qullamaggie (★★★) e com a figura de consolidacao (★★).
-    // Sozinho continua de fora — para isso existe a pagina do DIDI.
-    if(d && d._atrasado && !q && !co) d=null;
-    const temDidi=!!d, didiAtrasado=!!(d&&d._atrasado), didiCruz=(d&&d.cruz_antigo)?d.didi_ago:null;
-    if(!d && !q) return;
-    const qRompeu = q&&q.rompendo;
-    const qCons   = q&&!q.rompendo;
-    const temCons = !!co;
-    // ESTRELAS (nov/2026, definidas pelo usuario):
-    //  ★★★ DIDI (setup completo) + Qullamaggie      ★★ DIDI + figura de consolidacao
-    //  ★   so DIDI                                   —  so Qullamaggie rompeu
-    let prio, rot;
-    if(temDidi && q){ prio=1; rot="★★★"; }
-    else if(temDidi && temCons){ prio=2; rot="★★"; }
-    else if(temDidi){ prio=3; rot="★"; }
-    else if(!temDidi && qRompeu){ prio=4; rot="—"; }
-    else { return; } // so consolidando (Qulla ou figura) sem DIDI -> nao entra na lista de acao
-    const base = q || d;  // dados de entrada: prefere o qulla (tem entrada/alvo), senao DIDI
-    linhas.push({
-      tk, prio, rot,
-      market: (q&&q.market)||(d&&d.market)||"",
-      temDidi, didiAtrasado, didiCruz, qRompeu, qCons, puro: q&&q.puro,
-      temCons, consTipo: co?co.tipo:null, consStatus: co?co.status:null, consDur: co?co.dur:null,
-      nota: d?(d.quality==null?null:d.quality):null,
-      bbFraca: (function(){ const b=bbAbre(d); return b!=null&&b<5; })(), candleVerm: !!(d&&d.candle_vermelho),
-      engSem: (d&&d.engolfo_sem)||null,
-      // execucao validada: com rompimento (P1/P3) usa entrada/stop do Qulla;
-      // sem rompimento (P2/P4) segue a regra do DIDI: entrada no fechamento, stop no pivo, alvo 3R
-      preco: q?q.preco:(d?d.close:null),
-      entrada: qRompeu?q.entrada:(d?d.close:null),
-      stop: qRompeu?q.stop:(d?d.stop:null),
-      alvo: qRompeu?q.alvo_3r:((d&&d.close&&d.stop&&d.close>d.stop)?+(d.close+3*(d.close-d.stop)).toFixed(2):null),
-      rpct: (function(){ const e=qRompeu?q.entrada:(d?d.close:null), st=qRompeu?q.stop:(d?d.stop:null);
-                         return (e&&st&&e>0)?((e-st)/e*100):null; })(),
-      mom1:q?q.mom1:(d?d.mom1:null), mom3:q?q.mom3:(d?d.mom3:null), mom6:q?q.mom6:(d?d.mom6:null),
-      tv: (q&&q.tv)||(d&&d.tv)||("https://www.tradingview.com/chart/?symbol="+tk),
-    });
-  });
-  // faixa de momentum (mesmas faixas da pagina DIDI): forte>=30, medio 10-30, fraco<10, sem dado por ultimo
-  const faixaMom=(x)=>{ const m=x.mom3; if(m==null) return 3; if(m>=30) return 0; if(m>=10) return 1; return 2; };
-  // chave de momentum POR PRIORIDADE (validada no backtest_confluencia_momentum):
-  //  prio 1: momentum nao importa -> ordena so pelo menor R%
-  //  prio 4 (so rompeu): esticado (3M>=60) rende pior -> 3M<30 no topo, 30-60 no meio, 60+ no fim
-  //  prio 2 e 3: como antes (faixa forte>=30 / medio / fraco)
-  const chaveMom=(x)=>{
-    if(x.prio===1) return 0;
-    if(x.prio===4){ const m=x.mom3; if(m==null) return 1; if(m>=60) return 2; if(m>=30) return 1; return 0; }
-    return faixaMom(x);
-  };
-  // ordena: prioridade -> chave de momentum -> MENOR R% (menor perda) -> elite -> maior mom3
-  // ranking pela execucao realista: 1 e 2 (+0,5R) > 3 so DIDI (+0,35R) > 4 so rompeu (~0R)
-  // prio 3 (so DIDI): ordena SO pelo momentum 3M, do maior para o menor (o "menor R%" nao se
-  // sustentou no backtest do DIDI; o momentum 60%+ foi o unico criterio validado)
-  const mom3Desc=(a,b)=>((b.mom3==null?-1e9:b.mom3)-(a.mom3==null?-1e9:a.mom3));
-  // ORDEM (out/2026, definida pelo usuario): dentro das prioridades com DIDI (1, 2 e 3) vale a NOTA de
-  // qualidade do DIDI, da maior para a menor; "Bollinger quase nao abriu" e "candle vermelho" vao para o fim
-  // do grupo. A prioridade 4 (so Qulla rompeu) nao tem nota do DIDI e segue como antes.
-  const noFim=(x)=>(x.bbFraca||x.candleVerm)?1:0;
-  const notaDesc=(a,b)=>((b.nota==null?-1:b.nota)-(a.nota==null?-1:a.nota));
-  // DESEMPATE (dez/2026): com notas parecidas (mesma faixa de 5 pontos), quem vem de um
-  // ENGOLFO DE ALTA no semanal passa na frente. O backtest deu +0,35R contra +0,27R, mas
-  // com poucos trades — por isso desempata, nao reordena.
-  const faixaNota=(x)=>Math.floor((x.nota==null?-1:x.nota)/5);
-  const engDes=(a,b)=>((b.engSem?1:0)-(a.engSem?1:0));
-  // dentro das 3 estrelas, o Qullamaggie ROMPENDO vem antes do consolidando (era a antiga P1 x P2)
-  const qOrd=(x)=>(x.prio===1 && !x.qRompeu)?1:0;
-  linhas.sort((a,b)=> a.prio-b.prio
-    || (qOrd(a)-qOrd(b))
-    || ((a.prio<=3 && b.prio<=3) ? ((noFim(a)-noFim(b)) || (faixaNota(b)-faixaNota(a)) || engDes(a,b) || notaDesc(a,b)) : 0)
-    || chaveMom(a)-chaveMom(b)
-    || ((a.rpct==null?1e9:a.rpct)-(b.rpct==null?1e9:b.rpct))
-    || (b.puro?1:0)-(a.puro?1:0)
-    || (b.mom3||0)-(a.mom3||0));
-  render(linhas);
-  return linhas.length;
-}
-
-function sinaisTags(x){
-  let t="";
-  if(x.temDidi && x.didiCruz!=null) t+=`<span class="tag cons" style="color:#e3b341;border:1px dashed #e3b341" title="O cruzamento da média 3 na 8 aconteceu há ${x.didiCruz} pregões (fora da janela normal de 5). No backtest, essas confluências renderam menos que as normais.">DIDI cruz. há ${x.didiCruz}d</span>`;
-  else if(x.temDidi) t+= x.didiAtrasado ? '<span class="tag cons" title="DIDI sem gatilho novo hoje (disparou em dias anteriores)">DIDI atrasado</span>' : '<span class="tag didi">DIDI</span>';
-  if(x.candleVerm) t+='<span class="tag cons" style="color:#f0603a" title="Candle do gatilho do DIDI fechou abaixo da abertura (mas acima de ontem). Vai para o fim do grupo.">candle verm.</span>';
-  if(x.bbFraca) t+='<span class="tag cons" style="color:#f0603a" title="A Bollinger abriu menos de 5% no dia do sinal do DIDI. Vai para o fim do grupo.">BB fraca</span>';
-  if(x.temCons){ const NM={BANDEIRA:"bandeira",FLAMULA:"flâmula",CUNHA:"cunha",RETANGULO:"retângulo",TRIANGULO_ASC:"triângulo asc.",TRIANGULO_DESC:"triângulo desc.",TRIANGULO_SIM:"triângulo"};
-    const r=(x.consStatus==="ROMPEU");
-    t+=`<span class="tag cons" style="color:${r?"var(--up)":"#9aa7b8"};border:1px solid ${r?"rgba(63,185,80,.5)":"var(--line)"}" title="Figura de consolidação detectada no diário: ${NM[x.consTipo]||x.consTipo}, ${x.consDur} pregões, ${r?"rompida hoje":"ainda em formação"}. Veja a aba Consolidações.">${NM[x.consTipo]||x.consTipo}${r?" rompeu":""}</span>`; }
-  if(x.engSem) t+=`<span class="tag" style="background:linear-gradient(135deg,#8957e5,#6e40c9);color:#fff" title="Uma semana com ENGOLFO DE ALTA em retração fechou há ${x.engSem} pregão(ões): no semanal, o preço voltou às médias de 10/20 semanas dentro da tendência de alta e a semana engolfou a anterior. No backtest esses sinais do DIDI renderam +0,35R contra +0,27R dos demais, mas com só 209 trades a diferença não é estatisticamente conclusiva — use como ponto a favor, não como filtro.">engolfo semanal</span>`;
-  if(x.qRompeu) t+='<span class="tag romp">rompeu</span>';
-  if(x.qCons)   t+='<span class="tag cons">consolidando</span>';
-  if(x.puro)    t+='<span class="tag elite">★</span>';
-  return t;
-}
-
-function render(list){
-  const tb=$("tbody");
-  if(!list.length){
-    $("meta").innerHTML="Nenhum ativo nos setups agora.";
-    tb.innerHTML='<tr><td colspan="13" class="empty">Nenhum ativo cruzou os setups neste scan.<br>Rode os scanners DIDI e Qullamäggie e volte aqui.</td></tr>';
-    return;
+  const mk=$("mercado").value, mn=+$("minEst").value;
+  let A=[], gerado=null, achou=false, funil=null;
+  try{
+    const r=await fetch("painel_confluencia.json?t="+Date.now(),{cache:"no-store"});
+    if(r.ok){const d=await r.json(); achou=true; gerado=d.gerado_utc||d.gerado; funil=d.funil; A=d.ativos||[];}
+  }catch(e){}
+  if(mk==="us") A=A.filter(a=>a.market!=="B3"); else if(mk==="b3") A=A.filter(a=>a.market==="B3");
+  A=A.filter(a=>a.estrelas>=mn);
+  let html="";
+  for(const n of [4,3,2,1]){
+    const L=A.filter(a=>a.estrelas===n);
+    if(!L.length && mn>1) continue;
+    html+=`<section class="secao s${n}"><h2>${TIT[n][0]} · ${L.length}</h2>${TIT[n][1]}</section>`;
+    html+=`<div class="grid">`+(L.length?L.map(card).join(""):`<div class="vazio">Nenhum ativo neste grupo hoje.</div>`)+`</div>`;
   }
-  const n1=list.filter(x=>x.prio===1).length, n2=list.filter(x=>x.prio===2).length, n3=list.filter(x=>x.prio===3).length, n4=list.filter(x=>x.prio===4).length;
-  $("meta").innerHTML=`<b>${list.length}</b> ativo(s) · <b style="color:var(--up)">${n1} ★★★ DIDI+Qullamäggie</b> · <b style="color:var(--accent)">${n2} ★★ DIDI+consolidação</b> · <b style="color:var(--gold)">${n3} ★ só DIDI</b> · <b>${n4} só Qullamäggie</b>`;
-  tb.innerHTML=list.map(x=>`<tr>
-    <td><span class="prio p${x.prio}">${x.rot}</span></td>
-    <td class="tk"><a href="${x.tv}" target="_blank" rel="noopener">${x.tk} ↗</a></td>
-    <td><span class="mkt">${x.market}</span></td>
-    <td class="mono" title="Nota de qualidade do DIDI (0 a 100). Ordena as prioridades 1, 2 e 3.">${x.nota==null?"—":Math.round(x.nota)}</td>
-    <td>${sinaisTags(x)}</td>
-    <td class="mono">${fmt(x.preco)}</td>
-    <td class="mono">${x.entrada==null?"—":fmt(x.entrada)}</td>
-    <td class="mono" style="color:var(--down)">${fmt(x.stop)}</td>
-    <td class="mono" style="color:var(--up)">${x.alvo==null?"—":fmt(x.alvo)}</td>
-    <td class="mono">${x.rpct==null?"—":x.rpct.toFixed(1)+"%"}</td>
-    <td class="mono">${pct(x.mom1)}</td>
-    <td class="mono">${pct(x.mom3)}</td>
-    <td class="mono">${pct(x.mom6)}</td>
-  </tr>`).join("");
+  $("blocos").innerHTML = achou ? html : `<div class="vazio">A Confluência ainda não foi publicada. Ela aparece depois da próxima rodada do scan diário.</div>`;
+  $("meta").innerHTML = achou
+    ? `<b>${A.length}</b> ativo(s) · dados de <b>${gerado||"—"}</b>`
+      + (funil?` · ${funil.candidatos} candidatos, ${funil.ctx_123} passaram em 1+2+3, ${funil.com_4h} confirmaram no 4h`:"")
+      + ` · ordem: estrelas, depois a nota (empate de nota vai para quem tem engolfo semanal)`
+    : `Sem dados publicados ainda. Rode o scanner (opção <b>ambos</b> ou <b>confluencia</b>).`;
+  return A.length;
+}
+function cfg(){return {repo:localStorage.getItem(LS_REPO)||"", token:localStorage.getItem(LS_TOK)||""};}
+async function ghDispatch(){
+  const {repo,token}=cfg();
+  if(!repo||!token){ openCfg(); setStatus("Configure repositório e token primeiro.","err"); return; }
+  setStatus("Disparando scan na nuvem…","run"); $("runBtn").disabled=true;
+  try{
+    const url=`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
+    const res=await fetch(url,{method:"POST",headers:{
+      "Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"},
+      body:JSON.stringify({ref:"main",inputs:{mercado:"ambos",quick:false}})});
+    if(res.status===204){ setStatus("Scan disparado. Rodando na nuvem — isso leva alguns minutos.","run"); pollRun(repo,token); }
+    else{ const t=await res.text(); setStatus("Falha ao disparar ("+res.status+"). Verifique repo/token/branch.","err"); console.error(t); $("runBtn").disabled=false; }
+  }catch(e){ setStatus("Erro de rede ao disparar: "+e.message,"err"); $("runBtn").disabled=false; }
+}
+async function pollRun(repo,token){
+  const headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
+  let tries=0;
+  const timer=setInterval(async()=>{
+    tries++;
+    try{
+      const r=await fetch(`https://api.github.com/repos/${repo}/actions/runs?per_page=1`,{headers,cache:"no-store"});
+      const d=await r.json(); const run=(d.workflow_runs||[])[0];
+      if(run){
+        if(run.status==="completed"){
+          clearInterval(timer); $("runBtn").disabled=false;
+          if(run.conclusion==="success"){ setStatus("Scan concluído. Atualizando painel…","ok"); setTimeout(loadData,4000); }
+          else setStatus("Scan terminou com status: "+run.conclusion,"err");
+        }else setStatus("Rodando na nuvem… ("+run.status+", "+tries+")","run");
+      }
+    }catch(e){}
+    if(tries>60){ clearInterval(timer); $("runBtn").disabled=false; setStatus("Tempo excedido acompanhando o scan. Use Recarregar em alguns minutos.","err"); }
+  },10000);
 }
 
-$("tfSel").onchange=()=>{ TF=$("tfSel").value; const u=new URL(location.href); u.searchParams.set("tf",TF); history.replaceState(null,"",u);
-  setStatus("Carregando…"); loadData().then(n=>setStatus(n?"Dados carregados.":"Sem sinais neste tempo gráfico.","ok")); };
-$("reloadBtn").onclick=()=>{ setStatus("Recarregando…"); loadData().then(n=>setStatus(n?"Atualizado.":"Sem dados ainda — rode os scanners.","ok")); };
-loadData().then(n=>setStatus(n?"Dados carregados.":"Sem dados — rode DIDI e Qullamäggie.","ok"));
+function openCfg(){const c=cfg();$("repo").value=c.repo;$("token").value=c.token;$("cfg").showModal();}
+$("cfgBtn").onclick=openCfg;
+$("cfgCancel").onclick=()=>$("cfg").close();
+$("cfgSave").onclick=()=>{localStorage.setItem(LS_REPO,$("repo").value.trim());localStorage.setItem(LS_TOK,$("token").value.trim());$("cfg").close();setStatus("Configuração salva.","ok");};
+
+$("runBtn").onclick=ghDispatch;
+$("reloadBtn").onclick=()=>{setStatus("Recarregando…","run");loadData().then(n=>setStatus(n?"Atualizado.":"Sem dados ainda.","ok"));};
+$("mercado").onchange=loadData; $("minEst").onchange=loadData;
+loadData().then(n=>setStatus(n?"Dados carregados.":"Sem dados ainda — rode o scanner.","ok"));
 </script>
 </body>
 </html>

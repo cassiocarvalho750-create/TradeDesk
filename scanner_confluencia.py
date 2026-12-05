@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""
+============================================================================
+SCANNER CONFLUENCIA — ordem de prioridade definida pelo usuario (dez/2026)
+============================================================================
+Le os paineis que os outros scanners acabaram de gerar (DIDI diario, figuras
+de consolidacao, Qullamaggie), baixa o diario SO dos candidatos para checar o
+contexto, e roda o 4h SO nos que passaram — por isso e rapido.
+
+CRITERIOS
+  1  fechamento acima da EMA200 no diario
+  2  retracao: a minima encostou (ate 0,5%) na EMA20 ou na EMA50 em algum dos
+     ultimos 10 pregoes
+  3  MME70 inclinada para cima (mesma regra do card do DIDI: +0,15% em 5 candles)
+  4  rompendo uma figura de consolidacao (status ROMPEU no radar de figuras)
+  5  setup DIDI de compra no diario (BB abrindo + DIDI comprado + ADX comprado)
+  6  no 4h, ao mesmo tempo: DIDI comprado, ADX subindo e Bollinger abrindo
+  7  figura de consolidacao em andamento (status EM_FORMACAO)
+
+ESTRELAS (1, 2 e 3 sao obrigatorios em todas)
+  ★★★★  4 + 5 + 6          rompendo a figura, DIDI no diario e 4h confirmando
+  ★★★   4 + 6              rompendo a figura e 4h, sem o DIDI
+  ★★    4 + 5   (sem o 6)  rompendo a figura e DIDI, 4h nao confirma
+        7 + 5 + 6          figura em andamento, DIDI e 4h
+  ★     7 + 5              figura em andamento e DIDI
+        7 + 6              figura em andamento e 4h, sem DIDI
+        5 (sem figura)     so o DIDI, marcado como "sem figura"
+
+O Qullamaggie nao conta mais para as estrelas; vira apenas etiqueta.
+Gera painel_confluencia.json.
+============================================================================
+"""
+import argparse, datetime, json, os
+import numpy as np, pandas as pd
+
+RETR_JAN = 10      # pregoes para a retracao (criterio 2)
+RETR_TOL = 1.005   # a minima tem que chegar a 0,5% da media
+INCL_LIM = 0.15    # inclinacao da MME70 em 5 candles (igual ao card do DIDI)
+
+
+def _le(nome):
+    """Painel da raiz (recem gerado) ou de docs/ como reserva."""
+    dr = os.path.dirname(os.path.abspath(__file__))
+    for p in (os.path.join(dr, nome), os.path.join(dr, "docs", nome)):
+        try:
+            with open(p, encoding="utf-8") as f:
+                return (json.load(f) or {}).get("ativos", []) or []
+        except Exception:
+            continue
+    return []
+
+
+def norm(tk): return (tk or "").replace(".SA", "").upper()
+
+
+def contexto_diario(d):
+    """Criterios 1, 2 e 3 no ultimo candle. Devolve dict ou None."""
+    c = d["Close"]; l = d["Low"]
+    if len(d) < 210: return None
+    e20 = c.ewm(span=20, adjust=False).mean()
+    e50 = c.ewm(span=50, adjust=False).mean()
+    e70 = c.ewm(span=70, adjust=False).mean()
+    e200 = c.ewm(span=200, adjust=False).mean()
+    i = len(d) - 1
+    c1 = bool(c.iloc[i] > e200.iloc[i])
+    # criterio 2: encostou na EMA20 ou EMA50 nos ultimos RETR_JAN pregoes
+    retr_ma = None; retr_dias = None
+    for k in range(RETR_JAN):
+        j = i - k
+        if j < 1: break
+        if l.iloc[j] <= e20.iloc[j]*RETR_TOL or l.iloc[j] <= e50.iloc[j]*RETR_TOL:
+            retr_ma = 50 if l.iloc[j] <= e50.iloc[j]*RETR_TOL else 20
+            retr_dias = k; break
+    c2 = retr_ma is not None
+    var70 = (e70.iloc[i]/e70.iloc[i-5] - 1.0)*100.0 if i >= 75 else np.nan
+    c3 = bool(np.isfinite(var70) and var70 > INCL_LIM)
+    return {"c1": c1, "c2": c2, "c3": c3,
+            "retr_ma": retr_ma, "retr_dias": retr_dias,
+            "close": round(float(c.iloc[i]), 2),
+            "ema20": round(float(e20.iloc[i]), 2), "ema50": round(float(e50.iloc[i]), 2),
+            "ema70": round(float(e70.iloc[i]), 2), "ema200": round(float(e200.iloc[i]), 2),
+            "dist_ema200": round((float(c.iloc[i])/float(e200.iloc[i]) - 1)*100, 1),
+            "incl_ema70": round(float(var70), 2) if np.isfinite(var70) else None,
+            "o": [round(float(v), 2) for v in d["Open"].values[-45:]],
+            "h": [round(float(v), 2) for v in d["High"].values[-45:]],
+            "l": [round(float(v), 2) for v in d["Low"].values[-45:]],
+            "c": [round(float(v), 2) for v in d["Close"].values[-45:]],
+            "e20s": [round(float(v), 2) for v in e20.values[-45:]],
+            "e50s": [round(float(v), 2) for v in e50.values[-45:]]}
+
+
+def checa_4h(d4):
+    """Criterio 6: no 4h, DIDI comprado + ADX subindo + Bollinger abrindo (estado, nao evento)."""
+    import bt_engine as bt
+    if d4 is None or len(d4) < 80: return None
+    try:
+        s = bt.compute_signals_windowed(d4, didi_window=5, adx_window=3)
+    except Exception:
+        return None
+    i = len(s) - 1
+    didi = bool(s["didi_ok_hoje"].iloc[i])
+    adx_sobe = bool(s["adx"].iloc[i] > s["adx"].iloc[i-1])
+    bb = bool(s["bb_trigger"].iloc[i])
+    dip_ok = bool(s["dip"].iloc[i] > s["dim"].iloc[i])
+    return {"ok": bool(didi and adx_sobe and bb and dip_ok),
+            "didi": didi, "adx": adx_sobe, "bb": bb, "dip": dip_ok,
+            "data": s.index[i].strftime("%d/%m %Hh")}
+
+
+def estrelas(rompe, forma, didi, h4):
+    if rompe and didi and h4: return 4, "4+5+6"
+    if rompe and h4:          return 3, "4+6"
+    if rompe and didi:        return 2, "4+5"
+    if forma and didi and h4: return 2, "7+5+6"
+    if forma and didi:        return 1, "7+5"
+    if forma and h4:          return 1, "7+6"
+    if didi:                  return 1, "5 (sem figura)"
+    return 0, ""
+
+
+def main():
+    import scanner as sc
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--chunk", type=int, default=60)
+    ap.add_argument("--sem-4h", action="store_true", help="pula o criterio 6 (teste)")
+    a = ap.parse_args()
+
+    didi_ats = {norm(x["ticker"]): x for x in (_le("painel_us.json") + _le("painel_b3.json"))}
+    figs     = {norm(x["ticker"]): x for x in _le("painel_consolidacao.json")}
+    qulla    = {norm(x["ticker"]): x for x in _le("painel_qulla.json")}
+    print(f"Confluencia | DIDI: {len(didi_ats)} | figuras: {len(figs)} | Qulla: {len(qulla)}")
+
+    # ticker completo (com .SA quando for B3) a partir dos paineis
+    cheio = {}
+    for fonte in (didi_ats, figs, qulla):
+        for k, x in fonte.items(): cheio.setdefault(k, x.get("ticker") or k)
+    cand = sorted(set(didi_ats) | set(figs))
+    if not cand:
+        print("  nenhum candidato (rode os scanners do DIDI e da consolidacao antes)"); return
+    print(f"  candidatos: {len(cand)} — baixando o diario")
+
+    diario = sc.fetch_batch([cheio[k] for k in cand], timeframe="1d", chunk=a.chunk)
+    ctx = {}
+    for k in cand:
+        d = diario.get(cheio[k])
+        if d is None: continue
+        d = d.dropna(subset=["Close"])
+        r = contexto_diario(d)
+        if r: ctx[k] = r
+    passou123 = [k for k in cand if ctx.get(k) and ctx[k]["c1"] and ctx[k]["c2"] and ctx[k]["c3"]]
+    print(f"  passaram nos criterios 1+2+3: {len(passou123)}")
+
+    h4 = {}
+    if passou123 and not a.sem_4h:
+        print(f"  baixando o 4h de {len(passou123)} ativos")
+        d4s = sc.fetch_batch([cheio[k] for k in passou123], timeframe="4h", chunk=a.chunk)
+        for k in passou123:
+            r = checa_4h(d4s.get(cheio[k]))
+            if r: h4[k] = r
+
+    hits = []
+    for k in passou123:
+        f = figs.get(k); dd = didi_ats.get(k); q = qulla.get(k)
+        rompe = bool(f and f.get("status") == "ROMPEU")
+        forma = bool(f and f.get("status") == "EM_FORMACAO")
+        tem_didi = dd is not None
+        c6 = bool(h4.get(k, {}).get("ok"))
+        n, combo = estrelas(rompe, forma, tem_didi, c6)
+        if n == 0: continue
+        x = dict(ctx[k]); x.pop("o", None) if False else None
+        x.update(
+            ticker=cheio[k], market=("B3" if cheio[k].endswith(".SA") else "EUA"),
+            tv=sc.tv_url(cheio[k]), estrelas=n, combo=combo,
+            tem_didi=tem_didi, rompe=rompe, forma=forma, c6=c6,
+            didi_nota=(dd.get("quality") if dd else None),
+            didi_atrasado=bool(dd and not (dd.get("confluencia") or dd.get("bb_primeira") or dd.get("adx_ago") == 0)),
+            didi_cruz_antigo=bool(dd and dd.get("cruz_antigo")),
+            didi_ago=(dd.get("didi_ago") if dd else None),
+            engolfo_sem=(dd.get("engolfo_sem") if dd else None),
+            bb_fraca=bool(dd and dd.get("bb_abre_pct") is not None and dd.get("bb_abre_pct") < 5),
+            candle_vermelho=bool(dd and dd.get("candle_vermelho")),
+            entrada=(dd.get("close") if dd else None), stop=(dd.get("stop") if dd else None),
+            fig_tipo=(f.get("tipo") if f else None), fig_dur=(f.get("dur") if f else None),
+            fig_nota=(f.get("nota") if f else None), fig_gatilho=(f.get("gatilho") if f else None),
+            fig_stop=(f.get("stop_sugerido") if f else None), fig_forca=bool(f and f.get("forca")),
+            qulla=("rompeu" if (q and q.get("rompendo")) else ("consolidando" if q else None)),
+            qulla_elite=bool(q and q.get("puro")),
+            h4det=h4.get(k),
+        )
+        # o mini-grafico com as linhas da figura vem do painel de consolidacao
+        if f and f.get("linha_sup"):
+            for campo in ("o", "h", "l", "c", "e20s", "e50s", "linha_sup", "linha_inf", "x_ini"):
+                if f.get(campo) is not None: x[campo] = f[campo]
+        hits.append(x)
+
+    nota = lambda x: (x["didi_nota"] if x["didi_nota"] is not None else (x["fig_nota"] or 0))
+    faixa = lambda x: int(nota(x) // 5)
+    hits.sort(key=lambda x: (-x["estrelas"],
+                             1 if (x["bb_fraca"] or x["candle_vermelho"]) else 0,
+                             -faixa(x),
+                             0 if x["engolfo_sem"] else 1,
+                             -nota(x)))
+    for x in hits:
+        print(f"  {'★'*x['estrelas']:<5} {x['ticker'].replace('.SA',''):<10}{x['combo']:<16}"
+              f"{(x['fig_tipo'] or '—'):<15}{'DIDI' if x['tem_didi'] else '    '}  "
+              f"{'4h' if x['c6'] else '  '}  nota {nota(x):.0f}")
+
+    payload = {"gerado": datetime.date.today().isoformat(),
+               "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+               "n": len(hits),
+               "funil": {"candidatos": len(cand), "ctx_123": len(passou123),
+                         "com_4h": sum(1 for v in h4.values() if v.get("ok")),
+                         "estrelas": {n: sum(1 for x in hits if x["estrelas"] == n) for n in (4, 3, 2, 1)}},
+               "ativos": hits}
+    open("painel_confluencia.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False))
+    print(f"\n  {len(hits)} ativo(s) | JSON: painel_confluencia.json")
+
+
+if __name__ == "__main__":
+    main()

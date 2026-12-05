@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeDesk Confluência · DIDI + Qullamäggie</title>
+<style>
+  :root{
+    --bg:#0a0e14; --panel:#111823; --panel-2:#0d141d; --line:#1e2a38;
+    --ink:#e6edf3; --muted:#6b7d92; --up:#3fb950; --down:#f0603a;
+    --accent:#4aa8ff; --gold:#e6a817;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"SFMono-Regular",Consolas,"Courier New",monospace}
+  header{padding:16px 24px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0c121b,transparent)}
+  .toprow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  header .sub{font-size:12px;color:var(--muted)}
+  .spacer{flex:1}
+  .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn{font-size:12px;font-family:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:6px;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--accent)} .btn.ghost{color:var(--muted)}
+  .statusbar{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);min-height:20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)} .dot.ok{background:var(--up)} .dot.err{background:var(--down)}
+  .meta{padding:10px 24px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .meta b{color:var(--ink)}
+  .legenda{max-width:1200px;margin:14px auto 0;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap;font-size:12px}
+  .lg{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+  .wrap{max-width:1200px;margin:0 auto;padding:14px 24px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  thead th{position:sticky;top:0;background:var(--panel-2);color:var(--muted);text-align:right;padding:10px;border-bottom:2px solid var(--line);font-weight:600;text-transform:uppercase;font-size:11px}
+  thead th:first-child,thead th:nth-child(2),thead th:nth-child(3){text-align:left}
+  tbody td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+  tbody td:first-child,tbody td:nth-child(2),tbody td:nth-child(3){text-align:left}
+  tbody tr:hover{background:var(--panel)}
+  .tk a{color:#fff;text-decoration:none;font-weight:700;font-size:15px} .tk a:hover{color:var(--accent)}
+  .mkt{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:1px 5px;border-radius:4px;margin-left:6px}
+  .prio{font-weight:800;font-size:13px;padding:3px 10px;border-radius:6px;white-space:nowrap}
+  .p1{background:linear-gradient(135deg,#3fb950,#2ea043);color:#fff;box-shadow:0 0 10px rgba(63,185,80,.4)}
+  .p2{background:linear-gradient(135deg,#4aa8ff,#1f6feb);color:#fff}
+  .p3{background:linear-gradient(135deg,#e6a817,#d29922);color:#1a1200}
+  .p4{background:rgba(107,125,146,.2);color:var(--muted)}
+  .tag{font-size:10px;font-weight:700;text-transform:uppercase;padding:2px 7px;border-radius:5px;margin-left:4px}
+  .tag.didi{background:rgba(74,168,255,.16);color:var(--accent)}
+  .tag.romp{background:rgba(230,168,23,.18);color:var(--gold)}
+  .tag.cons{background:rgba(107,125,146,.16);color:var(--muted)}
+  .tag.elite{background:linear-gradient(135deg,#e6a817,#b8860b);color:#1a1200}
+  .empty{text-align:center;color:var(--muted);padding:50px 20px;font-size:13px;line-height:1.7}
+  footer{padding:16px 24px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="toprow">
+    <h1>TradeDesk · Confluência</h1>
+    <span class="sub" id="subtit">DIDI (Agulhada) × Qullamäggie × figuras de consolidação — prioridade de entrada</span>
+    <span class="spacer"></span>
+    <div class="controls">
+      <select id="tfSel" class="btn" title="Tempo gráfico do DIDI (o Qullamäggie é sempre do diário)">
+        <option value="1d">Diário</option>
+        <option value="2h">2h</option>
+        <option value="4h">4h</option>
+        <option value="1wk">Semanal</option>
+      </select>
+      <a href="TradeDesk.html" class="btn ghost" id="didiLink">DIDI →</a>
+      <a href="TradeDeskQulla.html" class="btn ghost">Qullamäggie →</a>
+      <a href="TradeDeskPullback.html" class="btn ghost">Pullback EMA20 →</a>
+      <a href="TradeDeskCompressao.html" class="btn ghost">Compressão DIDI →</a>
+      <a href="TradeDeskConsolidacao.html" class="btn ghost">Consolidações →</a>
+      <button class="btn" id="reloadBtn">Recarregar</button>
+    </div>
+  </div>
+  <div class="statusbar"><span class="dot" id="dot"></span><span id="status">Carregando…</span></div>
+</header>
+
+<div class="legenda">
+  <span class="lg"><span class="prio p1">★★★</span> DIDI entrou + Qullamäggie</span>
+  <span class="lg"><span class="prio p2">★★</span> DIDI entrou + figura de consolidação</span>
+  <span class="lg"><span class="prio p3">★</span> Só DIDI entrou (gatilho fresco)</span>
+  <span class="lg"><span class="prio p4">—</span> Só Qullamäggie rompeu</span>
+</div>
+
+<div class="meta" id="tfNota" style="display:none"></div>
+<div class="meta" id="meta">Cruzando os dois setups…</div>
+
+<div class="wrap">
+  <table>
+    <thead><tr>
+      <th>Estrelas</th><th>Ativo</th><th>Merc</th><th>Nota</th><th>Sinais</th>
+      <th>Preço</th><th>Entrada</th><th>Stop</th><th>Alvo 3R</th><th>R%</th>
+      <th>1M</th><th>3M</th><th>6M</th>
+    </tr></thead>
+    <tbody id="tbody"><tr><td colspan="13" class="empty">Carregando…</td></tr></tbody>
+  </table>
+</div>
+
+<footer>
+  Confluência dos setups. ★★★ = DIDI e Qullamäggie confirmam juntos; ★★ = DIDI dentro de uma figura de consolidação; ★ = só o DIDI.
+  Com notas na mesma faixa de 5 pontos, quem vem de um engolfo de alta no semanal passa na frente.
+  O Qullamäggie e as figuras de consolidação são sempre do gráfico diário. O DIDI escondido na página dele (gatilho atrasado ou cruzamento há 6 a 10 pregões) entra aqui quando há confluência, com a etiqueta correspondente. As duas e três estrelas ainda não foram testadas juntas em backtest.
+  Sinais técnicos para análise própria. Não é recomendação de investimento.
+</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function setStatus(m,k){ $("status").textContent=m; $("dot").className="dot"+(k?" "+k:""); }
+function fmt(v){ return v==null?"—":Number(v).toFixed(2); }
+function pct(v){ if(v==null) return "—"; const s=(v>0?"+":"")+Math.round(v)+"%"; const c=v>=75?'style="color:var(--up);font-weight:700"':(v<0?'style="color:var(--down)"':''); return `<span ${c}>${s}</span>`; }
+function norm(tk){ return (tk||"").replace(".SA","").toUpperCase(); }
+
+// filtro do DIDI: mesmo criterio da pagina DIDI (gatilho fresco hoje)
+function didiAprovado(a){
+  const prim=!!a.bb_primeira, conf=!!a.confluencia, adxHoje=(a.adx_ago===0);
+  return conf||prim||adxHoje;   // rank<9 na pagina DIDI
+}
+
+// abertura da Bollinger no candle do sinal do DIDI: valor gravado pelo scanner ou calculado das series
+function bbAbre(a){
+  if(!a) return null;
+  if(a.bb_abre_pct!=null) return a.bb_abre_pct;
+  const n=(a.bb_mid||[]).length; if(!n) return null;
+  let i=(a.dates||[]).indexOf(String(a.date)); if(i<1||i>=n) i=n-1;
+  const w=(k)=>{const sp=a.bb_sup&&a.bb_sup[k],nf=a.bb_inf&&a.bb_inf[k],md=a.bb_mid&&a.bb_mid[k]; return (sp!=null&&nf!=null&&md)?(sp-nf)/md:null;};
+  const w1=w(i), w0=w(i-1); return (w1!=null&&w0)?(w1/w0-1)*100:null;
+}
+
+async function getJson(f){ try{ const r=await fetch(f+"?t="+Date.now(),{cache:"no-store"}); return r.ok?await r.json():null; }catch(e){ return null; } }
+
+// ---- tempo grafico do DIDI (o Qullamaggie e sempre do diario) ----
+const TF_INFO={
+  "1d":{suf:"",     nome:"Diário",  pag:"TradeDesk.html"},
+  "2h":{suf:"_2h",  nome:"2h",      pag:"TradeDesk2h.html"},
+  "4h":{suf:"_4h",  nome:"4h",      pag:"TradeDesk4h.html"},
+  "1wk":{suf:"_1wk",nome:"Semanal", pag:"TradeDeskSemanal.html"},
+};
+let TF=(new URLSearchParams(location.search).get("tf")||"1d");
+if(!TF_INFO[TF]) TF="1d";
+function aplicaTF(){
+  const t=TF_INFO[TF];
+  $("tfSel").value=TF;
+  $("didiLink").href=t.pag;
+  $("subtit").textContent= TF==="1d"
+    ? "DIDI (Agulhada) × Qullamäggie × figuras de consolidação — prioridade de entrada"
+    : `DIDI no ${t.nome} × Qullamäggie e consolidação no diário — prioridade de entrada`;
+  const nota=$("tfNota");
+  if(TF==="1d"){ nota.style.display="none"; }
+  else{
+    nota.style.display="block";
+    nota.innerHTML = (TF==="1wk"
+      ? "<b>Semanal:</b> o DIDI vem do gráfico semanal; o Qullamäggie e o momentum são sempre do diário. P1/P2 = tendência forte nos dois prazos."
+      : `<b>${t.nome}:</b> o DIDI vem do gráfico de ${t.nome}; o Qullamäggie e o momentum são sempre do diário. P2 (DIDI ${t.nome} + consolidando no diário) funciona como entrada antecipada dentro da base; P1 (+ rompendo no diário) confirma o rompimento.`)
+      + " <span style='color:var(--gold)'>Ainda não validado por backtest — as expectativas da estratégia valem para o diário.</span>";
+  }
+}
+async function loadData(){
+  aplicaTF();
+  setStatus("Carregando os dois setups…");
+  const [dus,db3,dq,dc] = await Promise.all([
+    getJson("painel_us"+TF_INFO[TF].suf+".json"), getJson("painel_b3"+TF_INFO[TF].suf+".json"),
+    getJson("painel_qulla.json"), getJson("painel_consolidacao.json")
+  ]);
+  // mapa DIDI: ticker normalizado -> dado (so os aprovados)
+  const didi={};
+  // DIDI com gatilho fresco entra sempre; o ATRASADO (sem gatilho novo hoje) so conta junto com o Qulla (P1/P2)
+  [dus,db3].forEach(d=>{ if(d&&d.ativos) d.ativos.forEach(a=>{ const x=Object.assign({},a,{_atrasado:(!didiAprovado(a)||!!a.cruz_antigo)}); const k=norm(a.ticker); if(!didi[k]||didi[k]._atrasado) didi[k]=x; }); });
+  // mapa Qulla
+  const qulla={};
+  if(dq&&dq.ativos) dq.ativos.forEach(a=>{ qulla[norm(a.ticker)]=a; });
+  // mapa das figuras de consolidacao (bandeira, flamula, retangulo, triangulo) — sempre do diario
+  const cons={};
+  if(dc&&dc.ativos) dc.ativos.forEach(a=>{ cons[norm(a.ticker)]=a; });
+
+  // une todos os tickers dos dois lados
+  const tickers=new Set([...Object.keys(didi), ...Object.keys(qulla), ...Object.keys(cons)]);
+  const linhas=[];
+  tickers.forEach(tk=>{
+    const q=qulla[tk], co=cons[tk]; let d=didi[tk];
+    // DIDI escondido na pagina (gatilho atrasado ou cruzamento ha 6-10 pregoes) CONTA aqui:
+    // forma confluencia com o Qullamaggie (★★★) e com a figura de consolidacao (★★).
+    // Sozinho continua de fora — para isso existe a pagina do DIDI.
+    if(d && d._atrasado && !q && !co) d=null;
+    const temDidi=!!d, didiAtrasado=!!(d&&d._atrasado), didiCruz=(d&&d.cruz_antigo)?d.didi_ago:null;
+    if(!d && !q) return;
+    const qRompeu = q&&q.rompendo;
+    const qCons   = q&&!q.rompendo;
+    const temCons = !!co;
+    // ESTRELAS (nov/2026, definidas pelo usuario):
+    //  ★★★ DIDI (setup completo) + Qullamaggie      ★★ DIDI + figura de consolidacao
+    //  ★   so DIDI                                   —  so Qullamaggie rompeu
+    let prio, rot;
+    if(temDidi && q){ prio=1; rot="★★★"; }
+    else if(temDidi && temCons){ prio=2; rot="★★"; }
+    else if(temDidi){ prio=3; rot="★"; }
+    else if(!temDidi && qRompeu){ prio=4; rot="—"; }
+    else { return; } // so consolidando (Qulla ou figura) sem DIDI -> nao entra na lista de acao
+    const base = q || d;  // dados de entrada: prefere o qulla (tem entrada/alvo), senao DIDI
+    linhas.push({
+      tk, prio, rot,
+      market: (q&&q.market)||(d&&d.market)||"",
+      temDidi, didiAtrasado, didiCruz, qRompeu, qCons, puro: q&&q.puro,
+      temCons, consTipo: co?co.tipo:null, consStatus: co?co.status:null, consDur: co?co.dur:null,
+      nota: d?(d.quality==null?null:d.quality):null,
+      bbFraca: (function(){ const b=bbAbre(d); return b!=null&&b<5; })(), candleVerm: !!(d&&d.candle_vermelho),
+      engSem: (d&&d.engolfo_sem)||null,
+      // execucao validada: com rompimento (P1/P3) usa entrada/stop do Qulla;
+      // sem rompimento (P2/P4) segue a regra do DIDI: entrada no fechamento, stop no pivo, alvo 3R
+      preco: q?q.preco:(d?d.close:null),
+      entrada: qRompeu?q.entrada:(d?d.close:null),
+      stop: qRompeu?q.stop:(d?d.stop:null),
+      alvo: qRompeu?q.alvo_3r:((d&&d.close&&d.stop&&d.close>d.stop)?+(d.close+3*(d.close-d.stop)).toFixed(2):null),
+      rpct: (function(){ const e=qRompeu?q.entrada:(d?d.close:null), st=qRompeu?q.stop:(d?d.stop:null);
+                         return (e&&st&&e>0)?((e-st)/e*100):null; })(),
+      mom1:q?q.mom1:(d?d.mom1:null), mom3:q?q.mom3:(d?d.mom3:null), mom6:q?q.mom6:(d?d.mom6:null),
+      tv: (q&&q.tv)||(d&&d.tv)||("https://www.tradingview.com/chart/?symbol="+tk),
+    });
+  });
+  // faixa de momentum (mesmas faixas da pagina DIDI): forte>=30, medio 10-30, fraco<10, sem dado por ultimo
+  const faixaMom=(x)=>{ const m=x.mom3; if(m==null) return 3; if(m>=30) return 0; if(m>=10) return 1; return 2; };
+  // chave de momentum POR PRIORIDADE (validada no backtest_confluencia_momentum):
+  //  prio 1: momentum nao importa -> ordena so pelo menor R%
+  //  prio 4 (so rompeu): esticado (3M>=60) rende pior -> 3M<30 no topo, 30-60 no meio, 60+ no fim
+  //  prio 2 e 3: como antes (faixa forte>=30 / medio / fraco)
+  const chaveMom=(x)=>{
+    if(x.prio===1) return 0;
+    if(x.prio===4){ const m=x.mom3; if(m==null) return 1; if(m>=60) return 2; if(m>=30) return 1; return 0; }
+    return faixaMom(x);
+  };
+  // ordena: prioridade -> chave de momentum -> MENOR R% (menor perda) -> elite -> maior mom3
+  // ranking pela execucao realista: 1 e 2 (+0,5R) > 3 so DIDI (+0,35R) > 4 so rompeu (~0R)
+  // prio 3 (so DIDI): ordena SO pelo momentum 3M, do maior para o menor (o "menor R%" nao se
+  // sustentou no backtest do DIDI; o momentum 60%+ foi o unico criterio validado)
+  const mom3Desc=(a,b)=>((b.mom3==null?-1e9:b.mom3)-(a.mom3==null?-1e9:a.mom3));
+  // ORDEM (out/2026, definida pelo usuario): dentro das prioridades com DIDI (1, 2 e 3) vale a NOTA de
+  // qualidade do DIDI, da maior para a menor; "Bollinger quase nao abriu" e "candle vermelho" vao para o fim
+  // do grupo. A prioridade 4 (so Qulla rompeu) nao tem nota do DIDI e segue como antes.
+  const noFim=(x)=>(x.bbFraca||x.candleVerm)?1:0;
+  const notaDesc=(a,b)=>((b.nota==null?-1:b.nota)-(a.nota==null?-1:a.nota));
+  // DESEMPATE (dez/2026): com notas parecidas (mesma faixa de 5 pontos), quem vem de um
+  // ENGOLFO DE ALTA no semanal passa na frente. O backtest deu +0,35R contra +0,27R, mas
+  // com poucos trades — por isso desempata, nao reordena.
+  const faixaNota=(x)=>Math.floor((x.nota==null?-1:x.nota)/5);
+  const engDes=(a,b)=>((b.engSem?1:0)-(a.engSem?1:0));
+  // dentro das 3 estrelas, o Qullamaggie ROMPENDO vem antes do consolidando (era a antiga P1 x P2)
+  const qOrd=(x)=>(x.prio===1 && !x.qRompeu)?1:0;
+  linhas.sort((a,b)=> a.prio-b.prio
+    || (qOrd(a)-qOrd(b))
+    || ((a.prio<=3 && b.prio<=3) ? ((noFim(a)-noFim(b)) || (faixaNota(b)-faixaNota(a)) || engDes(a,b) || notaDesc(a,b)) : 0)
+    || chaveMom(a)-chaveMom(b)
+    || ((a.rpct==null?1e9:a.rpct)-(b.rpct==null?1e9:b.rpct))
+    || (b.puro?1:0)-(a.puro?1:0)
+    || (b.mom3||0)-(a.mom3||0));
+  render(linhas);
+  return linhas.length;
+}
+
+function sinaisTags(x){
+  let t="";
+  if(x.temDidi && x.didiCruz!=null) t+=`<span class="tag cons" style="color:#e3b341;border:1px dashed #e3b341" title="O cruzamento da média 3 na 8 aconteceu há ${x.didiCruz} pregões (fora da janela normal de 5). No backtest, essas confluências renderam menos que as normais.">DIDI cruz. há ${x.didiCruz}d</span>`;
+  else if(x.temDidi) t+= x.didiAtrasado ? '<span class="tag cons" title="DIDI sem gatilho novo hoje (disparou em dias anteriores)">DIDI atrasado</span>' : '<span class="tag didi">DIDI</span>';
+  if(x.candleVerm) t+='<span class="tag cons" style="color:#f0603a" title="Candle do gatilho do DIDI fechou abaixo da abertura (mas acima de ontem). Vai para o fim do grupo.">candle verm.</span>';
+  if(x.bbFraca) t+='<span class="tag cons" style="color:#f0603a" title="A Bollinger abriu menos de 5% no dia do sinal do DIDI. Vai para o fim do grupo.">BB fraca</span>';
+  if(x.temCons){ const NM={BANDEIRA:"bandeira",FLAMULA:"flâmula",CUNHA:"cunha",RETANGULO:"retângulo",TRIANGULO_ASC:"triângulo asc.",TRIANGULO_DESC:"triângulo desc.",TRIANGULO_SIM:"triângulo"};
+    const r=(x.consStatus==="ROMPEU");
+    t+=`<span class="tag cons" style="color:${r?"var(--up)":"#9aa7b8"};border:1px solid ${r?"rgba(63,185,80,.5)":"var(--line)"}" title="Figura de consolidação detectada no diário: ${NM[x.consTipo]||x.consTipo}, ${x.consDur} pregões, ${r?"rompida hoje":"ainda em formação"}. Veja a aba Consolidações.">${NM[x.consTipo]||x.consTipo}${r?" rompeu":""}</span>`; }
+  if(x.engSem) t+=`<span class="tag" style="background:linear-gradient(135deg,#8957e5,#6e40c9);color:#fff" title="Uma semana com ENGOLFO DE ALTA em retração fechou há ${x.engSem} pregão(ões): no semanal, o preço voltou às médias de 10/20 semanas dentro da tendência de alta e a semana engolfou a anterior. No backtest esses sinais do DIDI renderam +0,35R contra +0,27R dos demais, mas com só 209 trades a diferença não é estatisticamente conclusiva — use como ponto a favor, não como filtro.">engolfo semanal</span>`;
+  if(x.qRompeu) t+='<span class="tag romp">rompeu</span>';
+  if(x.qCons)   t+='<span class="tag cons">consolidando</span>';
+  if(x.puro)    t+='<span class="tag elite">★</span>';
+  return t;
+}
+
+function render(list){
+  const tb=$("tbody");
+  if(!list.length){
+    $("meta").innerHTML="Nenhum ativo nos setups agora.";
+    tb.innerHTML='<tr><td colspan="13" class="empty">Nenhum ativo cruzou os setups neste scan.<br>Rode os scanners DIDI e Qullamäggie e volte aqui.</td></tr>';
+    return;
+  }
+  const n1=list.filter(x=>x.prio===1).length, n2=list.filter(x=>x.prio===2).length, n3=list.filter(x=>x.prio===3).length, n4=list.filter(x=>x.prio===4).length;
+  $("meta").innerHTML=`<b>${list.length}</b> ativo(s) · <b style="color:var(--up)">${n1} ★★★ DIDI+Qullamäggie</b> · <b style="color:var(--accent)">${n2} ★★ DIDI+consolidação</b> · <b style="color:var(--gold)">${n3} ★ só DIDI</b> · <b>${n4} só Qullamäggie</b>`;
+  tb.innerHTML=list.map(x=>`<tr>
+    <td><span class="prio p${x.prio}">${x.rot}</span></td>
+    <td class="tk"><a href="${x.tv}" target="_blank" rel="noopener">${x.tk} ↗</a></td>
+    <td><span class="mkt">${x.market}</span></td>
+    <td class="mono" title="Nota de qualidade do DIDI (0 a 100). Ordena as prioridades 1, 2 e 3.">${x.nota==null?"—":Math.round(x.nota)}</td>
+    <td>${sinaisTags(x)}</td>
+    <td class="mono">${fmt(x.preco)}</td>
+    <td class="mono">${x.entrada==null?"—":fmt(x.entrada)}</td>
+    <td class="mono" style="color:var(--down)">${fmt(x.stop)}</td>
+    <td class="mono" style="color:var(--up)">${x.alvo==null?"—":fmt(x.alvo)}</td>
+    <td class="mono">${x.rpct==null?"—":x.rpct.toFixed(1)+"%"}</td>
+    <td class="mono">${pct(x.mom1)}</td>
+    <td class="mono">${pct(x.mom3)}</td>
+    <td class="mono">${pct(x.mom6)}</td>
+  </tr>`).join("");
+}
+
+$("tfSel").onchange=()=>{ TF=$("tfSel").value; const u=new URL(location.href); u.searchParams.set("tf",TF); history.replaceState(null,"",u);
+  setStatus("Carregando…"); loadData().then(n=>setStatus(n?"Dados carregados.":"Sem sinais neste tempo gráfico.","ok")); };
+$("reloadBtn").onclick=()=>{ setStatus("Recarregando…"); loadData().then(n=>setStatus(n?"Atualizado.":"Sem dados ainda — rode os scanners.","ok")); };
+loadData().then(n=>setStatus(n?"Dados carregados.":"Sem dados — rode DIDI e Qullamäggie.","ok"));
+</script>
+</body>
+</html>
