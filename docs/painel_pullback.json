@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-05",
-  "gerado_utc": "2026-12-05 00:21 UTC",
+  "gerado_utc": "2026-12-05 13:27 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -12,7 +12,7 @@
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 170284.48,
+      "close": 170285.0,
       "mm200": 180470.17,
       "validado": false
     }
@@ -26,10 +26,10 @@
   "ativos": [
     {
       "data_sinal": "2026-12-04",
-      "entrada": 64.48,
+      "entrada": 64.49,
       "stop": 61.46,
-      "alvo_3r": 73.54,
-      "r_pct": 4.68,
+      "alvo_3r": 73.58,
+      "r_pct": 4.7,
       "preco": 63.52,
       "ema20": 61.51,
       "mom3": 25.0,

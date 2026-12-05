@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-05",
-  "captura": "04/12/2026 21:18",
+  "captura": "05/12/2026 10:22",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -29,7 +29,7 @@
       "mom6": -6.0,
       "alvo_2r": 188.06,
       "acima_ema70": false,
-      "ema70": 191.8464,
+      "ema70": 191.844,
       "ema70_incl": "desce",
       "quality": 60.8,
       "didi_dist": 0.094,
@@ -41,6 +41,7 @@
       "cruz_antigo": false,
       "bb_abre_pct": 6.6,
       "medias_alinhadas": null,
+      "engolfo_sem": null,
       "figura": "LTA",
       "figura_toques": 5,
       "figura_dur": 47,
