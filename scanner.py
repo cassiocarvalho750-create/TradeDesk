@@ -552,6 +552,8 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
                 quality += 12.0
             quality = round(min(100.0, quality), 1)
 
+            # 1+2+3 + candle de forca, no timeframe do scan (so compra)
+            _ctxf = contexto_forca(s, pos) if lado != "venda" else None
             res.append({
                 "ticker": tk, "market": market_of(tk),
                 "date": idx.date(), "forming": is_forming,
@@ -591,8 +593,62 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
                 "adx_falta": adx_falta,
                 "quality": quality,
                 "pe": None, "mktcap": None,
+                **({} if _ctxf is None else _ctxf),
             })
     return res
+
+
+def contexto_forca(sg, pos):
+    """Criterios 1, 2 e 3 do TradeDesk mais o candle de forca compradora, medidos
+    no proprio timeframe do scan.
+
+      1  fechamento acima da EMA200
+      2  a minima encostou na EMA20 ou na EMA50 (tolerancia 0,5%) em ate 10 candles
+      3  MME70 subindo mais de 0,15% em 5 candles
+      forca  pelo menos 3 de: verde, fecha no terco superior, acima da maxima
+             anterior, volume >= 1,3x a media dos 20 candles anteriores
+
+    Backtest no DIARIO (2023-2026, 225 ativos): os sinais do DIDI que cumpriam
+    1+2+3, NAO tinham figura de consolidacao e vinham com candle de forca deram
+    1.376 trades, 52% de acerto e +0,49R, contra +0,35R do conjunto de sinais.
+    O volume nao melhorou nada neste recorte, por isso nao entra no padrao.
+    """
+    try:
+        if pos < 210 or pos < 1: return None
+        c = sg["Close"].astype(float); l = sg["Low"].astype(float)
+        h = sg["High"].astype(float); o = sg["Open"].astype(float)
+        v = sg["Volume"].astype(float) if "Volume" in sg else None
+        ema = lambda n: c.ewm(span=n, adjust=False).mean()
+        e20, e50, e70, e200 = ema(20), ema(50), ema(70), ema(200)
+        c1 = bool(float(c.iloc[pos]) > float(e200.iloc[pos]))
+        inc70 = (float(e70.iloc[pos])/float(e70.iloc[pos-5]) - 1.0)*100.0 if pos >= 5 else 0.0
+        c3 = bool(inc70 > 0.15)
+        retr_ma = retr_dias = None
+        for k in range(10):
+            j = pos - k
+            if j < 1: break
+            if float(l.iloc[j]) <= float(e20.iloc[j])*1.005: retr_ma, retr_dias = 20, k; break
+            if float(l.iloc[j]) <= float(e50.iloc[j])*1.005: retr_ma, retr_dias = 50, k; break
+        c2 = retr_ma is not None
+        rng = float(h.iloc[pos]) - float(l.iloc[pos])
+        vol_rel = None
+        if v is not None:
+            vm = float(v.iloc[max(0, pos-20):pos].mean())
+            if vm > 0: vol_rel = float(v.iloc[pos])/vm
+        tem = []
+        if float(c.iloc[pos]) > float(o.iloc[pos]): tem.append("verde")
+        if rng > 0 and (float(c.iloc[pos]) - float(l.iloc[pos]))/rng >= 0.66: tem.append("fecha no topo")
+        if float(c.iloc[pos]) > float(h.iloc[pos-1]): tem.append("acima da maxima anterior")
+        if vol_rel is not None and vol_rel >= 1.3: tem.append("volume forte")
+        forca = len(tem) >= 3
+        return {"c1": c1, "c2": c2, "c3": c3, "ctx123": bool(c1 and c2 and c3),
+                "retr_ma": retr_ma, "retr_dias": retr_dias,
+                "incl70_pct": round(inc70, 2),
+                "dist_ema200_pct": round((float(c.iloc[pos])/float(e200.iloc[pos]) - 1.0)*100.0, 1),
+                "forca_dia": bool(forca), "forca_det": tem,
+                "vol_rel_dia": (round(vol_rel, 2) if vol_rel is not None else None)}
+    except Exception:
+        return None
 
 
 def scan(tickers, days_back=1, batch=True, chunk=100, timeframe="1d", skip_liquidez=False, lado="compra", didi_ext=None, vermelho_alta=False, radar=False, venda_tambem=False):
@@ -726,6 +782,11 @@ def build_panel_data(hits, n_bars=40, out_path="painel_didi.json", timeframe="1d
             "figura_dur": h.get("figura_dur"), "figura_linha": h.get("figura_linha"),
             "candle_vermelho": bool(h.get("candle_vermelho", False)),
             "radar": bool(h.get("radar", False)), "adx_falta": h.get("adx_falta"),
+            "ctx123": h.get("ctx123"), "c1": h.get("c1"), "c2": h.get("c2"), "c3": h.get("c3"),
+            "retr_ma": h.get("retr_ma"), "retr_dias": h.get("retr_dias"),
+            "incl70_pct": h.get("incl70_pct"), "dist_ema200_pct": h.get("dist_ema200_pct"),
+            "forca_dia": h.get("forca_dia"), "forca_det": h.get("forca_det"),
+            "vol_rel_dia": h.get("vol_rel_dia"),
             "high": h.get("high"),
             "dates": dates,
             "price": tail(c),

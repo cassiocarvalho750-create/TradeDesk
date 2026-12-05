@@ -86,6 +86,7 @@
 .nota.media{background:rgba(227,179,65,.16);color:var(--gold);border:1px solid rgba(227,179,65,.32)}
 .nota.baixa{background:rgba(107,125,146,.14);color:var(--muted);border:1px solid rgba(107,125,146,.3)}
 .confluencia{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#3fb950,#2ea043);color:#fff;vertical-align:middle;box-shadow:0 0 8px rgba(63,185,80,.4)}
+.padrao{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#1f6feb,#388bfd);color:#fff;vertical-align:middle;box-shadow:0 0 10px rgba(56,139,253,.45)}
 .abertura{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#e3b341,#d29922);color:#1a1200;vertical-align:middle;box-shadow:0 0 8px rgba(227,179,65,.35)}
 .adxhoje{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#58a6ff,#1f6feb);color:#fff;vertical-align:middle}
 .ema70up{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#3fb950,#2ea043);color:#fff;vertical-align:middle}
@@ -273,9 +274,25 @@ function fmtVol(v){
 }
 
 function momBadge(a){const m=a.mom3;if(m==null)return "";const s=(m>0?"+":"")+Math.round(m)+"%";if(m>=30)return `<span class="mom forte" title="Momentum 3M forte (medido no diário)">\u{1F525} ${s}</span>`;if(m>=10)return `<span class="mom medio" title="Momentum 3M médio (medido no diário)">${s}</span>`;return `<span class="mom fraco" title="Momentum 3M fraco (medido no diário)">${s}</span>`;}
+// PADRAO MEDIDO (dez/2026): cumpre 1, 2 e 3, NAO tem figura de consolidacao e
+// vem com candle de forca. Backtest 2023-2026 no diario: 1.376 trades, 52% de
+// acerto e +0,49R, contra +0,35R do conjunto dos sinais do DIDI. O volume nao
+// melhorou o resultado neste recorte, por isso nao entra na regra.
+window.__comFigura = null;   // tickers que o radar de consolidacao pegou hoje
+function padraoOk(a){
+  if(!a || !a.ctx123 || !a.forca_dia) return false;
+  return true;
+}
+function tagPadrao(a){
+  if(!padraoOk(a)) return "";
+  const det=(a.forca_det||[]).join(", ");
+  const t=`Cumpre 1 (acima da EMA200, ${a.dist_ema200_pct>=0?"+":""}${a.dist_ema200_pct}%), 2 (a mínima encostou na EMA${a.retr_ma} há ${a.retr_dias} candle(s)) e 3 (MME70 ${a.incl70_pct>=0?"+":""}${a.incl70_pct}% em 5 candles), com candle de força (${det}). No backtest do diário: 1.376 trades, 52% de acerto, +0,49R — contra +0,35R do conjunto dos sinais. Neste tempo gráfico não há radar de figuras, então a parte do "sem figura" não é checada — a medição foi feita no diário.`;
+  return `<span class="padrao" title="${t}">PADRÃO MEDIDO</span>`;
+}
+
 function card(a){const badge=a.forming?`<span class="badge formando">em formação${window.__captura?` · ${window.__captura.split(' ')[1]}`:""}</span>`:`<span class="badge fechado">fechado</span>`;
   const rpct=a.r_pct!=null?a.r_pct.toFixed(2)+"%":"—",da=a.didi_ago!=null?"há "+a.didi_ago+"d":"—",aa=a.adx_ago!=null?"há "+a.adx_ago+"d":"—";
-  return `<div class="card ${a.forming?'':'alert'}"><div class="card-head"><div class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${a.ticker}</a><span class="mkt">${a.market}</span></div>${momBadge(a)}${notaTag(a.quality)}${a.bb_primeira?`<span class="abertura" title="A Bollinger esta INICIANDO a abertura hoje (estava comprimida/estavel) — o melhor gatilho">ABERTURA HOJE</span>`:``}${a.confluencia?'<span class="confluencia" title="DIDI, ADX e Bollinger dispararam no mesmo candle — confluência perfeita">3 JUNTOS</span>':''}${(a.adx_ago===0 && !a.bb_primeira && !a.confluencia)?`<span class="adxhoje" title="O ADX virou HOJE (a Bollinger ja vinha aberta) — gatilho fresco do ADX">ADX HOJE</span>`:``}${a.acima_ema70===true?`<span class="ema70up" title="Cotacao ACIMA da media movel exponencial de 70 periodos (tendencia de fundo compradora)">\u25B2 MME70</span>`:a.acima_ema70===false?`<span class="ema70dn" title="Cotacao ABAIXO da media movel exponencial de 70 periodos (tendencia de fundo vendedora)">\u25BC MME70</span>`:``}${a.ema70_incl==="sobe"?`<span class="emaup" title="MME70 inclinada para CIMA (tendencia de fundo ganhando forca)">MME70 \u2197</span>`:a.ema70_incl==="desce"?`<span class="emadn" title="MME70 inclinada para BAIXO (tendencia de fundo perdendo forca)">MME70 \u2198</span>`:a.ema70_incl==="lado"?`<span class="emafl" title="MME70 horizontal (tendencia de fundo indefinida/lateral)">MME70 \u2192</span>`:``}${badge}${(!a.bb_primeira && !a.confluencia && a.adx_ago!==0)?`<span class="atrasado" title="Nenhum gatilho novo hoje: o DIDI e o ADX dispararam em dias anteriores. Considere só se houver confluência com o Qullamäggie.">GATILHO ATRASADO</span>`:``}</div>
+  return `<div class="card ${a.forming?'':'alert'}"><div class="card-head"><div class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${a.ticker}</a><span class="mkt">${a.market}</span></div>${momBadge(a)}${tagPadrao(a)}${notaTag(a.quality)}${a.bb_primeira?`<span class="abertura" title="A Bollinger esta INICIANDO a abertura hoje (estava comprimida/estavel) — o melhor gatilho">ABERTURA HOJE</span>`:``}${a.confluencia?'<span class="confluencia" title="DIDI, ADX e Bollinger dispararam no mesmo candle — confluência perfeita">3 JUNTOS</span>':''}${(a.adx_ago===0 && !a.bb_primeira && !a.confluencia)?`<span class="adxhoje" title="O ADX virou HOJE (a Bollinger ja vinha aberta) — gatilho fresco do ADX">ADX HOJE</span>`:``}${a.acima_ema70===true?`<span class="ema70up" title="Cotacao ACIMA da media movel exponencial de 70 periodos (tendencia de fundo compradora)">\u25B2 MME70</span>`:a.acima_ema70===false?`<span class="ema70dn" title="Cotacao ABAIXO da media movel exponencial de 70 periodos (tendencia de fundo vendedora)">\u25BC MME70</span>`:``}${a.ema70_incl==="sobe"?`<span class="emaup" title="MME70 inclinada para CIMA (tendencia de fundo ganhando forca)">MME70 \u2197</span>`:a.ema70_incl==="desce"?`<span class="emadn" title="MME70 inclinada para BAIXO (tendencia de fundo perdendo forca)">MME70 \u2198</span>`:a.ema70_incl==="lado"?`<span class="emafl" title="MME70 horizontal (tendencia de fundo indefinida/lateral)">MME70 \u2192</span>`:``}${badge}${(!a.bb_primeira && !a.confluencia && a.adx_ago!==0)?`<span class="atrasado" title="Nenhum gatilho novo hoje: o DIDI e o ADX dispararam em dias anteriores. Considere só se houver confluência com o Qullamäggie.">GATILHO ATRASADO</span>`:``}</div>
   <div class="stats"><div class="stat"><div class="k">Preço</div><div class="v mono">${fmt(a.close)}</div></div><div class="stat"><div class="k">Valorização hoje</div><div class="v mono">${a.var_dia_pct==null?"—":(a.var_dia_pct>0?"+":"")+a.var_dia_pct.toFixed(2)+"%"}</div></div><div class="stat"><div class="k">Volume</div><div class="v mono">${fmtVol(a.vol_qtd)}</div></div></div><div class="stats" style="margin-top:1px"><div class="stat"><div class="k">Stop (pivô)</div><div class="v mono down">${fmt(a.stop)}</div></div><div class="stat"><div class="k">Alvo 2R</div><div class="v mono up">${a.alvo_2r==null?"—":fmt(a.alvo_2r)}</div></div><div class="stat"><div class="k">R%</div><div class="v mono">${a.r_pct==null?"—":a.r_pct.toFixed(1)+"%"}</div></div></div>
   <div class="panes"><div class="pane"><div class="pane-title"><span>Candles + médias + BB</span><span class="mono">3/8/20 · 8,2</span></div>${drawCandles(a)}</div>
   <div class="pane"><div class="pane-title"><span>Didi Index</span><span class="mono">DIDI ${da}</span></div>${drawDidi(a)}</div>
@@ -321,6 +338,8 @@ async function loadData(){
   ativos.sort((a,b)=>{
     const la=rank(a)===9?1:0, lb=rank(b)===9?1:0;
     if(la!==lb) return la-lb;                 // 0) atrasados sempre por ultimo
+    const pa=padraoOk(a)?0:1, pb=padraoOk(b)?0:1;
+    if(pa!==pb) return pa-pb;                 // 1) PADRAO MEDIDO na frente
     const ra=rank(a), rb=rank(b);
     if(ra!==rb) return ra-rb;
     return (b.quality==null?-1:b.quality)-(a.quality==null?-1:a.quality);

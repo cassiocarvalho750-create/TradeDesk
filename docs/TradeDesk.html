@@ -95,6 +95,7 @@
 .nota.baixa{background:rgba(107,125,146,.14);color:var(--muted);border:1px solid rgba(107,125,146,.3)}
 .confluencia{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#3fb950,#2ea043);color:#fff;vertical-align:middle;box-shadow:0 0 8px rgba(63,185,80,.4)}
 .abertura{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#e3b341,#d29922);color:#1a1200;vertical-align:middle;box-shadow:0 0 8px rgba(227,179,65,.35)}
+.padrao{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#1f6feb,#388bfd);color:#fff;vertical-align:middle;box-shadow:0 0 10px rgba(56,139,253,.45)}
 .engsem{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:linear-gradient(135deg,#8957e5,#6e40c9);color:#fff}
 .figura{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(88,166,255,.14);color:#58a6ff;border:1px solid rgba(88,166,255,.45)}
 .candleverm{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(240,96,58,.10);color:#f0603a;border:1px dashed rgba(240,96,58,.6)}
@@ -326,12 +327,29 @@ function tagFigura(a){
   const det=[a.figura_dur!=null?`${a.figura_dur} pregões`:null,a.figura_toques!=null?`${a.figura_toques} toques`:null,a.figura_linha!=null?`linha em ${Number(a.figura_linha).toFixed(2)}`:null].filter(Boolean).join(", ");
   return `<span class="figura" title="O candle do sinal fechou acima de uma ${desc}${det?` (${det})`:""}. Médias alinhadas: preço, EMA10 e EMA20 acima da EMA200; EMA10 > EMA20 > EMA50 (ou cruzando para cima: até 0,5% abaixo e subindo). Detecção automática aproximada; confira no gráfico. No backtest, o rompimento de figura não mudou o resultado por trade, mas deixou o stop um pouco mais curto.">${nome}</span>`;
 }
+// PADRAO MEDIDO (dez/2026): cumpre 1, 2 e 3, NAO tem figura de consolidacao e
+// vem com candle de forca. Backtest 2023-2026 no diario: 1.376 trades, 52% de
+// acerto e +0,49R, contra +0,35R do conjunto dos sinais do DIDI. O volume nao
+// melhorou o resultado neste recorte, por isso nao entra na regra.
+window.__comFigura = null;   // tickers que o radar de consolidacao pegou hoje
+function padraoOk(a){
+  if(!a || !a.ctx123 || !a.forca_dia) return false;
+  if(window.__comFigura && window.__comFigura.has((a.ticker||"").replace(".SA","").toUpperCase())) return false;
+  return true;
+}
+function tagPadrao(a){
+  if(!padraoOk(a)) return "";
+  const det=(a.forca_det||[]).join(", ");
+  const t=`Cumpre 1 (acima da EMA200, ${a.dist_ema200_pct>=0?"+":""}${a.dist_ema200_pct}%), 2 (a mínima encostou na EMA${a.retr_ma} há ${a.retr_dias} candle(s)) e 3 (MME70 ${a.incl70_pct>=0?"+":""}${a.incl70_pct}% em 5 candles), sem figura de consolidação e com candle de força (${det}). No backtest do diário: 1.376 trades, 52% de acerto, +0,49R — contra +0,35R do conjunto dos sinais. O volume não melhorou nada neste recorte, por isso não entra na regra.`;
+  return `<span class="padrao" title="${t}">PADRÃO MEDIDO</span>`;
+}
+
 function card(a){const badge=a.forming?`<span class="badge formando">em formação${window.__captura?` · ${window.__captura.split(' ')[1]}`:""}</span>`:`<span class="badge fechado">fechado</span>`;
   const rpct=a.r_pct!=null?a.r_pct.toFixed(2)+"%":"—",da=a.didi_ago!=null?"há "+a.didi_ago+"d":"—",aa=a.adx_ago!=null?"há "+a.adx_ago+"d":"—";
   const ax=adxInfo(a);
   const adxTxt=(ax.nivel!=null?`${num1(ax.nivel)}`:"ADX")+(ax.pts!=null?` · ${ax.pts>=0?"+":""}${num1(ax.pts)} pts`:"")+(a.radar?` · ${(a.adx_falta&&a.adx_falta.length)?a.adx_falta.join(", "):"sem sinal"}`:` · virou ${aa}`);
   const bbTxt=(ax.bb!=null?`BB 8,2 · abriu ${ax.bb>=0?"+":""}${Math.round(ax.bb)}%`:"3/8/20 · 8,2");
-  return `<div class="card ${a.forming?'':'alert'}${a.radar?' radar':''}"><div class="card-head"><div class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${a.ticker}</a><span class="mkt">${a.market}</span></div>${momBadge(a)}${notaTag(a.quality)}${a.candle_vermelho?`<span class="candleverm" title="O candle do gatilho fechou abaixo da abertura, mas acima do fechamento de ontem. No backtest, esses sinais renderam o mesmo que os de candle verde (+0,42 a +0,45R, acerto 40–41%).">CANDLE VERMELHO</span>`:``}${tagFigura(a)}${a.engolfo_sem?`<span class="engsem" title="Uma semana com ENGOLFO DE ALTA em retração fechou há ${a.engolfo_sem} pregão(ões): no semanal, o preço voltou às médias de 10/20 semanas dentro da tendência de alta e a semana engolfou a anterior. No backtest esses sinais do DIDI renderam +0,35R contra +0,27R dos demais, mas com só 209 trades a diferença não é estatisticamente conclusiva — use como ponto a favor, não como filtro.">ENGOLFO SEMANAL${a.engolfo_sem>1?" · há "+a.engolfo_sem+"d":""}</span>`:``}${tagsAdx(ax)}${a.bb_primeira?`<span class="abertura" title="A Bollinger esta INICIANDO a abertura hoje (estava comprimida/estavel) — o melhor gatilho">ABERTURA HOJE</span>`:``}${a.confluencia?'<span class="confluencia" title="DIDI, ADX e Bollinger dispararam no mesmo candle — confluência perfeita">3 JUNTOS</span>':''}${(a.adx_ago===0 && !a.bb_primeira && !a.confluencia)?`<span class="adxhoje" title="O ADX virou HOJE (a Bollinger ja vinha aberta) — gatilho fresco do ADX">ADX HOJE</span>`:``}${a.acima_ema70===true?`<span class="ema70up" title="Cotacao ACIMA da media movel exponencial de 70 periodos (tendencia de fundo compradora)">\u25B2 MME70</span>`:a.acima_ema70===false?`<span class="ema70dn" title="Cotacao ABAIXO da media movel exponencial de 70 periodos (tendencia de fundo vendedora)">\u25BC MME70</span>`:``}${a.ema70_incl==="sobe"?`<span class="emaup" title="MME70 inclinada para CIMA (tendencia de fundo ganhando forca)">MME70 \u2197</span>`:a.ema70_incl==="desce"?`<span class="emadn" title="MME70 inclinada para BAIXO (tendencia de fundo perdendo forca)">MME70 \u2198</span>`:a.ema70_incl==="lado"?`<span class="emafl" title="MME70 horizontal (tendencia de fundo indefinida/lateral)">MME70 \u2192</span>`:``}${badge}${a.cruz_antigo?`<span class="cruzantigo" title="O cruzamento da média 3 na 8 aconteceu há ${a.didi_ago} pregões (fora da janela normal de 5). Considere só se houver confluência com o Qullamäggie.">CRUZAMENTO HÁ ${a.didi_ago}D</span>`:``}${a.radar?`<span class="radartag" title="DIDI cruzou para cima e a Bollinger está abrindo, mas o ADX ainda não deu sinal${(a.adx_falta&&a.adx_falta.length)?": "+a.adx_falta.join(", "):""}. Acima da MME70 com ela subindo. Fica no radar; não é sinal.">RADAR · ADX AINDA NÃO</span>`:``}${(!a.radar && !a.bb_primeira && !a.confluencia && a.adx_ago!==0)?`<span class="atrasado" title="Nenhum gatilho novo hoje: o DIDI e o ADX dispararam em dias anteriores. Considere só se houver confluência com o Qullamäggie.">GATILHO ATRASADO</span>`:``}</div>
+  return `<div class="card ${a.forming?'':'alert'}${a.radar?' radar':''}"><div class="card-head"><div class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${a.ticker}</a><span class="mkt">${a.market}</span></div>${momBadge(a)}${tagPadrao(a)}${notaTag(a.quality)}${a.candle_vermelho?`<span class="candleverm" title="O candle do gatilho fechou abaixo da abertura, mas acima do fechamento de ontem. No backtest, esses sinais renderam o mesmo que os de candle verde (+0,42 a +0,45R, acerto 40–41%).">CANDLE VERMELHO</span>`:``}${tagFigura(a)}${a.engolfo_sem?`<span class="engsem" title="Uma semana com ENGOLFO DE ALTA em retração fechou há ${a.engolfo_sem} pregão(ões): no semanal, o preço voltou às médias de 10/20 semanas dentro da tendência de alta e a semana engolfou a anterior. No backtest esses sinais do DIDI renderam +0,35R contra +0,27R dos demais, mas com só 209 trades a diferença não é estatisticamente conclusiva — use como ponto a favor, não como filtro.">ENGOLFO SEMANAL${a.engolfo_sem>1?" · há "+a.engolfo_sem+"d":""}</span>`:``}${tagsAdx(ax)}${a.bb_primeira?`<span class="abertura" title="A Bollinger esta INICIANDO a abertura hoje (estava comprimida/estavel) — o melhor gatilho">ABERTURA HOJE</span>`:``}${a.confluencia?'<span class="confluencia" title="DIDI, ADX e Bollinger dispararam no mesmo candle — confluência perfeita">3 JUNTOS</span>':''}${(a.adx_ago===0 && !a.bb_primeira && !a.confluencia)?`<span class="adxhoje" title="O ADX virou HOJE (a Bollinger ja vinha aberta) — gatilho fresco do ADX">ADX HOJE</span>`:``}${a.acima_ema70===true?`<span class="ema70up" title="Cotacao ACIMA da media movel exponencial de 70 periodos (tendencia de fundo compradora)">\u25B2 MME70</span>`:a.acima_ema70===false?`<span class="ema70dn" title="Cotacao ABAIXO da media movel exponencial de 70 periodos (tendencia de fundo vendedora)">\u25BC MME70</span>`:``}${a.ema70_incl==="sobe"?`<span class="emaup" title="MME70 inclinada para CIMA (tendencia de fundo ganhando forca)">MME70 \u2197</span>`:a.ema70_incl==="desce"?`<span class="emadn" title="MME70 inclinada para BAIXO (tendencia de fundo perdendo forca)">MME70 \u2198</span>`:a.ema70_incl==="lado"?`<span class="emafl" title="MME70 horizontal (tendencia de fundo indefinida/lateral)">MME70 \u2192</span>`:``}${badge}${a.cruz_antigo?`<span class="cruzantigo" title="O cruzamento da média 3 na 8 aconteceu há ${a.didi_ago} pregões (fora da janela normal de 5). Considere só se houver confluência com o Qullamäggie.">CRUZAMENTO HÁ ${a.didi_ago}D</span>`:``}${a.radar?`<span class="radartag" title="DIDI cruzou para cima e a Bollinger está abrindo, mas o ADX ainda não deu sinal${(a.adx_falta&&a.adx_falta.length)?": "+a.adx_falta.join(", "):""}. Acima da MME70 com ela subindo. Fica no radar; não é sinal.">RADAR · ADX AINDA NÃO</span>`:``}${(!a.radar && !a.bb_primeira && !a.confluencia && a.adx_ago!==0)?`<span class="atrasado" title="Nenhum gatilho novo hoje: o DIDI e o ADX dispararam em dias anteriores. Considere só se houver confluência com o Qullamäggie.">GATILHO ATRASADO</span>`:``}</div>
   <div class="stats"><div class="stat"><div class="k">Preço</div><div class="v mono">${fmt(a.close)}</div></div><div class="stat"><div class="k">Valorização hoje</div><div class="v mono">${a.var_dia_pct==null?"—":(a.var_dia_pct>0?"+":"")+a.var_dia_pct.toFixed(2)+"%"}</div></div><div class="stat"><div class="k">Volume</div><div class="v mono">${fmtVol(a.vol_qtd)}</div></div></div><div class="stats" style="margin-top:1px"><div class="stat"><div class="k">Stop (pivô)</div><div class="v mono down">${fmt(a.stop)}</div></div><div class="stat"><div class="k">Alvo 2R</div><div class="v mono up">${a.alvo_2r==null?"—":fmt(a.alvo_2r)}</div></div><div class="stat"><div class="k">R%</div><div class="v mono">${a.r_pct==null?"—":a.r_pct.toFixed(1)+"%"}</div></div></div>
   <div class="panes"><div class="pane"><div class="pane-title"><span>Candles + médias + BB</span><span class="mono">${bbTxt}</span></div>${drawCandles(a)}</div>
   <div class="pane"><div class="pane-title"><span>Didi Index</span><span class="mono">DIDI ${da}</span></div>${drawDidi(a)}</div>
@@ -347,7 +365,7 @@ function render(list, gerado, captura){
     return;
   }
   const normais=list.filter(a=>!a.cruz_antigo), antigos=list.filter(a=>a.cruz_antigo);
-  $("meta").innerHTML=`<b>${normais.length}</b> ativo(s)${window.__ocultos?` · <span title="Gatilho atrasado ou cruzamento do DIDI há 6–10 pregões. Não aparecem nesta página; entram na Confluência quando o Qullamäggie também aparece.">${window.__ocultos} oculto(s)</span>`:""} · rompendo figura primeiro, depois pela nota; abaixo da MME70 ou MME70 caindo vão para o fim · dados de <b>${gerado||'—'}</b>${capTxt} · verde = Didi curta (3/8) · vermelho = Didi longa (20/8) · faixa = compressão`;
+  $("meta").innerHTML=`<b>${normais.length}</b> ativo(s)${window.__ocultos?` · <span title="Gatilho atrasado ou cruzamento do DIDI há 6–10 pregões. Não aparecem nesta página; entram na Confluência quando o Qullamäggie também aparece.">${window.__ocultos} oculto(s)</span>`:""} · <span title="1+2+3 no diário, sem figura de consolidação e com candle de força: no backtest 52% de acerto e +0,49R contra +0,35R do conjunto.">padrão medido</span> primeiro, depois rompendo figura, depois pela nota; abaixo da MME70 ou MME70 caindo vão para o fim · dados de <b>${gerado||'—'}</b>${capTxt} · verde = Didi curta (3/8) · vermelho = Didi longa (20/8) · faixa = compressão`;
   const secAntigo = antigos.length ? `<div class="sec-antigo"><b>Cruzamento do DIDI há 6 a 10 pregões · ${antigos.length} ativo(s)</b><br>Fora da janela normal de 5 pregões. No backtest, sozinhos renderam como os sinais normais; na confluência com o Qullamäggie renderam menos (+0,1 a +0,6R contra +0,7 a +0,85R). Eles entram na página Confluência só quando o Qullamäggie também aparece.</div>` : "";
   grid.innerHTML=(normais.length?normais.map(card).join(""):`<div class="empty">Nenhum sinal dentro da janela normal neste scan.</div>`)+secAntigo+antigos.map(card).join("");
 }
@@ -364,6 +382,10 @@ async function loadData(){
         if(d.captura && (!captura || d.captura>captura)) captura=d.captura;
         (d.ativos||[]).forEach(x=>ativos.push(x));}}catch(e){}
   }
+  // quem o radar de consolidacao pegou hoje (para o "sem figura" do padrao medido)
+  try{const rf=await fetch("painel_consolidacao.json?t="+Date.now(),{cache:"no-store"});
+      if(rf.ok){const df=await rf.json();
+        window.__comFigura=new Set((df.ativos||[]).map(x=>(x.ticker||"").replace(".SA","").toUpperCase()));}}catch(e){}
   // rank de prioridade: 1) 3 juntos+abertura 2) 3 juntos 3) abertura hoje
   // os demais (atrasados) sao filtrados fora.
   const rank=(a)=>{
@@ -394,7 +416,10 @@ async function loadData(){
   const rompe=(a)=>(a.figura && a.medias_alinhadas===true)?0:1;
   const noFim=(a)=>{ const b=adxInfo(a).bb; return ((b!=null&&b<5)||a.candle_vermelho)?1:0; };
   const nota=(a)=>(a.quality==null?-1:a.quality);
-  ativos.sort((a,b)=> (ema70Fim(a)-ema70Fim(b)) || (rompe(a)-rompe(b)) || (noFim(a)-noFim(b)) || (nota(b)-nota(a)));
+  //  1b) PADRAO MEDIDO (1+2+3, sem figura, candle de forca) na frente, logo abaixo
+  //      da regra da MME70 — e o recorte com a melhor expectativa medida.
+  const padr=(a)=>padraoOk(a)?0:1;
+  ativos.sort((a,b)=> (ema70Fim(a)-ema70Fim(b)) || (padr(a)-padr(b)) || (rompe(a)-rompe(b)) || (noFim(a)-noFim(b)) || (nota(b)-nota(a)));
   // PAGINA LIMPA: gatilho atrasado e cruzamento antigo (6-10 pregoes) nao aparecem aqui.
   // Continuam no painel (JSON) e entram na Confluencia quando o Qullamaggie tambem aparece.
   const visivel=(a)=>rank(a)!==9 && !a.cruz_antigo;
@@ -416,7 +441,7 @@ async function loadRadar(sel, rompe, noFim, nota){
   }
   // garantia: so acima da MME70 com ela subindo (o scanner ja filtra)
   lista=lista.filter(a=>a.acima_ema70===true && a.ema70_incl==="sobe");
-  lista.sort((a,b)=> (rompe(a)-rompe(b)) || (noFim(a)-noFim(b)) || (nota(b)-nota(a)));
+  lista.sort((a,b)=> ((padraoOk(a)?0:1)-(padraoOk(b)?0:1)) || (rompe(a)-rompe(b)) || (noFim(a)-noFim(b)) || (nota(b)-nota(a)));
   const head=$("radarHead"), grid=$("radarGrid");
   head.style.display="";
   head.innerHTML=`<h2>📡 Radar · ADX ainda não confirmou${achou?` · ${lista.length} ativo(s)`:""}</h2>`+
