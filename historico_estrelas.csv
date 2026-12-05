@@ -82,3 +82,4 @@ data,ordem_geral,estrelas,ordem_subgrupo,combo,ticker,market,entrada,stop,alvo_3
 2026-12-04,54,1,42,7+6,ADP,EUA,320.06,310.39,349.07,3.02,False,False,True,True,RETANGULO,7,49,False,324.66,,False,False,,False,False,20,7,1.4,20.1,
 2026-12-04,57,1,45,7+6,COR,EUA,358.81,342.0,409.24,4.68,False,False,True,True,RETANGULO,7,48,True,359.33,,False,False,,False,False,20,1,0.8,11.9,
 2026-12-04,64,1,52,7+6,AMH,EUA,33.52,31.46,39.7,6.15,False,False,True,True,RETANGULO,18,44,True,33.92,,False,False,,False,False,20,2,0.42,5.2,
+2026-12-04,81,0,1,avaliacao,KO,EUA,95.72,92.58,105.14,3.28,True,False,False,False,BANDEIRA,7,54,True,95.02,,False,False,,False,False,20,0,0.51,12.9,

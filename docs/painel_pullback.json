@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-05",
-  "gerado_utc": "2026-12-05 19:38 UTC",
+  "gerado_utc": "2026-12-05 20:07 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -18,12 +18,33 @@
     }
   },
   "funil": {
-    "total": 945,
-    "liquidos": 904,
-    "sinais": 5
+    "total": 1130,
+    "liquidos": 1081,
+    "sinais": 6
   },
-  "n": 5,
+  "n": 6,
   "ativos": [
+    {
+      "data_sinal": "2026-12-04",
+      "entrada": 64.49,
+      "stop": 61.46,
+      "alvo_3r": 73.58,
+      "r_pct": 4.7,
+      "preco": 63.52,
+      "ema20": 61.51,
+      "mom3": 25.0,
+      "mom_fraco": true,
+      "status": "ORDEM",
+      "ordem_dia": "próximo pregão",
+      "execucao": "aguardando",
+      "stop_tocado": false,
+      "mercado_ok": false,
+      "indice": "QQQ",
+      "ticker": "TSN",
+      "market": "EUA",
+      "tv": "https://www.tradingview.com/chart/?symbol=TSN",
+      "forming": false
+    },
     {
       "data_sinal": "2026-12-04",
       "entrada": 85.33,
