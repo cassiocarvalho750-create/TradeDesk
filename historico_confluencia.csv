@@ -821,3 +821,7 @@ data,ordem_geral,prioridade,ordem_subgrupo,ticker,market,entrada,stop,alvo,r_pct
 2026-12-05,28,3,23,TSN,EUA,63.52,61.17,70.57,3.7,True,False,False,False,7.0,25.0,10.0,medio,3JUNTOS_ABERTURA,44.9,,,,False,,
 2026-12-05,29,4,1,MRNA,EUA,259.73,234.78,334.58,9.61,False,True,False,True,-2.0,74.0,434.0,forte,,,,6,True,False,,
 2026-12-05,11,3,6,KMB,EUA,109.77,105.31,123.15,4.06,True,False,False,False,2.0,6.0,13.0,fraco,ABERTURA,69.7,,,,False,,
+2026-12-05,2,2,2,VTR,EUA,90.74,85.93,105.17,5.3,True,False,False,False,2.0,1.0,12.0,fraco,ATRASADO,78.8,,,,True,RETANGULO,EM_FORMACAO
+2026-12-05,6,2,6,WELL,EUA,254.11,240.35,295.39,5.41,True,False,False,False,3.0,8.0,24.0,fraco,ATRASADO,69.4,,,,True,RETANGULO,EM_FORMACAO
+2026-12-05,8,2,8,RHP,EUA,141.01,132.8,165.64,5.82,True,False,False,False,3.0,15.0,21.0,medio,CRUZ_6_10D,55.8,,,,True,TRIANGULO_ASC,EM_FORMACAO
+2026-12-05,17,2,17,MAS,EUA,87.93,82.14,105.3,6.58,True,False,False,False,2.0,21.0,28.0,medio,CRUZ_6_10D,32.7,,,,True,TRIANGULO_ASC,EM_FORMACAO
