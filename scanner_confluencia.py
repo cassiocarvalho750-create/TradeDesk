@@ -211,11 +211,20 @@ def main():
         tem_didi = dd is not None
         c6 = bool(h4.get(k, {}).get("ok"))
         n, combo = estrelas(rompe, forma, tem_didi, c6)
-        if n == 0: continue
+        # EM AVALIACAO: rompimento de figura altista com candle de forca e volume
+        # entre 1,0x e 2,0x, cumprindo 1+2+3, mas SEM o DIDI. No backtest (779
+        # rompimentos) este recorte deu 48% e +0,40R, acima dos grupos com DIDI.
+        # Fica em medicao no historico antes de virar estrela.
+        vr = (f or {}).get("vol_rel")
+        aval = bool(n == 0 and rompe and not tem_didi and f
+                    and f.get("tipo") != "TRIANGULO_DESC" and f.get("forca")
+                    and vr is not None and 1.0 <= float(vr) < 2.0)
+        if n == 0 and not aval: continue
         x = dict(ctx[k]); x.pop("o", None) if False else None
         x.update(
             ticker=cheio[k], market=("B3" if cheio[k].endswith(".SA") else "EUA"),
-            tv=sc.tv_url(cheio[k]), estrelas=n, combo=combo,
+            tv=sc.tv_url(cheio[k]), estrelas=n, combo=(combo or "avaliacao"),
+            avaliacao=aval,
             tem_didi=tem_didi, rompe=rompe, forma=forma, c6=c6,
             didi_nota=(dd.get("quality") if dd else None),
             didi_atrasado=bool(dd and not (dd.get("confluencia") or dd.get("bb_primeira") or dd.get("adx_ago") == 0)),
@@ -266,7 +275,8 @@ def main():
                          "com_dado_4h": len(h4),
                          "com_4h": sum(1 for v in h4.values() if v.get("ok")),
                          "sem_dado_4h": len(passou123) - len(h4),
-                         "estrelas": {n: sum(1 for x in hits if x["estrelas"] == n) for n in (4, 3, 2, 1)}},
+                         "estrelas": {n: sum(1 for x in hits if x["estrelas"] == n) for n in (4, 3, 2, 1)},
+                         "avaliacao": sum(1 for x in hits if x.get("avaliacao"))},
                "ativos": hits}
     open("painel_confluencia.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False))
     print(f"\n  {len(hits)} ativo(s) | JSON: painel_confluencia.json")

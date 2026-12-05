@@ -38,6 +38,7 @@
   .s3{border-left-color:var(--accent)} .s3 h2{color:var(--accent)}
   .s2{border-left-color:var(--gold)} .s2 h2{color:var(--gold)}
   .s1{border-left-color:var(--muted)} .s1 h2{color:#aab7c6}
+  .s0{border-left-color:#8957e5} .s0 h2{color:#b392f0}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:14px;padding:12px 0 0}
   .card{border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:12px 14px;min-width:0}
   .card:hover{background:var(--panel)}
@@ -54,6 +55,7 @@
   .t-eng{background:linear-gradient(135deg,#8957e5,#6e40c9);color:#fff}
   .t-off{background:rgba(240,96,58,.14);color:var(--down);border:1px solid rgba(240,96,58,.45)}
   .t-neu{background:rgba(107,125,146,.16);color:#aab7c6;border:1px solid rgba(107,125,146,.35)}
+  .t-aval{background:rgba(137,87,229,.16);color:#b392f0;border:1px solid rgba(137,87,229,.5)}
   .nota{font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;background:rgba(107,125,146,.18);color:#aab7c6}
   .nota.alta{background:rgba(63,185,80,.18);color:var(--up)}
   .checks{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
@@ -161,7 +163,7 @@
 <span class="n">5</span><b>DIDI</b> de compra no diário ·
 <span class="n">6</span>no <b>4h</b>: setup do DIDI (cruzamento em até 5 candles, MM3 ainda acima da MM8) + ADX comprado e subindo contra 3 candles + Bollinger que abriu nos últimos 3 candles ·
 <span class="n">7</span>figura <b>em andamento</b><br>
-Os critérios 1, 2 e 3 são obrigatórios. ★★★★ = 4+5+6 · ★★★ = 4+6 · ★★ = 4+5 ou 7+5+6 · ★ = 7+5, 7+6 ou só o DIDI sem figura.
+Os critérios 1, 2 e 3 são obrigatórios. ★★★★ = 4+5+6 · ★★★ = 4+6 · ★★ = 4+5 ou 7+5+6 · ★ = 7+5, 7+6 ou só o DIDI sem figura. O bloco <b>em avaliação</b>, no fim da página, reúne os rompimentos de figura altista com força e volume que não têm DIDI — ainda sem estrela, em medição.
 </div>
 <div class="meta" id="meta">Carregando…</div>
 <div id="blocos"></div>
@@ -247,9 +249,10 @@ function card(a){
   const ent=a.entrada!=null?a.entrada:a.close, stp=a.stop!=null?a.stop:a.fig_stop;
   const alvo=(ent!=null&&stp!=null&&ent>stp)?(ent+3*(ent-stp)):null;
   let tags="";
-  if(a.fig_tipo) tags+=`<span class="tag ${a.rompe?"t-romp":(a.fig_tipo==="BANDEIRA"||a.fig_tipo==="TRIANGULO_DESC")?"t-off":"t-fig"}" title="${(a.fig_tipo==="BANDEIRA"||a.fig_tipo==="TRIANGULO_DESC")?"Padrão fraco no teste: bandeira +0,22R e triângulo descendente +0,27R, contra +0,52R do triângulo ascendente e +0,34R do retângulo":"Figura detectada no radar de consolidações"}">${NM[a.fig_tipo]||a.fig_tipo}${a.rompe?" rompeu":""}</span>`;
+  const FRACA=(a.fig_tipo==="TRIANGULO_DESC");
+  if(a.fig_tipo) tags+=`<span class="tag ${a.rompe?"t-romp":FRACA?"t-off":"t-fig"}" title="${FRACA?"Padrão fraco: no teste com 779 rompimentos o triângulo descendente deu 30% de acerto e −0,24R, contra +0,39R da bandeira, +0,31R do retângulo e +0,18R do triângulo ascendente":"Figura detectada no radar de consolidações"}">${NM[a.fig_tipo]||a.fig_tipo}${a.rompe?" rompeu":""}</span>`;
   if(a.fig_forca) tags+=`<span class="tag t-forca" title="Candle de força compradora hoje">candle de força</span>`;
-  if(a.fig_vol!=null) tags+=`<span class="tag" style="${a.fig_vol>=2?"background:rgba(227,179,65,.16);color:var(--gold);border:1px solid rgba(227,179,65,.5)":a.fig_vol>=1?"background:rgba(63,185,80,.16);color:var(--up);border:1px solid rgba(63,185,80,.5)":"background:rgba(107,125,146,.16);color:#aab7c6;border:1px solid rgba(107,125,146,.35)"}" title="Volume do candle contra a média dos 20 pregões anteriores. Com força e volume acima da média, triângulo ascendente e retângulo deram 55% de acerto e +0,49R; acima de 2× o resultado piora.">vol ${Number(a.fig_vol).toFixed(1).replace(".",",")}×</span>`;
+  if(a.fig_vol!=null) tags+=`<span class="tag" style="${a.fig_vol>=2?"background:rgba(227,179,65,.16);color:var(--gold);border:1px solid rgba(227,179,65,.5)":a.fig_vol>=1?"background:rgba(63,185,80,.16);color:var(--up);border:1px solid rgba(63,185,80,.5)":"background:rgba(107,125,146,.16);color:#aab7c6;border:1px solid rgba(107,125,146,.35)"}" title="Volume do candle contra a média dos 20 pregões anteriores. A faixa de 1,0× a 2,0× foi a melhor nos testes; abaixo de 1× e acima de 2× o resultado piora.">vol ${Number(a.fig_vol).toFixed(1).replace(".",",")}×</span>`;
   if(a.engolfo_sem) tags+=`<span class="tag t-eng" title="Uma semana com engolfo de alta em retração fechou há ${a.engolfo_sem} pregão(ões). No backtest esses sinais do DIDI renderam +0,35R contra +0,27R, mas com poucos trades a diferença não é conclusiva.">engolfo semanal</span>`;
   if(a.qulla) tags+=`<span class="tag t-neu" title="O Qullamäggie também pegou este ativo (não conta para as estrelas)">qulla ${a.qulla}${a.qulla_elite?" ★":""}</span>`;
   if(a.didi_cruz_antigo) tags+=`<span class="tag t-neu" title="O cruzamento da média 3 na 8 foi há ${a.didi_ago} pregões, fora da janela normal de 5">cruz. há ${a.didi_ago}d</span>`;
@@ -259,7 +262,7 @@ function card(a){
   return `<div class="card ${a.estrelas===4?"e4":""}">
    <div class="chead">
      <span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span>
-     <span class="mkt">${a.market||""}</span><span class="est" title="Critérios ${a.combo}">${"★".repeat(a.estrelas)}</span>
+     <span class="mkt">${a.market||""}</span>${a.estrelas?`<span class="est" title="Critérios ${a.combo}">${"★".repeat(a.estrelas)}</span>`:`<span class="tag t-aval" title="Rompimento de figura altista com candle de força e volume de 1,0× a 2,0×, sem o DIDI. Em medição.">em avaliação</span>`}
      ${nota!=null?`<span class="nota ${nota>=70?"alta":""}" title="Nota do DIDI quando existe; senão a nota da figura. Ordena dentro do grupo.">${Math.round(nota)}</span>`:""}
      ${tags}
    </div>
@@ -283,7 +286,8 @@ function card(a){
 const TIT={4:["★★★★","Rompendo a figura, DIDI no diário e o 4h confirmando. É o encaixe completo dos sete critérios."],
            3:["★★★","Rompendo a figura com o 4h confirmando, mas sem o setup do DIDI no diário."],
            2:["★★","Rompendo a figura com o DIDI (4h não confirma), ou figura em andamento com DIDI e 4h."],
-           1:["★","Figura em andamento com o DIDI ou com o 4h, ou só o DIDI sem figura nenhuma."]};
+           1:["★","Figura em andamento com o DIDI ou com o 4h, ou só o DIDI sem figura nenhuma."],
+           0:["EM AVALIAÇÃO","Rompimento de figura altista com candle de força e volume de 1,0× a 2,0×, cumprindo 1, 2 e 3, mas <b>sem o DIDI</b>. No backtest de 779 rompimentos este recorte deu 48% de acerto e +0,40R, acima de qualquer grupo com DIDI. Está em medição no histórico antes de virar estrela — não entra na contagem das estrelas."]};
 
 async function loadData(){
   const mk=$("mercado").value, mn=+$("minEst").value;
@@ -293,6 +297,7 @@ async function loadData(){
     if(r.ok){const d=await r.json(); achou=true; gerado=d.gerado_utc||d.gerado; funil=d.funil; A=d.ativos||[];}
   }catch(e){}
   if(mk==="us") A=A.filter(a=>a.market!=="B3"); else if(mk==="b3") A=A.filter(a=>a.market==="B3");
+  const AV=A.filter(a=>!a.estrelas);
   A=A.filter(a=>a.estrelas>=mn);
   let html="";
   for(const n of [4,3,2,1]){
@@ -301,9 +306,13 @@ async function loadData(){
     html+=`<section class="secao s${n}"><h2>${TIT[n][0]} · ${L.length}</h2>${TIT[n][1]}</section>`;
     html+=`<div class="grid">`+(L.length?L.map(card).join(""):`<div class="vazio">Nenhum ativo neste grupo hoje.</div>`)+`</div>`;
   }
+  if(mn<=1){
+    html+=`<section class="secao s0"><h2>${TIT[0][0]} · ${AV.length}</h2>${TIT[0][1]}</section>`;
+    html+=`<div class="grid">`+(AV.length?AV.map(card).join(""):`<div class="vazio">Nenhum ativo neste grupo hoje.</div>`)+`</div>`;
+  }
   $("blocos").innerHTML = achou ? html : `<div class="vazio">A Confluência ainda não foi publicada. Ela aparece depois da próxima rodada do scan diário.</div>`;
   $("meta").innerHTML = achou
-    ? `<b>${A.length}</b> ativo(s) · dados de <b>${gerado||"—"}</b>`
+    ? `<b>${A.length+(mn<=1?AV.length:0)}</b> ativo(s) · dados de <b>${gerado||"—"}</b>`
       + (funil?` · ${funil.candidatos} candidatos, ${funil.ctx_123} passaram em 1+2+3, ${funil.com_4h} confirmaram no 4h`
           + (funil.sem_dado_4h?` · <b style="color:var(--gold)">${funil.sem_dado_4h} sem dado de 4h</b>`:""):"")
       + ` · ordem: estrelas, depois a nota (empate de nota vai para quem tem engolfo semanal)`

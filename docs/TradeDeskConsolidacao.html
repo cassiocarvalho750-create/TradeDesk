@@ -253,8 +253,7 @@ function card(a){
              : `Volume ${v.toFixed(1)}x a média de 20 pregões — abaixo da média. No teste, rompimento com volume fraco rendeu +0,27R, contra +0,38R com volume acima da média.`;
     vtag=`<span class="tag" style="${cor}" title="${ti}">VOL ${v.toFixed(1).replace(".",",")}×</span>`;
   }
-  const FRACOS={TRIANGULO_DESC:"Topos caindo contra fundo horizontal. No teste: 42% de acerto e +0,27R em 19 rompimentos.",
-                BANDEIRA:"No teste de 627 rompimentos a bandeira foi a pior das figuras: 43% de acerto e +0,22R, contra +0,52R do triângulo ascendente e +0,34R do retângulo. Candle de força e volume não melhoram a bandeira (+0,17R)."};
+  const FRACOS={TRIANGULO_DESC:"Topos caindo contra fundo horizontal. Única figura com expectativa negativa: no teste com 779 rompimentos deu 30% de acerto e −0,24R, contra +0,39R da bandeira e +0,31R do retângulo."};
   const fraco=FRACOS[a.tipo]?`<span class="tag t-fraco" title="${FRACOS[a.tipo]}">PADRÃO FRACO</span>`:"";
   return `<div class="card ${romp?"rompeu":""}">
     <div class="chead">
