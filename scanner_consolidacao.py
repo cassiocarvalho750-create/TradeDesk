@@ -157,17 +157,20 @@ def _tenta(p, i_fim, i_hoje):
 
 def candle_forca(p, i):
     """Candle de forca compradora hoje: verde, fecha no terco superior, acima da
-    maxima de ontem e com volume acima da media de 20."""
+    maxima de ontem e com volume forte. Devolve (ok, o que tem, volume relativo).
+    O volume relativo compara com a media dos 20 pregoes ANTERIORES (sem o de
+    hoje, que num rompimento distorce a propria media)."""
     o, h, l, c, v = p["o"][i], p["h"][i], p["l"][i], p["c"][i], p["v"]
     rng = h - l
-    if rng <= 0: return False, []
+    vm = float(np.mean(v[max(0, i-20):i])) if i > 0 else 0.0
+    vol_rel = (float(v[i])/vm) if vm > 0 else float("nan")
+    if rng <= 0: return False, [], vol_rel
     tem = []
     if c > o: tem.append("verde")
     if (c - l)/rng >= 0.66: tem.append("fecha no topo")
     if c > p["h"][i-1]: tem.append("acima da maxima de ontem")
-    vm = float(np.mean(v[max(0, i-19):i+1]))
-    if vm > 0 and v[i] >= 1.3*vm: tem.append("volume forte")
-    return (len(tem) >= 3), tem
+    if np.isfinite(vol_rel) and vol_rel >= 1.3: tem.append("volume forte")
+    return (len(tem) >= 3), tem, vol_rel
 
 
 def avalia(d, i=None, pre=None):
@@ -195,7 +198,7 @@ def avalia(d, i=None, pre=None):
     if fig is None or status is None: return None
     if c[i] < fig["inf_hoje"]*0.985: return None      # perdeu a base da figura
 
-    forca, det = candle_forca(p, i)
+    forca, det, vol_rel = candle_forca(p, i)
     px = float(c[i])
     # EM FORMACAO: gatilho = linha superior no proximo pregao (onde o rompimento acontece).
     # ROMPEU: gatilho = valor da linha que o fechamento de hoje atravessou.
@@ -220,6 +223,7 @@ def avalia(d, i=None, pre=None):
         "dist_ema200": rr((px/e200[i] - 1.0)*100, 1),
         "incl_ema200": rr(inc200, 2),
         "forca": bool(forca), "forca_det": det,
+        "vol_rel": rr(vol_rel), "vol_acima": bool(np.isfinite(vol_rel) and vol_rel >= 1.0),
         "mom3": None if i < 63 else round((px/float(c[i-63]) - 1.0)*100),
         "x_ini": int(x_ini),
         "linha_sup": [rr(fig["a_s"]*k + fig["b_s"]) for k in range(L)],

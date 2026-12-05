@@ -228,6 +228,7 @@ def main():
             fig_tipo=(f.get("tipo") if f else None), fig_dur=(f.get("dur") if f else None),
             fig_nota=(f.get("nota") if f else None), fig_gatilho=(f.get("gatilho") if f else None),
             fig_stop=(f.get("stop_sugerido") if f else None), fig_forca=bool(f and f.get("forca")),
+            fig_vol=(f.get("vol_rel") if f else None),
             qulla=("rompeu" if (q and q.get("rompendo")) else ("consolidando" if q else None)),
             qulla_elite=bool(q and q.get("puro")),
             h4det=h4.get(k),

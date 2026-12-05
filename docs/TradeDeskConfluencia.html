@@ -170,7 +170,7 @@ Os critérios 1, 2 e 3 são obrigatórios. ★★★★ = 4+5+6 · ★★★ = 4
 <footer>
 Leitura técnica para análise própria, não é recomendação. A ordem das estrelas foi definida por você; ela ainda não passou
 por backtest como conjunto. O que já está medido: DIDI sozinho rende cerca de +0,27R por trade e o rompimento de figura
-cerca de +0,79R. O critério do 4h nunca foi testado em histórico; ele é avaliado no candle de 4h em formação.
+cerca de +0,32R. O critério do 4h nunca foi testado em histórico; ele é avaliado no candle de 4h em formação.
 </footer>
 <dialog id="cfg">
   <div class="dlg-h">Configuração</div>
@@ -247,8 +247,9 @@ function card(a){
   const ent=a.entrada!=null?a.entrada:a.close, stp=a.stop!=null?a.stop:a.fig_stop;
   const alvo=(ent!=null&&stp!=null&&ent>stp)?(ent+3*(ent-stp)):null;
   let tags="";
-  if(a.fig_tipo) tags+=`<span class="tag ${a.rompe?"t-romp":"t-fig"}" title="Figura detectada no radar de consolidações">${NM[a.fig_tipo]||a.fig_tipo}${a.rompe?" rompeu":""}</span>`;
+  if(a.fig_tipo) tags+=`<span class="tag ${a.rompe?"t-romp":(a.fig_tipo==="BANDEIRA"||a.fig_tipo==="TRIANGULO_DESC")?"t-off":"t-fig"}" title="${(a.fig_tipo==="BANDEIRA"||a.fig_tipo==="TRIANGULO_DESC")?"Padrão fraco no teste: bandeira +0,22R e triângulo descendente +0,27R, contra +0,52R do triângulo ascendente e +0,34R do retângulo":"Figura detectada no radar de consolidações"}">${NM[a.fig_tipo]||a.fig_tipo}${a.rompe?" rompeu":""}</span>`;
   if(a.fig_forca) tags+=`<span class="tag t-forca" title="Candle de força compradora hoje">candle de força</span>`;
+  if(a.fig_vol!=null) tags+=`<span class="tag" style="${a.fig_vol>=2?"background:rgba(227,179,65,.16);color:var(--gold);border:1px solid rgba(227,179,65,.5)":a.fig_vol>=1?"background:rgba(63,185,80,.16);color:var(--up);border:1px solid rgba(63,185,80,.5)":"background:rgba(107,125,146,.16);color:#aab7c6;border:1px solid rgba(107,125,146,.35)"}" title="Volume do candle contra a média dos 20 pregões anteriores. Com força e volume acima da média, triângulo ascendente e retângulo deram 55% de acerto e +0,49R; acima de 2× o resultado piora.">vol ${Number(a.fig_vol).toFixed(1).replace(".",",")}×</span>`;
   if(a.engolfo_sem) tags+=`<span class="tag t-eng" title="Uma semana com engolfo de alta em retração fechou há ${a.engolfo_sem} pregão(ões). No backtest esses sinais do DIDI renderam +0,35R contra +0,27R, mas com poucos trades a diferença não é conclusiva.">engolfo semanal</span>`;
   if(a.qulla) tags+=`<span class="tag t-neu" title="O Qullamäggie também pegou este ativo (não conta para as estrelas)">qulla ${a.qulla}${a.qulla_elite?" ★":""}</span>`;
   if(a.didi_cruz_antigo) tags+=`<span class="tag t-neu" title="O cruzamento da média 3 na 8 foi há ${a.didi_ago} pregões, fora da janela normal de 5">cruz. há ${a.didi_ago}d</span>`;

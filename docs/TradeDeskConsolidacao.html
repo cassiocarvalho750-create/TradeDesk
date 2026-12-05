@@ -168,7 +168,8 @@
 
 <footer>
 Radar de acompanhamento, não é sinal de entrada. A detecção é automática e aproximada: confira a figura no gráfico antes de decidir.<br>
-No teste histórico, comprar o rompimento com stop no fundo da figura, metade em 2R e o resto em 3R, rendeu +0,79R por trade acertando 62% (87 trades). As linhas se apoiam nos topos e nos fundos, como as que você desenha — antes elas passavam no meio das máximas e metade dos "rompimentos" era o preço só cruzando o meio da faixa.
+No teste histórico, comprar o rompimento com stop no fundo da figura, metade em 2R e o resto em 3R, rendeu +0,32R por trade acertando 47% (627 trades). Por figura: triângulo ascendente +0,52R (54% de acerto), retângulo +0,34R (48%), bandeira +0,22R (43%) e triângulo descendente +0,27R (19 casos).
+Triângulo ascendente e retângulo, com candle de força e volume acima da média: 55% de acerto e +0,49R em 201 rompimentos. Volume acima de 2× a média piora o resultado (+0,08R). As linhas se apoiam nos topos e nos fundos, como as que você desenha — antes elas passavam no meio das máximas e metade dos "rompimentos" era o preço só cruzando o meio da faixa.
 </footer>
 <dialog id="cfg">
   <div class="dlg-h">Configuração</div>
@@ -239,13 +240,28 @@ function card(a){
   const romp=a.status==="ROMPEU";
   const nota=`<span class="nota ${a.nota>=70?"alta":""}" title="Aperto da figura 30%, ajuste das linhas 30%, contração da amplitude 15%, contração do volume 15%, duração 10%">${a.nota}</span>`;
   const forca=a.forca?`<span class="tag t-forca" title="Candle de força compradora hoje: ${(a.forca_det||[]).join(", ")}">CANDLE DE FORÇA</span>`:"";
-  const fraco=a.tipo==="TRIANGULO_DESC"?`<span class="tag t-fraco" title="Topos caindo contra fundo horizontal: o mais fraco dos padrões numa tendência de alta">PADRÃO FRACO</span>`:"";
+  // volume do candle contra a media dos 20 pregoes anteriores. No teste, a faixa
+  // 1,0-1,3x foi a melhor (52% e +0,54R) e acima de 2x a pior (+0,08R: climax).
+  let vtag="";
+  if(a.vol_rel!=null){
+    const v=a.vol_rel, alto=v>=2.0, ok=v>=1.0;
+    const cor = alto?"background:rgba(227,179,65,.16);color:var(--gold);border:1px solid rgba(227,179,65,.5)"
+               : ok?"background:rgba(63,185,80,.16);color:var(--up);border:1px solid rgba(63,185,80,.5)"
+               : "background:rgba(107,125,146,.16);color:#aab7c6;border:1px solid rgba(107,125,146,.35)";
+    const ti = alto?`Volume ${v.toFixed(1)}x a média de 20 pregões — alto demais. Acima de 2x o resultado piora muito no teste: 46% de acerto e +0,08R.`
+             : ok?`Volume ${v.toFixed(1)}x a média dos 20 pregões anteriores. Com candle de força e volume acima da média, triângulo ascendente e retângulo deram 55% de acerto e +0,49R em 201 rompimentos.`
+             : `Volume ${v.toFixed(1)}x a média de 20 pregões — abaixo da média. No teste, rompimento com volume fraco rendeu +0,27R, contra +0,38R com volume acima da média.`;
+    vtag=`<span class="tag" style="${cor}" title="${ti}">VOL ${v.toFixed(1).replace(".",",")}×</span>`;
+  }
+  const FRACOS={TRIANGULO_DESC:"Topos caindo contra fundo horizontal. No teste: 42% de acerto e +0,27R em 19 rompimentos.",
+                BANDEIRA:"No teste de 627 rompimentos a bandeira foi a pior das figuras: 43% de acerto e +0,22R, contra +0,52R do triângulo ascendente e +0,34R do retângulo. Candle de força e volume não melhoram a bandeira (+0,17R)."};
+  const fraco=FRACOS[a.tipo]?`<span class="tag t-fraco" title="${FRACOS[a.tipo]}">PADRÃO FRACO</span>`:"";
   return `<div class="card ${romp?"rompeu":""}">
     <div class="chead">
       <span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span>
       <span class="mkt">${a.market||""}</span>
       <span class="tag ${romp?"t-romp":"t-fig"}" title="${DESC[a.tipo]||""}">${romp?"ROMPEU HOJE · ":""}${NOME[a.tipo]||a.tipo}</span>
-      ${forca}${fraco}${nota}
+      ${forca}${vtag}${fraco}${nota}
     </div>
     <div class="stats">
       <div class="stat"><div class="k">Preço</div><div class="v mono">${fmt(a.close)}</div></div>
@@ -259,7 +275,7 @@ function card(a){
       <span title="${romp?"Quanto o fechamento ficou acima da linha":"Quanto falta até a linha superior"}">${romp?"saiu":"falta"} <b class="${romp?"up":""}">${sinal(a.dist_gatilho)}%</b></span>
       ${(a.topo>a.close)?`<span title="Máxima da figura: só acima dela o rompimento fica completo">topo <b>${fmt(a.topo)}</b></span>`:""}
       <span title="Alta acumulada nos 25 pregões antes da figura">mastro <b>${sinal(a.mastro)}%</b></span>
-      <span title="Volume médio na figura dividido pelo volume antes dela: abaixo de 1 é bom">vol <b>${a.vol_contracao==null?"—":Math.round(a.vol_contracao*100)+"%"}</b></span>
+      <span title="Volume médio durante a figura dividido pelo volume dos pregões anteriores: abaixo de 1 é bom. Não confundir com a etiqueta VOL, que é o volume do candle de hoje.">vol na figura <b>${a.vol_contracao==null?"—":Math.round(a.vol_contracao*100)+"%"}</b></span>
       <span title="Distância do fechamento até a EMA20">EMA20 <b>${sinal(a.dist_ema20)}%</b></span>
       <span title="Distância do fechamento até a EMA200">EMA200 <b>${sinal(a.dist_ema200)}%</b></span>
       <span title="Variação em 3 meses">3M <b>${a.mom3==null?"—":sinal(a.mom3,0)+"%"}</b></span>
