@@ -95,6 +95,8 @@
 .nota.baixa{background:rgba(107,125,146,.14);color:var(--muted);border:1px solid rgba(107,125,146,.3)}
 .confluencia{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#3fb950,#2ea043);color:#fff;vertical-align:middle;box-shadow:0 0 8px rgba(63,185,80,.4)}
 .abertura{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#e3b341,#d29922);color:#1a1200;vertical-align:middle;box-shadow:0 0 8px rgba(227,179,65,.35)}
+.legpad{margin:10px 0 2px;padding:9px 13px;border:1px solid #1f3a5f;border-left:3px solid #388bfd;border-radius:8px;background:rgba(56,139,253,.07);font-size:12px;line-height:1.5;color:#9fb0c3}
+.legpad b{color:#79c0ff}
 .padrao{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#1f6feb,#388bfd);color:#fff;vertical-align:middle;box-shadow:0 0 10px rgba(56,139,253,.45)}
 .engsem{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:linear-gradient(135deg,#8957e5,#6e40c9);color:#fff}
 .figura{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(88,166,255,.14);color:#58a6ff;border:1px solid rgba(88,166,255,.45)}
@@ -187,6 +189,8 @@
 <!-- [/humor_sp500_web] -->
 
 <div class="meta" id="meta">Carregando dados publicados…</div>
+<div class="legpad"><b>RETRAÇÃO + FORÇA</b> — o selo azul marca o ativo que, no dia do sinal, está acima da EMA200, teve a mínima encostando na EMA20 ou na EMA50 nos últimos 10 pregões, está com a MME70 subindo, <b>não</b> tem figura de consolidação em formação nem rompida, e fechou em candle de força (verde, fechando no terço superior, acima da máxima de ontem). No backtest de 2023 a 2026 esse recorte deu 1.376 trades, 52% de acerto e <b>+0,49R</b> por trade, contra +0,35R do conjunto dos sinais do DIDI — por isso ele aparece primeiro na lista. O volume não melhorou o resultado e por isso não entra na regra. Atenção: o selo <b>ROMPENDO LTB / RESISTÊNCIA</b> é outro detector — linha de tendência traçada pelo scanner do DIDI —, não é o radar de consolidações, então os dois podem aparecer juntos no mesmo card.</div>
+
 
 <div class="grid" id="grid">
   <div class="empty" id="empty">
@@ -341,7 +345,7 @@ function tagPadrao(a){
   if(!padraoOk(a)) return "";
   const det=(a.forca_det||[]).join(", ");
   const t=`Cumpre 1 (acima da EMA200, ${a.dist_ema200_pct>=0?"+":""}${a.dist_ema200_pct}%), 2 (a mínima encostou na EMA${a.retr_ma} há ${a.retr_dias} candle(s)) e 3 (MME70 ${a.incl70_pct>=0?"+":""}${a.incl70_pct}% em 5 candles), sem figura de consolidação e com candle de força (${det}). No backtest do diário: 1.376 trades, 52% de acerto, +0,49R — contra +0,35R do conjunto dos sinais. O volume não melhorou nada neste recorte, por isso não entra na regra.`;
-  return `<span class="padrao" title="${t}">PADRÃO MEDIDO</span>`;
+  return `<span class="padrao" title="${t}">RETRAÇÃO + FORÇA</span>`;
 }
 
 function card(a){const badge=a.forming?`<span class="badge formando">em formação${window.__captura?` · ${window.__captura.split(' ')[1]}`:""}</span>`:`<span class="badge fechado">fechado</span>`;
@@ -365,7 +369,7 @@ function render(list, gerado, captura){
     return;
   }
   const normais=list.filter(a=>!a.cruz_antigo), antigos=list.filter(a=>a.cruz_antigo);
-  $("meta").innerHTML=`<b>${normais.length}</b> ativo(s)${window.__ocultos?` · <span title="Gatilho atrasado ou cruzamento do DIDI há 6–10 pregões. Não aparecem nesta página; entram na Confluência quando o Qullamäggie também aparece.">${window.__ocultos} oculto(s)</span>`:""} · <span title="1+2+3 no diário, sem figura de consolidação e com candle de força: no backtest 52% de acerto e +0,49R contra +0,35R do conjunto.">padrão medido</span> primeiro, depois rompendo figura, depois pela nota; abaixo da MME70 ou MME70 caindo vão para o fim · dados de <b>${gerado||'—'}</b>${capTxt} · verde = Didi curta (3/8) · vermelho = Didi longa (20/8) · faixa = compressão`;
+  $("meta").innerHTML=`<b>${normais.length}</b> ativo(s)${window.__ocultos?` · <span title="Gatilho atrasado ou cruzamento do DIDI há 6–10 pregões. Não aparecem nesta página; entram na Confluência quando o Qullamäggie também aparece.">${window.__ocultos} oculto(s)</span>`:""} · <span title="1+2+3 no diário, sem figura de consolidação e com candle de força: no backtest 52% de acerto e +0,49R contra +0,35R do conjunto.">retração + força</span> primeiro, depois rompendo figura, depois pela nota; abaixo da MME70 ou MME70 caindo vão para o fim · dados de <b>${gerado||'—'}</b>${capTxt} · verde = Didi curta (3/8) · vermelho = Didi longa (20/8) · faixa = compressão`;
   const secAntigo = antigos.length ? `<div class="sec-antigo"><b>Cruzamento do DIDI há 6 a 10 pregões · ${antigos.length} ativo(s)</b><br>Fora da janela normal de 5 pregões. No backtest, sozinhos renderam como os sinais normais; na confluência com o Qullamäggie renderam menos (+0,1 a +0,6R contra +0,7 a +0,85R). Eles entram na página Confluência só quando o Qullamäggie também aparece.</div>` : "";
   grid.innerHTML=(normais.length?normais.map(card).join(""):`<div class="empty">Nenhum sinal dentro da janela normal neste scan.</div>`)+secAntigo+antigos.map(card).join("");
 }

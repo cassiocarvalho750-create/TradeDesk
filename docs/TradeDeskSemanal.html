@@ -86,6 +86,8 @@
 .nota.media{background:rgba(227,179,65,.16);color:var(--gold);border:1px solid rgba(227,179,65,.32)}
 .nota.baixa{background:rgba(107,125,146,.14);color:var(--muted);border:1px solid rgba(107,125,146,.3)}
 .confluencia{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#3fb950,#2ea043);color:#fff;vertical-align:middle;box-shadow:0 0 8px rgba(63,185,80,.4)}
+.legpad{margin:10px 0 2px;padding:9px 13px;border:1px solid #1f3a5f;border-left:3px solid #388bfd;border-radius:8px;background:rgba(56,139,253,.07);font-size:12px;line-height:1.5;color:#9fb0c3}
+.legpad b{color:#79c0ff}
 .padrao{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#1f6feb,#388bfd);color:#fff;vertical-align:middle;box-shadow:0 0 10px rgba(56,139,253,.45)}
 .abertura{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#e3b341,#d29922);color:#1a1200;vertical-align:middle;box-shadow:0 0 8px rgba(227,179,65,.35)}
 .adxhoje{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#58a6ff,#1f6feb);color:#fff;vertical-align:middle}
@@ -167,6 +169,8 @@
 <!-- [/humor_sp500_web] -->
 
 <div class="meta" id="meta">Carregando dados publicados…</div>
+<div class="legpad"><b>RETRAÇÃO + FORÇA</b> — o selo azul marca o ativo que, no candle do sinal, está acima da EMA200, teve a mínima encostando na EMA20 ou na EMA50 nos últimos 10 candles, está com a MME70 subindo e fechou em candle de força (verde, fechando no terço superior, acima da máxima anterior). No diário esse recorte deu 52% de acerto e +0,49R por trade contra +0,35R do conjunto, e por isso ele aparece primeiro na lista. Aqui não há radar de figuras, então a parte do "sem figura" — que faz parte da regra medida — não é checada.</div>
+
 
 <div class="grid" id="grid">
   <div class="empty" id="empty">
@@ -287,7 +291,7 @@ function tagPadrao(a){
   if(!padraoOk(a)) return "";
   const det=(a.forca_det||[]).join(", ");
   const t=`Cumpre 1 (acima da EMA200, ${a.dist_ema200_pct>=0?"+":""}${a.dist_ema200_pct}%), 2 (a mínima encostou na EMA${a.retr_ma} há ${a.retr_dias} candle(s)) e 3 (MME70 ${a.incl70_pct>=0?"+":""}${a.incl70_pct}% em 5 candles), com candle de força (${det}). No backtest do diário: 1.376 trades, 52% de acerto, +0,49R — contra +0,35R do conjunto dos sinais. Neste tempo gráfico não há radar de figuras, então a parte do "sem figura" não é checada — a medição foi feita no diário.`;
-  return `<span class="padrao" title="${t}">PADRÃO MEDIDO</span>`;
+  return `<span class="padrao" title="${t}">RETRAÇÃO + FORÇA</span>`;
 }
 
 function card(a){const badge=a.forming?`<span class="badge formando">em formação${window.__captura?` · ${window.__captura.split(' ')[1]}`:""}</span>`:`<span class="badge fechado">fechado</span>`;
