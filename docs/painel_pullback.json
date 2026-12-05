@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-05",
-  "gerado_utc": "2026-12-05 16:18 UTC",
+  "gerado_utc": "2026-12-05 16:44 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -18,8 +18,8 @@
     }
   },
   "funil": {
-    "total": 1131,
-    "liquidos": 1082,
+    "total": 1130,
+    "liquidos": 1081,
     "sinais": 6
   },
   "n": 6,
