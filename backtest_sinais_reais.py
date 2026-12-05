@@ -1,105 +1,206 @@
 #!/usr/bin/env python3
 """
-Backtest dos sinais REAIS registrados (forward test). Le os historicos gerados
-dia a dia pelos scanners (sinais gerados AO VIVO, sem vies de olhar o futuro) e
-mede a efetividade real: baixa o preco de cada ativo A PARTIR da data do sinal
-e simula o trade (entrada, stop, parcial 2R + breakeven + saida).
+Forward test dos sinais REAIS registrados pelos scanners. Le os historicos
+gravados dia a dia (sinais gerados AO VIVO, sem olhar o futuro), baixa o preco
+de cada ativo A PARTIR da data do sinal e simula o trade:
+  entrada no fechamento do dia do sinal (preco gravado), stop gravado,
+  metade em 2R (stop do resto vai para o zero a zero), resto ate 3R,
+  no maximo 60 pregoes; o que sobrar sai no fechamento.
 
-Da a efetividade real do scanner E quebra por categoria (quais situacoes valem
-mais): no DIDI por tipo (3JUNTOS/ABERTURA/ADXHOJE) e MME70; no Insidebar por
-grupo (ENTRAR/RADAR).
+Quebra o resultado por categoria para mostrar quais situacoes valem mais.
 
 USO:
   python backtest_sinais_reais.py didi
   python backtest_sinais_reais.py insidebar
+  python backtest_sinais_reais.py confluencia
+  python backtest_sinais_reais.py pullback
+  python backtest_sinais_reais.py estrelas      (a Confluencia por estrelas)
+Opcoes:
+  --max-hold N    pregoes maximos no trade (padrao 60)
+  --desde AAAA-MM-DD   so sinais a partir desta data
+  --sem-abertos   ignora sinais recentes demais para terem concluido
 
-Precisa de dados de preco. Baixa via yfinance (ajuste se preferir CSV local).
-Roda quando voce ja tiver ACUMULADO sinais suficientes (idealmente 3+ meses).
+Precisa de internet (baixa pelo Yahoo via yfinance).
 """
-import sys, os, csv
+import sys, os, csv, time
 from collections import defaultdict
 
-def baixa(tk, desde):
-    import yfinance as yf
-    d=yf.Ticker(tk).history(start=desde, interval="1d", auto_adjust=True)
-    if d is None or d.empty: return None
-    d.columns=[c.capitalize() for c in d.columns]
-    if d.index.tz is not None: d.index=d.index.tz_localize(None)
-    return d
+# historico e categorias de cada sistema
+FONTES = {
+    "didi":        ("historico_sinais_didi.csv",      ["tipo", "mme70", "tipo+mme70"]),
+    "insidebar":   ("historico_sinais_insidebar.csv", ["grupo"]),
+    "confluencia": ("historico_confluencia.csv",      ["prioridade", "faixa_mom", "didi_tipo"]),
+    "pullback":    ("historico_pullback.csv",         ["setup"]),
+    "estrelas":    ("historico_estrelas.csv",         ["estrelas", "combo", "c6_4h",
+                                                       "fig_tipo", "estrelas+c6_4h"]),
+}
+
+
+def _prep(d):
+    if d is None or len(d) == 0:
+        return None
+    d = d.copy()
+    d.columns = [str(c).capitalize() for c in d.columns]
+    if getattr(d.index, "tz", None) is not None:
+        d.index = d.index.tz_localize(None)
+    d = d.dropna(subset=[c for c in ("Open", "High", "Low", "Close") if c in d.columns], how="all")
+    return d if len(d) else None
+
+
+def baixa_lote(tickers, desde, chunk=100, pausa=0.6):
+    """Baixa varios tickers de uma vez (rapido). Devolve (dict, lista_de_falhas)."""
+    import pandas as pd, yfinance as yf
+    out = {}; falhas = []
+    n = len(tickers)
+    for i in range(0, n, chunk):
+        parte = tickers[i:i+chunk]
+        print(f"  baixando {i+1}-{min(i+chunk, n)}/{n}...", flush=True)
+        df = None; err = None
+        for tentativa in range(3):
+            try:
+                df = yf.download(parte, start=desde, interval="1d", auto_adjust=True,
+                                 group_by="ticker", threads=True, progress=False)
+                if df is not None and not df.empty:
+                    break
+            except Exception as e:
+                err = e; df = None
+            time.sleep(pausa * (tentativa + 1))
+        if df is None or df.empty:
+            motivo = f"download falhou ({err})" if err else "sem dados no Yahoo"
+            falhas += [(t, motivo) for t in parte]
+            continue
+        if not isinstance(df.columns, pd.MultiIndex):
+            d = _prep(df)
+            if d is None: falhas.append((parte[0], "sem dados no Yahoo"))
+            else: out[parte[0]] = d
+        else:
+            nivel0 = set(df.columns.get_level_values(0))
+            for t in parte:
+                if t not in nivel0:
+                    falhas.append((t, "sem dados no Yahoo")); continue
+                d = _prep(df[t])
+                if d is None: falhas.append((t, "sem dados no Yahoo"))
+                else: out[t] = d
+        time.sleep(pausa)
+    return out, falhas
+
 
 def simula_trade(d, data_sinal, entry, stop, max_hold=60):
-    """A partir do dia SEGUINTE ao sinal, simula: parcial 50% em 2R (breakeven)
-    + 50% ate 3R. Retorna R do trade (media ponderada) ou None."""
+    """Do dia SEGUINTE ao sinal: metade em 2R (resto no zero a zero), resto ate 3R.
+    Devolve (R, status) ou (None, motivo)."""
     import pandas as pd
-    risk=entry-stop
-    if risk<=0: return None
-    try:
-        idx=d.index.searchsorted(pd.Timestamp(data_sinal))
-    except Exception:
-        return None
-    a1=entry+2*risk; a2=entry+3*risk
-    p1=None;p2=None;st=stop
+    risk = entry - stop
+    if risk <= 0:
+        return None, "stop acima da entrada"
+    idx = d.index.searchsorted(pd.Timestamp(data_sinal))
+    if idx >= len(d):
+        return None, "sem pregao apos o sinal"
+    if len(d) - (idx + 1) < 1:
+        return None, "sem pregao apos o sinal"
+    a1 = entry + 2*risk; a2 = entry + 3*risk
+    p1 = None; p2 = None; st = stop; fechou = False
     for j in range(idx+1, min(idx+1+max_hold, len(d))):
-        lo=float(d["Low"].iloc[j]); hi=float(d["High"].iloc[j])
+        lo = float(d["Low"].iloc[j]); hi = float(d["High"].iloc[j])
         if p1 is None:
-            if lo<=st: p1=-1.0;p2=-1.0;break
-            if hi>=a1: p1=2.0; st=entry
+            if lo <= st: p1 = -1.0; p2 = -1.0; fechou = True; break
+            if hi >= a1: p1 = 2.0; st = entry
         if p1 is not None and p2 is None:
-            if lo<=st: p2=0.0 if st==entry else -1.0; break
-            if hi>=a2: p2=3.0; break
+            if lo <= st: p2 = 0.0 if st == entry else -1.0; fechou = True; break
+            if hi >= a2: p2 = 3.0; fechou = True; break
+    ult = min(idx + max_hold, len(d) - 1)
     if p1 is None:
-        c=float(d["Close"].iloc[min(idx+max_hold,len(d)-1)]); f=(c-entry)/risk; p1=f;p2=f
+        c = float(d["Close"].iloc[ult]); f = (c - entry)/risk; p1 = f; p2 = f
     elif p2 is None:
-        c=float(d["Close"].iloc[min(idx+max_hold,len(d)-1)]); p2=(c-entry)/risk
-    return 0.5*p1+0.5*p2
+        c = float(d["Close"].iloc[ult]); p2 = (c - entry)/risk
+    return 0.5*p1 + 0.5*p2, ("fechado" if fechou else "aberto")
 
-def st(rs):
-    if not rs: return (0,0,0,0)
-    n=len(rs); return (n,100*sum(1 for x in rs if x>0)/n,sum(rs)/n,sum(rs))
+
+def st_(rs):
+    if not rs: return (0, 0.0, 0.0, 0.0)
+    n = len(rs)
+    return (n, 100*sum(1 for x in rs if x > 0)/n, sum(rs)/n, sum(rs))
+
 
 def main():
-    sist = sys.argv[1] if len(sys.argv)>1 else "didi"
-    arq = f"historico_sinais_{sist}.csv"
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    opts = [a for a in sys.argv[1:] if a.startswith("--")]
+    sist = (args[0] if args else "didi").lower()
+    def opt(nome, padrao=None):
+        for i, a in enumerate(sys.argv):
+            if a == nome and i+1 < len(sys.argv): return sys.argv[i+1]
+        return padrao
+    max_hold = int(opt("--max-hold", 60))
+    desde_min = opt("--desde")
+    so_fechados = "--sem-abertos" in opts
+
+    if sist not in FONTES:
+        print(f"Sistema '{sist}' desconhecido. Use: {', '.join(FONTES)}"); return
+    arq, cats = FONTES[sist]
     if not os.path.exists(arq):
-        print(f"Arquivo {arq} nao encontrado. Rode os scanners por um tempo primeiro."); return
-    linhas=list(csv.DictReader(open(arq,encoding="utf-8")))
-    print(f"Forward test — {sist.upper()} | {len(linhas)} sinais registrados\n")
+        print(f"Arquivo {arq} nao encontrado (pasta atual: {os.getcwd()})."); return
+    try:
+        import yfinance  # noqa: F401
+    except Exception as e:
+        print(f"yfinance nao esta instalado neste Python ({e}).")
+        print(f"Instale com:  \"{sys.executable}\" -m pip install yfinance"); return
 
-    # cache de precos por ticker (baixa a partir do 1o sinal daquele ticker)
-    por_tk=defaultdict(list)
-    for r in linhas: por_tk[r["ticker"]].append(r)
-    dados={}
-    todos=[]; porcat=defaultdict(list)
-    tkmarket = lambda r: (r["ticker"]+".SA") if r.get("market")=="B3" else r["ticker"]
-    for tk, sinais in por_tk.items():
-        desde=min(s["data"] for s in sinais)
+    linhas = [r for r in csv.DictReader(open(arq, encoding="utf-8")) if r.get("data")]
+    if desde_min: linhas = [r for r in linhas if r["data"] >= desde_min]
+    if not linhas:
+        print("Nenhum sinal no periodo."); return
+    print(f"Forward test — {sist.upper()} | {len(linhas)} sinais registrados "
+          f"({min(r['data'] for r in linhas)} a {max(r['data'] for r in linhas)})\n")
+
+    yahoo = lambda r: (r["ticker"] + ".SA") if r.get("market") == "B3" else r["ticker"]
+    tickers = sorted({yahoo(r) for r in linhas})
+    desde = min(r["data"] for r in linhas)
+    print(f"Baixando precos de {len(tickers)} ativos a partir de {desde} (pode levar alguns minutos)")
+    dados, falhas = baixa_lote(tickers, desde)
+    print(f"  precos obtidos: {len(dados)}/{len(tickers)}"
+          + (f" | {len(falhas)} sem dados" if falhas else ""))
+    if falhas:
+        amostra = ", ".join(t for t, _ in falhas[:8])
+        print(f"  sem preco: {amostra}{' ...' if len(falhas) > 8 else ''}  ({falhas[0][1]})")
+    if not dados:
+        print("\nNenhum preco baixado — sem internet, Yahoo fora do ar ou yfinance desatualizado.")
+        print(f"Tente:  \"{sys.executable}\" -m pip install -U yfinance"); return
+
+    todos = []; abertos = 0
+    porcat = defaultdict(list); descartes = defaultdict(int)
+    for r in linhas:
+        d = dados.get(yahoo(r))
+        if d is None: descartes["sem preco do ativo"] += 1; continue
         try:
-            d=baixa(tkmarket(sinais[0]), desde)
-        except Exception as e:
-            d=None
-        if d is None: continue
-        for s in sinais:
-            try:
-                entry=float(s["entrada"]); stop=float(s["stop"])
-            except: continue
-            R=simula_trade(d, s["data"], entry, stop)
-            if R is None: continue
-            todos.append(R)
-            if sist=="didi":
-                porcat[("tipo",s.get("tipo","?"))].append(R)
-                porcat[("mme70",s.get("mme70","?"))].append(R)
-                porcat[("tipo+mme70",f"{s.get('tipo','?')}|{s.get('mme70','?')}")].append(R)
-            else:
-                porcat[("grupo",s.get("grupo","?"))].append(R)
+            entry = float(r["entrada"]); stop = float(r["stop"])
+        except Exception:
+            descartes["entrada/stop invalidos"] += 1; continue
+        R, status = simula_trade(d, r["data"], entry, stop, max_hold=max_hold)
+        if R is None: descartes[status] += 1; continue
+        if status == "aberto":
+            abertos += 1
+            if so_fechados: descartes["ainda aberto"] += 1; continue
+        todos.append(R)
+        for cat in cats:
+            val = "+".join(str(r.get(p, "?")) for p in cat.split("+"))
+            porcat[(cat, val)].append(R)
 
-    N,wr,exp,acc=st(todos)
-    print(f"GERAL: {N} trades | win {wr:.0f}% | exp {exp:+.3f}R | acum {acc:+.0f}R\n")
-    print("Por categoria (efetividade de cada situacao):")
-    cat_atual=None
-    for (cat,val),rs in sorted(porcat.items()):
-        if cat!=cat_atual: print(f"\n  [{cat}]"); cat_atual=cat
-        n,w,e,a=st(rs)
-        print(f"    {val:<22} {n:>4} trades | win {w:4.0f}% | exp {e:+.3f}R | acum {a:+.0f}R")
+    N, wr, exp, acc = st_(todos)
+    print(f"\nGERAL: {N} trades | acerto {wr:.0f}% | expectancia {exp:+.3f}R | acumulado {acc:+.0f}R")
+    if abertos and not so_fechados:
+        print(f"  ({abertos} ainda nao bateram alvo nem stop; contam pelo fechamento do ultimo dia)")
+    if descartes:
+        print("  descartados: " + " | ".join(f"{k}: {v}" for k, v in sorted(descartes.items())))
+    if not todos:
+        return
+    print("\nPor categoria (efetividade de cada situacao):")
+    cat_atual = None
+    for (cat, val), rs in sorted(porcat.items()):
+        if cat != cat_atual: print(f"\n  [{cat}]"); cat_atual = cat
+        n, w, e, a = st_(rs)
+        print(f"    {val:<22} {n:>4} trades | acerto {w:4.0f}% | exp {e:+.3f}R | acum {a:+.0f}R")
+    print("\nAviso: amostra curta e periodo unico. Serve para comparar categorias"
+          "\nentre si, nao para cravar a expectancia do sistema.")
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     main()

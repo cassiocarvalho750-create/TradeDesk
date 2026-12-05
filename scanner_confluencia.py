@@ -74,7 +74,7 @@ def contexto_diario(d):
     c2 = retr_ma is not None
     var70 = (e70.iloc[i]/e70.iloc[i-5] - 1.0)*100.0 if i >= 75 else np.nan
     c3 = bool(np.isfinite(var70) and var70 > INCL_LIM)
-    return {"c1": c1, "c2": c2, "c3": c3,
+    return {"c1": c1, "c2": c2, "c3": c3, "data_pregao": d.index[i].strftime("%Y-%m-%d"),
             "retr_ma": retr_ma, "retr_dias": retr_dias,
             "close": round(float(c.iloc[i]), 2),
             "ema20": round(float(e20.iloc[i]), 2), "ema50": round(float(e50.iloc[i]), 2),
@@ -204,6 +204,13 @@ def main():
         print(f"  {'★'*x['estrelas']:<5} {x['ticker'].replace('.SA',''):<10}{x['combo']:<16}"
               f"{(x['fig_tipo'] or '—'):<15}{'DIDI' if x['tem_didi'] else '    '}  "
               f"{'4h' if x['c6'] else '  '}  nota {nota(x):.0f}")
+
+    # forward test: grava a foto do dia (so com o pregao fechado)
+    try:
+        import registro_estrelas
+        registro_estrelas.registrar(hits)
+    except Exception as e:
+        print(f"  [registro Estrelas] falhou: {e}")
 
     payload = {"gerado": datetime.date.today().isoformat(),
                "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
