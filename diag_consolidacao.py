@@ -107,7 +107,8 @@ def _retro(d, p, i):
 
 
 def _porque(p, i):
-    """Para cada tamanho de janela, diz qual exigencia barrou (so as 6 maiores)."""
+    """Para cada tamanho de janela, diz qual exigencia barrou. Espelha o _tenta
+    do scanner_consolidacao, INCLUSIVE a linha-envelope (dez/2026)."""
     h, l, c, v, e20, e50 = p["h"], p["l"], p["c"], p["v"], p["e20"], p["e50"]
     linhas = []
     for L in range(sc.LB_MIN, sc.LB_MAX+1):
@@ -116,9 +117,11 @@ def _porque(p, i):
         hw, lw = h[s:i+1], l[s:i+1]; px = float(c[i])
         a_s, b_s, aj_s = sc._reta(hw); a_i, b_i, aj_i = sc._reta(lw)
         aj = 0.5*(aj_s + aj_i)
+        x = np.arange(L, dtype=float)
+        b_s = float(np.max(hw - a_s*x))      # envelope: encosta nos topos
+        b_i = float(np.min(lw - a_i*x))      # envelope: encosta nos fundos
         sup = a_s*(L-1) + b_s; inf = a_i*(L-1) + b_i
         alt = (sup - inf)/px*100.0
-        x = np.arange(L, dtype=float)
         pmin = float(np.min(lw))
         base = float(np.min(c[s-sc.POLE_LB:s])); mastro = (float(c[s-1])/base - 1.0)*100.0 if base > 0 else 0.0
         amp_f = float(np.mean(hw - lw)); amp_a = float(np.mean(h[s-sc.POLE_LB:s] - l[s-sc.POLE_LB:s]))
@@ -128,22 +131,21 @@ def _porque(p, i):
         tipo = sc._classifica(a_s/px*100.0, a_i/px*100.0, L)
         if aj < sc.AJUSTE_MIN: m = f"retas mal ajustadas ({aj*100:.0f}% < {sc.AJUSTE_MIN*100:.0f}%)"
         elif sup <= inf: m = "retas cruzadas"
-        elif not (sc.ALT_MIN <= alt <= sc.ALT_MAX): m = f"altura {alt:.1f}% fora de {sc.ALT_MIN}-{sc.ALT_MAX}%"
-        elif np.max(hw - (a_s*x + b_s)) > 0.02*px: m = "maxima muito acima da linha superior"
-        elif np.min(lw - (a_i*x + b_i)) < -0.02*px: m = "minima muito abaixo da linha inferior"
+        elif alt > sc.ALT_MAX: m = f"figura larga demais: {alt:.1f}% (maximo {sc.ALT_MAX}%)"
+        elif alt < sc.ALT_MIN: m = f"figura estreita demais: {alt:.1f}%"
         elif pmin > float(e20[i])*sc.TOL_EMA20: m = f"nao voltou a EMA20 (minima {pmin:.2f} vs EMA20 {e20[i]:.2f})"
         elif pmin < float(np.min(e50[s:i+1]))*sc.TOL_EMA50: m = f"perdeu a EMA50 (minima {pmin:.2f})"
         elif tipo is None: m = f"inclinacoes nao formam figura (sup {a_s/px*100:+.2f}%/dia, inf {a_i/px*100:+.2f}%/dia)"
         elif mastro < (sc.MASTRO_MIN if tipo in ("BANDEIRA","FLAMULA","CUNHA") else sc.MASTRO_MIN_OUTRAS):
-            m = f"{tipo}: mastro {mastro:+.1f}% fraco"
-        elif np.isfinite(contr) and contr > sc.CONTR_MAX: m = f"{tipo}: sem contracao (amplitude {contr:.2f}x)"
-        elif np.isfinite(vc) and vc > sc.VOL_CONTR_MAX: m = f"{tipo}: volume {vc:.2f}x o de antes"
-        else: m = f"{tipo}: valida"
+            m = f"{tipo}: mastro {mastro:+.1f}% fraco (minimo {sc.MASTRO_MIN if tipo in ('BANDEIRA','FLAMULA','CUNHA') else sc.MASTRO_MIN_OUTRAS}%)"
+        elif np.isfinite(contr) and contr > sc.CONTR_MAX: m = f"{tipo}: sem contracao (amplitude {contr:.2f}x, maximo {sc.CONTR_MAX}x)"
+        elif np.isfinite(vc) and vc > sc.VOL_CONTR_MAX: m = f"{tipo}: volume {vc:.2f}x o de antes (maximo {sc.VOL_CONTR_MAX}x)"
+        else: m = f"{tipo}: VALIDA (altura {alt:.1f}%, linha de cima {sup:.2f})"
         linhas.append((L, m))
-    for L, m in linhas[:6]:
+    for L, m in linhas[:14]:
         print(f"        {L:>2} pregoes: {m}")
-    if len(linhas) > 6:
-        print(f"        ... e mais {len(linhas)-6} janelas, todas reprovadas")
+    if len(linhas) > 14:
+        print(f"        ... e mais {len(linhas)-14} janelas, todas reprovadas")
 
 
 if __name__ == "__main__":
