@@ -98,6 +98,7 @@
 
 <footer>
   Confluência dos setups. ★★★ = DIDI e Qullamäggie confirmam juntos; ★★ = DIDI dentro de uma figura de consolidação; ★ = só o DIDI.
+  Com notas na mesma faixa de 5 pontos, quem vem de um engolfo de alta no semanal passa na frente.
   O Qullamäggie e as figuras de consolidação são sempre do gráfico diário. O DIDI escondido na página dele (gatilho atrasado ou cruzamento há 6 a 10 pregões) entra aqui quando há confluência, com a etiqueta correspondente. As duas e três estrelas ainda não foram testadas juntas em backtest.
   Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
@@ -203,6 +204,7 @@ async function loadData(){
       temCons, consTipo: co?co.tipo:null, consStatus: co?co.status:null, consDur: co?co.dur:null,
       nota: d?(d.quality==null?null:d.quality):null,
       bbFraca: (function(){ const b=bbAbre(d); return b!=null&&b<5; })(), candleVerm: !!(d&&d.candle_vermelho),
+      engSem: (d&&d.engolfo_sem)||null,
       // execucao validada: com rompimento (P1/P3) usa entrada/stop do Qulla;
       // sem rompimento (P2/P4) segue a regra do DIDI: entrada no fechamento, stop no pivo, alvo 3R
       preco: q?q.preco:(d?d.close:null),
@@ -236,11 +238,16 @@ async function loadData(){
   // do grupo. A prioridade 4 (so Qulla rompeu) nao tem nota do DIDI e segue como antes.
   const noFim=(x)=>(x.bbFraca||x.candleVerm)?1:0;
   const notaDesc=(a,b)=>((b.nota==null?-1:b.nota)-(a.nota==null?-1:a.nota));
+  // DESEMPATE (dez/2026): com notas parecidas (mesma faixa de 5 pontos), quem vem de um
+  // ENGOLFO DE ALTA no semanal passa na frente. O backtest deu +0,35R contra +0,27R, mas
+  // com poucos trades — por isso desempata, nao reordena.
+  const faixaNota=(x)=>Math.floor((x.nota==null?-1:x.nota)/5);
+  const engDes=(a,b)=>((b.engSem?1:0)-(a.engSem?1:0));
   // dentro das 3 estrelas, o Qullamaggie ROMPENDO vem antes do consolidando (era a antiga P1 x P2)
   const qOrd=(x)=>(x.prio===1 && !x.qRompeu)?1:0;
   linhas.sort((a,b)=> a.prio-b.prio
     || (qOrd(a)-qOrd(b))
-    || ((a.prio<=3 && b.prio<=3) ? ((noFim(a)-noFim(b)) || notaDesc(a,b)) : 0)
+    || ((a.prio<=3 && b.prio<=3) ? ((noFim(a)-noFim(b)) || (faixaNota(b)-faixaNota(a)) || engDes(a,b) || notaDesc(a,b)) : 0)
     || chaveMom(a)-chaveMom(b)
     || ((a.rpct==null?1e9:a.rpct)-(b.rpct==null?1e9:b.rpct))
     || (b.puro?1:0)-(a.puro?1:0)
@@ -258,6 +265,7 @@ function sinaisTags(x){
   if(x.temCons){ const NM={BANDEIRA:"bandeira",FLAMULA:"flâmula",CUNHA:"cunha",RETANGULO:"retângulo",TRIANGULO_ASC:"triângulo asc.",TRIANGULO_DESC:"triângulo desc.",TRIANGULO_SIM:"triângulo"};
     const r=(x.consStatus==="ROMPEU");
     t+=`<span class="tag cons" style="color:${r?"var(--up)":"#9aa7b8"};border:1px solid ${r?"rgba(63,185,80,.5)":"var(--line)"}" title="Figura de consolidação detectada no diário: ${NM[x.consTipo]||x.consTipo}, ${x.consDur} pregões, ${r?"rompida hoje":"ainda em formação"}. Veja a aba Consolidações.">${NM[x.consTipo]||x.consTipo}${r?" rompeu":""}</span>`; }
+  if(x.engSem) t+=`<span class="tag" style="background:linear-gradient(135deg,#8957e5,#6e40c9);color:#fff" title="Uma semana com ENGOLFO DE ALTA em retração fechou há ${x.engSem} pregão(ões): no semanal, o preço voltou às médias de 10/20 semanas dentro da tendência de alta e a semana engolfou a anterior. No backtest esses sinais do DIDI renderam +0,35R contra +0,27R dos demais, mas com só 209 trades a diferença não é estatisticamente conclusiva — use como ponto a favor, não como filtro.">engolfo semanal</span>`;
   if(x.qRompeu) t+='<span class="tag romp">rompeu</span>';
   if(x.qCons)   t+='<span class="tag cons">consolidando</span>';
   if(x.puro)    t+='<span class="tag elite">★</span>';

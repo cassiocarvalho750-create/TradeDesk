@@ -35,7 +35,7 @@ import run_backtest_v2 as rb
 # yfinance nao tem '2h' nativo: baixamos '1h' e reamostramos para 2h.
 # Mapa: timeframe -> (interval_yf, period_yf, regra_resample_ou_None)
 TF_CONFIG = {
-    "1d":  ("1d",  "1y",   None),
+    "1d":  ("1d",  "3y",   None),   # 3 anos: EMA200 exata e ~150 barras semanais p/ o engolfo semanal
     "1wk": ("1wk", "5y",   None),   # semanal nativo, 5 anos de historico
     "1h":  ("1h",  "730d", None),
     "2h":  ("1h",  "730d", "2h"),   # baixa 1h e reamostra p/ 2h
@@ -273,6 +273,41 @@ def _liquidez_ok(tk, d, min_us_mi, min_b3_mi):
     except Exception:
         return False
 
+ENG_SEM_JAN = 10   # pregoes: ha quantos dias, no maximo, a semana do engolfo pode ter fechado
+
+
+def engolfo_semanal(d, pos):
+    """Ha quantos pregoes fechou a ultima semana com ENGOLFO DE ALTA em retracao.
+    Devolve o numero de pregoes (>=1) ou None. So considera semanas JA FECHADAS
+    antes do candle `pos` — nunca a semana corrente (seria olhar o futuro).
+
+    Semanal: fechamento acima da EMA40 subindo, minima encostando na EMA10/EMA20
+    semanal sem perder a EMA20 por mais de 3%, vindo de 3% abaixo da maxima de 8
+    semanas, e engolfo de alta. (backtest_engolfo_semanal_didi.py)"""
+    try:
+        sub = d.iloc[:pos+1]
+        idx = sub.index[-1]
+        w = sub.resample("W-FRI").agg({"Open":"first","High":"max","Low":"min","Close":"last"}).dropna(subset=["Close"])
+        w = w[w.index < idx]                      # so semanas fechadas ANTES de hoje
+        if len(w) < 60: return None   # historico semanal curto demais (download de 1 ano)
+        o = w["Open"].values; h = w["High"].values; l = w["Low"].values; c = w["Close"].values
+        e = lambda n: pd.Series(c).ewm(span=n, adjust=False).mean().values
+        e10, e20, e40 = e(10), e(20), e(40)
+        o1 = np.r_[np.nan, o[:-1]]; c1 = np.r_[np.nan, c[:-1]]
+        engolfo = (c > o) & (c1 < o1) & (c >= o1) & (o <= c1)
+        e40a = np.r_[[np.nan]*10, e40[:-10]]
+        alta = (c > e40) & (e40 > e40a*1.001)
+        tocou = ((l <= e10*1.015) | (l <= e20*1.015)) & (l >= e20*0.97)
+        maxi8 = pd.Series(h).rolling(8).max().shift(1).values
+        m = np.nan_to_num((alta & tocou & (c <= maxi8*0.97) & engolfo).astype(float), nan=0).astype(bool)
+        if not m.any(): return None
+        fim = w.index[np.flatnonzero(m)[-1]]
+        dias = int((sub.index > fim).sum())
+        return dias if 1 <= dias <= ENG_SEM_JAN else None
+    except Exception:
+        return None
+
+
 def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=None, vermelho_alta=False, radar=False):
     """Avalia UM ticker (DataFrame ja baixado) e retorna lista de hits.
     lado: 'compra' (padrao) usa signal_win; 'venda' usa signal_venda (espelho).
@@ -480,6 +515,8 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
             #  - preco, EMA10 e EMA20 acima da EMA200
             #  - EMA10 acima da EMA20 e EMA20 acima da EMA50, OU 'se alinhando': ate 0,5% abaixo
             #    da media mais longa e SUBINDO (cruzando para cima no dia)
+            # engolfo de alta no SEMANAL, em retracao, nos ultimos pregoes (etiqueta)
+            eng_sem = engolfo_semanal(d, pos) if ((not venda) and timeframe == "1d") else None
             figura = None; medias_alinhadas = None
             if (not venda) and timeframe == "1d":
                 try:
@@ -542,6 +579,7 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
                 "cruz_antigo": cruz_antigo,
                 "bb_abre_pct": round(float(bb_abre_pct),1) if not np.isnan(bb_abre_pct) else None,
                 "medias_alinhadas": medias_alinhadas,
+                "engolfo_sem": eng_sem,
                 "figura": figura[0] if figura else None,
                 "figura_toques": figura[1] if figura else None,
                 "figura_dur": figura[2] if figura else None,
@@ -683,6 +721,7 @@ def build_panel_data(hits, n_bars=40, out_path="painel_didi.json", timeframe="1d
             "cruz_antigo": bool(h.get("cruz_antigo", False)),
             "bb_abre_pct": h.get("bb_abre_pct"),
             "medias_alinhadas": h.get("medias_alinhadas"),
+            "engolfo_sem": h.get("engolfo_sem"),
             "figura": h.get("figura"), "figura_toques": h.get("figura_toques"),
             "figura_dur": h.get("figura_dur"), "figura_linha": h.get("figura_linha"),
             "candle_vermelho": bool(h.get("candle_vermelho", False)),

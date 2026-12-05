@@ -52,7 +52,7 @@ CAMPOS = [
     # momentum (com fallback DIDI):
     "mom1", "mom3", "mom6", "faixa_mom",
     # contexto DIDI (quando aplicavel):
-    "didi_tipo", "quality",
+    "didi_tipo", "quality", "engolfo_sem",
     # contexto Qulla (quando aplicavel):
     "consol_dias", "acima_ema20",
     # figura de consolidacao (quando aplicavel):
@@ -190,6 +190,7 @@ def montar_confluencia(didi_ativos, qulla_ativos, cons_ativos=None):
             "faixa_mom": _FAIXA_ROT[_faixa_mom(m3)],
             "didi_tipo": _didi_tipo(d) if d else "",
             "quality": d.get("quality") if d else None,
+            "engolfo_sem": (d.get("engolfo_sem") if d else None),
             # vai para o fim do grupo: Bollinger quase nao abriu (<5%) ou candle vermelho no gatilho
             "_no_fim": bool(d and (d.get("candle_vermelho") or (d.get("bb_abre_pct") is not None and d.get("bb_abre_pct") < 5))),
             "tem_cons": tem_cons,
@@ -222,6 +223,9 @@ def montar_confluencia(didi_ativos, qulla_ativos, cons_ativos=None):
         x["prioridade"],
         (0 if x["q_rompeu"] else 1) if x["prioridade"] == 1 else 0,
         (1 if x["_no_fim"] else 0) if x["prioridade"] <= 3 else 0,
+        # desempate: faixa de 5 pontos de nota -> engolfo semanal -> nota exata (igual a pagina)
+        (-((x["quality"] or -1)//5) if x["prioridade"] <= 3 else 0),
+        (0 if x.get("engolfo_sem") else 1) if x["prioridade"] <= 3 else 0,
         (-(x["quality"]) if x["quality"] is not None else 1.0) if x["prioridade"] <= 3 else 0,
         _chave_mom(x),
         (1e9 if x["r_pct"] is None else x["r_pct"]),
@@ -306,6 +310,7 @@ def registrar(didi_ativos=None, qulla_ativos=None, cons_ativos=None, data=None, 
             "q_consolidando": ln["q_consolidando"], "elite": ln["elite"],
             "mom1": ln["mom1"], "mom3": ln["mom3"], "mom6": ln["mom6"], "faixa_mom": ln["faixa_mom"],
             "didi_tipo": ln["didi_tipo"], "quality": ln["quality"],
+            "engolfo_sem": ln["engolfo_sem"],
             "consol_dias": ln["consol_dias"], "acima_ema20": ln["acima_ema20"],
             "tem_cons": ln["tem_cons"], "cons_tipo": ln["cons_tipo"], "cons_status": ln["cons_status"],
         })
