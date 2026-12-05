@@ -57,12 +57,15 @@ def main():
         print("\n  VEREDITO: fora do radar — o filtro de tendencia reprovou."); return
 
     # ---- 2) a figura ----
-    fig = sc._tenta(p, i, i); status = "EM_FORMACAO"
-    if fig is None or c[i] > fig["sup_hoje"]:
-        f2 = sc._tenta(p, i-1, i)
-        if f2 is not None and c[i] > (f2["a_s"]*f2["dur"] + f2["b_s"]) and c[i-1] <= f2["sup_hoje"]:
-            fig, status = f2, "ROMPEU"
-        elif fig is not None and c[i] > fig["sup_hoje"]:
+    # mesma ordem do scanner: primeiro testa o rompimento com a reta ajustada ate
+    # ontem e projetada para hoje; so depois a figura em andamento com o candle de hoje
+    fig = None; status = None
+    f2 = sc._tenta(p, i-1, i)
+    if f2 is not None and c[i] > (f2["a_s"]*f2["dur"] + f2["b_s"]) and c[i-1] <= f2["sup_hoje"]:
+        fig, status = f2, "ROMPEU"
+    else:
+        fig = sc._tenta(p, i, i); status = "EM_FORMACAO"
+        if fig is not None and c[i] > fig["sup_hoje"]:
             print("\n  [2] FIGURA")
             print("      FALHOU  o preco ja saiu por cima da figura em pregoes anteriores")
             print("              (o rompimento aparece so no dia em que acontece)")
@@ -80,7 +83,12 @@ def main():
     print(f"        ajuste das retas {fig['ajuste']*100:.0f}%   (minimo {sc.AJUSTE_MIN*100:.0f}%)")
     print(f"        mastro (alta antes da figura) {fig['mastro']:+.1f}%")
     print(f"        contracao da amplitude {fig['contr']:.2f}   volume {fig['vol_contr']:.2f}")
-    print(f"        linha superior hoje {fig['sup_hoje']:.2f}  |  amanha {fig['sup_amanha']:.2f}")
+    if status == "ROMPEU":
+        gat = fig["a_s"]*fig["dur"] + fig["b_s"]
+        print(f"        linha do topo (ajustada ate ontem) projetada para hoje: {gat:.2f}")
+        print(f"        fechamento {c[i]:.2f} -> saiu {(c[i]/gat-1)*100:+.1f}% da linha")
+    else:
+        print(f"        linha superior hoje {fig['sup_hoje']:.2f}  |  amanha {fig['sup_amanha']:.2f}")
     print(f"        base {fig['inf_hoje']:.2f}   topo {fig['topo']:.2f}   nota {fig['nota']:.0f}")
     r = sc.avalia(d, i)
     print("\n  VEREDITO: >>> APARECE no radar de consolidacao <<<" if r else

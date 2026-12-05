@@ -183,18 +183,24 @@ def avalia(d, i=None, pre=None):
     inc200 = (e200[i]/e200[i-INCL_LB] - 1.0)*100.0
     if not (c[i] > e200[i] and inc200 >= INCL_MIN): return None
 
-    fig = _tenta(p, i, i); status = None
-    if fig is not None and c[i] <= fig["sup_hoje"]:
-        status = "EM_FORMACAO"
+    # ROMPIMENTO PRIMEIRO (dez/2026). A reta de cima encosta na maxima mais alta da
+    # janela. Se o candle de hoje entrar no ajuste e for ele quem faz essa maxima, a
+    # linha e redesenhada por cima do proprio rompimento e o gatilho vira a maxima de
+    # hoje — o rompimento nunca aparecia. Entao a figura e ajustada ate ONTEM e a reta
+    # projetada para hoje; so se o fechamento nao atravessar essa reta e que a figura
+    # e refeita com o candle de hoje dentro, como figura em andamento.
+    fig = None; status = None
+    fig2 = _tenta(p, i-1, i)
+    # ROMPEU = o rompimento foi HOJE: ontem o fechamento ainda estava dentro da figura
+    if (fig2 is not None and c[i] > (fig2["a_s"]*fig2["dur"] + fig2["b_s"])
+            and c[i-1] <= fig2["sup_hoje"]):
+        fig = fig2; status = "ROMPEU"
     else:
-        # hoje pode ter rompido: refaz a figura sem o candle de hoje
-        fig2 = _tenta(p, i-1, i)
-        # ROMPEU = o rompimento foi HOJE: ontem o fechamento ainda estava dentro da figura
-        if (fig2 is not None and c[i] > (fig2["a_s"]*fig2["dur"] + fig2["b_s"])
-                and c[i-1] <= fig2["sup_hoje"]):
-            fig = fig2; status = "ROMPEU"
-        elif fig is not None and c[i] > fig["sup_hoje"]:
-            return None
+        fig = _tenta(p, i, i)
+        if fig is not None and c[i] <= fig["sup_hoje"]:
+            status = "EM_FORMACAO"
+        elif fig is not None:
+            return None                  # ja havia rompido antes de hoje
     if fig is None or status is None: return None
     if c[i] < fig["inf_hoje"]*0.985: return None      # perdeu a base da figura
 
