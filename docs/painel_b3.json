@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-05",
-  "captura": "05/12/2026 17:02",
+  "captura": "05/12/2026 17:26",
   "timeframe": "1d",
   "n": 2,
   "ativos": [
@@ -49,6 +49,21 @@
       "candle_vermelho": false,
       "radar": false,
       "adx_falta": null,
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.45,
+      "dist_ema200_pct": 12.4,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 1.09,
       "high": 18.11,
       "dates": [
         "2026-10-07",
@@ -769,6 +784,20 @@
       "candle_vermelho": false,
       "radar": false,
       "adx_falta": null,
+      "ctx123": false,
+      "c1": false,
+      "c2": true,
+      "c3": false,
+      "retr_ma": 50,
+      "retr_dias": 0,
+      "incl70_pct": -0.93,
+      "dist_ema200_pct": -9.1,
+      "forca_dia": false,
+      "forca_det": [
+        "verde",
+        "fecha no topo"
+      ],
+      "vol_rel_dia": 0.59,
       "high": 6.95,
       "dates": [
         "2026-10-07",

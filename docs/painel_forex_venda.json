@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-05",
-  "captura": "05/12/2026 17:03",
+  "captura": "05/12/2026 17:26",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -49,6 +49,17 @@
       "candle_vermelho": false,
       "radar": false,
       "adx_falta": null,
+      "ctx123": null,
+      "c1": null,
+      "c2": null,
+      "c3": null,
+      "retr_ma": null,
+      "retr_dias": null,
+      "incl70_pct": null,
+      "dist_ema200_pct": null,
+      "forca_dia": null,
+      "forca_det": null,
+      "vol_rel_dia": null,
       "high": 188.96,
       "dates": [
         "2026-10-12",

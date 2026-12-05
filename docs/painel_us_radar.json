@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-05",
-  "captura": "05/12/2026 17:01",
+  "captura": "05/12/2026 17:25",
   "timeframe": "1d",
   "n": 23,
   "ativos": [
@@ -52,6 +52,21 @@
         "DI+ abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 0,
+      "incl70_pct": 0.46,
+      "dist_ema200_pct": 10.2,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 0.83,
       "high": 232.84,
       "dates": [
         "2026-10-09",
@@ -775,6 +790,22 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 0,
+      "incl70_pct": 0.48,
+      "dist_ema200_pct": 13.7,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior",
+        "volume forte"
+      ],
+      "vol_rel_dia": 3.23,
       "high": 43.58,
       "dates": [
         "2026-10-09",
@@ -1499,6 +1530,21 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 0,
+      "incl70_pct": 0.69,
+      "dist_ema200_pct": 17.5,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 0.94,
       "high": 706.28,
       "dates": [
         "2026-10-09",
@@ -2223,6 +2269,20 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.38,
+      "dist_ema200_pct": 9.7,
+      "forca_dia": false,
+      "forca_det": [
+        "verde",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 1.15,
       "high": 30.81,
       "dates": [
         "2026-10-09",
@@ -2946,6 +3006,20 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 0,
+      "incl70_pct": 0.39,
+      "dist_ema200_pct": 11.8,
+      "forca_dia": false,
+      "forca_det": [
+        "verde",
+        "fecha no topo"
+      ],
+      "vol_rel_dia": 0.09,
       "high": 442.94,
       "dates": [
         "2026-10-09",
@@ -3668,6 +3742,21 @@
       "adx_falta": [
         "ADX abaixo do DI-"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 6,
+      "incl70_pct": 0.88,
+      "dist_ema200_pct": 14.5,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 0.72,
       "high": 267.98,
       "dates": [
         "2026-10-09",
@@ -4391,6 +4480,20 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.86,
+      "dist_ema200_pct": 12.4,
+      "forca_dia": false,
+      "forca_det": [
+        "verde",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 0.77,
       "high": 585.0,
       "dates": [
         "2026-10-09",
@@ -5114,6 +5217,20 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 0,
+      "incl70_pct": 0.46,
+      "dist_ema200_pct": 11.8,
+      "forca_dia": false,
+      "forca_det": [
+        "verde",
+        "fecha no topo"
+      ],
+      "vol_rel_dia": 1.01,
       "high": 60.96,
       "dates": [
         "2026-10-09",
@@ -5836,6 +5953,21 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "ctx123": false,
+      "c1": false,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.22,
+      "dist_ema200_pct": -1.1,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 0.72,
       "high": 140.59,
       "dates": [
         "2026-10-09",
@@ -6558,6 +6690,20 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.86,
+      "dist_ema200_pct": 12.4,
+      "forca_dia": false,
+      "forca_det": [
+        "verde",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 0.98,
       "high": 877011.0,
       "dates": [
         "2026-10-09",
@@ -7281,6 +7427,19 @@
         "DI+ abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.21,
+      "dist_ema200_pct": 9.4,
+      "forca_dia": false,
+      "forca_det": [
+        "verde"
+      ],
+      "vol_rel_dia": 0.58,
       "high": 678.5,
       "dates": [
         "2026-10-09",
@@ -8004,6 +8163,20 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 6,
+      "incl70_pct": 2.86,
+      "dist_ema200_pct": 43.7,
+      "forca_dia": false,
+      "forca_det": [
+        "verde",
+        "fecha no topo"
+      ],
+      "vol_rel_dia": 0.51,
       "high": 120.64,
       "dates": [
         "2026-10-09",
@@ -8726,6 +8899,17 @@
       "adx_falta": [
         "ADX abaixo do DI-"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.46,
+      "dist_ema200_pct": 4.2,
+      "forca_dia": false,
+      "forca_det": [],
+      "vol_rel_dia": 0.85,
       "high": 46.46,
       "dates": [
         "2026-10-09",
@@ -9148,20 +9332,20 @@
         -0.5398
       ],
       "adx": [
-        32.9475,
-        29.0421,
-        28.0564,
-        27.1938,
-        28.9984,
-        31.0065,
-        30.7946,
-        30.6092,
-        30.5747,
-        34.6909,
+        32.9472,
+        29.0419,
+        28.0562,
+        27.1936,
+        28.9983,
+        31.0064,
+        30.7945,
+        30.6091,
+        30.5746,
+        34.6908,
         38.2925,
         41.4439,
-        42.9611,
-        44.8682,
+        42.961,
+        44.8681,
         48.2985,
         52.2565,
         53.874,
@@ -9232,7 +9416,7 @@
         27.8529
       ],
       "dim": [
-        28.5917,
+        28.5916,
         25.1511,
         20.2999,
         17.7526,
@@ -9448,6 +9632,20 @@
       "adx_falta": [
         "ADX abaixo do DI-"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.64,
+      "dist_ema200_pct": 9.4,
+      "forca_dia": false,
+      "forca_det": [
+        "verde",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 0.58,
       "high": 60.49,
       "dates": [
         "2026-10-09",
@@ -10171,6 +10369,22 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.52,
+      "dist_ema200_pct": 32.5,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior",
+        "volume forte"
+      ],
+      "vol_rel_dia": 1.35,
       "high": 122.65,
       "dates": [
         "2026-10-09",
@@ -10893,6 +11107,21 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.48,
+      "dist_ema200_pct": 12.3,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 0.47,
       "high": 38.91,
       "dates": [
         "2026-10-09",
@@ -11616,6 +11845,21 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 0,
+      "incl70_pct": 0.27,
+      "dist_ema200_pct": 5.6,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 1.0,
       "high": 187.97,
       "dates": [
         "2026-10-09",
@@ -12339,6 +12583,17 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "ctx123": null,
+      "c1": null,
+      "c2": null,
+      "c3": null,
+      "retr_ma": null,
+      "retr_dias": null,
+      "incl70_pct": null,
+      "dist_ema200_pct": null,
+      "forca_dia": null,
+      "forca_det": null,
+      "vol_rel_dia": null,
       "high": 31.69,
       "dates": [
         "2026-10-09",
@@ -13061,6 +13316,21 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 0,
+      "incl70_pct": 0.36,
+      "dist_ema200_pct": 6.7,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 0.8,
       "high": 105.37,
       "dates": [
         "2026-10-09",
@@ -13783,6 +14053,19 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 2,
+      "incl70_pct": 1.44,
+      "dist_ema200_pct": 41.4,
+      "forca_dia": false,
+      "forca_det": [
+        "verde"
+      ],
+      "vol_rel_dia": 0.84,
       "high": 121.57,
       "dates": [
         "2026-10-09",
@@ -14505,6 +14788,21 @@
       "adx_falta": [
         "ADX abaixo do DI-"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.77,
+      "dist_ema200_pct": 14.9,
+      "forca_dia": true,
+      "forca_det": [
+        "verde",
+        "fecha no topo",
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 1.15,
       "high": 79.33,
       "dates": [
         "2026-10-09",
@@ -15227,6 +15525,19 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.28,
+      "dist_ema200_pct": 10.5,
+      "forca_dia": false,
+      "forca_det": [
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 1.14,
       "high": 109.06,
       "dates": [
         "2026-10-09",
@@ -15949,6 +16260,19 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "ctx123": true,
+      "c1": true,
+      "c2": true,
+      "c3": true,
+      "retr_ma": 20,
+      "retr_dias": 1,
+      "incl70_pct": 0.37,
+      "dist_ema200_pct": 5.4,
+      "forca_dia": false,
+      "forca_det": [
+        "acima da maxima anterior"
+      ],
+      "vol_rel_dia": 0.67,
       "high": 146.25,
       "dates": [
         "2026-10-09",
