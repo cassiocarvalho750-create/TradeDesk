@@ -152,15 +152,32 @@ def main():
     print(f"  candidatos: {len(cand)} — baixando o diario")
 
     diario = sc.fetch_batch([cheio[k] for k in cand], timeframe="1d", chunk=a.chunk)
-    ctx = {}
+    # o lote do Yahoo as vezes volta incompleto; sem isso o ativo sumiria da lista
+    # sem reprovar em criterio nenhum. Segunda tentativa, um a um, nos que faltarem.
+    faltam = [k for k in cand if diario.get(cheio[k]) is None or len(diario.get(cheio[k], [])) < 210]
+    if faltam:
+        print(f"  o lote nao trouxe o diario de {len(faltam)}: tentando um a um")
+        for k in faltam[:150]:
+            try:
+                d = sc.fetch_intraday_ok(cheio[k], timeframe="1d")
+                if d is not None and len(d) >= 210: diario[cheio[k]] = d
+            except Exception:
+                pass
+    ctx = {}; sem_dado = []
     for k in cand:
         d = diario.get(cheio[k])
-        if d is None: continue
+        if d is None or len(d) < 210: sem_dado.append(k); continue
         d = d.dropna(subset=["Close"])
         r = contexto_diario(d)
         if r: ctx[k] = r
+        else: sem_dado.append(k)
     passou123 = [k for k in cand if ctx.get(k) and ctx[k]["c1"] and ctx[k]["c2"] and ctx[k]["c3"]]
-    print(f"  passaram nos criterios 1+2+3: {len(passou123)}")
+    reprov = [k for k in cand if ctx.get(k) and k not in passou123]
+    print(f"  passaram nos criterios 1+2+3: {len(passou123)} | reprovados: {len(reprov)}"
+          + (f" | SEM DADO: {len(sem_dado)} ({', '.join(sem_dado[:8])}{'...' if len(sem_dado)>8 else ''})" if sem_dado else ""))
+    if reprov:
+        pc = {c: sum(1 for k in reprov if not ctx[k][c]) for c in ("c1", "c2", "c3")}
+        print(f"    quem reprovou: {pc['c1']} abaixo da EMA200, {pc['c2']} sem retracao em 10 pregoes, {pc['c3']} MME70 nao subindo")
 
     h4 = {}
     if passou123 and not a.sem_4h:
@@ -244,6 +261,7 @@ def main():
                "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                "n": len(hits),
                "funil": {"candidatos": len(cand), "ctx_123": len(passou123),
+                         "sem_dado_diario": len(sem_dado),
                          "com_dado_4h": len(h4),
                          "com_4h": sum(1 for v in h4.values() if v.get("ok")),
                          "sem_dado_4h": len(passou123) - len(h4),
