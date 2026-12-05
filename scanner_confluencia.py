@@ -14,7 +14,9 @@ CRITERIOS
   3  MME70 inclinada para cima (mesma regra do card do DIDI: +0,15% em 5 candles)
   4  rompendo uma figura de consolidacao (status ROMPEU no radar de figuras)
   5  setup DIDI de compra no diario (BB abrindo + DIDI comprado + ADX comprado)
-  6  no 4h, ao mesmo tempo: DIDI comprado, ADX subindo e Bollinger abrindo
+  6  no 4h: setup do DIDI (cruzamento na janela de 5 candles e MM3 ainda acima
+     da MM8) + ADX comprado e subindo contra 3 candles + Bollinger que abriu em
+     algum dos ultimos 3 candles. Avaliado no candle de 4h em formacao.
   7  figura de consolidacao em andamento (status EM_FORMACAO)
 
 ESTRELAS (1, 2 e 3 sao obrigatorios em todas)
@@ -90,7 +92,15 @@ def contexto_diario(d):
 
 
 def checa_4h(d4):
-    """Criterio 6: no 4h, DIDI comprado + ADX subindo + Bollinger abrindo (estado, nao evento)."""
+    """Criterio 6: SETUP DO DIDI no grafico de 4h, no candle atual (em formacao),
+    com duas folgas definidas pelo usuario (dez/2026) para o criterio nao piscar
+    de candle em candle:
+      DIDI  — setup completo: a MM3 cruzou a MM8 para cima nos ultimos 5 candles
+              de 4h e continua acima dela, sem encolher
+      ADX   — comprado (DI+ acima do DI- e ADX >= DI-) e SUBINDO contra 3 candles
+              atras (em vez de so contra o candle anterior)
+      BB    — a banda abriu em algum dos ultimos 3 candles (em vez de so neste)
+    """
     import bt_engine as bt
     if d4 is None or len(d4) < 80: return None
     try:
@@ -98,12 +108,14 @@ def checa_4h(d4):
     except Exception:
         return None
     i = len(s) - 1
-    didi = bool(s["didi_ok_hoje"].iloc[i])
-    adx_sobe = bool(s["adx"].iloc[i] > s["adx"].iloc[i-1])
-    bb = bool(s["bb_trigger"].iloc[i])
-    dip_ok = bool(s["dip"].iloc[i] > s["dim"].iloc[i])
-    return {"ok": bool(didi and adx_sobe and bb and dip_ok),
-            "didi": didi, "adx": adx_sobe, "bb": bb, "dip": dip_ok,
+    didi = bool(s["didi_recent"].iloc[i] and s["didi_ok_hoje"].iloc[i])
+    adx_comp = bool(s["adx_comprado"].iloc[i])
+    adx_sobe = bool(float(s["adx"].iloc[i]) > float(s["adx"].iloc[i-3])) if i >= 3 else False
+    bb = bool(s["bb_trigger"].iloc[max(0, i-2):i+1].any())
+    return {"ok": bool(didi and adx_comp and adx_sobe and bb),
+            "didi": didi, "adx": bool(adx_comp and adx_sobe), "bb": bb,
+            "adx_comp": adx_comp, "adx_sobe": adx_sobe,
+            "nivel_adx": round(float(s["adx"].iloc[i]), 1),
             "data": s.index[i].strftime("%d/%m %Hh")}
 
 
@@ -152,11 +164,27 @@ def main():
 
     h4 = {}
     if passou123 and not a.sem_4h:
-        print(f"  baixando o 4h de {len(passou123)} ativos")
-        d4s = sc.fetch_batch([cheio[k] for k in passou123], timeframe="4h", chunk=a.chunk)
+        # o 4h vem de dados de 1h reamostrados. Com a janela padrao (730 dias) o
+        # Yahoo devolve so parte dos tickers no lote e muitos ficam sem dado — o
+        # que REBAIXA o ativo por um criterio que nem chegou a ser avaliado.
+        # Aqui usamos 180 dias (~315 candles de 4h, de sobra para DIDI/ADX/BB),
+        # lotes menores e uma segunda tentativa individual para os que faltarem.
+        sc.TF_CONFIG["4h"] = ("1h", "180d", "4h")
+        print(f"  baixando o 4h de {len(passou123)} ativos (180 dias de 1h)")
+        d4s = sc.fetch_batch([cheio[k] for k in passou123], timeframe="4h", chunk=25)
+        faltam = [k for k in passou123 if d4s.get(cheio[k]) is None or len(d4s.get(cheio[k], [])) < 80]
+        if faltam:
+            print(f"  o lote nao trouxe {len(faltam)}: tentando um a um")
+            for k in faltam[:120]:
+                try:
+                    d = sc.fetch_intraday_ok(cheio[k], timeframe="4h")
+                    if d is not None and len(d) >= 80: d4s[cheio[k]] = d
+                except Exception:
+                    pass
         for k in passou123:
             r = checa_4h(d4s.get(cheio[k]))
             if r: h4[k] = r
+        print(f"  com dado de 4h: {len(h4)}/{len(passou123)} | confirmaram: {sum(1 for v in h4.values() if v.get('ok'))}")
 
     hits = []
     for k in passou123:
@@ -216,7 +244,9 @@ def main():
                "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                "n": len(hits),
                "funil": {"candidatos": len(cand), "ctx_123": len(passou123),
+                         "com_dado_4h": len(h4),
                          "com_4h": sum(1 for v in h4.values() if v.get("ok")),
+                         "sem_dado_4h": len(passou123) - len(h4),
                          "estrelas": {n: sum(1 for x in hits if x["estrelas"] == n) for n in (4, 3, 2, 1)}},
                "ativos": hits}
     open("painel_confluencia.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False))

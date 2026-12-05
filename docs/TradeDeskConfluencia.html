@@ -159,7 +159,7 @@
 <span class="n">3</span><b>MME70 subindo</b> ·
 <span class="n">4</span><b>rompendo</b> figura de consolidação ·
 <span class="n">5</span><b>DIDI</b> de compra no diário ·
-<span class="n">6</span>no <b>4h</b>: DIDI comprado, ADX subindo e Bollinger abrindo ·
+<span class="n">6</span>no <b>4h</b>: setup do DIDI (cruzamento em até 5 candles, MM3 ainda acima da MM8) + ADX comprado e subindo contra 3 candles + Bollinger que abriu nos últimos 3 candles ·
 <span class="n">7</span>figura <b>em andamento</b><br>
 Os critérios 1, 2 e 3 são obrigatórios. ★★★★ = 4+5+6 · ★★★ = 4+6 · ★★ = 4+5 ou 7+5+6 · ★ = 7+5, 7+6 ou só o DIDI sem figura.
 </div>
@@ -170,7 +170,7 @@ Os critérios 1, 2 e 3 são obrigatórios. ★★★★ = 4+5+6 · ★★★ = 4
 <footer>
 Leitura técnica para análise própria, não é recomendação. A ordem das estrelas foi definida por você; ela ainda não passou
 por backtest como conjunto. O que já está medido: DIDI sozinho rende cerca de +0,27R por trade e o rompimento de figura
-cerca de +0,29R. O critério do 4h nunca foi testado em histórico.
+cerca de +0,29R. O critério do 4h nunca foi testado em histórico; ele é avaliado no candle de 4h em formação.
 </footer>
 <dialog id="cfg">
   <div class="dlg-h">Configuração</div>
@@ -225,15 +225,19 @@ function grafico(a){
 }
 
 function checks(a){
-  const h=a.h4det||{};
-  const t4=h.ok?"No 4h: DIDI comprado, ADX subindo e Bollinger abrindo"
-    :("No 4h falta: "+[!h.didi?"DIDI comprado":null,!h.adx?"ADX subindo":null,!h.bb?"Bollinger abrindo":null,!h.dip?"DI+ acima do DI-":null].filter(Boolean).join(", ")||"sem dado de 4h");
+  const h=a.h4det||null;
+  const t4 = !h ? "Sem dado de 4h para este ativo"
+    : h.ok ? `No 4h: setup do DIDI completo, ADX comprado e subindo (${h.nivel_adx}) e Bollinger que abriu nos últimos 3 candles`
+    : ("No 4h falta: "+[!h.didi?"setup do DIDI (cruzamento da MM3 na MM8 em até 5 candles e ainda acima)":null,
+                        !h.adx_comp?"ADX comprado (DI+ acima do DI−)":null,
+                        !h.adx_sobe?"ADX subindo contra 3 candles atrás":null,
+                        !h.bb?"Bollinger ter aberto em algum dos últimos 3 candles":null].filter(Boolean).join(", "));
   const c=[["1","acima da EMA200",true,`Fechamento ${fmt(a.close)} contra EMA200 ${fmt(a.ema200)} (${sinal(a.dist_ema200)}%)`],
            ["2","retração",true,`A mínima encostou na EMA${a.retr_ma} há ${a.retr_dias===0?"0 pregões (hoje)":a.retr_dias+" pregão(ões)"}`],
            ["3","MME70 subindo",true,`MME70 ${sinal(a.incl_ema70,2)}% em 5 pregões`],
            ["4","rompendo figura",!!a.rompe,a.rompe?`${NM[a.fig_tipo]||a.fig_tipo} de ${a.fig_dur} pregões rompida hoje`:"Não está rompendo figura hoje"],
            ["5","DIDI diário",!!a.tem_didi,a.tem_didi?"Setup do DIDI disparou no diário":"Sem sinal do DIDI hoje"],
-           ["6","4h",!!a.c6,t4],
+           ["6",a.h4det?"4h":"4h (sem dado)",!!a.c6,t4],
            ["7","figura em andamento",!!a.forma,a.forma?`${NM[a.fig_tipo]||a.fig_tipo} de ${a.fig_dur} pregões em formação`:"Sem figura em formação"]];
   return `<div class="checks">`+c.map(([n,rot,on,ti])=>`<span class="ck ${on?"on":"off"}" title="${ti}">${on?"✓":"·"} ${n} ${rot}</span>`).join("")+`</div>`;
 }
@@ -299,7 +303,8 @@ async function loadData(){
   $("blocos").innerHTML = achou ? html : `<div class="vazio">A Confluência ainda não foi publicada. Ela aparece depois da próxima rodada do scan diário.</div>`;
   $("meta").innerHTML = achou
     ? `<b>${A.length}</b> ativo(s) · dados de <b>${gerado||"—"}</b>`
-      + (funil?` · ${funil.candidatos} candidatos, ${funil.ctx_123} passaram em 1+2+3, ${funil.com_4h} confirmaram no 4h`:"")
+      + (funil?` · ${funil.candidatos} candidatos, ${funil.ctx_123} passaram em 1+2+3, ${funil.com_4h} confirmaram no 4h`
+          + (funil.sem_dado_4h?` · <b style="color:var(--gold)">${funil.sem_dado_4h} sem dado de 4h</b>`:""):"")
       + ` · ordem: estrelas, depois a nota (empate de nota vai para quem tem engolfo semanal)`
     : `Sem dados publicados ainda. Rode o scanner (opção <b>ambos</b> ou <b>confluencia</b>).`;
   return A.length;
