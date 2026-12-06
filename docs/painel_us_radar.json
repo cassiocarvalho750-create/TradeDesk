@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-05",
-  "captura": "05/12/2026 17:25",
+  "gerado": "2026-12-06",
+  "captura": "06/12/2026 10:54",
   "timeframe": "1d",
   "n": 23,
   "ativos": [
@@ -52,6 +52,7 @@
         "DI+ abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -790,6 +791,7 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -1530,6 +1532,7 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -2269,6 +2272,7 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -3006,6 +3010,7 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -3742,6 +3747,7 @@
       "adx_falta": [
         "ADX abaixo do DI-"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -4480,6 +4486,7 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -5217,6 +5224,7 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -5953,6 +5961,7 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": false,
       "c1": false,
       "c2": true,
@@ -6690,6 +6699,7 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -7427,6 +7437,7 @@
         "DI+ abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -8163,6 +8174,7 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -8899,6 +8911,7 @@
       "adx_falta": [
         "ADX abaixo do DI-"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -9632,6 +9645,7 @@
       "adx_falta": [
         "ADX abaixo do DI-"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -10071,11 +10085,11 @@
         26.5952,
         26.9108,
         28.1671,
-        31.5722,
+        31.5723,
         35.4798,
         39.9366,
         43.8364,
-        47.7141,
+        47.7142,
         51.3169,
         55.7988,
         59.7758,
@@ -10369,6 +10383,7 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -11107,6 +11122,7 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -11845,6 +11861,7 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -12583,6 +12600,7 @@
         "ADX abaixo do DI-",
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": null,
       "c1": null,
       "c2": null,
@@ -13316,6 +13334,7 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -14053,6 +14072,7 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -14788,6 +14808,7 @@
       "adx_falta": [
         "ADX abaixo do DI-"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -15525,6 +15546,7 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,
@@ -16260,6 +16282,7 @@
       "adx_falta": [
         "ADX caindo"
       ],
+      "industria": "",
       "ctx123": true,
       "c1": true,
       "c2": true,

@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-05",
-  "captura": "05/12/2026 17:26",
+  "gerado": "2026-12-06",
+  "captura": "06/12/2026 10:55",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -49,6 +49,7 @@
       "candle_vermelho": false,
       "radar": false,
       "adx_falta": null,
+      "industria": "",
       "ctx123": null,
       "c1": null,
       "c2": null,
