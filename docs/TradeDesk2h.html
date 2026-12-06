@@ -88,6 +88,12 @@
 .confluencia{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#3fb950,#2ea043);color:#fff;vertical-align:middle;box-shadow:0 0 8px rgba(63,185,80,.4)}
 .legpad{margin:10px 0 2px;padding:9px 13px;border:1px solid #1f3a5f;border-left:3px solid #388bfd;border-radius:8px;background:rgba(56,139,253,.07);font-size:12px;line-height:1.5;color:#9fb0c3}
 .legpad b{color:#79c0ff}
+.conc{margin:10px 0 2px;padding:9px 13px;border:1px solid #4a3a1a;border-left:3px solid #e3b341;border-radius:8px;background:rgba(227,179,65,.07);font-size:12px;line-height:1.6;color:#c9b88a}
+.conc .ct{font-weight:800;letter-spacing:.05em;color:#e3b341;font-size:11px}
+.conc .cl{color:#d7e0ea}
+.conc .cg{color:#fff;font-weight:700}
+.conc .cbest{color:#7ee787;font-weight:800}
+.conc .cok{color:#7d8da0}
 .padrao{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#1f6feb,#388bfd);color:#fff;vertical-align:middle;box-shadow:0 0 10px rgba(56,139,253,.45)}
 .abertura{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#e3b341,#d29922);color:#1a1200;vertical-align:middle;box-shadow:0 0 8px rgba(227,179,65,.35)}
 .adxhoje{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#58a6ff,#1f6feb);color:#fff;vertical-align:middle}
@@ -170,6 +176,7 @@
 <div class="legpad"><b>RETRAÇÃO + FORÇA</b> — o selo azul marca o ativo que, no candle do sinal, está acima da EMA200, teve a mínima encostando na EMA20 ou na EMA50 nos últimos 10 candles, está com a MME70 subindo e fechou em candle de força (verde, fechando no terço superior, acima da máxima anterior). No diário esse recorte deu 52% de acerto e +0,49R por trade contra +0,35R do conjunto, e por isso ele aparece primeiro na lista. Aqui não há radar de figuras, então a parte do "sem figura" — que faz parte da regra medida — não é checada.</div>
 
 
+<div id="concSetor"></div>
 <div class="grid" id="grid">
   <div class="empty" id="empty">
     Clique em <b>Rodar scanner agora</b> para disparar um novo scan na nuvem,
@@ -292,6 +299,46 @@ function tagPadrao(a){
   return `<span class="padrao" title="${t}">RETRAÇÃO + FORÇA</span>`;
 }
 
+// ---------- AVISO DE CONCENTRACAO DE SETOR ----------
+// Varios ativos do MESMO setor/industria entrando no mesmo pregao nao sao
+// varias oportunidades: sao a mesma aposta repetida. O aviso lista os grupos
+// com 2+ sinais e ja aponta o melhor pela nota, para escolher um so.
+function avisoConc(lista){
+  const el=$("concSetor"); if(!el) return;
+  const comSetor=lista.filter(a=>(a.industria||a.setor||"").trim());
+  if(!comSetor.length){
+    el.innerHTML=`<div class="conc"><span class="ct">CONCENTRAÇÃO DE SETOR</span> <span class="cok">— setor ainda não mapeado para estes ativos; o mapa se completa nas próximas rodadas do scanner.</span></div>`;
+    return;
+  }
+  const gi={}, gs={};
+  for(const a of comSetor){
+    const i=(a.industria||"").trim(), s=(a.setor||"").trim();
+    if(i){ (gi[i]=gi[i]||[]).push(a); }
+    if(s){ (gs[s]=gs[s]||[]).push(a); }
+  }
+  const nota=(a)=>(a.quality==null?-1:a.quality);
+  const ord=(v)=>v.slice().sort((x,y)=>nota(y)-nota(x));
+  const linhas=[];
+  const indAtivos=new Set();
+  for(const [k,v] of Object.entries(gi).filter(([k,v])=>v.length>=2).sort((a,b)=>b[1].length-a[1].length)){
+    linhas.push([k,ord(v)]); v.forEach(a=>indAtivos.add(a.ticker));
+  }
+  for(const [k,v] of Object.entries(gs).filter(([k,v])=>v.length>=3).sort((a,b)=>b[1].length-a[1].length)){
+    const maior=Math.max(0,...Object.entries(gi).filter(([i,w])=>w.every(a=>(a.setor||"")===k)).map(([i,w])=>w.length));
+    if(v.length>maior) linhas.push([k+" (setor)",ord(v)]);
+  }
+  if(!linhas.length){
+    el.innerHTML=`<div class="conc"><span class="ct">CONCENTRAÇÃO DE SETOR</span> <span class="cok">— nenhum grupo com 2 ou mais ativos entrando hoje. Os ${lista.length} sinais estão espalhados.</span></div>`;
+    return;
+  }
+  const corpo=linhas.slice(0,5).map(([k,v])=>{
+    const tks=v.map((a,i)=>`<span class="${i===0?"cbest":"cl"}">${a.ticker}${a.quality!=null?` (${Math.round(a.quality)})`:""}</span>`).join(" · ");
+    return `<div><span class="cg">${k}</span> — <b>${v.length}</b> de ${lista.length} sinais: ${tks}</div>`;
+  }).join("");
+  el.innerHTML=`<div class="conc"><span class="ct">CONCENTRAÇÃO DE SETOR</span> — entrar em dois do mesmo grupo é dobrar a mesma aposta. Em verde, o melhor pela nota de cada grupo.
+    ${corpo}</div>`;
+}
+
 function card(a){const badge=a.forming?`<span class="badge formando">em formação${window.__captura?` · ${window.__captura.split(' ')[1]}`:""}</span>`:`<span class="badge fechado">fechado</span>`;
   const rpct=a.r_pct!=null?a.r_pct.toFixed(2)+"%":"—",da=a.didi_ago!=null?"há "+a.didi_ago+"d":"—",aa=a.adx_ago!=null?"há "+a.adx_ago+"d":"—";
   return `<div class="card ${a.forming?'':'alert'}"><div class="card-head"><div class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${a.ticker}</a><span class="mkt">${a.market}</span></div>${momBadge(a)}${tagPadrao(a)}${notaTag(a.quality)}${a.bb_primeira?`<span class="abertura" title="A Bollinger esta INICIANDO a abertura hoje (estava comprimida/estavel) — o melhor gatilho">ABERTURA HOJE</span>`:``}${a.confluencia?'<span class="confluencia" title="DIDI, ADX e Bollinger dispararam no mesmo candle — confluência perfeita">3 JUNTOS</span>':''}${(a.adx_ago===0 && !a.bb_primeira && !a.confluencia)?`<span class="adxhoje" title="O ADX virou HOJE (a Bollinger ja vinha aberta) — gatilho fresco do ADX">ADX HOJE</span>`:``}${a.acima_ema70===true?`<span class="ema70up" title="Cotacao ACIMA da media movel exponencial de 70 periodos (tendencia de fundo compradora)">\u25B2 MME70</span>`:a.acima_ema70===false?`<span class="ema70dn" title="Cotacao ABAIXO da media movel exponencial de 70 periodos (tendencia de fundo vendedora)">\u25BC MME70</span>`:``}${a.ema70_incl==="sobe"?`<span class="emaup" title="MME70 inclinada para CIMA (tendencia de fundo ganhando forca)">MME70 \u2197</span>`:a.ema70_incl==="desce"?`<span class="emadn" title="MME70 inclinada para BAIXO (tendencia de fundo perdendo forca)">MME70 \u2198</span>`:a.ema70_incl==="lado"?`<span class="emafl" title="MME70 horizontal (tendencia de fundo indefinida/lateral)">MME70 \u2192</span>`:``}${badge}${(!a.bb_primeira && !a.confluencia && a.adx_ago!==0)?`<span class="atrasado" title="Nenhum gatilho novo hoje: o DIDI e o ADX dispararam em dias anteriores. Considere só se houver confluência com o Qullamäggie.">GATILHO ATRASADO</span>`:``}</div>
@@ -310,6 +357,7 @@ function render(list, gerado, captura){
     return;
   }
   $("meta").innerHTML=`<b>${list.length}</b> ativo(s)${window.__ocultos?` · <span title="Sinais com gatilho atrasado. Não aparecem nesta página; entram na Confluência quando o Qullamäggie também aparece.">${window.__ocultos} oculto(s)</span>`:""} · dados de <b>${gerado||'—'}</b>${capTxt} · verde = Didi curta (3/8) · vermelho = Didi longa (20/8) · faixa = compressão`;
+  avisoConc(list);
   grid.innerHTML=list.map(card).join("");
 }
 

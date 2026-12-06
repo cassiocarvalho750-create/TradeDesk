@@ -97,6 +97,12 @@
 .abertura{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#e3b341,#d29922);color:#1a1200;vertical-align:middle;box-shadow:0 0 8px rgba(227,179,65,.35)}
 .legpad{margin:10px 0 2px;padding:9px 13px;border:1px solid #1f3a5f;border-left:3px solid #388bfd;border-radius:8px;background:rgba(56,139,253,.07);font-size:12px;line-height:1.5;color:#9fb0c3}
 .legpad b{color:#79c0ff}
+.conc{margin:10px 0 2px;padding:9px 13px;border:1px solid #4a3a1a;border-left:3px solid #e3b341;border-radius:8px;background:rgba(227,179,65,.07);font-size:12px;line-height:1.6;color:#c9b88a}
+.conc .ct{font-weight:800;letter-spacing:.05em;color:#e3b341;font-size:11px}
+.conc .cl{color:#d7e0ea}
+.conc .cg{color:#fff;font-weight:700}
+.conc .cbest{color:#7ee787;font-weight:800}
+.conc .cok{color:#7d8da0}
 .padrao{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#1f6feb,#388bfd);color:#fff;vertical-align:middle;box-shadow:0 0 10px rgba(56,139,253,.45)}
 .engsem{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:linear-gradient(135deg,#8957e5,#6e40c9);color:#fff}
 .figura{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(88,166,255,.14);color:#58a6ff;border:1px solid rgba(88,166,255,.45)}
@@ -192,6 +198,7 @@
 <div class="legpad"><b>RETRAÇÃO + FORÇA</b> — o selo azul marca o ativo que, no dia do sinal, está acima da EMA200, teve a mínima encostando na EMA20 ou na EMA50 nos últimos 10 pregões, está com a MME70 subindo, <b>não</b> tem figura de consolidação em formação nem rompida, e fechou em candle de força (verde, fechando no terço superior, acima da máxima de ontem). No backtest de 2023 a 2026 esse recorte deu 1.376 trades, 52% de acerto e <b>+0,49R</b> por trade, contra +0,35R do conjunto dos sinais do DIDI — por isso ele aparece primeiro na lista. O volume não melhorou o resultado e por isso não entra na regra. Atenção: o selo <b>ROMPENDO LTB / RESISTÊNCIA</b> é outro detector — linha de tendência traçada pelo scanner do DIDI —, não é o radar de consolidações, então os dois podem aparecer juntos no mesmo card.</div>
 
 
+<div id="concSetor"></div>
 <div class="grid" id="grid">
   <div class="empty" id="empty">
     Clique em <b>Rodar scanner agora</b> para disparar um novo scan na nuvem,
@@ -348,6 +355,46 @@ function tagPadrao(a){
   return `<span class="padrao" title="${t}">RETRAÇÃO + FORÇA</span>`;
 }
 
+// ---------- AVISO DE CONCENTRACAO DE SETOR ----------
+// Varios ativos do MESMO setor/industria entrando no mesmo pregao nao sao
+// varias oportunidades: sao a mesma aposta repetida. O aviso lista os grupos
+// com 2+ sinais e ja aponta o melhor pela nota, para escolher um so.
+function avisoConc(lista){
+  const el=$("concSetor"); if(!el) return;
+  const comSetor=lista.filter(a=>(a.industria||a.setor||"").trim());
+  if(!comSetor.length){
+    el.innerHTML=`<div class="conc"><span class="ct">CONCENTRAÇÃO DE SETOR</span> <span class="cok">— setor ainda não mapeado para estes ativos; o mapa se completa nas próximas rodadas do scanner.</span></div>`;
+    return;
+  }
+  const gi={}, gs={};
+  for(const a of comSetor){
+    const i=(a.industria||"").trim(), s=(a.setor||"").trim();
+    if(i){ (gi[i]=gi[i]||[]).push(a); }
+    if(s){ (gs[s]=gs[s]||[]).push(a); }
+  }
+  const nota=(a)=>(a.quality==null?-1:a.quality);
+  const ord=(v)=>v.slice().sort((x,y)=>nota(y)-nota(x));
+  const linhas=[];
+  const indAtivos=new Set();
+  for(const [k,v] of Object.entries(gi).filter(([k,v])=>v.length>=2).sort((a,b)=>b[1].length-a[1].length)){
+    linhas.push([k,ord(v)]); v.forEach(a=>indAtivos.add(a.ticker));
+  }
+  for(const [k,v] of Object.entries(gs).filter(([k,v])=>v.length>=3).sort((a,b)=>b[1].length-a[1].length)){
+    const maior=Math.max(0,...Object.entries(gi).filter(([i,w])=>w.every(a=>(a.setor||"")===k)).map(([i,w])=>w.length));
+    if(v.length>maior) linhas.push([k+" (setor)",ord(v)]);
+  }
+  if(!linhas.length){
+    el.innerHTML=`<div class="conc"><span class="ct">CONCENTRAÇÃO DE SETOR</span> <span class="cok">— nenhum grupo com 2 ou mais ativos entrando hoje. Os ${lista.length} sinais estão espalhados.</span></div>`;
+    return;
+  }
+  const corpo=linhas.slice(0,5).map(([k,v])=>{
+    const tks=v.map((a,i)=>`<span class="${i===0?"cbest":"cl"}">${a.ticker}${a.quality!=null?` (${Math.round(a.quality)})`:""}</span>`).join(" · ");
+    return `<div><span class="cg">${k}</span> — <b>${v.length}</b> de ${lista.length} sinais: ${tks}</div>`;
+  }).join("");
+  el.innerHTML=`<div class="conc"><span class="ct">CONCENTRAÇÃO DE SETOR</span> — entrar em dois do mesmo grupo é dobrar a mesma aposta. Em verde, o melhor pela nota de cada grupo.
+    ${corpo}</div>`;
+}
+
 function card(a){const badge=a.forming?`<span class="badge formando">em formação${window.__captura?` · ${window.__captura.split(' ')[1]}`:""}</span>`:`<span class="badge fechado">fechado</span>`;
   const rpct=a.r_pct!=null?a.r_pct.toFixed(2)+"%":"—",da=a.didi_ago!=null?"há "+a.didi_ago+"d":"—",aa=a.adx_ago!=null?"há "+a.adx_ago+"d":"—";
   const ax=adxInfo(a);
@@ -370,6 +417,7 @@ function render(list, gerado, captura){
   }
   const normais=list.filter(a=>!a.cruz_antigo), antigos=list.filter(a=>a.cruz_antigo);
   $("meta").innerHTML=`<b>${normais.length}</b> ativo(s)${window.__ocultos?` · <span title="Gatilho atrasado ou cruzamento do DIDI há 6–10 pregões. Não aparecem nesta página; entram na Confluência quando o Qullamäggie também aparece.">${window.__ocultos} oculto(s)</span>`:""} · <span title="1+2+3 no diário, sem figura de consolidação e com candle de força: no backtest 52% de acerto e +0,49R contra +0,35R do conjunto.">retração + força</span> primeiro, depois rompendo figura, depois pela nota; abaixo da MME70 ou MME70 caindo vão para o fim · dados de <b>${gerado||'—'}</b>${capTxt} · verde = Didi curta (3/8) · vermelho = Didi longa (20/8) · faixa = compressão`;
+  avisoConc(normais);
   const secAntigo = antigos.length ? `<div class="sec-antigo"><b>Cruzamento do DIDI há 6 a 10 pregões · ${antigos.length} ativo(s)</b><br>Fora da janela normal de 5 pregões. No backtest, sozinhos renderam como os sinais normais; na confluência com o Qullamäggie renderam menos (+0,1 a +0,6R contra +0,7 a +0,85R). Eles entram na página Confluência só quando o Qullamäggie também aparece.</div>` : "";
   grid.innerHTML=(normais.length?normais.map(card).join(""):`<div class="empty">Nenhum sinal dentro da janela normal neste scan.</div>`)+secAntigo+antigos.map(card).join("");
 }

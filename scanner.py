@@ -25,7 +25,7 @@ USO:
 Gera: scanner_resultado.html  e imprime no terminal.
 ============================================================================
 """
-import argparse, datetime, time, csv
+import argparse, datetime, time, csv, json, os
 import numpy as np, pandas as pd
 import bt_engine as bt
 import humor_sp500 as hs  # [humor_sp500] painel injetado
@@ -598,6 +598,24 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
     return res
 
 
+_SETMAP = None
+
+
+def setor_map():
+    """Mapa ticker -> setor/industria (setores_map.json, mantido por mapa_setores.py).
+    Usado para marcar o setor de cada sinal no painel: e o que permite a pagina
+    avisar quando varios ativos do MESMO setor estao dando entrada no mesmo dia."""
+    global _SETMAP
+    if _SETMAP is None:
+        try:
+            p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "setores_map.json")
+            with open(p, encoding="utf-8") as f:
+                _SETMAP = (json.load(f) or {}).get("tickers", {}) or {}
+        except Exception:
+            _SETMAP = {}
+    return _SETMAP
+
+
 def contexto_forca(sg, pos):
     """Criterios 1, 2 e 3 do TradeDesk mais o candle de forca compradora, medidos
     no proprio timeframe do scan.
@@ -757,7 +775,7 @@ def build_panel_data(hits, n_bars=40, out_path="painel_didi.json", timeframe="1d
             ult_candle = str(c.index[-1].date()) if len(c) else None
         ativos.append({
             "ticker": tk.replace(".SA",""), "market": h["market"],
-            "setor": h.get("setor",""),
+            "setor": h.get("setor","") or (setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("setor_pt", ""),
             "par": h.get("par",""),
             "classe": h.get("classe",""),
             "lado": h.get("lado","compra"),
@@ -782,6 +800,7 @@ def build_panel_data(hits, n_bars=40, out_path="painel_didi.json", timeframe="1d
             "figura_dur": h.get("figura_dur"), "figura_linha": h.get("figura_linha"),
             "candle_vermelho": bool(h.get("candle_vermelho", False)),
             "radar": bool(h.get("radar", False)), "adx_falta": h.get("adx_falta"),
+            "industria": (setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("industria", ""),
             "ctx123": h.get("ctx123"), "c1": h.get("c1"), "c2": h.get("c2"), "c3": h.get("c3"),
             "retr_ma": h.get("retr_ma"), "retr_dias": h.get("retr_dias"),
             "incl70_pct": h.get("incl70_pct"), "dist_ema200_pct": h.get("dist_ema200_pct"),
