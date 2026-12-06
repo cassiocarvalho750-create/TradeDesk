@@ -89,6 +89,29 @@
 .emaup{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#3fb950,#2ea043);color:#fff;vertical-align:middle}
 .emadn{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#f85149,#da3633);color:#fff;vertical-align:middle}
 .emafl{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;background:linear-gradient(135deg,#6e7681,#57606a);color:#fff;vertical-align:middle}
+.fsec{max-width:1200px;margin:14px auto 0;padding:0 16px}
+.fsec h3{margin:0 0 8px;font-size:13px;letter-spacing:.08em;color:#9fb0c3;font-weight:700}
+.fsec .expl{font-size:12px;line-height:1.5;color:#8b9bad;margin:0 0 10px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.fcard{border:1px solid #223047;border-radius:10px;background:#111823;padding:11px 13px}
+.fcard .ftop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.fcard .fnome{font-size:14px;font-weight:800;color:#e6edf3}
+.fcard .fniv{font-size:9px;letter-spacing:.06em;color:#7d8da0;border:1px solid #2b3b52;border-radius:4px;padding:1px 5px}
+.fcard .fetf{font-size:10px;font-weight:800;color:#79c0ff;background:rgba(56,139,253,.13);border:1px solid rgba(56,139,253,.4);border-radius:4px;padding:1px 6px}
+.fcard .fn{font-size:10px;font-weight:800;color:#1a1200;background:#e3b341;border-radius:4px;padding:1px 6px}
+.fciclo{font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:4px;padding:1px 7px}
+.c-ini{background:linear-gradient(135deg,#2ea043,#3fb950);color:#04210c}
+.c-and{background:rgba(227,179,65,.18);color:#e3b341;border:1px solid rgba(227,179,65,.45)}
+.c-mad{background:rgba(107,125,146,.18);color:#aab7c6;border:1px solid rgba(107,125,146,.4)}
+.c-fra{background:rgba(248,81,73,.15);color:#ff7b72;border:1px solid rgba(248,81,73,.4)}
+.ftf{display:flex;gap:6px;margin:6px 0}
+.ftf div{flex:1;border:1px solid #223047;border-radius:7px;padding:5px 7px;font-size:11px;background:#0d131c}
+.ftf b{display:block;font-size:9px;letter-spacing:.07em;color:#7d8da0;font-weight:700;margin-bottom:2px}
+.up2{color:#3fb950;font-weight:700} .dn2{color:#ff7b72;font-weight:700} .nt2{color:#8b9bad}
+.frec{font-size:11px;color:#8b9bad;margin-top:5px;line-height:1.45}
+.ftk{margin-top:6px;display:flex;gap:5px;flex-wrap:wrap}
+.ftk a{font-size:11px;font-weight:700;color:#cdd9e5;text-decoration:none;border:1px solid #2b3b52;border-radius:5px;padding:1px 6px}
+.ftk a.sem{border-color:#2ea043;color:#7ee787}
 </style>
 </head>
 <body>
@@ -160,6 +183,8 @@
 <!-- [/humor_sp500_web] -->
 
 <div class="meta" id="meta">Carregando dados publicados…</div>
+<div class="fsec" id="forcaSetorial"></div>
+
 
 <div class="grid" id="grid">
   <div class="empty" id="empty">
@@ -289,6 +314,50 @@ function render(list, gerado, captura){
 }
 
 // ---------- carregar JSONs publicados em docs/ ----------
+// ---------- FORCA SETORIAL ----------
+// Agrupa os sinais do dia das ACOES (nao dos ETFs) por setor e por industria.
+// Quando 2+ ativos do mesmo grupo entram no mesmo pregao, o grupo aparece aqui
+// com a leitura do ETF do setor no diario, semanal e mensal, a fase do ciclo e
+// ha quanto tempo esse setor vem aparecendo nos scans.
+const CICLO={iniciando:["c-ini","CICLO INICIANDO"],"em andamento":["c-and","CICLO EM ANDAMENTO"],
+             maduro:["c-mad","CICLO MADURO"],fraco:["c-fra","SEM FORÇA NO MENSAL"],
+             "sem dado":["c-mad","SEM DADO DO ETF"]};
+function tf(rot,m,un){
+  if(!m) return `<div><b>${rot}</b><span class="nt2">sem dado</span></div>`;
+  const cls=m.alta?"up2":(m.acima_curta?"nt2":"dn2");
+  const txt=m.alta?"alta":(m.acima_curta?"acima da curta":"abaixo da curta");
+  const det=m.acima_curta?`há ${m.barras_acima_curta}${un} acima · incl ${m.incl_curta>=0?"+":""}${m.incl_curta}%`
+                         :`incl ${m.incl_curta>=0?"+":""}${m.incl_curta}%`;
+  return `<div><b>${rot}</b><span class="${cls}">${txt}</span><br><span class="nt2">${det}</span></div>`;
+}
+function fcard(g){
+  const [cc,ct]=CICLO[g.ciclo]||CICLO["sem dado"];
+  const r=g.recorrencia||{};
+  const sem=new Set(g.tambem_no_semanal||[]);
+  const tks=(g.ativos||[]).map(a=>`<a href="${a.tv||"#"}" target="_blank" rel="noopener" class="${sem.has(a.ticker)?"sem":""}" title="${sem.has(a.ticker)?"Também deu entrada no gráfico semanal":"Entrada no diário"}">${a.ticker}</a>`).join("");
+  const cruz=(g.cruz_mensal!=null && g.cruz_mensal<=12)?` · <b>médias do mensal cruzaram há ${g.cruz_mensal} ${g.cruz_mensal===1?"mês":"meses"}</b>`:"";
+  const desde=r.desde?`aparece desde <b>${r.desde.split("-").reverse().join("/")}</b> (${r.n_streak} ${r.n_streak===1?"sinal":"sinais"} sem intervalo maior que 30 dias)`:"primeira vez que aparece";
+  return `<div class="fcard">
+    <div class="ftop"><span class="fnome">${g.nome}</span><span class="fniv">${g.nivel}</span>
+      ${g.market==="B3"?`<span class="fniv">B3</span>`:""}${g.etf?`<span class="fetf">${g.etf}</span>`:`<span class="fniv" title="Não há ETF americano que sirva de termômetro para um setor da B3; aqui valem o agrupamento e a recorrência.">sem termômetro</span>`}<span class="fn">${g.n_hoje} hoje</span>
+      ${g.etf?`<span class="fciclo ${cc}">${ct}</span>`:""}</div>
+    ${g.etf?`<div class="ftf">${tf("DIÁRIO",g.diario,"d")}${tf("SEMANAL",g.semanal,"s")}${tf("MENSAL",g.mensal,"m")}</div>`:""}
+    <div class="frec">${desde}${cruz}<br>${r.d7||0} sinais em 7 dias · ${r.d30||0} em 30 · ${r.d90||0} em 90${r.ultimo?` · último em ${r.ultimo.split("-").reverse().join("/")}`:""}</div>
+    <div class="ftk">${tks}</div></div>`;
+}
+async function carregaForca(){
+  const el=$("forcaSetorial"); if(!el) return;
+  let d=null;
+  try{const r=await fetch("painel_setores_forca.json?t="+Date.now(),{cache:"no-store"}); if(r.ok) d=await r.json();}catch(e){}
+  if(!d||!(d.grupos||[]).length){
+    el.innerHTML=`<h3>FORÇA SETORIAL</h3><p class="expl">Nenhum setor com ${d?d.min_sinais:2} ou mais ativos dando entrada no mesmo pregão${d?"":" (análise ainda não publicada)"}.</p>`;
+    return;
+  }
+  el.innerHTML=`<h3>FORÇA SETORIAL · ${d.grupos.length} grupo(s)</h3>`
+   +`<p class="expl">Setores e indústrias com <b>${d.min_sinais}+ ativos dando entrada no mesmo pregão</b> — sinal de que a força não é de uma ação isolada. O termômetro é o ETF do setor, lido no diário, semanal e mensal. <b>Ciclo iniciando</b> é o caso mais interessante para quem investe no longo prazo: poucos meses acima da média curta do mensal, ou médias mensais que acabaram de cruzar. Ticker em verde também deu entrada no gráfico semanal. Dados de ${d.gerado_utc||d.gerado||"—"}${d.sem_mapa?` · ${d.sem_mapa} ativo(s) ainda sem setor no mapa`:""}.</p>`
+   +`<div class="fgrid">`+d.grupos.map(fcard).join("")+`</div>`;
+}
+
 async function loadData(){
   const sel=$("mercado").value;
   const files = ["painel_etf.json"];
@@ -318,6 +387,7 @@ async function loadData(){
     return (b.quality==null?-1:b.quality)-(a.quality==null?-1:a.quality);
   });
   render(ativos, gerado, captura);
+  carregaForca();
   return ativos.length;
 }
 
