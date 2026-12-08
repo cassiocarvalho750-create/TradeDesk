@@ -53,15 +53,21 @@ HIST = os.path.join(DIR, "historico_91.csv")
 def ema(s, n): return s.ewm(span=n, adjust=False).mean()
 
 
-def sinal_em(d, i, e9, e20, e50, e70, e200):
-    """Avalia o setup com o candle i como candle de sinal. Devolve dict ou None."""
+def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None):
+    """Avalia o setup com o candle i como candle de sinal. Devolve dict ou None.
+    Com funil, conta quantos ativos morreram em cada etapa — e o que explica um
+    dia de zero sinal sem voce precisar desconfiar do scanner."""
+    def cnt(k):
+        if funil is not None: funil[k] = funil.get(k, 0) + 1
     if i < 210 or i >= len(d): return None
     h = d["High"].values; l = d["Low"].values; c = d["Close"].values
     # 1) acima da EMA200
     if not (c[i] > e200[i]): return None
+    cnt("c1_acima_ema200")
     # 3) MME70 subindo
     incl70 = (e70[i]/e70[i-5] - 1.0)*100.0
     if not (incl70 > INCL_LIM): return None
+    cnt("c3_mme70_subindo")
     # 2) retracao: a minima encostou na EMA20 ou na EMA50 nos ultimos 10 pregoes
     retr_ma = retr_dias = None
     for k in range(RETR_JAN):
@@ -69,15 +75,18 @@ def sinal_em(d, i, e9, e20, e50, e70, e200):
         if l[j] <= e20[j]*RETR_TOL: retr_ma, retr_dias = 20, k; break
         if l[j] <= e50[j]*RETR_TOL: retr_ma, retr_dias = 50, k; break
     if retr_ma is None: return None
+    cnt("c2_retracao")
     # gatilho 9.1 ESTRITO: a MME9 vinha caindo ha 3 candles e vira para cima
     if not (e9[i] > e9[i-1] and e9[i-1] <= e9[i-2] and e9[i-2] <= e9[i-3] and e9[i-3] <= e9[i-4]):
         return None
+    cnt("gatilho_mme9_virou")
     entrada = round(float(h[i]) + TICK, 2)
     stop = round(float(l[i]) - TICK, 2)
     risco = entrada - stop
     if risco <= 0: return None
     rp = risco/entrada
     if not (R_MIN <= rp <= R_MAX): return None          # mesmo corte do backtest
+    cnt("risco_na_faixa")
     m3 = (c[i]/c[i-63] - 1.0)*100 if i >= 63 else np.nan
     return {
         "data_sinal": d.index[i].strftime("%Y-%m-%d"),
@@ -104,7 +113,7 @@ def avalia(tk, d, forming, funil=None):
     e70 = ema(c, 70).values; e200 = ema(c, 200).values
     n = len(d); out = []
     i_fech = n-2 if forming else n-1
-    s = sinal_em(d, i_fech, e9, e20, e50, e70, e200)
+    s = sinal_em(d, i_fech, e9, e20, e50, e70, e200, funil)
     if s:
         s["status"] = "ORDEM"
         if forming:
@@ -189,7 +198,10 @@ def main():
             print(f"  [erro] {tk}: {e}")
 
     hits.sort(key=lambda x: (x["status"] != "ORDEM", x["mom_fraco"], -(x["mom3"] or 0)))
-    print(f"\n  [funil] {funil['total']} ativos | {funil['liquidos']} liquidos | {len(hits)} linha(s)\n")
+    print(f"\n  [funil] {funil['total']} ativos | {funil['liquidos']} liquidos | "
+          f"{funil.get('c1_acima_ema200',0)} acima da EMA200 | {funil.get('c3_mme70_subindo',0)} com MME70 subindo | "
+          f"{funil.get('c2_retracao',0)} em retracao (1+2+3) | {funil.get('gatilho_mme9_virou',0)} com a MME9 virando | "
+          f"{funil.get('risco_na_faixa',0)} com risco na faixa | {len(hits)} linha(s)\n")
     print("=" * 76)
     print(f"  {'ATIVO':<10}{'STATUS':<10}{'EXECUCAO':<13}{'ENTRADA':>9}{'STOP':>9}{'R%':>7}{'3M':>7}  RETRACAO")
     for x in hits:

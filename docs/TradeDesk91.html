@@ -238,8 +238,10 @@ function renderMercado(m){
 function render(list, gerado){
   const tb=$("tbody");
   if(!list.length){
-    $("meta").innerHTML=`Nenhum sinal do 9.1 · dados de <b>${gerado||'—'}</b>`;
-    tb.innerHTML=`<tr><td colspan="11" class="empty">Nenhuma ação com a MME9 virando para cima dentro de 1+2+3 hoje.<br>O scan rodou normalmente — são uns dois sinais por pregão na média.</td></tr>`;
+    const f=window.__funil||{};
+    $("meta").innerHTML=`Nenhum sinal do 9.1 · dados de <b>${gerado||'—'}</b>`
+      + (f.liquidos?` · funil: ${f.liquidos} líquidos → <b>${f.c1_acima_ema200||0}</b> acima da EMA200 → <b>${f.c3_mme70_subindo||0}</b> com MME70 subindo → <b>${f.c2_retracao||0}</b> em retração (1+2+3) → <b>${f.gatilho_mme9_virou||0}</b> com a MME9 virando hoje → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
+    tb.innerHTML=`<tr><td colspan="11" class="empty">Nenhuma ação com a MME9 virando para cima dentro de 1+2+3 hoje.<br>O scan rodou normalmente: o gatilho é correlacionado com o mercado, e no teste histórico <b>20% dos pregões não produzem nenhum sinal</b>.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
     return;
   }
   list.sort((a,b)=>{
@@ -259,7 +261,7 @@ async function loadData(){
   let ativos=[], gerado=null, merc=null;
   try{
     const r=await fetch("painel_91.json?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){const d=await r.json(); gerado=d.gerado_utc||d.gerado||null; merc=d.mercado||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
+    if(r.ok){const d=await r.json(); gerado=d.gerado_utc||d.gerado||null; merc=d.mercado||null; window.__funil=d.funil||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
   }catch(e){}
   renderMercado(merc);
   if(sel==="us") ativos=ativos.filter(a=>a.market!=="B3");
