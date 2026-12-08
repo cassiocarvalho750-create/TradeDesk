@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TradeDesk Pullback EMA20</title>
+<title>TradeDesk · Retorno à média</title>
 <style>
   :root{
     --bg:#0a0e14; --panel:#111823; --panel-2:#0d141d; --line:#1e2a38;
@@ -79,8 +79,8 @@
 
 <header>
   <div class="toprow">
-    <h1>TradeDesk · Pullback EMA20</h1>
-    <span class="sub">Primeiro toque na EMA20 + candle de força · <b style="color:#e3b341">em estudo</b></span>
+    <h1>TradeDesk · Retorno à média</h1>
+    <span class="sub">Ativo forte recuando às médias + candle de força · <b style="color:#3fb950">+0,55R no backtest</b></span>
     <span class="spacer"></span>
     <div class="controls">
       <select id="mercado" title="Mercado">
@@ -145,15 +145,14 @@
 <!-- [/humor_sp500_web] -->
 
 <div class="mkts" id="mkts"></div>
-<div class="regras"><b>Setup:</b> índice acima da MM200 · EMA10 &gt; EMA20 &gt; EMA50 com a EMA50 subindo · 1º toque na EMA20 em 10 pregões e fechamento acima dela · fechamento acima da máxima de ontem.
-<b>Entrada:</b> compra stop na máxima do candle + 0,01, válida só no pregão seguinte · <b>Stop:</b> menor mínima entre ontem e o candle do sinal · <b>Saída:</b> metade em 3R (stop do resto vai para a entrada) e o resto no 1º fechamento abaixo da EMA20.</div>
+<div class="regras"><b>Setup:</b> fechamento acima da EMA200 · a mínima encostou na EMA10, EMA20 ou EMA50 nos últimos 10 pregões · MME70 subindo mais de 0,15% em 5 pregões · candle de força: verde, fechando no quarto superior do candle e com corpo de pelo menos 0,8 ATR. <b>Entrada:</b> compra stop 1 centavo acima da máxima do candle de força, no pregão seguinte. <b>Stop:</b> 1 centavo abaixo da mínima do <b>mesmo candle</b>. <b>Saída:</b> inteira no primeiro fechamento abaixo da EMA20 — sem parcial e sem alvo fixo.</div>
 <div class="meta" id="meta">Carregando dados publicados…</div>
 
 <div class="wrap">
   <table>
     <thead><tr>
       <th>Ativo</th><th>Merc</th><th>Status</th>
-      <th>Preço</th><th>Compra stop</th><th>Stop</th><th>Parcial 3R</th><th>R%</th>
+      <th>Preço</th><th>Compra stop</th><th>Stop</th><th>Retração</th><th>R%</th>
       <th>3M</th><th>EMA20</th><th>Sinal</th>
     </tr></thead>
     <tbody id="tbody"><tr><td colspan="11" class="empty">Carregando…</td></tr></tbody>
@@ -161,8 +160,15 @@
 </div>
 
 <footer>
-  Setup em estudo. Backtest realista (3 cestas EUA, 2017–2026): +0,34 a +0,50R por trade com a saída parcial, acerto 32–36%. Filtro do IBOV na B3 não foi testado.
-  Os sinais ficam gravados em historico_pullback.csv para o forward test. Sinais técnicos para análise própria. Não é recomendação de investimento.
+  <b>Regra revisada em dez/2026.</b> A versão anterior (índice acima da MM200, EMA10 &gt; EMA20 &gt; EMA50, 1º toque na EMA20, parcial em 3R) rendia +0,43R em 22 pregões; esta rende <b>+0,55R em 13 pregões</b>,
+  com 37% de acerto e cerca de 1.140 sinais por ano (225 ativos, 2023–2026). Por ano: +0,33 / +0,65 / +0,62 / +0,53R.<br>
+  O que mudou e por quê: <b>exigir consolidação antes do gatilho piora</b> (3 candles pequenos +0,43R, 6 candles +0,37R, só o candle de força +0,43R com quatro vezes mais sinais);
+  <b>exigir volume baixo</b> custa 40% dos sinais sem melhorar; <b>o stop saiu da mínima da estrutura para a mínima do próprio candle</b> e <b>a parcial em 2R saiu</b> — juntas, essas duas levam de +0,43R para +0,55R.
+  O preço é o acerto cair de 44% para 37%.<br>
+  Referência honesta: um candle qualquer dentro de 1+2+3, com a mesma mecânica, rende +0,63R. O que paga é o contexto mais a mecânica; o candle de força serve para deixar a lista operável.
+  O filtro do índice é <b>informativo</b>, não faz parte da regra medida.<br>
+  Os sinais ficam gravados em historico_pullback_v2.csv para o forward test; o historico_pullback.csv antigo guarda a regra anterior e não é mais alimentado.
+  Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
 
 <dialog id="cfg">
@@ -202,7 +208,7 @@ function linhaAtivo(a){
   }
   const off=a.mercado_ok===false;
   const mkt=a.market||"";
-  const fraco=a.mom_fraco?`<span class="tag-fraco" title="Momentum 3M entre 10% e 30%: a faixa que rendeu menos no backtest">3M 10–30%</span>`:"";
+  const fraco=a.mom_fraco?`<span class="tag-fraco" title="Momentum de 3 meses negativo: cumpre o contexto mas vem fraco no trimestre">3M negativo</span>`:"";
   const offTag=off?`<span class="tag-fraco" style="color:var(--down)" title="Índice abaixo da MM200 na data do sinal: não operar">${a.indice} &lt; MM200</span>`:"";
   return `<tr class="${off?'off':''}">
     <td class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||'').replace('.SA','')} ↗</a>${fraco}${offTag}</td>
@@ -211,7 +217,7 @@ function linhaAtivo(a){
     <td class="mono">${fmt(a.preco)}</td>
     <td class="mono">${fmt(a.entrada)}</td>
     <td class="mono down">${fmt(a.stop)}</td>
-    <td class="mono up">${fmt(a.alvo_3r)}</td>
+    <td class="mono">EMA${a.retr_ma} · ${a.retr_dias}d</td>
     <td class="mono">${a.r_pct==null?"—":a.r_pct.toFixed(1)+"%"}</td>
     <td class="mono">${pctTag(a.mom3)}</td>
     <td class="mono">${fmt(a.ema20)}</td>
@@ -233,8 +239,10 @@ function renderMercado(m){
 function render(list, gerado){
   const tb=$("tbody");
   if(!list.length){
-    $("meta").innerHTML=`Nenhum sinal de pullback · dados de <b>${gerado||'—'}</b>`;
-    tb.innerHTML=`<tr><td colspan="11" class="empty">Nenhuma ação com o 1º toque na EMA20 e candle de força hoje.<br>O scan rodou normalmente — o filtro do 1º toque é seletivo.</td></tr>`;
+    const f=window.__funil||{};
+    $("meta").innerHTML=`Nenhum sinal · dados de <b>${gerado||'—'}</b>`
+      + (f.liquidos?` · funil: ${f.liquidos} líquidos → <b>${f.c1_acima_ema200||0}</b> acima da EMA200 → <b>${f.c3_mme70_subindo||0}</b> com MME70 subindo → <b>${f.c2_retracao||0}</b> em retração (1+2+3) → <b>${f.gatilho_candle_forca||0}</b> com candle de força → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
+    tb.innerHTML=`<tr><td colspan="11" class="empty">Nenhuma ação com candle de força na retração às médias hoje.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
     return;
   }
   list.sort((a,b)=>{
@@ -243,9 +251,9 @@ function render(list, gerado){
     if(!!a.mom_fraco!==!!b.mom_fraco) return a.mom_fraco?1:-1;                                 // 3M 10-30% por ultimo
     return (b.mom3||0)-(a.mom3||0);
   });
-  const nOrd=list.filter(x=>x.status==="ORDEM"&&x.mercado_ok===true).length;
+  const nOrd=list.filter(x=>x.status==="ORDEM").length;
   const nForm=list.filter(x=>x.status==="FORMANDO").length;
-  $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns) com mercado liberado</b> · ${nForm} formando · dados de <b>${gerado||'—'}</b>`;
+  $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns) para o próximo pregão</b> · ${nForm} formando · dados de <b>${gerado||'—'}</b>`;
   tb.innerHTML=list.map(linhaAtivo).join("");
 }
 
@@ -254,7 +262,7 @@ async function loadData(){
   let ativos=[], gerado=null, merc=null;
   try{
     const r=await fetch("painel_pullback.json?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){const d=await r.json(); gerado=d.gerado_utc||d.gerado||null; merc=d.mercado||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
+    if(r.ok){const d=await r.json(); gerado=d.gerado_utc||d.gerado||null; merc=d.mercado||null; window.__funil=d.funil||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
   }catch(e){}
   renderMercado(merc);
   if(sel==="us") ativos=ativos.filter(a=>a.market!=="B3");

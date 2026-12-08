@@ -118,7 +118,7 @@ jobs:
           git config user.name  "tradedesk-bot"
           git config user.email "actions@github.com"
           git add docs/ || true
-          git add historico_sinais_didi.csv historico_sinais_insidebar.csv historico_confluencia.csv historico_pullback.csv historico_estrelas.csv historico_91.csv || true
+          git add historico_sinais_didi.csv historico_sinais_insidebar.csv historico_confluencia.csv historico_pullback.csv historico_estrelas.csv historico_91.csv historico_pullback_v2.csv || true
           git add setores_map.json || true
           if git diff --staged --quiet; then
             echo "Nada novo para comitar."
