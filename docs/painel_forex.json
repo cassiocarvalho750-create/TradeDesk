@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-08",
-  "captura": "08/12/2026 12:06",
+  "captura": "08/12/2026 12:48",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -31,15 +31,15 @@
       "acima_ema70": true,
       "ema70": 0.9256,
       "ema70_incl": "lado",
-      "quality": 56.0,
+      "quality": 55.5,
       "didi_dist": 0.049,
-      "pos_range": 0.788,
-      "dist_max_pct": 0.08,
+      "pos_range": 0.771,
+      "dist_max_pct": 0.09,
       "adx_var_pct": -4.8,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 16.9,
+      "bb_abre_pct": 16.5,
       "medias_alinhadas": false,
       "engolfo_sem": null,
       "figura": null,
@@ -148,7 +148,7 @@
         0.9199,
         0.9222,
         0.9237,
-        0.9287
+        0.9286
       ],
       "o": [
         0.9327,
@@ -442,7 +442,7 @@
         0.221,
         0.3973,
         0.4388,
-        0.527
+        0.5254
       ],
       "didi_longa": [
         0.677,
@@ -484,7 +484,7 @@
         0.3713,
         0.3482,
         0.3006,
-        0.1201
+        0.1206
       ],
       "adx": [
         33.574,
@@ -652,7 +652,7 @@
         0.9218,
         0.9237,
         0.9261,
-        0.9296
+        0.9295
       ],
       "bb_mid": [
         0.9325,
