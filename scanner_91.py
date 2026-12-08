@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""
+============================================================================
+SCANNER 9.1 ESTRITO DENTRO DE 1 + 2 + 3
+============================================================================
+Setup medido em dez/2026 (_dl5, _dl6, _dl7 em C:\\TradeDesk):
+
+  CONTEXTO (os criterios 1, 2 e 3 do TradeDesk)
+    1) fechamento acima da EMA200
+    2) a minima encostou na EMA20 ou na EMA50 (ate +0,5%) nos ultimos 10 pregoes
+    3) MME70 subindo mais de 0,15% em 5 pregoes
+  GATILHO (9.1 estrito)
+    a MME9 vinha caindo ha 3 candles e VIRA para cima no candle de sinal
+  EXECUCAO
+    compra stop 1 centavo acima da maxima do candle de sinal
+    stop 1 centavo abaixo da minima do mesmo candle
+    saida INTEIRA no primeiro fechamento abaixo da EMA20 (sem parcial)
+
+Resultado medido (225 ativos, 2023-2026, 1.864 trades):
+  34% de acerto, +0,683R por trade, cerca de 466 sinais por ano.
+  Referencias: 9.1 sem o contexto 1+2+3 rende +0,544R; um candle qualquer
+  dentro de 1+2+3, com a mesma mecanica, rende +0,644R. Ou seja: o contexto e
+  a mecanica e que pagam; o gatilho da MME9 serve para deixar a lista do
+  tamanho de um dia de trabalho.
+  NAO use confirmacao no candle de entrada (candle verde / minima maior):
+  medido, derruba de +0,69R para +0,37R, porque voce paga a entrada mais cara.
+
+Status de cada linha:
+  ORDEM     -> o candle de sinal ja FECHOU; a ordem vale no proximo pregao
+               (ou hoje, se o pregao ja esta aberto)
+  FORMANDO  -> o candle de hoje ainda esta aberto e cumpre o setup ate agora;
+               so vira sinal se fechar assim
+
+USO:
+  python scanner_91.py              # universo completo (B3 + EUA)
+  python scanner_91.py --quick      # teste rapido
+  python scanner_91.py --market us
+Gera painel_91.json e grava historico_91.csv (forward test).
+============================================================================
+"""
+import argparse, csv, datetime, json, os
+import numpy as np, pandas as pd
+
+TICK = 0.01
+RETR_JAN = 10          # pregoes para a retracao (criterio 2)
+RETR_TOL = 1.005       # encostar = chegar a 0,5% da media
+INCL_LIM = 0.15        # criterio 3: MME70 em 5 pregoes
+R_MIN, R_MAX = 0.005, 0.15
+DIR = os.path.dirname(os.path.abspath(__file__))
+HIST = os.path.join(DIR, "historico_91.csv")
+
+
+def ema(s, n): return s.ewm(span=n, adjust=False).mean()
+
+
+def sinal_em(d, i, e9, e20, e50, e70, e200):
+    """Avalia o setup com o candle i como candle de sinal. Devolve dict ou None."""
+    if i < 210 or i >= len(d): return None
+    h = d["High"].values; l = d["Low"].values; c = d["Close"].values
+    # 1) acima da EMA200
+    if not (c[i] > e200[i]): return None
+    # 3) MME70 subindo
+    incl70 = (e70[i]/e70[i-5] - 1.0)*100.0
+    if not (incl70 > INCL_LIM): return None
+    # 2) retracao: a minima encostou na EMA20 ou na EMA50 nos ultimos 10 pregoes
+    retr_ma = retr_dias = None
+    for k in range(RETR_JAN):
+        j = i - k
+        if l[j] <= e20[j]*RETR_TOL: retr_ma, retr_dias = 20, k; break
+        if l[j] <= e50[j]*RETR_TOL: retr_ma, retr_dias = 50, k; break
+    if retr_ma is None: return None
+    # gatilho 9.1 ESTRITO: a MME9 vinha caindo ha 3 candles e vira para cima
+    if not (e9[i] > e9[i-1] and e9[i-1] <= e9[i-2] and e9[i-2] <= e9[i-3] and e9[i-3] <= e9[i-4]):
+        return None
+    entrada = round(float(h[i]) + TICK, 2)
+    stop = round(float(l[i]) - TICK, 2)
+    risco = entrada - stop
+    if risco <= 0: return None
+    rp = risco/entrada
+    if not (R_MIN <= rp <= R_MAX): return None          # mesmo corte do backtest
+    m3 = (c[i]/c[i-63] - 1.0)*100 if i >= 63 else np.nan
+    return {
+        "data_sinal": d.index[i].strftime("%Y-%m-%d"),
+        "entrada": entrada, "stop": stop,
+        "alvo_2r": round(entrada + 2*risco, 2),
+        "r_pct": round(rp*100, 2),
+        "preco": round(float(c[i]), 2),
+        "mme9": round(float(e9[i]), 2), "ema20": round(float(e20[i]), 2),
+        "retr_ma": retr_ma, "retr_dias": retr_dias,
+        "incl70": round(float(incl70), 2),
+        "dist_ema200": round((float(c[i])/float(e200[i]) - 1.0)*100, 1),
+        "mom3": None if np.isnan(m3) else round(float(m3), 0),
+        "mom_fraco": bool(not np.isnan(m3) and m3 < 0),
+    }
+
+
+def avalia(tk, d, forming, funil=None):
+    """Linhas do ativo: ORDEM (candle fechado) e/ou FORMANDO (candle de hoje)."""
+    def conta(k):
+        if funil is not None: funil[k] = funil.get(k, 0) + 1
+    if len(d) < 220: conta("hist_curto"); return []
+    c = d["Close"]
+    e9 = ema(c, 9).values; e20 = ema(c, 20).values; e50 = ema(c, 50).values
+    e70 = ema(c, 70).values; e200 = ema(c, 200).values
+    n = len(d); out = []
+    i_fech = n-2 if forming else n-1
+    s = sinal_em(d, i_fech, e9, e20, e50, e70, e200)
+    if s:
+        s["status"] = "ORDEM"
+        if forming:
+            o = float(d["Open"].iloc[-1]); hh = float(d["High"].iloc[-1]); ll = float(d["Low"].iloc[-1])
+            s["ordem_dia"] = "hoje"
+            if o > s["entrada"]: s["execucao"] = "abriu acima"
+            elif hh >= s["entrada"]: s["execucao"] = "ativada"
+            else: s["execucao"] = "aguardando"
+            s["stop_tocado"] = bool(s["execucao"] != "aguardando" and ll <= s["stop"])
+            s["preco"] = round(float(c.iloc[-1]), 2)
+        else:
+            s["ordem_dia"] = "próximo pregão"; s["execucao"] = "aguardando"; s["stop_tocado"] = False
+        out.append(s)
+    if forming:
+        f = sinal_em(d, n-1, e9, e20, e50, e70, e200)
+        if f:
+            f["status"] = "FORMANDO"; f["ordem_dia"] = "amanhã, se confirmar"
+            f["execucao"] = "—"; f["stop_tocado"] = False
+            out.append(f)
+    if out: conta("sinais")
+    return out
+
+
+def registrar(linhas):
+    """Forward test: grava os sinais de candle FECHADO, sem duplicar (data_sinal, ticker)."""
+    campos = ["data_sinal", "ticker", "market", "entrada", "stop", "alvo_2r", "r_pct",
+              "mom3", "retr_ma", "retr_dias", "incl70", "dist_ema200", "registrado_em"]
+    ja = set()
+    if os.path.exists(HIST):
+        with open(HIST, encoding="utf-8") as f:
+            for r in csv.DictReader(f): ja.add((r["data_sinal"], r["ticker"]))
+    novos = [x for x in linhas if x["status"] == "ORDEM" and (x["data_sinal"], x["ticker"]) not in ja]
+    if not novos:
+        print("  [registro 9.1] 0 novos (ja registrados)"); return
+    novo_arq = not os.path.exists(HIST)
+    with open(HIST, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
+        if novo_arq: w.writeheader()
+        agora = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        for x in novos: w.writerow({**x, "registrado_em": agora})
+    print(f"  [registro 9.1] +{len(novos)} sinais em historico_91.csv")
+
+
+def main():
+    import scanner as sc
+    import run_backtest_v2 as rb
+    try:
+        from registro_sinais import _mercado_fechado
+    except Exception:
+        _mercado_fechado = lambda m: False
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--market", choices=["b3", "us", "all"], default="all")
+    ap.add_argument("--chunk", type=int, default=100)
+    a = ap.parse_args()
+
+    uni = rb.get_universe(quick=a.quick)
+    if a.market == "b3": uni = [t for t in uni if t.endswith(".SA")]
+    elif a.market == "us": uni = [t for t in uni if not t.endswith(".SA")]
+    print(f"Scanner 9.1 ESTRITO + 1/2/3 | {len(uni)} ativos\n")
+
+    US_MIN = float(getattr(rb, "US_MIN_VOL_FIN_MI", 5.0))
+    B3_MIN = float(getattr(rb, "B3_MIN_VOL_FIN_MI", 5.0))
+    dados = sc.fetch_batch(uni, timeframe="1d", chunk=a.chunk)
+    hoje = pd.Timestamp(datetime.date.today())
+    hits = []; funil = {"total": 0, "liquidos": 0}
+    for tk, d in dados.items():
+        if d is None or len(d) < 220: continue
+        funil["total"] += 1
+        try:
+            if not sc._liquidez_ok(tk, d, US_MIN, B3_MIN): continue
+            funil["liquidos"] += 1
+            market = "B3" if tk.endswith(".SA") else "EUA"
+            forming = bool(d.index[-1].normalize() == hoje and not _mercado_fechado(market))
+            for r in avalia(tk, d, forming, funil):
+                r.update(ticker=tk, market=market, tv=sc.tv_url(tk), forming=forming,
+                         setor=(sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("setor_pt", ""),
+                         industria=(sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("industria", ""))
+                hits.append(r)
+        except Exception as e:
+            print(f"  [erro] {tk}: {e}")
+
+    hits.sort(key=lambda x: (x["status"] != "ORDEM", x["mom_fraco"], -(x["mom3"] or 0)))
+    print(f"\n  [funil] {funil['total']} ativos | {funil['liquidos']} liquidos | {len(hits)} linha(s)\n")
+    print("=" * 76)
+    print(f"  {'ATIVO':<10}{'STATUS':<10}{'EXECUCAO':<13}{'ENTRADA':>9}{'STOP':>9}{'R%':>7}{'3M':>7}  RETRACAO")
+    for x in hits:
+        m3 = f"{x['mom3']:+.0f}%" if x["mom3"] is not None else "—"
+        print(f"  {x['ticker'].replace('.SA',''):<10}{x['status']:<10}{x['execucao']:<13}"
+              f"{x['entrada']:>9}{x['stop']:>9}{x['r_pct']:>6.1f}%{m3:>7}  EMA{x['retr_ma']} há {x['retr_dias']}d")
+    print("=" * 76)
+
+    payload = {"gerado": datetime.date.today().isoformat(),
+               "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+               "funil": funil, "n": len(hits), "ativos": hits}
+    open("painel_91.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False, indent=2))
+    print("  JSON: painel_91.json")
+    try:
+        registrar(hits)
+    except Exception as e:
+        print(f"  [registro 9.1] falhou: {e}")
+
+
+if __name__ == "__main__":
+    main()

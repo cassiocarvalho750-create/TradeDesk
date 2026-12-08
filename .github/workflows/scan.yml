@@ -83,6 +83,9 @@ jobs:
           if [ "$TF" = "1d" ] && { [ "$MERCADO" = "pullback" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_pullback.py || echo "scanner_pullback falhou (seguindo)"
           fi
+          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "91" ] || [ "$MERCADO" = "ambos" ]; }; then
+            python scanner_91.py || echo "scanner_91 falhou (seguindo)"
+          fi
           if [ "$TF" = "1d" ] && { [ "$MERCADO" = "compressao" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_compressao.py || echo "scanner_compressao falhou (seguindo)"
           fi
@@ -101,7 +104,7 @@ jobs:
         run: |
           mkdir -p docs
           date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/ultimo_scan.txt
-          for f in painel_humor.json painel_qulla.json painel_us.json painel_b3.json painel_us_2h.json painel_b3_2h.json painel_etf.json painel_etf_2h.json painel_us_1wk.json painel_b3_1wk.json painel_us_4h.json painel_b3_4h.json painel_forex.json painel_forex_venda.json painel_insidebar.json painel_pullback.json painel_compressao.json painel_consolidacao.json painel_confluencia.json painel_setores_forca.json painel_us_radar.json painel_b3_radar.json painel_us_venda.json painel_b3_venda.json \
+          for f in painel_humor.json painel_qulla.json painel_us.json painel_b3.json painel_us_2h.json painel_b3_2h.json painel_etf.json painel_etf_2h.json painel_us_1wk.json painel_b3_1wk.json painel_us_4h.json painel_b3_4h.json painel_forex.json painel_forex_venda.json painel_insidebar.json painel_pullback.json painel_91.json painel_compressao.json painel_consolidacao.json painel_confluencia.json painel_setores_forca.json painel_us_radar.json painel_b3_radar.json painel_us_venda.json painel_b3_venda.json \
                    scanner_us.json scanner_b3.json \
                    scanner_us_tradedesk_USA.json scanner_b3_tradedesk_BRL.json \
                    scanner_us.html scanner_b3.html \
@@ -115,7 +118,7 @@ jobs:
           git config user.name  "tradedesk-bot"
           git config user.email "actions@github.com"
           git add docs/ || true
-          git add historico_sinais_didi.csv historico_sinais_insidebar.csv historico_confluencia.csv historico_pullback.csv historico_estrelas.csv || true
+          git add historico_sinais_didi.csv historico_sinais_insidebar.csv historico_confluencia.csv historico_pullback.csv historico_estrelas.csv historico_91.csv || true
           git add setores_map.json || true
           if git diff --staged --quiet; then
             echo "Nada novo para comitar."
