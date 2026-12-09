@@ -97,6 +97,25 @@ def sinal_em(d, i, e10, e20, e50, e70, e200, at, funil=None):
     if not (corpo > 0 and (c[i]-l[i])/rng >= FECHA_TOPO and corpo >= CORPO_ATR*at[i]):
         return None
     cnt("gatilho_candle_forca")
+    # ESTRUTURA antes do gatilho (so para separar os dois grupos na tela; nao filtra).
+    # Pega a maior janela K em que todos os corpos sao pequenos (ate 0,6 ATR) e o
+    # corpo do candle de forca e pelo menos o dobro da media deles.
+    corpos = np.abs(c - o)
+    cons_n = 0; cons_vol = None
+    for K in (6, 5, 4, 3):
+        if i - K < 0: continue
+        jan = corpos[i-K:i]
+        mb = float(np.mean(jan)) if len(jan) else 0.0
+        if mb <= 0: continue
+        if corpo < 2.0*mb: continue
+        if not bool(np.all(jan <= 0.6*at[i])): continue
+        cons_n = K
+        if "Volume" in d:
+            vv = d["Volume"].values
+            mv = float(np.mean(vv[max(0, i-20-K):i-K])) if i-K > 0 else 0.0
+            cons_vol = bool(mv > 0 and float(np.mean(vv[i-K:i])) < mv)
+        break
+    if cons_n: cnt("com_estrutura")
     entrada = round(float(h[i]) + TICK, 2)
     stop = round(float(l[i]) - TICK, 2)
     risco = entrada - stop
@@ -118,6 +137,8 @@ def sinal_em(d, i, e10, e20, e50, e70, e200, at, funil=None):
         "incl70": round(float(incl70), 2),
         "dist_ema200": round((float(c[i])/float(e200[i]) - 1.0)*100, 1),
         "corpo_atr": round(float(corpo/at[i]), 2),
+        "grupo": ("estrutura" if cons_n else "direto"),
+        "cons_n": cons_n, "cons_vol": cons_vol,
         "fecha_topo": round(float((c[i]-l[i])/rng)*100, 0),
         "vol_rel": None if vol_rel is None else round(vol_rel, 2),
         "mom3": None if np.isnan(m3) else round(float(m3), 0),
@@ -171,8 +192,8 @@ def avalia(tk, d, market, idx_close, forming, funil=None):
 
 def registrar(linhas):
     campos = ["data_sinal", "ticker", "market", "entrada", "stop", "alvo_2r", "r_pct",
-              "mom3", "retr_ma", "retr_dias", "corpo_atr", "vol_rel", "mercado_ok",
-              "indice", "registrado_em"]
+              "mom3", "retr_ma", "retr_dias", "corpo_atr", "vol_rel", "grupo", "cons_n",
+              "cons_vol", "mercado_ok", "indice", "registrado_em"]
     ja = set()
     if os.path.exists(HIST):
         with open(HIST, encoding="utf-8") as f:
@@ -240,17 +261,20 @@ def main():
         except Exception as e:
             print(f"  [erro] {tk}: {e}")
 
-    hits.sort(key=lambda x: (x["status"] != "ORDEM", x["mom_fraco"], -(x["mom3"] or 0)))
+    hits.sort(key=lambda x: (x["grupo"] != "estrutura", x["status"] != "ORDEM",
+                             x["mom_fraco"], -(x["mom3"] or 0)))
     print(f"\n  [funil] {funil['total']} ativos | {funil['liquidos']} liquidos | "
           f"{funil.get('c1_acima_ema200',0)} acima da EMA200 | {funil.get('c3_mme70_subindo',0)} com MME70 subindo | "
           f"{funil.get('c2_retracao',0)} em retracao (1+2+3) | {funil.get('gatilho_candle_forca',0)} com candle de forca | "
           f"{funil.get('risco_na_faixa',0)} com risco na faixa | {len(hits)} linha(s)\n")
     print("=" * 80)
-    print(f"  {'ATIVO':<10}{'STATUS':<10}{'EXECUCAO':<13}{'ENTRADA':>9}{'STOP':>9}{'R%':>7}{'3M':>7}  RETRACAO")
+    print(f"  {'ATIVO':<10}{'STATUS':<10}{'EXECUCAO':<13}{'ENTRADA':>9}{'STOP':>9}{'R%':>7}{'3M':>7}  RETRACAO        GRUPO")
     for x in hits:
         m3 = f"{x['mom3']:+.0f}%" if x["mom3"] is not None else "—"
+        est = f"{x['cons_n']} candles" if x["cons_n"] else "—"
         print(f"  {x['ticker'].replace('.SA',''):<10}{x['status']:<10}{x['execucao']:<13}"
-              f"{x['entrada']:>9}{x['stop']:>9}{x['r_pct']:>6.1f}%{m3:>7}  EMA{x['retr_ma']} há {x['retr_dias']}d")
+              f"{x['entrada']:>9}{x['stop']:>9}{x['r_pct']:>6.1f}%{m3:>7}  EMA{x['retr_ma']} há {x['retr_dias']}d"
+              f"  estrutura {est}")
     print("=" * 80)
 
     payload = {"gerado": datetime.date.today().isoformat(),

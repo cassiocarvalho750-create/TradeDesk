@@ -64,6 +64,11 @@
   .badge.agu{background:rgba(107,125,146,.16);color:var(--muted)}
   .badge.stp{background:rgba(240,96,58,.16);color:var(--down);border:1px solid rgba(240,96,58,.4)}
   .tag-fraco{display:inline-block;font-size:9px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;background:rgba(107,125,146,.16);color:var(--muted);vertical-align:middle}
+  .tag-est{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:4px;margin-left:6px;background:rgba(56,139,253,.16);color:#79c0ff;border:1px solid rgba(56,139,253,.4);vertical-align:middle}
+  tr.grp td{background:var(--panel-2,#111823);border-top:2px solid var(--line);padding:9px 10px;font-size:12px;line-height:1.5}
+  tr.grp b{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:#79c0ff}
+  tr.grp.g2 b{color:#aab7c6}
+  tr.grp span{color:var(--muted)}
   tr.off td{opacity:.45}
   .mkts{display:flex;gap:10px;flex-wrap:wrap;padding:12px 24px 0;max-width:1200px;margin:0 auto}
   .mk{border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;background:var(--panel);display:flex;gap:10px;align-items:center}
@@ -209,9 +214,10 @@ function linhaAtivo(a){
   const off=a.mercado_ok===false;
   const mkt=a.market||"";
   const fraco=a.mom_fraco?`<span class="tag-fraco" title="Momentum de 3 meses negativo: cumpre o contexto mas vem fraco no trimestre">3M negativo</span>`:"";
+  const est=a.cons_n?`<span class="tag-est" title="Antes do candle de força havia ${a.cons_n} candles de corpo pequeno${a.cons_vol===true?", com volume abaixo da média":a.cons_vol===false?", mas com volume normal":""}">${a.cons_n} candles</span>`:"";
   const offTag=off?`<span class="tag-fraco" style="color:var(--down)" title="Índice abaixo da MM200 na data do sinal: não operar">${a.indice} &lt; MM200</span>`:"";
   return `<tr class="${off?'off':''}">
-    <td class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||'').replace('.SA','')} ↗</a>${fraco}${offTag}</td>
+    <td class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||'').replace('.SA','')} ↗</a>${est}${fraco}${offTag}</td>
     <td><span class="mkt">${mkt}</span></td>
     <td>${st}</td>
     <td class="mono">${fmt(a.preco)}</td>
@@ -254,7 +260,16 @@ function render(list, gerado){
   const nOrd=list.filter(x=>x.status==="ORDEM").length;
   const nForm=list.filter(x=>x.status==="FORMANDO").length;
   $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns) para o próximo pregão</b> · ${nForm} formando · dados de <b>${gerado||'—'}</b>`;
-  tb.innerHTML=list.map(linhaAtivo).join("");
+  const g1=list.filter(a=>a.cons_n>0), g2=list.filter(a=>!(a.cons_n>0));
+  const cab=(cls,tit,sub,n)=>`<tr class="grp ${cls}"><td colspan="11"><b>${tit} · ${n}</b><br><span>${sub}</span></td></tr>`;
+  const vaz=`<tr><td colspan="11" class="empty">Nenhum ativo neste grupo hoje.</td></tr>`;
+  tb.innerHTML =
+      cab("g1","Com estrutura de consolidação",
+          "Antes do candle de força houve uma série de 3 a 6 candles de corpo pequeno. No backtest este grupo deu +0,43R com 264 sinais por ano — a mesma expectativa do grupo de baixo, com um quarto dos sinais.",g1.length)
+    + (g1.length?g1.map(linhaAtivo).join(""):vaz)
+    + cab("g2","Só o candle de força",
+          "Retração às médias e candle de força, sem exigir nada dos candles anteriores. No backtest: +0,43R com 990 sinais por ano. É o grupo maior.",g2.length)
+    + (g2.length?g2.map(linhaAtivo).join(""):vaz);
 }
 
 async function loadData(){
