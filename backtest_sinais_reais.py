@@ -15,6 +15,12 @@ USO:
   python backtest_sinais_reais.py confluencia
   python backtest_sinais_reais.py pullback
   python backtest_sinais_reais.py estrelas      (a Confluencia por estrelas)
+  python backtest_sinais_reais.py 91            (9.1 estrito dentro de 1+2+3)
+  python backtest_sinais_reais.py retorno       (Retorno a media de um ativo forte)
+
+Os dois ultimos usam a execucao propria deles: ordem start acima da maxima do
+candle de sinal, valida so no pregao seguinte, e saida INTEIRA no primeiro
+fechamento abaixo da EMA20. Os outros usam a execucao da casa (metade em 2R).
 Opcoes:
   --max-hold N    pregoes maximos no trade (padrao 60)
   --desde AAAA-MM-DD   so sinais a partir desta data
@@ -26,13 +32,17 @@ import sys, os, csv, time
 from collections import defaultdict
 
 # historico e categorias de cada sistema
+# (arquivo, categorias, execucao)  execucao: "casa" = metade em 2R e resto ate 3R
+#                                   "trilha" = ordem start + saida inteira na EMA20
 FONTES = {
-    "didi":        ("historico_sinais_didi.csv",      ["tipo", "mme70", "tipo+mme70"]),
-    "insidebar":   ("historico_sinais_insidebar.csv", ["grupo"]),
-    "confluencia": ("historico_confluencia.csv",      ["prioridade", "faixa_mom", "didi_tipo"]),
-    "pullback":    ("historico_pullback.csv",         ["setup"]),
+    "didi":        ("historico_sinais_didi.csv",      ["tipo", "mme70", "tipo+mme70"], "casa"),
+    "insidebar":   ("historico_sinais_insidebar.csv", ["grupo"], "casa"),
+    "confluencia": ("historico_confluencia.csv",      ["prioridade", "faixa_mom", "didi_tipo"], "casa"),
+    "pullback":    ("historico_pullback.csv",         ["setup"], "casa"),
     "estrelas":    ("historico_estrelas.csv",         ["estrelas", "combo", "c6_4h",
-                                                       "fig_tipo", "estrelas+c6_4h"]),
+                                                       "fig_tipo", "estrelas+c6_4h"], "casa"),
+    "91":          ("historico_91.csv",               ["retr_ma", "market"], "trilha"),
+    "retorno":     ("historico_pullback_v2.csv",      ["grupo", "cons_n", "retr_ma"], "trilha"),
 }
 
 
@@ -115,6 +125,32 @@ def simula_trade(d, data_sinal, entry, stop, max_hold=60):
     return 0.5*p1 + 0.5*p2, ("fechado" if fechou else "aberto")
 
 
+def simula_ordem_trilha(d, data_sinal, entry, stop, max_hold=60):
+    """Execucao do 9.1 e do Retorno a media: ordem start acima da maxima do
+    candle de sinal, valida SO no pregao seguinte; depois a posicao inteira sai
+    no stop ou na abertura seguinte ao 1o fechamento abaixo da EMA20."""
+    import pandas as pd
+    if entry - stop <= 0: return None, "stop acima da entrada"
+    idx = d.index.searchsorted(pd.Timestamp(data_sinal))
+    if idx + 1 >= len(d): return None, "sem pregao apos o sinal"
+    j0 = idx + 1
+    o = d["Open"].values.astype(float); h = d["High"].values.astype(float)
+    l = d["Low"].values.astype(float); c = d["Close"].values.astype(float)
+    if h[j0] < entry: return None, "ordem nao disparou"
+    px = max(entry, float(o[j0]))          # abriu acima do gatilho -> entra na abertura
+    risk = px - stop
+    if risk <= 0: return None, "abertura acima do alvo de risco"
+    e20 = pd.Series(c).ewm(span=20, adjust=False).mean().values
+    for j in range(j0, min(j0 + max_hold, len(c))):
+        if l[j] <= stop:
+            return (min(stop, float(o[j])) - px)/risk, "fechado"
+        if j > j0 and c[j] < e20[j]:
+            sai = float(o[j+1]) if j+1 < len(c) else float(c[j])
+            return (sai - px)/risk, "fechado"
+    u = min(j0 + max_hold, len(c)) - 1
+    return (float(c[u]) - px)/risk, "aberto"
+
+
 def st_(rs):
     if not rs: return (0, 0.0, 0.0, 0.0)
     n = len(rs)
@@ -135,7 +171,7 @@ def main():
 
     if sist not in FONTES:
         print(f"Sistema '{sist}' desconhecido. Use: {', '.join(FONTES)}"); return
-    arq, cats = FONTES[sist]
+    arq, cats, execucao = FONTES[sist]
     if not os.path.exists(arq):
         print(f"Arquivo {arq} nao encontrado (pasta atual: {os.getcwd()})."); return
     try:
@@ -144,16 +180,24 @@ def main():
         print(f"yfinance nao esta instalado neste Python ({e}).")
         print(f"Instale com:  \"{sys.executable}\" -m pip install yfinance"); return
 
-    linhas = [r for r in csv.DictReader(open(arq, encoding="utf-8")) if r.get("data")]
+    linhas = []
+    for r in csv.DictReader(open(arq, encoding="utf-8")):
+        r["data"] = r.get("data") or r.get("data_sinal") or ""
+        if r["data"]: linhas.append(r)
     if desde_min: linhas = [r for r in linhas if r["data"] >= desde_min]
     if not linhas:
         print("Nenhum sinal no periodo."); return
-    print(f"Forward test — {sist.upper()} | {len(linhas)} sinais registrados "
+    print(f"Forward test — {sist.upper()} | execucao: "
+          + ("ordem start + saida na EMA20" if execucao == "trilha" else "metade em 2R, resto ate 3R"))
+    print(f"{len(linhas)} sinais registrados "
           f"({min(r['data'] for r in linhas)} a {max(r['data'] for r in linhas)})\n")
 
     yahoo = lambda r: (r["ticker"] + ".SA") if r.get("market") == "B3" else r["ticker"]
     tickers = sorted({yahoo(r) for r in linhas})
     desde = min(r["data"] for r in linhas)
+    # baixa com folga para a EMA20 ja estar aquecida no primeiro sinal
+    import datetime as _dt
+    desde = (_dt.date.fromisoformat(desde) - _dt.timedelta(days=120)).isoformat()
     print(f"Baixando precos de {len(tickers)} ativos a partir de {desde} (pode levar alguns minutos)")
     dados, falhas = baixa_lote(tickers, desde)
     print(f"  precos obtidos: {len(dados)}/{len(tickers)}"
@@ -174,7 +218,8 @@ def main():
             entry = float(r["entrada"]); stop = float(r["stop"])
         except Exception:
             descartes["entrada/stop invalidos"] += 1; continue
-        R, status = simula_trade(d, r["data"], entry, stop, max_hold=max_hold)
+        sim = simula_ordem_trilha if execucao == "trilha" else simula_trade
+        R, status = sim(d, r["data"], entry, stop, max_hold=max_hold)
         if R is None: descartes[status] += 1; continue
         if status == "aberto":
             abertos += 1
