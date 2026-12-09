@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-09",
-  "captura": "09/12/2026 17:45",
+  "captura": "09/12/2026 20:02",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -20,9 +20,9 @@
       "timeframe": "1d",
       "didi_ago": 9,
       "adx_ago": null,
-      "vol_fin_mi": 16.2,
+      "vol_fin_mi": 16.3,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:KEPL3",
-      "vol_qtd": 3928800.0,
+      "vol_qtd": 4114700.0,
       "var_dia_pct": 2.15,
       "mom1": 22.0,
       "mom3": 20.0,
@@ -65,7 +65,7 @@
         "acima da maxima anterior",
         "volume forte"
       ],
-      "vol_rel_dia": 1.88,
+      "vol_rel_dia": 1.97,
       "high": 8.09,
       "dates": [
         "2026-10-13",
