@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-08",
-  "captura": "08/12/2026 18:55",
+  "gerado": "2026-12-09",
+  "captura": "08/12/2026 21:02",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -14,7 +14,7 @@
       "close": 4.05,
       "stop": 2.35,
       "r_pct": 41.98,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-08",
       "ult_candle": "2026-12-08",
       "timeframe": "1d",
