@@ -1,5 +1,24 @@
 {
   "gerado": "2026-12-09",
-  "n": 0,
-  "ativos": []
+  "n": 1,
+  "ativos": [
+    {
+      "entrada": 4.06,
+      "stop": 3.65,
+      "alvo_3r": 5.29,
+      "preco": 3.72,
+      "r_pct": 10.1,
+      "mom1": 32.0,
+      "mom3": -6.0,
+      "mom6": 2.0,
+      "consol_dias": 15,
+      "rompendo": false,
+      "acima_ema20": true,
+      "puro": true,
+      "forming": true,
+      "ticker": "BEEF3.SA",
+      "market": "B3",
+      "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:BEEF3"
+    }
+  ]
 }

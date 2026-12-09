@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-09",
-  "captura": "09/12/2026 12:02",
+  "captura": "09/12/2026 17:45",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -11,35 +11,35 @@
       "par": "Trigo (Teucrium Wheat)",
       "classe": "Commodity",
       "lado": "venda",
-      "close": 20.77,
-      "stop": 20.84,
-      "r_pct": 0.34,
+      "close": 20.6,
+      "stop": 20.85,
+      "r_pct": 1.2,
       "forming": true,
       "date": "2026-12-09",
       "ult_candle": "2026-12-09",
       "timeframe": "1d",
       "didi_ago": 2,
       "adx_ago": 2,
-      "vol_fin_mi": 6.2,
+      "vol_fin_mi": 6.4,
       "tv": "https://www.tradingview.com/chart/?symbol=WEAT",
-      "vol_qtd": 77381.0,
-      "var_dia_pct": -0.38,
-      "mom1": -4.0,
-      "mom3": -22.0,
-      "mom6": -8.0,
-      "alvo_2r": 20.63,
+      "vol_qtd": 296137.0,
+      "var_dia_pct": -1.2,
+      "mom1": -5.0,
+      "mom3": -23.0,
+      "mom6": -9.0,
+      "alvo_2r": 20.11,
       "acima_ema70": false,
-      "ema70": 22.852,
+      "ema70": 22.8472,
       "ema70_incl": "desce",
-      "quality": 66.4,
+      "quality": 87.7,
       "didi_dist": 0.297,
-      "pos_range": 0.741,
-      "dist_max_pct": 0.96,
+      "pos_range": 0.109,
+      "dist_max_pct": 0.15,
       "adx_var_pct": 16.6,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 34.5,
+      "bb_abre_pct": 55.3,
       "medias_alinhadas": null,
       "engolfo_sem": null,
       "figura": null,
@@ -61,7 +61,7 @@
       "forca_dia": null,
       "forca_det": null,
       "vol_rel_dia": null,
-      "high": 20.84,
+      "high": 20.85,
       "dates": [
         "2026-10-14",
         "2026-10-15",
@@ -144,7 +144,7 @@
         21.22,
         21.05,
         21.08,
-        20.77
+        20.6
       ],
       "o": [
         24.24,
@@ -228,7 +228,7 @@
         21.56,
         21.23,
         21.1,
-        20.84
+        20.8465
       ],
       "l": [
         24.08,
@@ -312,7 +312,7 @@
         21.44,
         21.24,
         21.1167,
-        20.9667
+        20.91
       ],
       "ma8": [
         24.7237,
@@ -354,7 +354,7 @@
         21.42,
         21.3825,
         21.355,
-        21.265
+        21.2437
       ],
       "ma20": [
         25.15,
@@ -396,7 +396,7 @@
         21.565,
         21.531,
         21.5025,
-        21.454
+        21.4455
       ],
       "didi_curta": [
         -1.3904,
@@ -438,7 +438,7 @@
         0.0934,
         -0.6664,
         -1.1161,
-        -1.4029
+        -1.5711
       ],
       "didi_longa": [
         1.7241,
@@ -480,7 +480,7 @@
         0.6769,
         0.6945,
         0.6907,
-        0.8888
+        0.9497
       ],
       "adx": [
         39.9855,
@@ -648,7 +648,7 @@
         21.6894,
         21.7588,
         21.7869,
-        21.8435
+        21.911
       ],
       "bb_mid": [
         24.7237,
@@ -690,7 +690,7 @@
         21.42,
         21.3825,
         21.355,
-        21.265
+        21.2437
       ],
       "bb_inf": [
         23.8876,
@@ -732,7 +732,7 @@
         21.1506,
         21.0062,
         20.9231,
-        20.6865
+        20.5765
       ],
       "atrasado": true
     }
