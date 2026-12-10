@@ -880,3 +880,5 @@ data,ordem_geral,prioridade,ordem_subgrupo,ticker,market,entrada,stop,alvo,r_pct
 2026-12-09,5,3,2,CHWY,EUA,26.38,19.16,48.04,27.37,True,False,False,False,14.0,25.0,32.0,medio,ADXHOJE,72.4,,,,False,,
 2026-12-09,6,3,3,APP,EUA,437.0,378.0,614.0,13.5,True,False,False,False,7.0,39.0,-11.0,forte,3JUNTOS,53.3,,,,False,,
 2026-12-09,7,3,4,TME,EUA,10.22,9.76,11.6,4.5,True,False,False,False,9.0,29.0,11.0,medio,3JUNTOS_ABERTURA,42.9,,,,False,,
+2026-12-10,1,3,1,KRMN,EUA,35.34,27.33,59.37,22.67,True,False,False,False,-20.0,0.0,-29.0,fraco,3JUNTOS,68.8,,,,False,,
+2026-12-10,2,3,2,CBAV3,B3,11.41,11.32,11.68,0.79,True,False,False,False,0.0,1.0,7.0,fraco,ABERTURA,67.3,,,,False,,

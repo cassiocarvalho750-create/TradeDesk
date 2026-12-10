@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-10",
-  "captura": "10/12/2026 18:10",
+  "captura": "10/12/2026 19:33",
   "timeframe": "1d",
   "n_entrar": 0,
   "n_radar": 6,
@@ -24,7 +24,7 @@
       "mae_high": 67.86,
       "mae_low": 64.3,
       "var_dia_pct": -1.13,
-      "vol_qtd": 1820039.0,
+      "vol_qtd": 1838515.0,
       "date": "2026-12-10",
       "_tk": "BMRN",
       "tv": "https://www.tradingview.com/chart/?symbol=BMRN",
@@ -284,7 +284,7 @@
     {
       "ticker": "NCLH",
       "market": "EUA",
-      "close": 18.75,
+      "close": 18.74,
       "entry": 19.1,
       "stop": 15.94,
       "parcial2r": 25.42,
@@ -292,14 +292,14 @@
       "alvo_final": 28.58,
       "r_pct": 16.54,
       "ema20": 18.06,
-      "dist_ema": 3.8,
+      "dist_ema": 3.78,
       "compress": 0.43,
       "cons_len": 3,
       "contr_vol": 0.81,
       "mae_high": 19.12,
       "mae_low": 18.07,
-      "var_dia_pct": -0.5,
-      "vol_qtd": 11061347.0,
+      "var_dia_pct": -0.53,
+      "vol_qtd": 12821062.0,
       "date": "2026-12-10",
       "_tk": "NCLH",
       "tv": "https://www.tradingview.com/chart/?symbol=NCLH",
@@ -511,7 +511,7 @@
         18.24,
         18.15,
         19.07,
-        18.745
+        18.74
       ],
       "ema20s": [
         15.1361,
@@ -553,13 +553,13 @@
         17.8426,
         17.8719,
         17.986,
-        18.0583
+        18.0578
       ]
     },
     {
       "ticker": "PFGC",
       "market": "EUA",
-      "close": 111.13,
+      "close": 111.09,
       "entry": 112.08,
       "stop": 108.87,
       "parcial2r": 118.51,
@@ -567,14 +567,14 @@
       "alvo_final": 121.73,
       "r_pct": 2.87,
       "ema20": 109.66,
-      "dist_ema": 1.34,
+      "dist_ema": 1.3,
       "compress": 0.44,
       "cons_len": 3,
       "contr_vol": 0.92,
       "mae_high": 112.6,
       "mae_low": 109.8,
-      "var_dia_pct": 0.07,
-      "vol_qtd": 800413.0,
+      "var_dia_pct": 0.04,
+      "vol_qtd": 1217881.0,
       "date": "2026-12-10",
       "_tk": "PFGC",
       "tv": "https://www.tradingview.com/chart/?symbol=PFGC",
@@ -786,7 +786,7 @@
         110.84,
         110.4,
         112.04,
-        111.13
+        111.09
       ],
       "ema20s": [
         94.4227,
@@ -828,7 +828,7 @@
         109.1201,
         109.242,
         109.5085,
-        109.6629
+        109.6591
       ]
     },
     {
@@ -842,14 +842,14 @@
       "alvo_final": 125.47,
       "r_pct": 3.52,
       "ema20": 110.83,
-      "dist_ema": 1.37,
+      "dist_ema": 1.38,
       "compress": 0.48,
       "cons_len": 3,
       "contr_vol": 0.92,
       "mae_high": 114.33,
       "mae_low": 111.67,
-      "var_dia_pct": -0.23,
-      "vol_qtd": 1026372.0,
+      "var_dia_pct": -0.22,
+      "vol_qtd": 1357951.0,
       "date": "2026-12-10",
       "_tk": "USFD",
       "tv": "https://www.tradingview.com/chart/?symbol=USFD",
@@ -1061,7 +1061,7 @@
         113.7,
         113.34,
         113.48,
-        112.355
+        112.36
       ],
       "ema20s": [
         97.1144,
@@ -1103,13 +1103,13 @@
         110.0657,
         110.3776,
         110.673,
-        110.8332
+        110.8337
       ]
     },
     {
       "ticker": "TSN",
       "market": "EUA",
-      "close": 63.3,
+      "close": 63.29,
       "entry": 63.3,
       "stop": 61.17,
       "parcial2r": 67.56,
@@ -1117,14 +1117,14 @@
       "alvo_final": 69.69,
       "r_pct": 3.36,
       "ema20": 62.15,
-      "dist_ema": 1.86,
+      "dist_ema": 1.84,
       "compress": 0.53,
       "cons_len": 3,
       "contr_vol": 0.85,
       "mae_high": 64.0,
       "mae_low": 61.79,
-      "var_dia_pct": 1.74,
-      "vol_qtd": 2655905.0,
+      "var_dia_pct": 1.72,
+      "vol_qtd": 4324917.0,
       "date": "2026-12-10",
       "_tk": "TSN",
       "tv": "https://www.tradingview.com/chart/?symbol=TSN",
@@ -1336,7 +1336,7 @@
         64.0,
         64.0,
         62.61,
-        63.3
+        63.29
       ],
       "ema20s": [
         52.3218,
@@ -1378,7 +1378,7 @@
         61.7497,
         61.964,
         62.0255,
-        62.1469
+        62.1459
       ]
     },
     {
@@ -1399,7 +1399,7 @@
       "mae_high": 12.89,
       "mae_low": 11.37,
       "var_dia_pct": -7.37,
-      "vol_qtd": 5437635.0,
+      "vol_qtd": 5450315.0,
       "date": "2026-12-10",
       "_tk": "FRVO",
       "tv": "https://www.tradingview.com/chart/?symbol=FRVO",

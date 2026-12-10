@@ -21,13 +21,31 @@
       "tv": "https://www.tradingview.com/chart/?symbol=MRNA"
     },
     {
+      "entrada": 7.6,
+      "stop": 6.58,
+      "alvo_3r": 10.66,
+      "preco": 6.64,
+      "r_pct": 13.42,
+      "mom1": 56.0,
+      "mom3": -5.0,
+      "mom6": -43.0,
+      "consol_dias": 5,
+      "rompendo": false,
+      "acima_ema20": false,
+      "puro": true,
+      "forming": true,
+      "ticker": "HAPV3.SA",
+      "market": "B3",
+      "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:HAPV3"
+    },
+    {
       "entrada": 4.06,
       "stop": 3.66,
       "alvo_3r": 5.26,
-      "preco": 3.75,
+      "preco": 3.73,
       "r_pct": 9.85,
-      "mom1": 34.0,
-      "mom3": -5.0,
+      "mom1": 33.0,
+      "mom3": -6.0,
       "mom6": -1.0,
       "consol_dias": 15,
       "rompendo": false,
@@ -37,24 +55,6 @@
       "ticker": "BEEF3.SA",
       "market": "B3",
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:BEEF3"
-    },
-    {
-      "entrada": 7.6,
-      "stop": 6.58,
-      "alvo_3r": 10.66,
-      "preco": 6.67,
-      "r_pct": 13.42,
-      "mom1": 57.0,
-      "mom3": -5.0,
-      "mom6": -42.0,
-      "consol_dias": 5,
-      "rompendo": false,
-      "acima_ema20": true,
-      "puro": true,
-      "forming": true,
-      "ticker": "HAPV3.SA",
-      "market": "B3",
-      "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:HAPV3"
     }
   ]
 }

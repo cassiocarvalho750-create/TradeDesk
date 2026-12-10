@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-10",
-  "captura": "10/12/2026 18:08",
+  "captura": "10/12/2026 19:31",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -11,35 +11,35 @@
       "par": "",
       "classe": "",
       "lado": "compra",
-      "close": 3.94,
+      "close": 3.95,
       "stop": 3.4,
-      "r_pct": 13.71,
+      "r_pct": 13.92,
       "forming": true,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
       "didi_ago": 2,
       "adx_ago": null,
-      "vol_fin_mi": 35.9,
+      "vol_fin_mi": 36.0,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:PCAR3",
-      "vol_qtd": 6853200.0,
-      "var_dia_pct": 0.25,
+      "vol_qtd": 7305700.0,
+      "var_dia_pct": 0.51,
       "mom1": 54.0,
       "mom3": 42.0,
-      "mom6": 170.0,
-      "alvo_2r": 5.02,
+      "mom6": 171.0,
+      "alvo_2r": 5.05,
       "acima_ema70": true,
-      "ema70": 3.0688,
+      "ema70": 3.0691,
       "ema70_incl": "sobe",
-      "quality": 20.0,
+      "quality": 20.9,
       "didi_dist": 11.5,
-      "pos_range": 0.31,
-      "dist_max_pct": 4.83,
+      "pos_range": 0.345,
+      "dist_max_pct": 4.59,
       "adx_var_pct": -6.9,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 3.3,
+      "bb_abre_pct": 3.8,
       "medias_alinhadas": true,
       "engolfo_sem": null,
       "figura": null,
@@ -58,13 +58,13 @@
       "c3": true,
       "retr_ma": null,
       "retr_dias": null,
-      "incl70_pct": 4.0,
-      "dist_ema200_pct": 35.2,
+      "incl70_pct": 4.01,
+      "dist_ema200_pct": 35.5,
       "forca_dia": false,
       "forca_det": [
         "verde"
       ],
-      "vol_rel_dia": 0.67,
+      "vol_rel_dia": 0.71,
       "high": 4.14,
       "dates": [
         "2026-10-14",
@@ -148,7 +148,7 @@
         3.52,
         4.05,
         3.95,
-        3.94
+        3.95
       ],
       "o": [
         3.35,
@@ -316,7 +316,7 @@
         3.63,
         3.7567,
         3.84,
-        3.98
+        3.9833
       ],
       "ma8": [
         3.3437,
@@ -358,7 +358,7 @@
         3.6912,
         3.745,
         3.7875,
-        3.8113
+        3.8125
       ],
       "ma20": [
         3.1755,
@@ -400,7 +400,7 @@
         3.2055,
         3.2865,
         3.356,
-        3.426
+        3.4265
       ],
       "didi_curta": [
         0.3863,
@@ -442,7 +442,7 @@
         -1.6593,
         0.3115,
         1.3861,
-        4.4277
+        4.4809
       ],
       "didi_longa": [
         -5.0318,
@@ -484,7 +484,7 @@
         -13.1595,
         -12.243,
         -11.3927,
-        -10.1082
+        -10.1246
       ],
       "adx": [
         42.337,
@@ -652,7 +652,7 @@
         3.9393,
         4.0899,
         4.1401,
-        4.1776
+        4.1809
       ],
       "bb_mid": [
         3.3437,
@@ -694,7 +694,7 @@
         3.6912,
         3.745,
         3.7875,
-        3.8113
+        3.8125
       ],
       "bb_inf": [
         2.9933,
@@ -736,7 +736,7 @@
         3.4432,
         3.4001,
         3.4349,
-        3.4449
+        3.4441
       ],
       "atrasado": true
     }
