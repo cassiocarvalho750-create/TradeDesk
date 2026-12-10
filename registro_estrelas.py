@@ -100,8 +100,10 @@ def registrar(hits, agora=None):
         stp = h.get("stop") if h.get("stop") is not None else h.get("fig_stop")
         alvo = rp = None
         try:
-            if ent and stp and ent > stp:
+            if ent and stp and ent > stp:          # compra: stop abaixo
                 alvo = round(ent + 3*(ent-stp), 2); rp = round((ent-stp)/ent*100, 2)
+            elif ent and stp and stp > ent:        # venda: stop acima
+                alvo = round(ent - 3*(stp-ent), 2); rp = round((stp-ent)/ent*100, 2)
         except Exception:
             pass
         regs.append({
