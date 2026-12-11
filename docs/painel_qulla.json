@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-10",
+  "gerado": "2026-12-11",
   "n": 3,
   "ativos": [
     {
@@ -15,7 +15,7 @@
       "rompendo": false,
       "acima_ema20": true,
       "puro": true,
-      "forming": true,
+      "forming": false,
       "ticker": "MRNA",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=MRNA"
@@ -33,7 +33,7 @@
       "rompendo": false,
       "acima_ema20": false,
       "puro": true,
-      "forming": true,
+      "forming": false,
       "ticker": "HAPV3.SA",
       "market": "B3",
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:HAPV3"
@@ -51,7 +51,7 @@
       "rompendo": false,
       "acima_ema20": true,
       "puro": true,
-      "forming": true,
+      "forming": false,
       "ticker": "BEEF3.SA",
       "market": "B3",
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:BEEF3"

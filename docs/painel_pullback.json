@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-10",
-  "gerado_utc": "2026-12-10 23:02 UTC",
+  "gerado": "2026-12-11",
+  "gerado_utc": "2026-12-11 08:47 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -12,17 +12,17 @@
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 165566.44,
-      "mm200": 180051.84,
+      "close": 165566.0,
+      "mm200": 180051.83,
       "validado": false
     }
   },
   "funil": {
-    "total": 1114,
-    "liquidos": 1064,
-    "c1_acima_ema200": 467,
-    "c3_mme70_subindo": 399,
-    "c2_retracao": 393
+    "total": 492,
+    "liquidos": 467,
+    "c1_acima_ema200": 217,
+    "c3_mme70_subindo": 189,
+    "c2_retracao": 186
   },
   "n": 0,
   "ativos": []

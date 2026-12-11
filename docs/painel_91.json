@@ -1,12 +1,12 @@
 {
-  "gerado": "2026-12-10",
-  "gerado_utc": "2026-12-10 23:03 UTC",
+  "gerado": "2026-12-11",
+  "gerado_utc": "2026-12-11 08:47 UTC",
   "funil": {
-    "total": 1114,
-    "liquidos": 1064,
-    "c1_acima_ema200": 467,
-    "c3_mme70_subindo": 399,
-    "c2_retracao": 344
+    "total": 407,
+    "liquidos": 392,
+    "c1_acima_ema200": 176,
+    "c3_mme70_subindo": 152,
+    "c2_retracao": 128
   },
   "n": 0,
   "ativos": []

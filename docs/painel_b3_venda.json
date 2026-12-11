@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-10",
-  "captura": "10/12/2026 19:57",
+  "gerado": "2026-12-11",
+  "captura": "11/12/2026 05:43",
   "timeframe": "1d",
   "n": 11,
   "ativos": [
@@ -14,7 +14,7 @@
       "close": 9.52,
       "stop": 9.89,
       "r_pct": 3.89,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -746,7 +746,7 @@
       "close": 11.18,
       "stop": 12.01,
       "r_pct": 7.42,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -1478,7 +1478,7 @@
       "close": 15.81,
       "stop": 16.13,
       "r_pct": 2.02,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -2210,7 +2210,7 @@
       "close": 9.9,
       "stop": 10.4,
       "r_pct": 5.05,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -2227,11 +2227,11 @@
       "acima_ema70": false,
       "ema70": 10.3796,
       "ema70_incl": "lado",
-      "quality": 35.0,
+      "quality": 35.2,
       "didi_dist": 0.719,
-      "pos_range": 0.275,
-      "dist_max_pct": 1.92,
-      "adx_var_pct": -15.6,
+      "pos_range": 0.265,
+      "dist_max_pct": 1.82,
+      "adx_var_pct": -15.8,
       "confluencia": false,
       "bb_primeira": true,
       "cruz_antigo": false,
@@ -2466,7 +2466,7 @@
         10.51,
         10.09,
         10.29,
-        9.71
+        9.72
       ],
       "ma3": [
         13.6833,
@@ -2718,7 +2718,7 @@
         25.4869,
         22.8782,
         20.5956,
-        21.507
+        21.4689
       ],
       "dip": [
         40.3713,
@@ -2760,7 +2760,7 @@
         27.0131,
         23.5476,
         22.365,
-        18.9531
+        18.9951
       ],
       "dim": [
         18.3808,
@@ -2802,7 +2802,7 @@
         19.4953,
         25.8273,
         24.5302,
-        33.6116
+        33.4644
       ],
       "bb_sup": [
         15.0237,
@@ -2942,7 +2942,7 @@
       "close": 11.04,
       "stop": 11.54,
       "r_pct": 4.53,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -3672,9 +3672,9 @@
       "classe": "",
       "lado": "venda",
       "close": 36.0,
-      "stop": 37.01,
-      "r_pct": 2.81,
-      "forming": true,
+      "stop": 37.02,
+      "r_pct": 2.83,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -3687,13 +3687,13 @@
       "mom1": 8.0,
       "mom3": -2.0,
       "mom6": 7.0,
-      "alvo_2r": 33.98,
+      "alvo_2r": 33.96,
       "acima_ema70": false,
       "ema70": 37.2586,
       "ema70_incl": "lado",
       "quality": 41.0,
       "didi_dist": 0.985,
-      "pos_range": 0.299,
+      "pos_range": 0.297,
       "dist_max_pct": 1.19,
       "adx_var_pct": -20.2,
       "confluencia": false,
@@ -3721,7 +3721,7 @@
       "forca_dia": null,
       "forca_det": null,
       "vol_rel_dia": null,
-      "high": 37.01,
+      "high": 37.02,
       "dates": [
         "2026-10-14",
         "2026-10-15",
@@ -3888,7 +3888,7 @@
         39.53,
         37.98,
         37.81,
-        37.01
+        37.02
       ],
       "l": [
         43.16,
@@ -4406,7 +4406,7 @@
       "close": 33.0,
       "stop": 33.48,
       "r_pct": 1.45,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -5138,7 +5138,7 @@
       "close": 43.67,
       "stop": 46.64,
       "r_pct": 6.8,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -5870,7 +5870,7 @@
       "close": 9.86,
       "stop": 10.0,
       "r_pct": 1.42,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -6602,7 +6602,7 @@
       "close": 10.71,
       "stop": 10.85,
       "r_pct": 1.31,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -7332,9 +7332,9 @@
       "classe": "",
       "lado": "venda",
       "close": 50.34,
-      "stop": 51.12,
-      "r_pct": 1.55,
-      "forming": true,
+      "stop": 51.11,
+      "r_pct": 1.53,
+      "forming": false,
       "date": "2026-12-10",
       "ult_candle": "2026-12-10",
       "timeframe": "1d",
@@ -7342,18 +7342,18 @@
       "adx_ago": 1,
       "vol_fin_mi": 373.0,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:SUZB3",
-      "vol_qtd": 5256400.0,
+      "vol_qtd": 5257200.0,
       "var_dia_pct": -0.1,
       "mom1": -8.0,
       "mom3": 7.0,
       "mom6": 22.0,
-      "alvo_2r": 48.78,
+      "alvo_2r": 48.8,
       "acima_ema70": true,
       "ema70": 49.309,
       "ema70_incl": "sobe",
       "quality": 49.3,
       "didi_dist": 3.338,
-      "pos_range": 0.228,
+      "pos_range": 0.23,
       "dist_max_pct": 0.46,
       "adx_var_pct": 6.6,
       "confluencia": false,
@@ -7381,7 +7381,7 @@
       "forca_dia": null,
       "forca_det": null,
       "vol_rel_dia": null,
-      "high": 51.12,
+      "high": 51.11,
       "dates": [
         "2026-10-14",
         "2026-10-15",
@@ -7548,7 +7548,7 @@
         53.1,
         53.31,
         52.43,
-        51.12
+        51.11
       ],
       "l": [
         42.72,
@@ -7884,7 +7884,7 @@
         11.8932,
         12.2195,
         10.2271,
-        9.4244
+        9.4318
       ],
       "dim": [
         24.4387,
@@ -7926,7 +7926,7 @@
         27.179,
         24.2229,
         32.6684,
-        30.9594
+        30.9834
       ],
       "bb_sup": [
         44.3749,
