@@ -1,19 +1,19 @@
 {
   "gerado": "2026-12-11",
-  "n": 3,
+  "n": 2,
   "ativos": [
     {
       "entrada": 271.39,
-      "stop": 234.31,
-      "alvo_3r": 382.63,
-      "preco": 240.22,
-      "r_pct": 13.66,
-      "mom1": -3.0,
-      "mom3": 64.0,
-      "mom6": 381.0,
+      "stop": 233.06,
+      "alvo_3r": 386.38,
+      "preco": 235.11,
+      "r_pct": 14.12,
+      "mom1": -5.0,
+      "mom3": 60.0,
+      "mom6": 371.0,
       "consol_dias": 12,
       "rompendo": false,
-      "acima_ema20": true,
+      "acima_ema20": false,
       "puro": true,
       "forming": true,
       "ticker": "MRNA",
@@ -22,10 +22,10 @@
     },
     {
       "entrada": 309.58,
-      "stop": 255.99,
-      "alvo_3r": 470.34,
-      "preco": 257.89,
-      "r_pct": 17.31,
+      "stop": 255.85,
+      "alvo_3r": 470.77,
+      "preco": 257.98,
+      "r_pct": 17.36,
       "mom1": 33.0,
       "mom3": 35.0,
       "mom6": 99.0,
@@ -37,24 +37,6 @@
       "ticker": "ZS",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=ZS"
-    },
-    {
-      "entrada": 7.6,
-      "stop": 6.16,
-      "alvo_3r": 11.92,
-      "preco": 6.28,
-      "r_pct": 18.95,
-      "mom1": 36.0,
-      "mom3": -14.0,
-      "mom6": -45.0,
-      "consol_dias": 15,
-      "rompendo": false,
-      "acima_ema20": false,
-      "puro": true,
-      "forming": true,
-      "ticker": "HAPV3.SA",
-      "market": "B3",
-      "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:HAPV3"
     }
   ]
 }
