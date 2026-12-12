@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-11",
+  "gerado": "2026-12-12",
   "n": 2,
   "ativos": [
     {
@@ -15,7 +15,7 @@
       "rompendo": false,
       "acima_ema20": false,
       "puro": true,
-      "forming": true,
+      "forming": false,
       "ticker": "MRNA",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=MRNA"
@@ -33,7 +33,7 @@
       "rompendo": false,
       "acima_ema20": true,
       "puro": true,
-      "forming": true,
+      "forming": false,
       "ticker": "ZS",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=ZS"

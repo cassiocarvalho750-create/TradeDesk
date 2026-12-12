@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-11",
-  "captura": "11/12/2026 19:06",
+  "gerado": "2026-12-12",
+  "captura": "12/12/2026 06:00",
   "timeframe": "1d",
   "n": 5,
   "ativos": [
@@ -14,7 +14,7 @@
       "close": 283.36,
       "stop": 266.99,
       "r_pct": 5.78,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-11",
       "ult_candle": "2026-12-11",
       "timeframe": "1d",
@@ -22,7 +22,7 @@
       "adx_ago": null,
       "vol_fin_mi": 197.2,
       "tv": "https://www.tradingview.com/chart/?symbol=THC",
-      "vol_qtd": 775005.0,
+      "vol_qtd": 775000.0,
       "var_dia_pct": 0.48,
       "mom1": -3.0,
       "mom3": 7.0,
@@ -31,10 +31,10 @@
       "acima_ema70": true,
       "ema70": 268.3807,
       "ema70_incl": "sobe",
-      "quality": 43.5,
+      "quality": 43.7,
       "didi_dist": 0.006,
-      "pos_range": 0.455,
-      "dist_max_pct": 1.6,
+      "pos_range": 0.462,
+      "dist_max_pct": 1.61,
       "adx_var_pct": 2.7,
       "confluencia": false,
       "bb_primeira": true,
@@ -67,7 +67,7 @@
         "acima da maxima anterior"
       ],
       "vol_rel_dia": 1.1,
-      "high": 287.96,
+      "high": 288.0,
       "dates": [
         "2026-10-16",
         "2026-10-19",
@@ -234,7 +234,7 @@
         282.31,
         278.15,
         278.68,
-        287.96
+        288.0
       ],
       "l": [
         265.65,
@@ -276,7 +276,7 @@
         273.96,
         265.4,
         272.5,
-        279.52
+        279.38
       ],
       "ma3": [
         271.3267,
@@ -528,7 +528,7 @@
         13.9298,
         14.7226,
         15.1995,
-        14.3
+        14.3111
       ],
       "dip": [
         24.8574,
@@ -570,7 +570,7 @@
         26.7142,
         22.1446,
         20.9702,
-        31.1043
+        31.1425
       ],
       "dim": [
         21.6174,
@@ -612,7 +612,7 @@
         26.4454,
         33.4059,
         30.5145,
-        26.4943
+        26.4796
       ],
       "bb_sup": [
         277.2293,
@@ -752,7 +752,7 @@
       "close": 234.27,
       "stop": 203.0,
       "r_pct": 13.35,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-11",
       "ult_candle": "2026-12-11",
       "timeframe": "1d",
@@ -760,7 +760,7 @@
       "adx_ago": null,
       "vol_fin_mi": 629.4,
       "tv": "https://www.tradingview.com/chart/?symbol=HWM",
-      "vol_qtd": 3714624.0,
+      "vol_qtd": 3714700.0,
       "var_dia_pct": 3.53,
       "mom1": 5.0,
       "mom3": 3.0,
@@ -806,7 +806,7 @@
         "acima da maxima anterior",
         "volume forte"
       ],
-      "vol_rel_dia": 1.32,
+      "vol_rel_dia": 1.33,
       "high": 236.31,
       "dates": [
         "2026-10-16",
@@ -1492,7 +1492,7 @@
       "close": 130.28,
       "stop": 125.43,
       "r_pct": 3.72,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-11",
       "ult_candle": "2026-12-11",
       "timeframe": "1d",
@@ -1500,7 +1500,7 @@
       "adx_ago": null,
       "vol_fin_mi": 57.2,
       "tv": "https://www.tradingview.com/chart/?symbol=GVA",
-      "vol_qtd": 522520.0,
+      "vol_qtd": 522500.0,
       "var_dia_pct": 2.39,
       "mom1": 3.0,
       "mom3": 14.0,
@@ -1509,10 +1509,10 @@
       "acima_ema70": true,
       "ema70": 122.475,
       "ema70_incl": "sobe",
-      "quality": 33.6,
+      "quality": 34.8,
       "didi_dist": 2.868,
-      "pos_range": 0.601,
-      "dist_max_pct": 1.17,
+      "pos_range": 0.662,
+      "dist_max_pct": 1.18,
       "adx_var_pct": 1.9,
       "confluencia": false,
       "bb_primeira": true,
@@ -1540,10 +1540,11 @@
       "dist_ema200_pct": 6.9,
       "forca_dia": false,
       "forca_det": [
-        "verde"
+        "verde",
+        "fecha no topo"
       ],
       "vol_rel_dia": 1.18,
-      "high": 131.82,
+      "high": 131.83,
       "dates": [
         "2026-10-16",
         "2026-10-19",
@@ -1710,7 +1711,7 @@
         128.65,
         132.32,
         131.6,
-        131.825
+        131.83
       ],
       "l": [
         108.0,
@@ -1752,7 +1753,7 @@
         125.43,
         127.8,
         126.81,
-        127.95
+        127.24
       ],
       "ma3": [
         108.7767,
@@ -2004,7 +2005,7 @@
         16.9664,
         17.6693,
         17.3776,
-        17.2826
+        17.2861
       ],
       "dip": [
         15.4117,
@@ -2046,7 +2047,7 @@
         23.6663,
         30.9687,
         26.5322,
-        23.5692
+        23.5796
       ],
       "dim": [
         30.4235,
@@ -2088,7 +2089,7 @@
         22.3989,
         19.5556,
         19.4763,
-        16.8522
+        16.85
       ],
       "bb_sup": [
         116.6593,
@@ -2228,7 +2229,7 @@
       "close": 481.3,
       "stop": 448.83,
       "r_pct": 6.75,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-11",
       "ult_candle": "2026-12-11",
       "timeframe": "1d",
@@ -2236,7 +2237,7 @@
       "adx_ago": null,
       "vol_fin_mi": 620.8,
       "tv": "https://www.tradingview.com/chart/?symbol=HCA",
-      "vol_qtd": 1309714.0,
+      "vol_qtd": 1309700.0,
       "var_dia_pct": 0.3,
       "mom1": -5.0,
       "mom3": 13.0,
@@ -2966,7 +2967,7 @@
       "close": 288.11,
       "stop": 276.63,
       "r_pct": 3.98,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-11",
       "ult_candle": "2026-12-11",
       "timeframe": "1d",
@@ -2974,7 +2975,7 @@
       "adx_ago": null,
       "vol_fin_mi": 327.7,
       "tv": "https://www.tradingview.com/chart/?symbol=VMC",
-      "vol_qtd": 1975984.0,
+      "vol_qtd": 1976000.0,
       "var_dia_pct": 1.92,
       "mom1": 1.0,
       "mom3": 15.0,
@@ -2983,11 +2984,11 @@
       "acima_ema70": true,
       "ema70": 274.8652,
       "ema70_incl": "sobe",
-      "quality": 31.5,
+      "quality": 34.3,
       "didi_dist": 0.018,
-      "pos_range": 0.442,
-      "dist_max_pct": 1.29,
-      "adx_var_pct": -28.7,
+      "pos_range": 0.583,
+      "dist_max_pct": 1.33,
+      "adx_var_pct": -28.5,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
@@ -3018,7 +3019,7 @@
         "volume forte"
       ],
       "vol_rel_dia": 1.81,
-      "high": 291.87,
+      "high": 291.98,
       "dates": [
         "2026-10-16",
         "2026-10-19",
@@ -3185,7 +3186,7 @@
         284.09,
         291.2,
         289.3,
-        291.87
+        291.98
       ],
       "l": [
         253.463,
@@ -3227,7 +3228,7 @@
         276.63,
         279.95,
         280.89,
-        285.13
+        282.69
       ],
       "ma3": [
         250.1391,
@@ -3479,7 +3480,7 @@
         26.0838,
         22.8262,
         19.9759,
-        18.6086
+        18.6523
       ],
       "dip": [
         37.3941,
@@ -3521,7 +3522,7 @@
         18.1019,
         25.1503,
         21.5835,
-        21.9052
+        22.0261
       ],
       "dim": [
         19.5806,
@@ -3563,7 +3564,7 @@
         31.1792,
         25.1385,
         21.5734,
-        18.274
+        18.2457
       ],
       "bb_sup": [
         257.136,
