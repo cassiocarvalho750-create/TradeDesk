@@ -1,13 +1,13 @@
 {
   "gerado": "2026-12-14",
-  "n": 3,
+  "n": 2,
   "ativos": [
     {
       "entrada": 271.39,
-      "stop": 230.26,
-      "alvo_3r": 394.77,
-      "preco": 233.1,
-      "r_pct": 15.15,
+      "stop": 226.65,
+      "alvo_3r": 405.6,
+      "preco": 232.95,
+      "r_pct": 16.48,
       "mom1": 1.0,
       "mom3": 62.0,
       "mom6": 347.0,
@@ -24,11 +24,11 @@
       "entrada": 309.58,
       "stop": 252.83,
       "alvo_3r": 479.83,
-      "preco": 264.49,
+      "preco": 254.82,
       "r_pct": 18.33,
-      "mom1": 37.0,
-      "mom3": 36.0,
-      "mom6": 103.0,
+      "mom1": 32.0,
+      "mom3": 31.0,
+      "mom6": 95.0,
       "consol_dias": 12,
       "rompendo": false,
       "acima_ema20": true,
@@ -37,24 +37,6 @@
       "ticker": "ZS",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=ZS"
-    },
-    {
-      "entrada": 411.04,
-      "stop": 393.92,
-      "alvo_3r": 462.39,
-      "preco": 403.98,
-      "r_pct": 4.16,
-      "mom1": 32.0,
-      "mom3": -9.0,
-      "mom6": -9.0,
-      "consol_dias": 5,
-      "rompendo": false,
-      "acima_ema20": true,
-      "puro": true,
-      "forming": true,
-      "ticker": "AXON",
-      "market": "EUA",
-      "tv": "https://www.tradingview.com/chart/?symbol=AXON"
     }
   ]
 }
