@@ -175,3 +175,6 @@ data,ordem_geral,estrelas,ordem_subgrupo,combo,ticker,market,entrada,stop,alvo_3
 2026-12-14,5,1,5,7+6,WELL,EUA,253.83,242.22,288.66,4.57,False,False,True,True,TRIANGULO_ASC,8,48,False,259.55,,False,False,,False,False,20,7,0.79,13.1,
 2026-12-14,6,1,6,7+6,OHI,EUA,48.66,46.54,55.02,4.36,False,False,True,True,RETANGULO,8,47,True,49.47,,False,False,,False,False,20,0,0.49,7.3,
 2026-12-14,7,1,7,5 (sem figura),VRSK,EUA,211.84,196.48,257.92,7.25,False,True,False,False,,,,False,,46.2,True,False,,False,True,20,4,1.18,8.2,
+2026-12-15,1,1,1,5 (sem figura),SYRE,EUA,104.48,92.92,139.16,11.06,False,True,False,False,,,,False,,56.9,False,False,,False,False,20,1,0.77,27.1,
+2026-12-15,2,1,2,7+6,YUMC,EUA,52.43,51.07,56.51,2.59,False,False,True,True,RETANGULO,8,54,False,53.75,,False,False,,False,False,20,8,1.37,13.2,
+2026-12-15,3,1,3,5 (sem figura),GVA,EUA,131.02,125.43,147.79,4.27,False,True,False,False,,,,False,,41.9,False,False,,True,True,20,5,0.9,7.4,
