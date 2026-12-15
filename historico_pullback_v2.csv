@@ -60,3 +60,4 @@ data_sinal,ticker,market,entrada,stop,alvo_2r,r_pct,mom3,retr_ma,retr_dias,corpo
 2026-12-14,BEPC,EUA,35.32,33.59,38.78,4.9,22.0,10,0,1.2,1.1,estrutura,6,True,False,QQQ,2026-12-14 21:24 UTC
 2026-12-14,GSAT,EUA,86.81,85.96,88.51,0.98,6.0,10,0,0.82,0.79,estrutura,6,True,False,QQQ,2026-12-14 21:24 UTC
 2026-12-14,LQDA,EUA,67.16,60.99,79.5,9.19,0.0,10,0,1.01,1.49,direto,0,,False,QQQ,2026-12-14 21:24 UTC
+2026-12-14,CSMG3.SA,B3,63.74,61.05,69.12,4.22,14.0,10,0,1.07,0.83,estrutura,4,True,False,IBOV,2026-12-15 15:45 UTC
