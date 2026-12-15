@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-14",
-  "captura": "14/12/2026 18:20",
+  "gerado": "2026-12-15",
+  "captura": "15/12/2026 10:32",
   "timeframe": "1d",
   "n": 3,
   "ativos": [
@@ -14,7 +14,7 @@
       "close": 52.5,
       "stop": 50.31,
       "r_pct": 4.16,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-14",
       "ult_candle": "2026-12-14",
       "timeframe": "1d",
@@ -22,7 +22,7 @@
       "adx_ago": null,
       "vol_fin_mi": 115.4,
       "tv": "https://www.tradingview.com/chart/?symbol=YUMC",
-      "vol_qtd": 1669931.0,
+      "vol_qtd": 1669900.0,
       "var_dia_pct": 0.17,
       "mom1": 7.0,
       "mom3": 27.0,
@@ -502,7 +502,7 @@
         32.752,
         30.0875,
         31.206,
-        33.3731,
+        33.3732,
         34.2729,
         35.0601,
         36.2161,
@@ -752,7 +752,7 @@
       "close": 32.72,
       "stop": 27.68,
       "r_pct": 15.4,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-14",
       "ult_candle": "2026-12-14",
       "timeframe": "1d",
@@ -760,7 +760,7 @@
       "adx_ago": null,
       "vol_fin_mi": 393.5,
       "tv": "https://www.tradingview.com/chart/?symbol=CPRT",
-      "vol_qtd": 14044998.0,
+      "vol_qtd": 14046500.0,
       "var_dia_pct": 0.8,
       "mom1": 2.0,
       "mom3": 5.0,
@@ -1490,15 +1490,15 @@
       "close": 237.61,
       "stop": 203.0,
       "r_pct": 14.57,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-14",
       "ult_candle": "2026-12-14",
       "timeframe": "1d",
       "didi_ago": 1,
       "adx_ago": null,
-      "vol_fin_mi": 637.7,
+      "vol_fin_mi": 639.9,
       "tv": "https://www.tradingview.com/chart/?symbol=HWM",
-      "vol_qtd": 2883634.0,
+      "vol_qtd": 3074000.0,
       "var_dia_pct": 1.98,
       "mom1": 6.0,
       "mom3": 6.0,
@@ -1509,7 +1509,7 @@
       "ema70_incl": "sobe",
       "quality": 39.3,
       "didi_dist": 3.026,
-      "pos_range": 0.576,
+      "pos_range": 0.575,
       "dist_max_pct": 1.57,
       "adx_var_pct": -1.8,
       "confluencia": false,
@@ -1541,7 +1541,7 @@
         "verde",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 1.02,
+      "vol_rel_dia": 1.08,
       "high": 241.39,
       "dates": [
         "2026-10-19",
@@ -1751,7 +1751,7 @@
         227.54,
         221.69,
         226.14,
-        232.485
+        232.49
       ],
       "ma3": [
         220.0765,
@@ -2045,7 +2045,7 @@
         35.9359,
         28.9873,
         29.2059,
-        32.9132
+        32.9157
       ],
       "dim": [
         30.6577,
@@ -2087,7 +2087,7 @@
         21.3366,
         27.0643,
         21.2224,
-        18.3964
+        18.3977
       ],
       "bb_sup": [
         225.6619,
