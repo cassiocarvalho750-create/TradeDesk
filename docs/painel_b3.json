@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-15",
-  "captura": "15/12/2026 20:37",
+  "gerado": "2026-12-16",
+  "captura": "15/12/2026 21:18",
   "timeframe": "1d",
   "n": 2,
   "ativos": [
@@ -14,7 +14,7 @@
       "close": 20.09,
       "stop": 19.3,
       "r_pct": 3.93,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-15",
       "ult_candle": "2026-12-15",
       "timeframe": "1d",
@@ -749,7 +749,7 @@
       "close": 3.92,
       "stop": 3.65,
       "r_pct": 6.89,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-15",
       "ult_candle": "2026-12-15",
       "timeframe": "1d",

@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-15",
-  "captura": "15/12/2026 20:36",
+  "gerado": "2026-12-16",
+  "captura": "15/12/2026 21:17",
   "timeframe": "1d",
   "n": 6,
   "ativos": [
@@ -14,7 +14,7 @@
       "close": 112.2,
       "stop": 106.18,
       "r_pct": 5.36,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-15",
       "ult_candle": "2026-12-15",
       "timeframe": "1d",
@@ -33,8 +33,8 @@
       "ema70_incl": "sobe",
       "quality": 62.6,
       "didi_dist": 3.527,
-      "pos_range": 0.929,
-      "dist_max_pct": 0.38,
+      "pos_range": 0.932,
+      "dist_max_pct": 0.36,
       "adx_var_pct": -2.6,
       "confluencia": false,
       "bb_primeira": true,
@@ -68,7 +68,7 @@
         "volume forte"
       ],
       "vol_rel_dia": 1.33,
-      "high": 112.63,
+      "high": 112.61,
       "dates": [
         "2026-10-20",
         "2026-10-21",
@@ -235,7 +235,7 @@
         108.94,
         111.18,
         110.0,
-        112.63
+        112.61
       ],
       "l": [
         82.315,
@@ -529,7 +529,7 @@
         61.9748,
         62.46,
         60.5788,
-        60.3558
+        60.3473
       ],
       "dip": [
         22.4245,
@@ -571,7 +571,7 @@
         27.3735,
         31.6714,
         27.6617,
-        30.6771
+        30.633
       ],
       "dim": [
         19.2055,
@@ -613,7 +613,7 @@
         7.458,
         6.5198,
         9.8685,
-        7.9604
+        7.9654
       ],
       "bb_sup": [
         88.1224,
@@ -753,7 +753,7 @@
       "close": 86.78,
       "stop": 86.02,
       "r_pct": 0.88,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-15",
       "ult_candle": "2026-12-15",
       "timeframe": "1d",
@@ -1491,7 +1491,7 @@
       "close": 410.68,
       "stop": 299.24,
       "r_pct": 27.14,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-15",
       "ult_candle": "2026-12-15",
       "timeframe": "1d",
@@ -2228,7 +2228,7 @@
       "close": 91.07,
       "stop": 87.61,
       "r_pct": 3.8,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-15",
       "ult_candle": "2026-12-15",
       "timeframe": "1d",
@@ -2964,7 +2964,7 @@
       "close": 167.2,
       "stop": 140.12,
       "r_pct": 16.2,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-15",
       "ult_candle": "2026-12-15",
       "timeframe": "1d",
@@ -3702,7 +3702,7 @@
       "close": 149.25,
       "stop": 126.88,
       "r_pct": 14.99,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-15",
       "ult_candle": "2026-12-15",
       "timeframe": "1d",

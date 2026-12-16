@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-15",
-  "gerado_utc": "2026-12-15 23:41 UTC",
+  "gerado": "2026-12-16",
+  "gerado_utc": "2026-12-16 00:24 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -18,11 +18,11 @@
     }
   },
   "funil": {
-    "total": 1078,
-    "liquidos": 1029,
-    "c1_acima_ema200": 386,
-    "c3_mme70_subindo": 281,
-    "c2_retracao": 276,
+    "total": 1115,
+    "liquidos": 1064,
+    "c1_acima_ema200": 398,
+    "c3_mme70_subindo": 290,
+    "c2_retracao": 285,
     "gatilho_candle_forca": 3,
     "com_estrutura": 1,
     "risco_na_faixa": 3,
@@ -32,10 +32,10 @@
   "ativos": [
     {
       "data_sinal": "2026-12-15",
-      "entrada": 112.64,
+      "entrada": 112.62,
       "stop": 106.54,
-      "alvo_2r": 124.84,
-      "r_pct": 5.42,
+      "alvo_2r": 124.78,
+      "r_pct": 5.4,
       "preco": 112.2,
       "ema20": 104.97,
       "retr_ma": 10,
