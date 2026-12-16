@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-16",
-  "captura": "16/12/2026 16:01",
+  "captura": "16/12/2026 16:56",
   "timeframe": "1d",
   "n_entrar": 0,
   "n_radar": 2,
@@ -9,22 +9,22 @@
     {
       "ticker": "CASY",
       "market": "EUA",
-      "close": 754.43,
+      "close": 751.8,
       "entry": 764.49,
       "stop": 672.88,
       "parcial2r": 947.71,
       "breakeven": 764.49,
       "alvo_final": 1039.32,
       "r_pct": 11.98,
-      "ema20": 723.87,
-      "dist_ema": 4.22,
+      "ema20": 723.62,
+      "dist_ema": 3.89,
       "compress": 0.79,
       "cons_len": 3,
       "contr_vol": 0.86,
       "mae_high": 766.93,
       "mae_low": 747.99,
-      "var_dia_pct": -0.29,
-      "vol_qtd": 305744.0,
+      "var_dia_pct": -0.64,
+      "vol_qtd": 340855.0,
       "date": "2026-12-16",
       "_tk": "CASY",
       "tv": "https://www.tradingview.com/chart/?symbol=CASY",
@@ -236,7 +236,7 @@
         739.94,
         757.4,
         765.0,
-        752.89
+        752.2246
       ],
       "ema20s": [
         657.2117,
@@ -278,28 +278,28 @@
         711.6234,
         715.983,
         720.6513,
-        723.7217
+        723.6583
       ]
     },
     {
       "ticker": "ATI",
       "market": "EUA",
-      "close": 206.84,
+      "close": 206.18,
       "entry": 208.41,
       "stop": 161.67,
       "parcial2r": 301.89,
       "breakeven": 208.41,
       "alvo_final": 348.63,
       "r_pct": 22.43,
-      "ema20": 195.49,
-      "dist_ema": 5.81,
+      "ema20": 195.43,
+      "dist_ema": 5.5,
       "compress": 0.8,
       "cons_len": 3,
       "contr_vol": 0.94,
       "mae_high": 209.29,
       "mae_low": 202.5,
-      "var_dia_pct": 0.9,
-      "vol_qtd": 754730.0,
+      "var_dia_pct": 0.58,
+      "vol_qtd": 851890.0,
       "date": "2026-12-16",
       "_tk": "ATI",
       "tv": "https://www.tradingview.com/chart/?symbol=ATI",
@@ -511,7 +511,7 @@
         204.74,
         204.92,
         202.73,
-        206.56
+        206.12
       ],
       "ema20s": [
         188.7044,
@@ -553,7 +553,7 @@
         192.1954,
         193.4073,
         194.2952,
-        195.4633
+        195.4213
       ]
     }
   ]
