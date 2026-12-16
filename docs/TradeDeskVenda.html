@@ -190,6 +190,8 @@ Use esta página como lista de observação, não como sinal validado.</div>
   </div>
 </div>
 
+<div class="sec-radar" id="radarHead" style="display:none"></div>
+<div class="grid" id="radarGrid"></div>
 
 <footer>Leitura técnica para análise própria. Lista de garimpo para o lado vendido; o setup de venda teve expectância negativa no backtest.</footer>
 
@@ -324,7 +326,7 @@ function card(a){const badge=a.forming?`<span class="badge formando">em formaç�
   const ax=adxInfo(a);
   const adxTxt=(ax.nivel!=null?`${num1(ax.nivel)}`:"ADX")+(ax.pts!=null?` · ${ax.pts>=0?"+":""}${num1(ax.pts)} pts`:"")+(a.radar?` · ${(a.adx_falta&&a.adx_falta.length)?a.adx_falta.join(", "):"sem sinal"}`:` · virou ${aa}`);
   const bbTxt=(ax.bb!=null?`BB 8,2 · abriu ${ax.bb>=0?"+":""}${Math.round(ax.bb)}%`:"3/8/20 · 8,2");
-  return `<div class="card ${a.forming?'':'alert'}${a.radar?' radar':''}"><div class="card-head"><div class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${a.ticker}</a><span class="mkt">${a.market}</span></div>${momBadge(a)}${notaTag(a.quality)}${a.candle_vermelho?`<span class="candleverm" title="O candle do gatilho fechou abaixo da abertura, mas acima do fechamento de ontem. No backtest, esses sinais renderam o mesmo que os de candle verde (+0,42 a +0,45R, acerto 40–41%).">CANDLE VERMELHO</span>`:``}${tagFigura(a)}${tagsAdx(ax)}${a.bb_primeira?`<span class="abertura" title="A Bollinger esta INICIANDO a abertura hoje (estava comprimida/estavel)">ABERTURA HOJE</span>`:``}${a.confluencia?'<span class="confluencia" title="DIDI, ADX e Bollinger dispararam no mesmo candle — confluência perfeita">3 JUNTOS</span>':''}${(a.adx_ago===0 && !a.bb_primeira && !a.confluencia)?`<span class="adxhoje" title="O ADX virou HOJE (a Bollinger ja vinha aberta) — gatilho fresco do ADX">ADX HOJE</span>`:``}${a.acima_ema70===true?`<span class="ema70up" title="Cotacao ACIMA da media movel exponencial de 70 periodos (contra a venda)">\u25B2 MME70</span>`:a.acima_ema70===false?`<span class="ema70dn" title="Cotacao ABAIXO da media movel exponencial de 70 periodos (a favor da venda)">\u25BC MME70</span>`:``}${a.ema70_incl==="sobe"?`<span class="emaup" title="MME70 inclinada para CIMA (contra a venda)">MME70 \u2197</span>`:a.ema70_incl==="desce"?`<span class="emadn" title="MME70 inclinada para BAIXO (a favor da venda)">MME70 \u2198</span>`:a.ema70_incl==="lado"?`<span class="emafl" title="MME70 horizontal (tendencia de fundo indefinida/lateral)">MME70 \u2192</span>`:``}${badge}${a.cruz_antigo?`<span class="cruzantigo" title="O cruzamento da média 3 na 8 aconteceu há ${a.didi_ago} pregões (fora da janela normal de 5). Considere só se houver confluência com o Qullamäggie.">CRUZAMENTO HÁ ${a.didi_ago}D</span>`:``}${a.radar?`<span class="radartag" title="DIDI cruzou para cima e a Bollinger está abrindo, mas o ADX ainda não deu sinal${(a.adx_falta&&a.adx_falta.length)?": "+a.adx_falta.join(", "):""}. Acima da MME70 com ela subindo. Fica no radar; não é sinal.">RADAR · ADX AINDA NÃO</span>`:``}${(!a.radar && !a.bb_primeira && !a.confluencia && a.adx_ago!==0)?`<span class="atrasado" title="Nenhum gatilho novo hoje: o DIDI e o ADX dispararam em dias anteriores.">GATILHO ATRASADO</span>`:``}</div>
+  return `<div class="card ${a.forming?'':'alert'}${a.radar?' radar':''}"><div class="card-head"><div class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${a.ticker}</a><span class="mkt">${a.market}</span></div>${momBadge(a)}${notaTag(a.quality)}${a.candle_vermelho?`<span class="candleverm" title="O candle do gatilho fechou abaixo da abertura, mas acima do fechamento de ontem. No backtest, esses sinais renderam o mesmo que os de candle verde (+0,42 a +0,45R, acerto 40–41%).">CANDLE VERMELHO</span>`:``}${tagFigura(a)}${tagsAdx(ax)}${a.bb_primeira?`<span class="abertura" title="A Bollinger esta INICIANDO a abertura hoje (estava comprimida/estavel)">ABERTURA HOJE</span>`:``}${a.confluencia?'<span class="confluencia" title="DIDI, ADX e Bollinger dispararam no mesmo candle — confluência perfeita">3 JUNTOS</span>':''}${(a.adx_ago===0 && !a.bb_primeira && !a.confluencia)?`<span class="adxhoje" title="O ADX virou HOJE (a Bollinger ja vinha aberta) — gatilho fresco do ADX">ADX HOJE</span>`:``}${a.acima_ema70===true?`<span class="ema70up" title="Cotacao ACIMA da media movel exponencial de 70 periodos (contra a venda)">\u25B2 MME70</span>`:a.acima_ema70===false?`<span class="ema70dn" title="Cotacao ABAIXO da media movel exponencial de 70 periodos (a favor da venda)">\u25BC MME70</span>`:``}${a.ema70_incl==="sobe"?`<span class="emaup" title="MME70 inclinada para CIMA (contra a venda)">MME70 \u2197</span>`:a.ema70_incl==="desce"?`<span class="emadn" title="MME70 inclinada para BAIXO (a favor da venda)">MME70 \u2198</span>`:a.ema70_incl==="lado"?`<span class="emafl" title="MME70 horizontal (tendencia de fundo indefinida/lateral)">MME70 \u2192</span>`:``}${badge}${a.cruz_antigo?`<span class="cruzantigo" title="O cruzamento da média 3 na 8 aconteceu há ${a.didi_ago} pregões (fora da janela normal de 5). Considere só se houver confluência com o Qullamäggie.">CRUZAMENTO HÁ ${a.didi_ago}D</span>`:``}${a.radar?`<span class="radartag" title="DIDI cruzou para baixo e a Bollinger está abrindo, mas o ADX ainda não confirmou o lado vendido${(a.adx_falta&&a.adx_falta.length)?": "+a.adx_falta.join(", "):""}. Abaixo da MME70 com ela caindo. Fica no radar; não é sinal.">RADAR · ADX AINDA NÃO</span>`:``}${(!a.radar && !a.bb_primeira && !a.confluencia && a.adx_ago!==0)?`<span class="atrasado" title="Nenhum gatilho novo hoje: o DIDI e o ADX dispararam em dias anteriores.">GATILHO ATRASADO</span>`:``}</div>
   <div class="stats"><div class="stat"><div class="k">Preço</div><div class="v mono">${fmt(a.close)}</div></div><div class="stat"><div class="k">Variação hoje</div><div class="v mono">${a.var_dia_pct==null?"—":(a.var_dia_pct>0?"+":"")+a.var_dia_pct.toFixed(2)+"%"}</div></div><div class="stat"><div class="k">Volume</div><div class="v mono">${fmtVol(a.vol_qtd)}</div></div></div><div class="stats" style="margin-top:1px"><div class="stat"><div class="k">Stop (máxima)</div><div class="v mono down">${fmt(a.stop)}</div></div><div class="stat"><div class="k">Alvo 2R (abaixo)</div><div class="v mono up">${a.alvo_2r==null?"—":fmt(a.alvo_2r)}</div></div><div class="stat"><div class="k">R%</div><div class="v mono">${a.r_pct==null?"—":a.r_pct.toFixed(1)+"%"}</div></div></div>
   <div class="panes"><div class="pane"><div class="pane-title"><span>Candles + médias + BB</span><span class="mono">${bbTxt}</span></div>${drawCandles(a)}</div>
   <div class="pane"><div class="pane-title"><span>Didi Index</span><span class="mono">DIDI ${da}</span></div>${drawDidi(a)}</div>
@@ -395,7 +397,34 @@ async function loadData(){
   window.__ocultos=ativos.filter(a=>!visivel(a)).length;
   ativos=ativos.filter(visivel);
   render(ativos, gerado, captura);
+  try{ await loadRadar(rompe, noFim, nota); }catch(e){}
   return ativos.length;
+}
+
+// ---------- RADAR DA VENDA: DIDI de baixa + BB abrindo, ADX ainda nao confirmou ----------
+async function loadRadar(rompe, noFim, nota){
+  const sel=$("mercado").value;
+  const files = sel==="us"?["painel_us_radar_venda.json"] : sel==="b3"?["painel_b3_radar_venda.json"]
+              : ["painel_us_radar_venda.json","painel_b3_radar_venda.json"];
+  let lista=[], achou=false, gerado=null;
+  for(const f of files){
+    try{const r=await fetch(f+"?t="+Date.now(),{cache:"no-store"});
+      if(r.ok){const d=await r.json(); achou=true; if(d.gerado&&(!gerado||d.gerado>gerado)) gerado=d.gerado;
+        (d.ativos||[]).forEach(x=>{ x.radar=true; lista.push(x); });}}catch(e){}
+  }
+  // garantia: so abaixo da MME70 com ela caindo (o scanner ja filtra)
+  lista=lista.filter(a=>a.lado==="venda" && a.acima_ema70===false && a.ema70_incl==="desce");
+  lista.sort((a,b)=> (rompe(a)-rompe(b)) || (noFim(a)-noFim(b)) || (nota(b)-nota(a)));
+  const head=$("radarHead"), grid=$("radarGrid");
+  head.style.display="";
+  head.innerHTML=`<h2>📡 Radar · ADX ainda não confirmou${achou?` · ${lista.length} ativo(s)`:""}</h2>`+
+    `DIDI cruzou para baixo nos últimos 5 pregões e a Bollinger está abrindo hoje, mas o ADX <b>ainda não confirmou o lado vendido</b>. `+
+    `Só ativos <b>abaixo da MME70</b> com a <b>MME70 inclinada para baixo</b>. Lista para acompanhar antes do sinal completo: `+
+    `<b>não é sinal</b>, não entra no histórico nem na Confluência, e entrar antes do ADX não foi testado em backtest. `+
+    `Lembre que o <b>setup de venda já tem expectância negativa</b> mesmo com o ADX confirmado — veja o aviso no topo da página.`+
+    (gerado?` · dados de <b>${gerado}</b>`:"");
+  grid.innerHTML = !achou ? `<div class="empty">O radar da venda ainda não foi publicado. Ele aparece depois da próxima rodada do scan diário.</div>`
+                 : lista.length ? lista.map(card).join("") : `<div class="empty">Nenhum ativo no radar da venda hoje.</div>`;
 }
 
 // ---------- disparar workflow_dispatch ----------

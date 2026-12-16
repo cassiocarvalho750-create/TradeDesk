@@ -696,4 +696,11 @@ def compute_signals_windowed(df, didi_window=5, adx_window=3, vermelho_alta=Fals
     df["signal_venda"] = (bb_trigger.fillna(False) & candle_vermelho.fillna(False)
                           & didi_recent_venda & didi_ok_hoje_venda.fillna(False)
                           & adx_vendido & adx_rising_today)
+    # RADAR da VENDA (dez/2026): espelho exato do radar de compra. DIDI de baixa na
+    # janela + BB abrindo hoje em candle vermelho, mas o ADX AINDA NAO confirmou o
+    # lado vendido (nao esta vendido e subindo hoje). Pre-sinal, nao e sinal: nao
+    # entra no painel de venda, no historico nem na Confluencia.
+    df["radar_venda"] = (bb_trigger.fillna(False) & candle_vermelho.fillna(False)
+                         & didi_recent_venda & didi_ok_hoje_venda.fillna(False)
+                         & ~(adx_vendido & adx_rising_today))
     return df

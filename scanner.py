@@ -312,7 +312,8 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
     """Avalia UM ticker (DataFrame ja baixado) e retorna lista de hits.
     lado: 'compra' (padrao) usa signal_win; 'venda' usa signal_venda (espelho).
     Logica identica para download em lote e individual.
-    radar=True (so compra): devolve TAMBEM os ativos do RADAR, marcados com radar=True:
+    radar=True: devolve TAMBEM os ativos do RADAR, marcados com radar=True (na venda usa
+    a coluna radar_venda e exige o espelho: abaixo da MME70 com a MME70 caindo):
     DIDI cruzou para cima em ate 5 pregoes + BB abrindo hoje, mas o ADX ainda nao deu
     sinal; so os que estao ACIMA da MME70 com a MME70 inclinada para CIMA."""
     res=[]
@@ -339,7 +340,8 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
     last_idx = s.index[-1]
     tail = s.iloc[-days_back:]
     for idx, row in tail.iterrows():
-        is_radar = bool(radar and (not venda) and (not bool(row[sig_col])) and bool(row.get("radar", False)))
+        radar_col = "radar_venda" if venda else "radar"
+        is_radar = bool(radar and (not bool(row[sig_col])) and bool(row.get(radar_col, False)))
         if bool(row[sig_col]) or is_radar:
             # intraday: "em formacao" = ultimo candle. Diario/semanal: candle corrente.
             if intraday:
@@ -424,13 +426,21 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
             adx_falta = None
             if is_radar:
                 if didi_ago is None or didi_ago > didi_win: continue
-                if not (acima_ema70 is True and ema70_incl == "sobe"): continue
+                if venda:
+                    # espelho: so ABAIXO da MME70 com ela inclinada para BAIXO
+                    if not (acima_ema70 is False and ema70_incl == "desce"): continue
+                else:
+                    if not (acima_ema70 is True and ema70_incl == "sobe"): continue
                 try:
                     _a1 = float(s["adx"].iloc[pos]); _a0 = float(s["adx"].iloc[pos-1])
                     _dp = float(s["dip"].iloc[pos]); _dm = float(s["dim"].iloc[pos])
                     adx_falta = []
-                    if not (_dp > _dm): adx_falta.append("DI+ abaixo do DI-")
-                    if not (_a1 >= bt.ADX_DIM_RATIO*_dm): adx_falta.append("ADX abaixo do DI-")
+                    if venda:
+                        if not (_dm > _dp): adx_falta.append("DI- abaixo do DI+")
+                        if not (_a1 >= bt.ADX_DIM_RATIO*_dp): adx_falta.append("ADX abaixo do DI+")
+                    else:
+                        if not (_dp > _dm): adx_falta.append("DI+ abaixo do DI-")
+                        if not (_a1 >= bt.ADX_DIM_RATIO*_dm): adx_falta.append("ADX abaixo do DI-")
                     if not (_a1 > _a0): adx_falta.append("ADX caindo")
                 except Exception:
                     adx_falta = None
@@ -705,7 +715,7 @@ def scan(tickers, days_back=1, batch=True, chunk=100, timeframe="1d", skip_liqui
                 continue
             hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado=lado, didi_ext=didi_ext, vermelho_alta=vermelho_alta, radar=radar))
             if venda_tambem and lado != "venda":
-                hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado="venda"))
+                hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado="venda", radar=radar))
     else:
         for i,tk in enumerate(tickers,1):
             if i%50==1: print(f"  varrendo {i}/{len(tickers)}...")
@@ -716,7 +726,7 @@ def scan(tickers, days_back=1, batch=True, chunk=100, timeframe="1d", skip_liqui
                 time.sleep(0.01); continue
             hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado=lado, didi_ext=didi_ext, vermelho_alta=vermelho_alta, radar=radar))
             if venda_tambem and lado != "venda":
-                hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado="venda"))
+                hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado="venda", radar=radar))
             time.sleep(0.03)
     return hits
 
