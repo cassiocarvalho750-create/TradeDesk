@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-16",
-  "captura": "15/12/2026 21:18",
+  "captura": "15/12/2026 21:38",
   "timeframe": "1d",
   "n": 2,
   "ativos": [
@@ -23,7 +23,7 @@
       "vol_fin_mi": 0.0,
       "tv": "https://www.tradingview.com/chart/?symbol=EURGBP=X",
       "vol_qtd": 0.0,
-      "var_dia_pct": 0.09,
+      "var_dia_pct": 0.1,
       "mom1": 0.0,
       "mom3": -2.0,
       "mom6": -3.0,
@@ -31,15 +31,15 @@
       "acima_ema70": false,
       "ema70": 0.8413,
       "ema70_incl": "lado",
-      "quality": 84.1,
+      "quality": 84.5,
       "didi_dist": 0.012,
-      "pos_range": 0.954,
+      "pos_range": 0.955,
       "dist_max_pct": 0.01,
-      "adx_var_pct": 35.6,
+      "adx_var_pct": 35.8,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 45.9,
+      "bb_abre_pct": 46.6,
       "medias_alinhadas": false,
       "engolfo_sem": null,
       "figura": null,
@@ -148,7 +148,7 @@
         0.8337,
         0.8349,
         0.8361,
-        0.8381
+        0.8382
       ],
       "o": [
         0.8386,
@@ -442,7 +442,7 @@
         0.0116,
         0.0082,
         0.0251,
-        0.1379
+        0.1389
       ],
       "didi_longa": [
         0.6856,
@@ -484,7 +484,7 @@
         0.0954,
         0.0902,
         0.0563,
-        0.0271
+        0.0268
       ],
       "adx": [
         64.707,
@@ -526,7 +526,7 @@
         15.7055,
         15.0184,
         18.3286,
-        21.2953
+        21.33
       ],
       "dip": [
         4.8874,
@@ -568,7 +568,7 @@
         15.254,
         13.8267,
         23.155,
-        21.1124
+        21.2252
       ],
       "dim": [
         35.3822,
@@ -610,7 +610,7 @@
         12.428,
         11.2652,
         9.573,
-        8.6104
+        8.5981
       ],
       "bb_sup": [
         0.8484,
@@ -652,7 +652,7 @@
         0.8363,
         0.8364,
         0.8368,
-        0.8383
+        0.8384
       ],
       "bb_mid": [
         0.8429,
@@ -747,9 +747,9 @@
       "par": "EUR/AUD — Euro / Dólar Australiano",
       "classe": "Forex",
       "lado": "compra",
-      "close": 1.68,
+      "close": 1.67,
       "stop": 1.63,
-      "r_pct": 2.65,
+      "r_pct": 2.58,
       "forming": true,
       "date": "2026-12-16",
       "ult_candle": "2026-12-16",
@@ -759,23 +759,23 @@
       "vol_fin_mi": 0.0,
       "tv": "https://www.tradingview.com/chart/?symbol=EURAUD=X",
       "vol_qtd": 0.0,
-      "var_dia_pct": 0.22,
+      "var_dia_pct": 0.15,
       "mom1": 3.0,
       "mom3": 4.0,
-      "mom6": 3.0,
+      "mom6": 2.0,
       "alvo_2r": 1.76,
       "acima_ema70": true,
-      "ema70": 1.6314,
+      "ema70": 1.6313,
       "ema70_incl": "sobe",
-      "quality": 58.5,
+      "quality": 49.4,
       "didi_dist": 0.494,
-      "pos_range": 0.978,
-      "dist_max_pct": 0.01,
-      "adx_var_pct": 19.6,
+      "pos_range": 0.602,
+      "dist_max_pct": 0.11,
+      "adx_var_pct": 19.7,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 6.3,
+      "bb_abre_pct": 2.6,
       "medias_alinhadas": true,
       "engolfo_sem": null,
       "figura": null,
@@ -793,11 +793,10 @@
       "retr_ma": 20,
       "retr_dias": 4,
       "incl70_pct": 0.27,
-      "dist_ema200_pct": 2.0,
-      "forca_dia": true,
+      "dist_ema200_pct": 1.9,
+      "forca_dia": false,
       "forca_det": [
         "verde",
-        "fecha no topo",
         "acima da maxima anterior"
       ],
       "vol_rel_dia": null,
@@ -884,7 +883,7 @@
         1.6575,
         1.6532,
         1.6646,
-        1.6755
+        1.6742
       ],
       "o": [
         1.5981,
@@ -968,7 +967,7 @@
         1.6622,
         1.6638,
         1.6706,
-        1.6756
+        1.6761
       ],
       "l": [
         1.5959,
@@ -1052,7 +1051,7 @@
         1.6531,
         1.6535,
         1.6584,
-        1.6645
+        1.664
       ],
       "ma8": [
         1.6061,
@@ -1094,7 +1093,7 @@
         1.6452,
         1.6469,
         1.6507,
-        1.656
+        1.6559
       ],
       "ma20": [
         1.6129,
@@ -1178,7 +1177,7 @@
         0.4804,
         0.4013,
         0.4665,
-        0.5092
+        0.4923
       ],
       "didi_longa": [
         0.4199,
@@ -1220,7 +1219,7 @@
         -0.0705,
         -0.093,
         -0.2256,
-        -0.4098
+        -0.4037
       ],
       "adx": [
         25.2945,
@@ -1262,7 +1261,7 @@
         39.677,
         41.6417,
         44.4159,
-        47.4618
+        47.5083
       ],
       "dip": [
         18.9314,
@@ -1304,7 +1303,7 @@
         28.6964,
         26.697,
         28.8017,
-        30.6196
+        30.922
       ],
       "dim": [
         26.5141,
@@ -1346,7 +1345,7 @@
         8.805,
         7.6634,
         6.3575,
-        5.6632
+        5.6385
       ],
       "bb_sup": [
         1.6196,
@@ -1388,7 +1387,7 @@
         1.6633,
         1.6652,
         1.6695,
-        1.676
+        1.6751
       ],
       "bb_mid": [
         1.6061,
@@ -1430,7 +1429,7 @@
         1.6452,
         1.6469,
         1.6507,
-        1.656
+        1.6559
       ],
       "bb_inf": [
         1.5927,
@@ -1472,7 +1471,7 @@
         1.6271,
         1.6287,
         1.632,
-        1.636
+        1.6366
       ],
       "atrasado": true
     }
