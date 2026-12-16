@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-16",
-  "captura": "16/12/2026 17:51",
+  "captura": "16/12/2026 20:39",
   "timeframe": "1d",
   "n_entrar": 0,
   "n_radar": 1,
@@ -9,22 +9,22 @@
     {
       "ticker": "ATI",
       "market": "EUA",
-      "close": 203.83,
+      "close": 204.17,
       "entry": 208.41,
       "stop": 161.67,
       "parcial2r": 301.89,
       "breakeven": 208.41,
       "alvo_final": 348.63,
       "r_pct": 22.43,
-      "ema20": 195.2,
-      "dist_ema": 4.42,
+      "ema20": 195.24,
+      "dist_ema": 4.58,
       "compress": 0.8,
       "cons_len": 3,
       "contr_vol": 0.94,
       "mae_high": 209.29,
       "mae_low": 202.5,
-      "var_dia_pct": -0.57,
-      "vol_qtd": 1081931.0,
+      "var_dia_pct": -0.4,
+      "vol_qtd": 1646264.0,
       "date": "2026-12-16",
       "_tk": "ATI",
       "tv": "https://www.tradingview.com/chart/?symbol=ATI",
@@ -236,7 +236,7 @@
         204.74,
         204.92,
         202.73,
-        203.87
+        204.17
       ],
       "ema20s": [
         188.7044,
@@ -278,7 +278,7 @@
         192.1954,
         193.4073,
         194.2952,
-        195.2071
+        195.2356
       ]
     }
   ]
