@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-18",
-  "captura": "18/12/2026 18:23",
+  "captura": "18/12/2026 19:10",
   "timeframe": "1d",
   "n": 11,
   "ativos": [
@@ -11,9 +11,9 @@
       "par": "",
       "classe": "",
       "lado": "compra",
-      "close": 114.01,
+      "close": 113.99,
       "stop": 107.7,
-      "r_pct": 5.53,
+      "r_pct": 5.52,
       "forming": true,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
@@ -22,26 +22,36 @@
       "adx_ago": 0,
       "vol_fin_mi": 716.9,
       "tv": "https://www.tradingview.com/chart/?symbol=XLC",
-      "vol_qtd": 6350407.0,
-      "var_dia_pct": 2.03,
+      "vol_qtd": 6351969.0,
+      "var_dia_pct": 2.01,
       "mom1": 8.0,
       "mom3": -1.0,
       "mom6": 7.0,
-      "alvo_2r": 126.63,
+      "alvo_2r": 126.57,
       "acima_ema70": true,
-      "ema70": 108.7014,
+      "ema70": 108.7008,
       "ema70_incl": "sobe",
-      "quality": 94.6,
+      "quality": 94.3,
       "didi_dist": 0.692,
-      "pos_range": 0.984,
-      "dist_max_pct": 0.04,
+      "pos_range": 0.976,
+      "dist_max_pct": 0.05,
       "adx_var_pct": 12.7,
       "confluencia": true,
       "bb_primeira": false,
       "cruz_antigo": false,
-      "bb_abre_pct": 36.0,
+      "bb_abre_pct": 35.7,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "fig_rev": {
+        "tipo": "DUPLO_FUNDO",
+        "nome": "Duplo fundo",
+        "status": "ROMPEU",
+        "pescoco": 109.26,
+        "dist_pescoco": -4.1,
+        "dur": 18
+      },
+      "trix_sem": "comprado",
+      "trix_sem_semanas": 1,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -148,7 +158,7 @@
         108.01,
         108.8,
         111.12,
-        114.01
+        113.99
       ],
       "o": [
         105.935,
@@ -316,7 +326,7 @@
         109.28,
         108.5533,
         109.31,
-        111.31
+        111.3033
       ],
       "ma8": [
         109.47,
@@ -358,7 +368,7 @@
         109.8025,
         109.8988,
         110.05,
-        110.33
+        110.3275
       ],
       "ma20": [
         110.517,
@@ -400,7 +410,7 @@
         107.6155,
         107.7925,
         108.0695,
-        108.632
+        108.631
       ],
       "didi_curta": [
         -1.9823,
@@ -442,7 +452,7 @@
         -0.4759,
         -1.2242,
         -0.6724,
-        0.8882
+        0.8845
       ],
       "didi_longa": [
         0.9564,
@@ -484,7 +494,7 @@
         -1.9918,
         -1.9165,
         -1.7996,
-        -1.539
+        -1.5377
       ],
       "adx": [
         22.4104,
@@ -652,7 +662,7 @@
         112.7272,
         112.5989,
         112.8852,
-        114.1965
+        114.1832
       ],
       "bb_mid": [
         109.47,
@@ -694,7 +704,7 @@
         109.8025,
         109.8988,
         110.05,
-        110.33
+        110.3275
       ],
       "bb_inf": [
         105.167,
@@ -736,7 +746,7 @@
         106.8778,
         107.1986,
         107.2148,
-        106.4635
+        106.4718
       ],
       "atrasado": false
     },
@@ -756,9 +766,9 @@
       "timeframe": "1d",
       "didi_ago": 0,
       "adx_ago": 0,
-      "vol_fin_mi": 901.1,
+      "vol_fin_mi": 914.9,
       "tv": "https://www.tradingview.com/chart/?symbol=IGV",
-      "vol_qtd": 11659987.0,
+      "vol_qtd": 14452298.0,
       "var_dia_pct": 2.66,
       "mom1": 8.0,
       "mom3": -3.0,
@@ -778,6 +788,16 @@
       "bb_abre_pct": 17.0,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "fig_rev": {
+        "tipo": "OCO_INVERTIDO",
+        "nome": "OCO invertido",
+        "status": "ROMPEU",
+        "pescoco": 103.61,
+        "dist_pescoco": -0.8,
+        "dur": 29
+      },
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 7,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -798,9 +818,10 @@
       "forca_det": [
         "verde",
         "fecha no topo",
-        "acima da maxima anterior"
+        "acima da maxima anterior",
+        "volume forte"
       ],
-      "vol_rel_dia": 1.28,
+      "vol_rel_dia": 1.59,
       "high": 105.07,
       "dates": [
         "2026-10-23",
@@ -1494,7 +1515,7 @@
       "adx_ago": 0,
       "vol_fin_mi": 38.6,
       "tv": "https://www.tradingview.com/chart/?symbol=BOTZ",
-      "vol_qtd": 734230.0,
+      "vol_qtd": 734557.0,
       "var_dia_pct": 1.07,
       "mom1": 5.0,
       "mom3": -13.0,
@@ -1514,6 +1535,16 @@
       "bb_abre_pct": 21.7,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "fig_rev": {
+        "tipo": "OCO_INVERTIDO",
+        "nome": "OCO invertido",
+        "status": "EM_FORMACAO",
+        "pescoco": 32.43,
+        "dist_pescoco": 4.4,
+        "dur": 27
+      },
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 25,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -2230,7 +2261,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 102.3,
       "tv": "https://www.tradingview.com/chart/?symbol=FDN",
-      "vol_qtd": 760186.0,
+      "vol_qtd": 760697.0,
       "var_dia_pct": 1.79,
       "mom1": 8.0,
       "mom3": -6.0,
@@ -2250,6 +2281,16 @@
       "bb_abre_pct": 40.2,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "fig_rev": {
+        "tipo": "OCO_INVERTIDO",
+        "nome": "OCO invertido",
+        "status": "ROMPEU",
+        "pescoco": 274.5,
+        "dist_pescoco": -2.0,
+        "dur": 27
+      },
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 9,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -2967,7 +3008,7 @@
       "adx_ago": null,
       "vol_fin_mi": 86.5,
       "tv": "https://www.tradingview.com/chart/?symbol=AIQ",
-      "vol_qtd": 1691818.0,
+      "vol_qtd": 1692386.0,
       "var_dia_pct": 2.38,
       "mom1": 6.0,
       "mom3": -11.0,
@@ -2987,6 +3028,16 @@
       "bb_abre_pct": 43.0,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "fig_rev": {
+        "tipo": "OCO_INVERTIDO",
+        "nome": "OCO invertido",
+        "status": "EM_FORMACAO",
+        "pescoco": 60.46,
+        "dist_pescoco": 2.2,
+        "dur": 28
+      },
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 9,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -3701,9 +3752,9 @@
       "timeframe": "1d",
       "didi_ago": 1,
       "adx_ago": 1,
-      "vol_fin_mi": 2383.1,
+      "vol_fin_mi": 2406.7,
       "tv": "https://www.tradingview.com/chart/?symbol=XLK",
-      "vol_qtd": 11410960.0,
+      "vol_qtd": 14379102.0,
       "var_dia_pct": 2.03,
       "mom1": 3.0,
       "mom3": -14.0,
@@ -3723,6 +3774,16 @@
       "bb_abre_pct": 31.6,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "fig_rev": {
+        "tipo": "DUPLO_FUNDO",
+        "nome": "Duplo fundo",
+        "status": "EM_FORMACAO",
+        "pescoco": 168.36,
+        "dist_pescoco": 0.1,
+        "dur": 19
+      },
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 9,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -3745,7 +3806,7 @@
         "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 0.74,
+      "vol_rel_dia": 0.93,
       "high": 168.39,
       "dates": [
         "2026-10-23",
@@ -4459,6 +4520,16 @@
       "bb_abre_pct": 17.0,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "fig_rev": {
+        "tipo": "OCO_INVERTIDO",
+        "nome": "OCO invertido",
+        "status": "ROMPEU",
+        "pescoco": 157.03,
+        "dist_pescoco": -1.9,
+        "dur": 29
+      },
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 9,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -5173,9 +5244,9 @@
       "timeframe": "1d",
       "didi_ago": 1,
       "adx_ago": 1,
-      "vol_fin_mi": 4986.4,
+      "vol_fin_mi": 4988.1,
       "tv": "https://www.tradingview.com/chart/?symbol=SMH",
-      "vol_qtd": 9805410.0,
+      "vol_qtd": 9883031.0,
       "var_dia_pct": 2.08,
       "mom1": 2.0,
       "mom3": -21.0,
@@ -5195,6 +5266,16 @@
       "bb_abre_pct": 25.3,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "fig_rev": {
+        "tipo": "DUPLO_FUNDO",
+        "nome": "Duplo fundo",
+        "status": "EM_FORMACAO",
+        "pescoco": 473.93,
+        "dist_pescoco": 0.7,
+        "dur": 16
+      },
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 23,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -5911,7 +5992,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 102.0,
       "tv": "https://www.tradingview.com/chart/?symbol=HACK",
-      "vol_qtd": 1234830.0,
+      "vol_qtd": 1236918.0,
       "var_dia_pct": 3.33,
       "mom1": 25.0,
       "mom3": 21.0,
@@ -5931,6 +6012,9 @@
       "bb_abre_pct": 32.6,
       "medias_alinhadas": true,
       "engolfo_sem": null,
+      "fig_rev": null,
+      "trix_sem": "comprado",
+      "trix_sem_semanas": 1,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -6646,9 +6730,9 @@
       "timeframe": "1d",
       "didi_ago": 1,
       "adx_ago": null,
-      "vol_fin_mi": 316.7,
+      "vol_fin_mi": 316.9,
       "tv": "https://www.tradingview.com/chart/?symbol=ARKK",
-      "vol_qtd": 4000155.0,
+      "vol_qtd": 4038258.0,
       "var_dia_pct": 3.22,
       "mom1": 8.0,
       "mom3": -15.0,
@@ -6668,6 +6752,16 @@
       "bb_abre_pct": 42.1,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "fig_rev": {
+        "tipo": "OCO_INVERTIDO",
+        "nome": "OCO invertido",
+        "status": "EM_FORMACAO",
+        "pescoco": 79.81,
+        "dist_pescoco": 4.1,
+        "dur": 28
+      },
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 8,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -6690,7 +6784,7 @@
         "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 0.84,
+      "vol_rel_dia": 0.85,
       "high": 76.84,
       "dates": [
         "2026-10-23",
@@ -7384,7 +7478,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 10.0,
       "tv": "https://www.tradingview.com/chart/?symbol=ROBO",
-      "vol_qtd": 149283.0,
+      "vol_qtd": 149488.0,
       "var_dia_pct": 1.25,
       "mom1": 4.0,
       "mom3": -11.0,
@@ -7404,6 +7498,16 @@
       "bb_abre_pct": 26.2,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "fig_rev": {
+        "tipo": "OCO_INVERTIDO",
+        "nome": "OCO invertido",
+        "status": "EM_FORMACAO",
+        "pescoco": 74.69,
+        "dist_pescoco": 4.9,
+        "dur": 30
+      },
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 25,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -7426,7 +7530,7 @@
         "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 0.97,
+      "vol_rel_dia": 0.98,
       "high": 71.68,
       "dates": [
         "2026-10-23",

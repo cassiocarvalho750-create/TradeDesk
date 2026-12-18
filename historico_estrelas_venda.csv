@@ -312,3 +312,5 @@ data,ordem_geral,estrelas,ordem_subgrupo,combo,ticker,market,entrada,stop,alvo_3
 2026-12-17,5,1,5,5 (sem figura),BJ,EUA,94.11,96.44,87.12,2.48,False,True,False,False,,,,False,,60.1,True,False,,False,False,50,3,-0.53,-3.8,
 2026-12-17,6,1,6,5 (sem figura),CAVA,EUA,54.68,55.51,52.19,1.52,False,True,False,False,,,,False,,50.9,True,False,,False,False,50,2,-0.41,-15.4,
 2026-12-17,7,1,7,5 (sem figura),IT,EUA,169.22,171.74,161.66,1.49,False,True,False,False,,,,False,,49.5,True,False,,False,False,50,6,-1.13,-11.5,
+2026-12-18,1,3,1,4+6,EZTC3,B3,9.33,10.05,7.17,7.72,True,False,True,False,RETANGULO,8,53,True,9.48,,False,False,,False,False,20,1,-2.27,-23.9,
+2026-12-18,2,1,1,7+6,MULT3,B3,27.62,28.99,23.51,4.96,False,False,True,True,TRIANGULO_DESC,7,59,False,27.31,,False,False,,False,False,20,1,-0.77,-5.6,

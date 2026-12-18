@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-18",
-  "captura": "18/12/2026 18:23",
+  "captura": "18/12/2026 19:09",
   "timeframe": "1d",
   "n": 2,
   "ativos": [
@@ -22,7 +22,7 @@
       "adx_ago": null,
       "vol_fin_mi": 6.2,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:CASH3",
-      "vol_qtd": 649700.0,
+      "vol_qtd": 649300.0,
       "var_dia_pct": -2.79,
       "mom1": -6.0,
       "mom3": -37.0,
@@ -42,6 +42,9 @@
       "bb_abre_pct": 8.5,
       "medias_alinhadas": null,
       "engolfo_sem": null,
+      "fig_rev": null,
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 11,
       "figura": null,
       "figura_toques": null,
       "figura_dur": null,
@@ -756,7 +759,7 @@
       "adx_ago": null,
       "vol_fin_mi": 12.4,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:LWSA3",
-      "vol_qtd": 7525600.0,
+      "vol_qtd": 7523800.0,
       "var_dia_pct": -5.03,
       "mom1": -7.0,
       "mom3": -23.0,
@@ -765,17 +768,20 @@
       "acima_ema70": false,
       "ema70": 3.6406,
       "ema70_incl": "desce",
-      "quality": 52.8,
+      "quality": 53.0,
       "didi_dist": 2.184,
-      "pos_range": 0.111,
-      "dist_max_pct": 0.66,
-      "adx_var_pct": -12.0,
+      "pos_range": 0.059,
+      "dist_max_pct": 0.33,
+      "adx_var_pct": -13.0,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
       "bb_abre_pct": 88.5,
       "medias_alinhadas": null,
       "engolfo_sem": null,
+      "fig_rev": null,
+      "trix_sem": "vendido",
+      "trix_sem_semanas": 6,
       "figura": "LTA",
       "figura_toques": 4,
       "figura_dur": 32,
@@ -1006,7 +1012,7 @@
         3.13,
         3.12,
         3.14,
-        3.0
+        3.01
       ],
       "ma3": [
         5.4733,
@@ -1258,7 +1264,7 @@
         16.3287,
         14.7956,
         13.4601,
-        14.3756
+        14.2035
       ],
       "dip": [
         38.0784,
@@ -1300,7 +1306,7 @@
         20.9745,
         21.3348,
         21.2918,
-        18.272
+        18.4171
       ],
       "dim": [
         17.6538,
@@ -1342,7 +1348,7 @@
         26.9423,
         23.1426,
         19.61,
-        27.8599
+        27.287
       ],
       "bb_sup": [
         5.6598,

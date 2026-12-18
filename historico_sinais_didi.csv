@@ -1681,3 +1681,4 @@ data,ticker,market,sistema,entrada,stop,alvo_2r,r_pct,tipo,mme70,confluencia,bb_
 2026-12-18,IGV,EUA,DIDI,104.43,95.63,122.03,8.43,ADXHOJE,ACIMA_LAT,True,False,0,0,True,desce,85.3,11659987.0,2.66
 2026-12-18,BOTZ,EUA,DIDI,31.06,29.15,34.88,6.15,ADXHOJE,ABAIXO,False,False,1,0,False,desce,61.7,734230.0,1.07
 2026-12-18,EURCAD=X,EUA,DIDI,1.54,1.55,1.52,0.74,ABERTURA,ABAIXO,False,True,1,1,False,desce,87.1,0.0,-0.67
+2026-12-18,GMAT3,B3,DIDI,4.27,3.95,4.91,7.49,ABERTURA,ABAIXO,False,True,1,,False,desce,47.9,6172100.0,0.71
