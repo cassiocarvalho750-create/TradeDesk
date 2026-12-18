@@ -81,6 +81,9 @@
   .dlg-b input{width:100%;margin-top:10px;padding:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:6px;font-family:monospace}
   .dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
   @media (max-width:900px){.wrap{padding:0 16px}header{padding:14px 16px}.grid{grid-template-columns:1fr}}
+.figrev{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(56,189,248,.14);color:#38bdf8;border:1px solid rgba(56,189,248,.55)}
+.trixc{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(63,185,80,.12);color:#3fb950;border:1px solid rgba(63,185,80,.45)}
+.trixv{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(248,81,73,.12);color:#f85149;border:1px solid rgba(248,81,73,.45)}
 </style>
 </head>
 <body>
@@ -260,10 +263,30 @@ function card(a){
   else if(a.didi_atrasado) tags+=`<span class="tag t-neu" title="O DIDI e o ADX dispararam em dias anteriores: sem gatilho novo hoje">DIDI atrasado</span>`;
   if(a.candle_verde) tags+=`<span class="tag t-off" title="O candle do gatilho fechou acima da abertura — menos convincente para uma venda">candle verde</span>`;
   if(a.bb_fraca) tags+=`<span class="tag t-off" title="A Bollinger abriu menos de 5% no dia do sinal">BB fraca</span>`;
+// ETIQUETAS INFORMATIVAS (dez/2026) — figura de reversao e TRIX semanal.
+// Em 14.794 sinais do DIDI nenhuma separou resultado: contexto, nao filtro.
+function tagRev(a){
+  const f=a.fig_rev; if(!f) return "";
+  const st=f.status==="ROMPEU"?"ROMPEU":"EM FORMAÇÃO";
+  const d=f.dist_pescoco!=null?`${f.dist_pescoco>0?"+":""}${Number(f.dist_pescoco).toFixed(1)}%`:"";
+  const tit=`Figura de REVERSÃO por pivôs 3x3 confirmados: ${f.nome}, ${st.toLowerCase()}`
+    +`${f.pescoco!=null?`, pescoço em ${Number(f.pescoco).toFixed(2)}`:""}${d?` (preço a ${d} dele)`:""}. `
+    +`Detecção automática aproximada. No backtest de 14.794 sinais do DIDI a figura de reversão não melhorou `
+    +`o resultado (+0,147R contra +0,165R): é contexto, não filtro.`;
+  return `<span class="figrev" title="${tit}">REVERSÃO · ${f.nome.toUpperCase()} ${st}</span>`;
+}
+function tagTrix(a){
+  if(!a.trix_sem) return "";
+  const c=a.trix_sem==="comprado", n=a.trix_sem_semanas;
+  const quanto=n!=null?(n===0?"virou esta semana":`há ${n} semana${n>1?"s":""}`):"";
+  const tit=`TRIX semanal (9,4) ${a.trix_sem}${quanto?`, ${quanto}`:""}, na última semana FECHADA. `
+    +`Exigir o TRIX semanal comprado deu +0,144R contra +0,165R do conjunto — pano de fundo, não filtro.`;
+  return `<span class="${c?"trixc":"trixv"}" title="${tit}">SEMANAL · TRIX ${c?"COMPRADO":"VENDIDO"}${(n!=null&&n<=2)?" · VIROU":""}</span>`;
+}
   return `<div class="card ${a.estrelas===4?"e4":""}">
    <div class="chead">
      <span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span>
-     <span class="mkt">${a.market||""}</span>${a.estrelas?`<span class="est" title="Critérios ${a.combo}">${"★".repeat(a.estrelas)}</span>`:`<span class="tag t-aval" title="Rompimento de figura altista com candle de força e volume de 1,0× a 2,0×, sem o DIDI. Em medição.">em avaliação</span>`}
+     <span class="mkt">${a.market||""}</span>${tagRev(a)}${tagTrix(a)}${a.estrelas?`<span class="est" title="Critérios ${a.combo}">${"★".repeat(a.estrelas)}</span>`:`<span class="tag t-aval" title="Rompimento de figura altista com candle de força e volume de 1,0× a 2,0×, sem o DIDI. Em medição.">em avaliação</span>`}
      ${nota!=null?`<span class="nota ${nota>=70?"alta":""}" title="Nota do DIDI quando existe; senão a nota da figura. Ordena dentro do grupo.">${Math.round(nota)}</span>`:""}
      ${tags}
    </div>

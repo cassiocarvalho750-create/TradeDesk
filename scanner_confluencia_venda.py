@@ -194,6 +194,25 @@ def main():
             queda_antes=(f.get("queda_antes") if f else None),
             h4det=h4.get(k),
         )
+        # etiquetas informativas (dez/2026): figura de reversao de TOPO e TRIX semanal
+        if dd and dd.get("trix_sem"):
+            x["fig_rev"] = dd.get("fig_rev"); x["trix_sem"] = dd.get("trix_sem")
+            x["trix_sem_semanas"] = dd.get("trix_sem_semanas")
+        else:
+            try:
+                import tags_extra as _tg
+                _d = diario.get(cheio[k])
+                if _d is not None and len(_d) > 150:
+                    _f = _tg.figura_reversao(_d, None, "venda")
+                    x["fig_rev"] = ({kk: _f[kk] for kk in
+                                     ("tipo","nome","status","pescoco","dist_pescoco","dur")}
+                                    if _f else None)
+                    _t = _tg.trix_semanal(_d)
+                    if _t:
+                        x["trix_sem"] = _t["trix_sem"]
+                        x["trix_sem_semanas"] = _t["trix_sem_semanas"]
+            except Exception:
+                pass
         if f and f.get("linha_sup"):
             for campo in ("o", "h", "l", "c", "e20s", "e50s", "linha_sup", "linha_inf", "x_ini"):
                 if f.get(campo) is not None: x[campo] = f[campo]

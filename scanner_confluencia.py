@@ -242,6 +242,27 @@ def main():
             qulla_elite=bool(q and q.get("puro")),
             h4det=h4.get(k),
         )
+        # etiquetas informativas: figura de reversao e TRIX semanal (dez/2026).
+        # Vem do painel do DIDI quando o ativo tem sinal; senao sao calculadas
+        # aqui, sobre o mesmo diario ja baixado, para o bloco em avaliacao.
+        if dd and dd.get("trix_sem"):
+            x["fig_rev"] = dd.get("fig_rev"); x["trix_sem"] = dd.get("trix_sem")
+            x["trix_sem_semanas"] = dd.get("trix_sem_semanas")
+        else:
+            try:
+                import tags_extra as _tg
+                _d = diario.get(cheio[k])
+                if _d is not None and len(_d) > 150:
+                    _f = _tg.figura_reversao(_d, None, "compra")
+                    x["fig_rev"] = ({kk: _f[kk] for kk in
+                                     ("tipo","nome","status","pescoco","dist_pescoco","dur")}
+                                    if _f else None)
+                    _t = _tg.trix_semanal(_d)
+                    if _t:
+                        x["trix_sem"] = _t["trix_sem"]
+                        x["trix_sem_semanas"] = _t["trix_sem_semanas"]
+            except Exception:
+                pass
         # o mini-grafico com as linhas da figura vem do painel de consolidacao
         if f and f.get("linha_sup"):
             for campo in ("o", "h", "l", "c", "e20s", "e50s", "linha_sup", "linha_inf", "x_ini"):

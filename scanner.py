@@ -308,6 +308,12 @@ def engolfo_semanal(d, pos):
         return None
 
 
+try:
+    import tags_extra as _tags
+except Exception:
+    _tags = None
+
+
 def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=None, vermelho_alta=False, radar=False):
     """Avalia UM ticker (DataFrame ja baixado) e retorna lista de hits.
     lado: 'compra' (padrao) usa signal_win; 'venda' usa signal_venda (espelho).
@@ -444,6 +450,19 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
                     if not (_a1 > _a0): adx_falta.append("ADX caindo")
                 except Exception:
                     adx_falta = None
+            # ---- etiquetas extras: figura de reversao + TRIX semanal ----
+            _fig_rev = None; _trix_sem = None; _trix_sem_n = None
+            if _tags is not None and timeframe == "1d":
+                try:
+                    _f = _tags.figura_reversao(s, pos, lado)
+                    if _f: _fig_rev = {k: _f[k] for k in
+                                       ("tipo","nome","status","pescoco","dist_pescoco","dur")}
+                except Exception: pass
+                try:
+                    _t = _tags.trix_semanal(s, pos)
+                    if _t:
+                        _trix_sem = _t["trix_sem"]; _trix_sem_n = _t["trix_sem_semanas"]
+                except Exception: pass
             # ---- QUALIDADE: compressao do Didi + sincronia dos gatilhos ----
             # Compressao: menor distancia entre a Didi curta (3/8) e longa (20/8)
             # nos candles em torno do gatilho. Quanto menor, melhor a agulhada.
@@ -592,6 +611,11 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
                 "bb_abre_pct": round(float(bb_abre_pct),1) if not np.isnan(bb_abre_pct) else None,
                 "medias_alinhadas": medias_alinhadas,
                 "engolfo_sem": eng_sem,
+                # etiquetas informativas (dez/2026): figura de reversao no diario
+                # e TRIX semanal. Nenhuma das duas separou resultado no backtest
+                # de 14.794 sinais — entram para leitura de contexto, nao como filtro.
+                "fig_rev": _fig_rev, "trix_sem": _trix_sem,
+                "trix_sem_semanas": _trix_sem_n,
                 "figura": figura[0] if figura else None,
                 "figura_toques": figura[1] if figura else None,
                 "figura_dur": figura[2] if figura else None,
@@ -806,6 +830,8 @@ def build_panel_data(hits, n_bars=40, out_path="painel_didi.json", timeframe="1d
             "bb_abre_pct": h.get("bb_abre_pct"),
             "medias_alinhadas": h.get("medias_alinhadas"),
             "engolfo_sem": h.get("engolfo_sem"),
+            "fig_rev": h.get("fig_rev"), "trix_sem": h.get("trix_sem"),
+            "trix_sem_semanas": h.get("trix_sem_semanas"),
             "figura": h.get("figura"), "figura_toques": h.get("figura_toques"),
             "figura_dur": h.get("figura_dur"), "figura_linha": h.get("figura_linha"),
             "candle_vermelho": bool(h.get("candle_vermelho", False)),
