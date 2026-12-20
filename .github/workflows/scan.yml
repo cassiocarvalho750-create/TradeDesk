@@ -39,6 +39,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -131,7 +133,14 @@ jobs:
             echo "Nada novo para comitar."
           else
             git commit -m "scan: atualizacao automatica de dados [skip ci]"
-            git push
+            # outra rodada (ou um commit seu) pode ter subido no meio do scan:
+            # traz o main atual, mantem os dados novos desta rodada e tenta de novo
+            for i in 1 2 3; do
+              if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 15
+            done
+            exit 1
           fi
 
       - name: Configurar Pages
