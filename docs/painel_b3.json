@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-21",
-  "captura": "21/12/2026 19:24",
+  "captura": "21/12/2026 20:03",
   "timeframe": "1d",
   "n": 5,
   "ativos": [
@@ -1549,7 +1549,7 @@
       "tq": {
         "qualificada": true,
         "p1_topos_fundos": true,
-        "p2_medias": "retracao",
+        "p2_medias": "plena",
         "p3_respeita": true,
         "respeito_pct": 100,
         "respeito_toques": 15,
