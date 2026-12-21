@@ -312,6 +312,11 @@ try:
     import tags_extra as _tags
 except Exception:
     _tags = None
+try:
+    import tendencia_qualificada as _tq
+except Exception:
+    _tq = None
+_TQ_CACHE = {}
 
 
 def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=None, vermelho_alta=False, radar=False):
@@ -450,6 +455,19 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
                     if not (_a1 > _a0): adx_falta.append("ADX caindo")
                 except Exception:
                     adx_falta = None
+            # ---- TENDENCIA QUALIFICADA no semanal (a mare) + veto do mensal ----
+            # Tres perguntas: topos e fundos na direcao da tendencia, medias
+            # alinhadas (9>20>50, aceitando retracao com a 9 sob a 20), e o
+            # preco respeitando as medias nos toques historicos.
+            # Medido: NAO separa resultado (qualificada +0,129R contra +0,155R
+            # do conjunto). Entra para ORDENAR os cards, nunca para filtrar.
+            _tqd = None
+            if _tq is not None and timeframe == "1d":
+                _ck = (tk, lado)
+                if _ck not in _TQ_CACHE:
+                    try: _TQ_CACHE[_ck] = _tq.avalia(s, lado)
+                    except Exception: _TQ_CACHE[_ck] = None
+                _tqd = _TQ_CACHE[_ck]
             # ---- etiquetas extras: figura de reversao + TRIX semanal ----
             _fig_rev = None; _trix_sem = None; _trix_sem_n = None
             if _tags is not None and timeframe == "1d":
@@ -614,6 +632,7 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
                 # etiquetas informativas (dez/2026): figura de reversao no diario
                 # e TRIX semanal. Nenhuma das duas separou resultado no backtest
                 # de 14.794 sinais — entram para leitura de contexto, nao como filtro.
+                "tq": _tqd,
                 "fig_rev": _fig_rev, "trix_sem": _trix_sem,
                 "trix_sem_semanas": _trix_sem_n,
                 "figura": figura[0] if figura else None,
@@ -830,6 +849,7 @@ def build_panel_data(hits, n_bars=40, out_path="painel_didi.json", timeframe="1d
             "bb_abre_pct": h.get("bb_abre_pct"),
             "medias_alinhadas": h.get("medias_alinhadas"),
             "engolfo_sem": h.get("engolfo_sem"),
+            "tq": h.get("tq"),
             "fig_rev": h.get("fig_rev"), "trix_sem": h.get("trix_sem"),
             "trix_sem_semanas": h.get("trix_sem_semanas"),
             "figura": h.get("figura"), "figura_toques": h.get("figura_toques"),

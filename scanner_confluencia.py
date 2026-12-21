@@ -242,6 +242,14 @@ def main():
             qulla_elite=bool(q and q.get("puro")),
             h4det=h4.get(k),
         )
+        # Tendencia Qualificada do semanal (ordena os cards, nao filtra)
+        try:
+            import tendencia_qualificada as _tq
+            _d = diario.get(cheio[k])
+            if _d is not None and len(_d) > 400:
+                x["tq"] = _tq.avalia(_d, "compra")
+        except Exception:
+            pass
         # etiquetas informativas: figura de reversao e TRIX semanal (dez/2026).
         # Vem do painel do DIDI quando o ativo tem sinal; senao sao calculadas
         # aqui, sobre o mesmo diario ja baixado, para o bloco em avaliacao.
@@ -271,7 +279,14 @@ def main():
 
     nota = lambda x: (x["didi_nota"] if x["didi_nota"] is not None else (x["fig_nota"] or 0))
     faixa = lambda x: int(nota(x) // 5)
-    hits.sort(key=lambda x: (-x["estrelas"],
+    # Tendencia Qualificada do semanal: dentro de cada faixa de estrelas, os
+    # qualificados vem primeiro (mensal acompanhando na frente). E so ordem.
+    def tq_prio(x):
+        q = x.get("tq")
+        if not q: return 2
+        if not q.get("qualificada"): return 1
+        return -1 if q.get("mensal_ok") is True else 0
+    hits.sort(key=lambda x: (-x["estrelas"], tq_prio(x),
                              1 if (x["bb_fraca"] or x["candle_vermelho"]) else 0,
                              -faixa(x),
                              0 if x["engolfo_sem"] else 1,

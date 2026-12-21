@@ -194,6 +194,14 @@ def main():
             queda_antes=(f.get("queda_antes") if f else None),
             h4det=h4.get(k),
         )
+        # Tendencia Qualificada do semanal (ordena os cards, nao filtra)
+        try:
+            import tendencia_qualificada as _tq
+            _d = diario.get(cheio[k])
+            if _d is not None and len(_d) > 400:
+                x["tq"] = _tq.avalia(_d, "venda")
+        except Exception:
+            pass
         # etiquetas informativas (dez/2026): figura de reversao de TOPO e TRIX semanal
         if dd and dd.get("trix_sem"):
             x["fig_rev"] = dd.get("fig_rev"); x["trix_sem"] = dd.get("trix_sem")
@@ -219,7 +227,14 @@ def main():
         hits.append(x)
 
     nota = lambda x: (x["didi_nota"] if x["didi_nota"] is not None else (x["fig_nota"] or 0))
-    hits.sort(key=lambda x: (-x["estrelas"],
+    # Tendencia Qualificada do semanal: dentro de cada faixa de estrelas, os
+    # qualificados vem primeiro (mensal acompanhando na frente). E so ordem.
+    def tq_prio(x):
+        q = x.get("tq")
+        if not q: return 2
+        if not q.get("qualificada"): return 1
+        return -1 if q.get("mensal_ok") is True else 0
+    hits.sort(key=lambda x: (-x["estrelas"], tq_prio(x),
                              1 if (x["bb_fraca"] or x["candle_verde"]) else 0,
                              -int(nota(x) // 5), -nota(x)))
     for x in hits:

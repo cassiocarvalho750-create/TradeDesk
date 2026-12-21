@@ -81,6 +81,8 @@
   .dlg-b input{width:100%;margin-top:10px;padding:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:6px;font-family:monospace}
   .dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
   @media (max-width:900px){.wrap{padding:0 16px}header{padding:14px 16px}.grid{grid-template-columns:1fr}}
+.tq{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:linear-gradient(135deg,#1f6feb,#388bfd);color:#fff;border:1px solid rgba(56,139,253,.8)}
+.tqp{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(56,139,253,.10);color:#79c0ff;border:1px dashed rgba(56,139,253,.5)}
 .figrev{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(56,189,248,.14);color:#38bdf8;border:1px solid rgba(56,189,248,.55)}
 .trixc{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(63,185,80,.12);color:#3fb950;border:1px solid rgba(63,185,80,.45)}
 .trixv{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;background:rgba(248,81,73,.12);color:#f85149;border:1px solid rgba(248,81,73,.45)}
@@ -265,6 +267,25 @@ function card(a){
   if(a.bb_fraca) tags+=`<span class="tag t-off" title="A Bollinger abriu menos de 5% no dia do sinal">BB fraca</span>`;
 // ETIQUETAS INFORMATIVAS (dez/2026) — figura de reversao e TRIX semanal.
 // Em 14.794 sinais do DIDI nenhuma separou resultado: contexto, nao filtro.
+// TENDENCIA QUALIFICADA no semanal — a mare. Tres perguntas: topos e fundos na
+// direcao da tendencia (pivo de 5 semanas), medias 9>20>50 alinhadas (aceita a
+// retracao com a 9 sob a 20) e o preco respeitando as medias nos toques.
+// MEDIDO: nao separa resultado (qualificada +0,129R contra +0,155R do conjunto).
+// Serve para ORDENAR os cards — os qualificados vem primeiro —, nunca para filtrar.
+function tagTQ(a){
+  const q=a.tq; if(!q) return "";
+  const p=[`topos e fundos: ${q.p1_topos_fundos?"sim":"não"}`,
+           `médias: ${q.p2_medias==="plena"?"alinhadas (9>20>50)":q.p2_medias==="retracao"?"em retração (20>50, a 9 cruzou abaixo)":"não alinhadas"}`,
+           `respeita as médias: ${q.p3_respeita?"sim":"não"} (${q.respeito_pct}% de ${q.respeito_toques} toques)`].join(" · ");
+  const extra=[q.media_parada?`Costuma se apoiar na média de ${q.media_parada}`:null,
+               q.mensal_ok===true?"Mensal com topos e fundos na mesma direção":
+               q.mensal_ok===false?"Mensal NÃO acompanha":null].filter(Boolean).join(". ");
+  const med=`Medido em 14.511 sinais: a tendência qualificada deu +0,129R contra +0,155R do conjunto. `
+           +`Não é filtro de entrada — serve para ordenar o que olhar primeiro.`;
+  if(q.qualificada) return `<span class="tq" title="${p}. ${extra}. ${med}">TENDÊNCIA QUALIFICADA${q.media_parada?" · MM"+q.media_parada:""}</span>`;
+  const faltam=[!q.p1_topos_fundos?"topos/fundos":null,q.p2_medias==="nao"?"médias":null,!q.p3_respeita?"respeito":null].filter(Boolean);
+  return `<span class="tqp" title="${p}. ${extra}. ${med}">SEMANAL · FALTA ${faltam.join(" e ").toUpperCase()}</span>`;
+}
 function tagRev(a){
   const f=a.fig_rev; if(!f) return "";
   const st=f.status==="ROMPEU"?"ROMPEU":"EM FORMAÇÃO";
@@ -286,7 +307,7 @@ function tagTrix(a){
   return `<div class="card ${a.estrelas===4?"e4":""}">
    <div class="chead">
      <span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span>
-     <span class="mkt">${a.market||""}</span>${tagRev(a)}${tagTrix(a)}${a.estrelas?`<span class="est" title="Critérios ${a.combo}">${"★".repeat(a.estrelas)}</span>`:`<span class="tag t-aval" title="Rompimento de figura altista com candle de força e volume de 1,0× a 2,0×, sem o DIDI. Em medição.">em avaliação</span>`}
+     <span class="mkt">${a.market||""}</span>${tagTQ(a)}${tagRev(a)}${tagTrix(a)}${a.estrelas?`<span class="est" title="Critérios ${a.combo}">${"★".repeat(a.estrelas)}</span>`:`<span class="tag t-aval" title="Rompimento de figura altista com candle de força e volume de 1,0× a 2,0×, sem o DIDI. Em medição.">em avaliação</span>`}
      ${nota!=null?`<span class="nota ${nota>=70?"alta":""}" title="Nota do DIDI quando existe; senão a nota da figura. Ordena dentro do grupo.">${Math.round(nota)}</span>`:""}
      ${tags}
    </div>
