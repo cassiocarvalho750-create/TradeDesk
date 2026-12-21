@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-18",
-  "captura": "18/12/2026 19:09",
+  "gerado": "2026-12-21",
+  "captura": "20/12/2026 22:59",
   "timeframe": "1d",
   "n": 2,
   "ativos": [
@@ -14,15 +14,15 @@
       "close": 39.98,
       "stop": 40.62,
       "r_pct": 1.6,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
       "didi_ago": 1,
       "adx_ago": 2,
-      "vol_fin_mi": 115.7,
+      "vol_fin_mi": 115.9,
       "tv": "https://www.tradingview.com/chart/?symbol=NNN",
-      "vol_qtd": 4366548.0,
+      "vol_qtd": 4430300.0,
       "var_dia_pct": -0.72,
       "mom1": -1.0,
       "mom3": -3.0,
@@ -42,6 +42,16 @@
       "bb_abre_pct": 31.0,
       "medias_alinhadas": null,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": false,
+        "p1_topos_fundos": false,
+        "p2_medias": "plena",
+        "p3_respeita": false,
+        "respeito_pct": 58,
+        "respeito_toques": 19,
+        "media_parada": 50,
+        "mensal_ok": false
+      },
       "fig_rev": {
         "tipo": "TRES_MONTANHAS",
         "nome": "Três montanhas",
@@ -240,7 +250,7 @@
         41.0,
         40.73,
         40.42,
-        40.6199
+        40.62
       ],
       "l": [
         40.8212,
@@ -534,7 +544,7 @@
         14.7199,
         15.8531,
         17.2055,
-        16.6472
+        16.6464
       ],
       "dip": [
         22.2065,
@@ -576,7 +586,7 @@
         16.0479,
         13.9146,
         12.6192,
-        14.8507
+        14.8523
       ],
       "dim": [
         13.193,
@@ -618,7 +628,7 @@
         18.399,
         22.5999,
         21.7993,
-        19.1868
+        19.1864
       ],
       "bb_sup": [
         41.6981,
@@ -758,7 +768,7 @@
       "close": 63.69,
       "stop": 64.46,
       "r_pct": 1.21,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
@@ -766,7 +776,7 @@
       "adx_ago": null,
       "vol_fin_mi": 122.1,
       "tv": "https://www.tradingview.com/chart/?symbol=WPC",
-      "vol_qtd": 3884588.0,
+      "vol_qtd": 3885000.0,
       "var_dia_pct": -1.16,
       "mom1": -4.0,
       "mom3": -2.0,
@@ -786,6 +796,16 @@
       "bb_abre_pct": 35.3,
       "medias_alinhadas": null,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": false,
+        "p1_topos_fundos": false,
+        "p2_medias": "plena",
+        "p3_respeita": false,
+        "respeito_pct": 22,
+        "respeito_toques": 18,
+        "media_parada": 50,
+        "mensal_ok": false
+      },
       "fig_rev": {
         "tipo": "TRES_MONTANHAS",
         "nome": "Três montanhas",

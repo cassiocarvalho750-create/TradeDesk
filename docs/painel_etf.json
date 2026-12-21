@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-18",
-  "captura": "18/12/2026 19:10",
+  "gerado": "2026-12-21",
+  "captura": "20/12/2026 23:01",
   "timeframe": "1d",
   "n": 11,
   "ativos": [
@@ -14,15 +14,15 @@
       "close": 113.99,
       "stop": 107.7,
       "r_pct": 5.52,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
       "didi_ago": 0,
       "adx_ago": 0,
-      "vol_fin_mi": 716.9,
+      "vol_fin_mi": 717.2,
       "tv": "https://www.tradingview.com/chart/?symbol=XLC",
-      "vol_qtd": 6351969.0,
+      "vol_qtd": 6408400.0,
       "var_dia_pct": 2.01,
       "mom1": 8.0,
       "mom3": -1.0,
@@ -42,6 +42,16 @@
       "bb_abre_pct": 35.7,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": false,
+        "p1_topos_fundos": false,
+        "p2_medias": "nao",
+        "p3_respeita": true,
+        "respeito_pct": 85,
+        "respeito_toques": 27,
+        "media_parada": 50,
+        "mensal_ok": false
+      },
       "fig_rev": {
         "tipo": "DUPLO_FUNDO",
         "nome": "Duplo fundo",
@@ -74,7 +84,7 @@
         "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 0.94,
+      "vol_rel_dia": 0.95,
       "high": 114.05,
       "dates": [
         "2026-10-23",
@@ -284,7 +294,7 @@
         107.98,
         107.01,
         109.28,
-        111.52
+        111.5
       ],
       "ma3": [
         107.3,
@@ -760,7 +770,7 @@
       "close": 104.43,
       "stop": 95.63,
       "r_pct": 8.43,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
@@ -768,7 +778,7 @@
       "adx_ago": 0,
       "vol_fin_mi": 914.9,
       "tv": "https://www.tradingview.com/chart/?symbol=IGV",
-      "vol_qtd": 14452298.0,
+      "vol_qtd": 14460400.0,
       "var_dia_pct": 2.66,
       "mom1": 8.0,
       "mom3": -3.0,
@@ -779,8 +789,8 @@
       "ema70_incl": "desce",
       "quality": 85.3,
       "didi_dist": 0.462,
-      "pos_range": 0.809,
-      "dist_max_pct": 0.61,
+      "pos_range": 0.807,
+      "dist_max_pct": 0.62,
       "adx_var_pct": 13.2,
       "confluencia": true,
       "bb_primeira": false,
@@ -788,6 +798,16 @@
       "bb_abre_pct": 17.0,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": false,
+        "p1_topos_fundos": true,
+        "p2_medias": "plena",
+        "p3_respeita": false,
+        "respeito_pct": 53,
+        "respeito_toques": 15,
+        "media_parada": 50,
+        "mensal_ok": false
+      },
       "fig_rev": {
         "tipo": "OCO_INVERTIDO",
         "nome": "OCO invertido",
@@ -822,7 +842,7 @@
         "volume forte"
       ],
       "vol_rel_dia": 1.59,
-      "high": 105.07,
+      "high": 105.08,
       "dates": [
         "2026-10-23",
         "2026-10-26",
@@ -989,7 +1009,7 @@
         97.93,
         98.3,
         101.35,
-        105.07
+        105.08
       ],
       "l": [
         107.64,
@@ -1283,7 +1303,7 @@
         17.6476,
         17.2643,
         17.1811,
-        19.9753
+        19.9808
       ],
       "dip": [
         23.8335,
@@ -1325,7 +1345,7 @@
         16.5075,
         16.2591,
         26.2632,
-        36.8076
+        36.8323
       ],
       "dim": [
         17.38,
@@ -1367,7 +1387,7 @@
         24.4112,
         21.8098,
         18.7856,
-        15.9502
+        15.944
       ],
       "bb_sup": [
         111.8959,
@@ -1507,7 +1527,7 @@
       "close": 31.06,
       "stop": 29.15,
       "r_pct": 6.15,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
@@ -1515,7 +1535,7 @@
       "adx_ago": 0,
       "vol_fin_mi": 38.6,
       "tv": "https://www.tradingview.com/chart/?symbol=BOTZ",
-      "vol_qtd": 734557.0,
+      "vol_qtd": 735500.0,
       "var_dia_pct": 1.07,
       "mom1": 5.0,
       "mom3": -13.0,
@@ -1535,6 +1555,16 @@
       "bb_abre_pct": 21.7,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": false,
+        "p1_topos_fundos": false,
+        "p2_medias": "nao",
+        "p3_respeita": true,
+        "respeito_pct": 77,
+        "respeito_toques": 13,
+        "media_parada": 9,
+        "mensal_ok": false
+      },
       "fig_rev": {
         "tipo": "OCO_INVERTIDO",
         "nome": "OCO invertido",
@@ -2253,7 +2283,7 @@
       "close": 280.17,
       "stop": 260.15,
       "r_pct": 7.15,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
@@ -2261,7 +2291,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 102.3,
       "tv": "https://www.tradingview.com/chart/?symbol=FDN",
-      "vol_qtd": 760697.0,
+      "vol_qtd": 760700.0,
       "var_dia_pct": 1.79,
       "mom1": 8.0,
       "mom3": -6.0,
@@ -2281,6 +2311,16 @@
       "bb_abre_pct": 40.2,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": true,
+        "p1_topos_fundos": true,
+        "p2_medias": "retracao",
+        "p3_respeita": true,
+        "respeito_pct": 92,
+        "respeito_toques": 12,
+        "media_parada": 9,
+        "mensal_ok": true
+      },
       "fig_rev": {
         "tipo": "OCO_INVERTIDO",
         "nome": "OCO invertido",
@@ -3000,7 +3040,7 @@
       "close": 59.18,
       "stop": 54.42,
       "r_pct": 8.04,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
@@ -3008,7 +3048,7 @@
       "adx_ago": null,
       "vol_fin_mi": 86.5,
       "tv": "https://www.tradingview.com/chart/?symbol=AIQ",
-      "vol_qtd": 1692386.0,
+      "vol_qtd": 1692700.0,
       "var_dia_pct": 2.38,
       "mom1": 6.0,
       "mom3": -11.0,
@@ -3028,6 +3068,16 @@
       "bb_abre_pct": 43.0,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": false,
+        "p1_topos_fundos": false,
+        "p2_medias": "retracao",
+        "p3_respeita": true,
+        "respeito_pct": 100,
+        "respeito_toques": 22,
+        "media_parada": 9,
+        "mensal_ok": false
+      },
       "fig_rev": {
         "tipo": "OCO_INVERTIDO",
         "nome": "OCO invertido",
@@ -3746,15 +3796,15 @@
       "close": 168.27,
       "stop": 151.94,
       "r_pct": 9.7,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
       "didi_ago": 1,
       "adx_ago": 1,
-      "vol_fin_mi": 2406.7,
+      "vol_fin_mi": 2407.7,
       "tv": "https://www.tradingview.com/chart/?symbol=XLK",
-      "vol_qtd": 14379102.0,
+      "vol_qtd": 14505000.0,
       "var_dia_pct": 2.03,
       "mom1": 3.0,
       "mom3": -14.0,
@@ -3765,7 +3815,7 @@
       "ema70_incl": "desce",
       "quality": 73.0,
       "didi_dist": 0.619,
-      "pos_range": 0.97,
+      "pos_range": 0.971,
       "dist_max_pct": 0.07,
       "adx_var_pct": 5.7,
       "confluencia": false,
@@ -3774,6 +3824,16 @@
       "bb_abre_pct": 31.6,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": true,
+        "p1_topos_fundos": true,
+        "p2_medias": "retracao",
+        "p3_respeita": true,
+        "respeito_pct": 100,
+        "respeito_toques": 22,
+        "media_parada": 9,
+        "mensal_ok": true
+      },
       "fig_rev": {
         "tipo": "DUPLO_FUNDO",
         "nome": "Duplo fundo",
@@ -3806,7 +3866,7 @@
         "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 0.93,
+      "vol_rel_dia": 0.94,
       "high": 168.39,
       "dates": [
         "2026-10-23",
@@ -4016,7 +4076,7 @@
         151.94,
         152.93,
         160.5,
-        164.34
+        164.3
       ],
       "ma3": [
         184.7033,
@@ -4310,7 +4370,7 @@
         19.166,
         21.9041,
         35.2435,
-        38.4442
+        38.4097
       ],
       "dim": [
         41.4704,
@@ -4352,7 +4412,7 @@
         28.2666,
         24.6666,
         19.8581,
-        18.0487
+        18.0325
       ],
       "bb_sup": [
         192.1221,
@@ -4492,7 +4552,7 @@
       "close": 160.11,
       "stop": 145.3,
       "r_pct": 9.25,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
@@ -4500,7 +4560,7 @@
       "adx_ago": null,
       "vol_fin_mi": 40.7,
       "tv": "https://www.tradingview.com/chart/?symbol=SKYY",
-      "vol_qtd": 268533.0,
+      "vol_qtd": 268600.0,
       "var_dia_pct": 2.86,
       "mom1": 9.0,
       "mom3": -5.0,
@@ -4511,8 +4571,8 @@
       "ema70_incl": "desce",
       "quality": 71.1,
       "didi_dist": 0.318,
-      "pos_range": 0.981,
-      "dist_max_pct": 0.05,
+      "pos_range": 0.98,
+      "dist_max_pct": 0.06,
       "adx_var_pct": 18.6,
       "confluencia": false,
       "bb_primeira": false,
@@ -4520,6 +4580,16 @@
       "bb_abre_pct": 17.0,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": true,
+        "p1_topos_fundos": true,
+        "p2_medias": "plena",
+        "p3_respeita": true,
+        "respeito_pct": 100,
+        "respeito_toques": 15,
+        "media_parada": 9,
+        "mensal_ok": true
+      },
       "fig_rev": {
         "tipo": "OCO_INVERTIDO",
         "nome": "OCO invertido",
@@ -4552,7 +4622,7 @@
         "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 1.01,
+      "vol_rel_dia": 1.02,
       "high": 160.2,
       "dates": [
         "2026-10-23",
@@ -4720,7 +4790,7 @@
         148.28,
         150.78,
         155.39,
-        160.197
+        160.2
       ],
       "l": [
         163.31,
@@ -5014,7 +5084,7 @@
         16.0472,
         14.4765,
         15.8448,
-        19.0291
+        19.0301
       ],
       "dip": [
         23.1736,
@@ -5056,7 +5126,7 @@
         20.4398,
         24.8673,
         33.8113,
-        41.9243
+        41.9289
       ],
       "dim": [
         23.2893,
@@ -5098,7 +5168,7 @@
         26.1088,
         23.1939,
         20.1045,
-        17.4085
+        17.4071
       ],
       "bb_sup": [
         170.0454,
@@ -5238,16 +5308,16 @@
       "close": 470.61,
       "stop": 409.41,
       "r_pct": 13.0,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
       "didi_ago": 1,
       "adx_ago": 1,
-      "vol_fin_mi": 4988.1,
+      "vol_fin_mi": 4988.9,
       "tv": "https://www.tradingview.com/chart/?symbol=SMH",
-      "vol_qtd": 9883031.0,
-      "var_dia_pct": 2.08,
+      "vol_qtd": 9918900.0,
+      "var_dia_pct": 2.06,
       "mom1": 2.0,
       "mom3": -21.0,
       "mom6": -30.0,
@@ -5257,15 +5327,25 @@
       "ema70_incl": "desce",
       "quality": 69.1,
       "didi_dist": 0.094,
-      "pos_range": 0.975,
-      "dist_max_pct": 0.09,
-      "adx_var_pct": -0.7,
+      "pos_range": 0.972,
+      "dist_max_pct": 0.1,
+      "adx_var_pct": -0.6,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
       "bb_abre_pct": 25.3,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": false,
+        "p1_topos_fundos": false,
+        "p2_medias": "retracao",
+        "p3_respeita": true,
+        "respeito_pct": 100,
+        "respeito_toques": 15,
+        "media_parada": 9,
+        "mensal_ok": false
+      },
       "fig_rev": {
         "tipo": "DUPLO_FUNDO",
         "nome": "Duplo fundo",
@@ -5298,8 +5378,8 @@
         "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 0.86,
-      "high": 471.04,
+      "vol_rel_dia": 0.87,
+      "high": 471.09,
       "dates": [
         "2026-10-23",
         "2026-10-26",
@@ -5424,7 +5504,7 @@
         417.14,
         427.0,
         447.93,
-        461.005
+        461.09
       ],
       "h": [
         533.34,
@@ -5466,7 +5546,7 @@
         422.65,
         436.1,
         468.88,
-        471.04
+        471.09
       ],
       "l": [
         521.33,
@@ -5760,7 +5840,7 @@
         22.5103,
         19.8328,
         21.0753,
-        22.3597
+        22.3642
       ],
       "dip": [
         9.7038,
@@ -5802,7 +5882,7 @@
         18.7616,
         23.4817,
         35.9699,
-        33.8272
+        33.845
       ],
       "dim": [
         44.9484,
@@ -5844,7 +5924,7 @@
         28.1584,
         23.9991,
         19.4653,
-        17.6794
+        17.6747
       ],
       "bb_sup": [
         575.3538,
@@ -5984,7 +6064,7 @@
       "close": 149.29,
       "stop": 132.58,
       "r_pct": 11.19,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
@@ -5992,7 +6072,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 102.0,
       "tv": "https://www.tradingview.com/chart/?symbol=HACK",
-      "vol_qtd": 1236918.0,
+      "vol_qtd": 1238900.0,
       "var_dia_pct": 3.33,
       "mom1": 25.0,
       "mom3": 21.0,
@@ -6012,6 +6092,16 @@
       "bb_abre_pct": 32.6,
       "medias_alinhadas": true,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": false,
+        "p1_topos_fundos": false,
+        "p2_medias": "plena",
+        "p3_respeita": true,
+        "respeito_pct": 71,
+        "respeito_toques": 14,
+        "media_parada": 9,
+        "mensal_ok": true
+      },
       "fig_rev": null,
       "trix_sem": "comprado",
       "trix_sem_semanas": 1,
@@ -6038,7 +6128,7 @@
         "acima da maxima anterior",
         "volume forte"
       ],
-      "vol_rel_dia": 1.6,
+      "vol_rel_dia": 1.61,
       "high": 151.05,
       "dates": [
         "2026-10-23",
@@ -6724,15 +6814,15 @@
       "close": 76.7,
       "stop": 67.99,
       "r_pct": 11.36,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
       "didi_ago": 1,
       "adx_ago": null,
-      "vol_fin_mi": 316.9,
+      "vol_fin_mi": 317.0,
       "tv": "https://www.tradingview.com/chart/?symbol=ARKK",
-      "vol_qtd": 4038258.0,
+      "vol_qtd": 4083100.0,
       "var_dia_pct": 3.22,
       "mom1": 8.0,
       "mom3": -15.0,
@@ -6743,7 +6833,7 @@
       "ema70_incl": "desce",
       "quality": 63.1,
       "didi_dist": 0.584,
-      "pos_range": 0.946,
+      "pos_range": 0.947,
       "dist_max_pct": 0.18,
       "adx_var_pct": -4.0,
       "confluencia": false,
@@ -6752,6 +6842,16 @@
       "bb_abre_pct": 42.1,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": true,
+        "p1_topos_fundos": true,
+        "p2_medias": "retracao",
+        "p3_respeita": true,
+        "respeito_pct": 100,
+        "respeito_toques": 17,
+        "media_parada": 20,
+        "mensal_ok": true
+      },
       "fig_rev": {
         "tipo": "OCO_INVERTIDO",
         "nome": "OCO invertido",
@@ -6994,7 +7094,7 @@
         69.44,
         68.96,
         72.9,
-        74.244
+        74.205
       ],
       "ma3": [
         83.09,
@@ -7288,7 +7388,7 @@
         23.9253,
         25.5187,
         37.9062,
-        41.864
+        41.7873
       ],
       "dim": [
         32.4285,
@@ -7330,7 +7430,7 @@
         33.0482,
         29.0462,
         23.6299,
-        20.7429
+        20.7049
       ],
       "bb_sup": [
         86.6548,
@@ -7470,7 +7570,7 @@
       "close": 71.23,
       "stop": 65.66,
       "r_pct": 7.82,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-18",
       "ult_candle": "2026-12-18",
       "timeframe": "1d",
@@ -7478,7 +7578,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 10.0,
       "tv": "https://www.tradingview.com/chart/?symbol=ROBO",
-      "vol_qtd": 149488.0,
+      "vol_qtd": 149500.0,
       "var_dia_pct": 1.25,
       "mom1": 4.0,
       "mom3": -11.0,
@@ -7498,6 +7598,16 @@
       "bb_abre_pct": 26.2,
       "medias_alinhadas": false,
       "engolfo_sem": null,
+      "tq": {
+        "qualificada": false,
+        "p1_topos_fundos": false,
+        "p2_medias": "nao",
+        "p3_respeita": true,
+        "respeito_pct": 94,
+        "respeito_toques": 17,
+        "media_parada": 9,
+        "mensal_ok": false
+      },
       "fig_rev": {
         "tipo": "OCO_INVERTIDO",
         "nome": "OCO invertido",
