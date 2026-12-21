@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-21",
-  "captura": "21/12/2026 17:56",
+  "captura": "21/12/2026 19:25",
   "timeframe": "1d",
   "n_entrar": 1,
   "n_radar": 18,
@@ -8,18 +8,18 @@
     {
       "ticker": "ARXS",
       "market": "EUA",
-      "close": 57.26,
-      "entry": 57.26,
+      "close": 57.48,
+      "entry": 57.48,
       "stop": 50.0,
-      "parcial2r": 71.78,
-      "breakeven": 57.26,
-      "alvo_final": 79.04,
-      "r_pct": 12.68,
-      "ema20": 53.95,
+      "parcial2r": 72.44,
+      "breakeven": 57.48,
+      "alvo_final": 79.92,
+      "r_pct": 13.01,
+      "ema20": 53.97,
       "compress": 0.66,
       "cons_len": 3,
-      "var_dia_pct": 3.23,
-      "vol_qtd": 1132126.0,
+      "var_dia_pct": 3.62,
+      "vol_qtd": 1849128.0,
       "date": "2026-12-21",
       "rompeu": false,
       "_tk": "ARXS",
@@ -232,7 +232,7 @@
         54.52,
         54.5,
         55.28,
-        57.325
+        57.48
       ],
       "ema20s": [
         51.0728,
@@ -274,7 +274,7 @@
         53.3132,
         53.4262,
         53.6028,
-        53.9573
+        53.972
       ]
     }
   ],
@@ -282,7 +282,7 @@
     {
       "ticker": "NCLH",
       "market": "EUA",
-      "close": 19.25,
+      "close": 19.24,
       "entry": 19.59,
       "stop": 17.39,
       "parcial2r": 24.0,
@@ -290,14 +290,14 @@
       "alvo_final": 26.21,
       "r_pct": 11.25,
       "ema20": 18.34,
-      "dist_ema": 4.97,
+      "dist_ema": 4.92,
       "compress": 0.3,
       "cons_len": 3,
       "contr_vol": 0.93,
       "mae_high": 19.65,
       "mae_low": 18.42,
-      "var_dia_pct": -0.57,
-      "vol_qtd": 11860547.0,
+      "var_dia_pct": -0.62,
+      "vol_qtd": 14292033.0,
       "date": "2026-12-21",
       "_tk": "NCLH",
       "tv": "https://www.tradingview.com/chart/?symbol=NCLH",
@@ -509,7 +509,7 @@
         17.87,
         18.24,
         19.51,
-        19.255
+        19.24
       ],
       "ema20s": [
         15.2416,
@@ -551,13 +551,13 @@
         18.0965,
         18.1102,
         18.2435,
-        18.3398
+        18.3384
       ]
     },
     {
       "ticker": "PTC",
       "market": "EUA",
-      "close": 196.55,
+      "close": 196.57,
       "entry": 196.69,
       "stop": 196.04,
       "parcial2r": 197.99,
@@ -565,14 +565,14 @@
       "alvo_final": 198.64,
       "r_pct": 0.33,
       "ema20": 196.05,
-      "dist_ema": 0.25,
+      "dist_ema": 0.26,
       "compress": 0.38,
       "cons_len": 3,
       "contr_vol": 0.95,
       "mae_high": 196.94,
       "mae_low": 195.6,
-      "var_dia_pct": 0.18,
-      "vol_qtd": 732338.0,
+      "var_dia_pct": 0.19,
+      "vol_qtd": 1101652.0,
       "date": "2026-12-21",
       "_tk": "PTC",
       "tv": "https://www.tradingview.com/chart/?symbol=PTC",
@@ -784,7 +784,7 @@
         196.49,
         196.69,
         195.9,
-        196.555
+        196.57
       ],
       "ema20s": [
         182.9117,
@@ -826,13 +826,13 @@
         195.9371,
         196.0088,
         195.9984,
-        196.0514
+        196.0529
       ]
     },
     {
       "ticker": "NDAQ",
       "market": "EUA",
-      "close": 112.25,
+      "close": 112.27,
       "entry": 113.23,
       "stop": 107.93,
       "parcial2r": 123.83,
@@ -840,14 +840,14 @@
       "alvo_final": 129.13,
       "r_pct": 4.68,
       "ema20": 110.25,
-      "dist_ema": 1.82,
+      "dist_ema": 1.83,
       "compress": 0.41,
       "cons_len": 3,
       "contr_vol": 0.82,
       "mae_high": 113.61,
       "mae_low": 110.63,
-      "var_dia_pct": -0.52,
-      "vol_qtd": 1632023.0,
+      "var_dia_pct": -0.5,
+      "vol_qtd": 2999695.0,
       "date": "2026-12-21",
       "_tk": "NDAQ",
       "tv": "https://www.tradingview.com/chart/?symbol=NDAQ",
@@ -1059,7 +1059,7 @@
         109.27,
         110.45,
         112.26,
-        112.25
+        112.27
       ],
       "ema20s": [
         95.867,
@@ -1101,13 +1101,13 @@
         109.7316,
         109.8,
         110.0343,
-        110.2453
+        110.2472
       ]
     },
     {
       "ticker": "AMGN",
       "market": "EUA",
-      "close": 470.18,
+      "close": 470.13,
       "entry": 475.01,
       "stop": 459.44,
       "parcial2r": 506.15,
@@ -1115,14 +1115,14 @@
       "alvo_final": 521.72,
       "r_pct": 3.28,
       "ema20": 469.75,
-      "dist_ema": 0.09,
-      "compress": 0.42,
+      "dist_ema": 0.08,
+      "compress": 0.43,
       "cons_len": 3,
-      "contr_vol": 0.91,
+      "contr_vol": 0.92,
       "mae_high": 478.24,
       "mae_low": 465.46,
-      "var_dia_pct": -0.11,
-      "vol_qtd": 1266966.0,
+      "var_dia_pct": -0.13,
+      "vol_qtd": 2197274.0,
       "date": "2026-12-21",
       "_tk": "AMGN",
       "tv": "https://www.tradingview.com/chart/?symbol=AMGN",
@@ -1292,7 +1292,7 @@
         459.44,
         463.29,
         465.46,
-        469.62
+        469.48
       ],
       "price": [
         442.0766,
@@ -1334,7 +1334,7 @@
         466.91,
         471.95,
         475.54,
-        469.695
+        470.13
       ],
       "ema20s": [
         423.6361,
@@ -1376,28 +1376,28 @@
         468.7954,
         469.0959,
         469.7096,
-        469.7082
+        469.7496
       ]
     },
     {
       "ticker": "ITT",
       "market": "EUA",
-      "close": 229.54,
+      "close": 229.67,
       "entry": 230.21,
       "stop": 217.23,
       "parcial2r": 256.16,
       "breakeven": 230.21,
       "alvo_final": 269.13,
       "r_pct": 5.64,
-      "ema20": 222.21,
-      "dist_ema": 3.3,
+      "ema20": 222.22,
+      "dist_ema": 3.35,
       "compress": 0.43,
       "cons_len": 3,
       "contr_vol": 0.73,
       "mae_high": 230.67,
       "mae_low": 223.65,
-      "var_dia_pct": 0.08,
-      "vol_qtd": 332501.0,
+      "var_dia_pct": 0.14,
+      "vol_qtd": 744318.0,
       "date": "2026-12-21",
       "_tk": "ITT",
       "tv": "https://www.tradingview.com/chart/?symbol=ITT",
@@ -1609,7 +1609,7 @@
         219.98,
         224.51,
         228.48,
-        229.61
+        229.67
       ],
       "ema20s": [
         198.0616,
@@ -1651,28 +1651,28 @@
         220.2957,
         220.6971,
         221.4383,
-        222.2165
+        222.2223
       ]
     },
     {
       "ticker": "VRSN",
       "market": "EUA",
-      "close": 332.86,
+      "close": 332.69,
       "entry": 335.29,
       "stop": 320.0,
       "parcial2r": 365.87,
       "breakeven": 335.29,
       "alvo_final": 381.16,
       "r_pct": 4.56,
-      "ema20": 324.55,
-      "dist_ema": 2.56,
+      "ema20": 324.53,
+      "dist_ema": 2.51,
       "compress": 0.47,
       "cons_len": 3,
       "contr_vol": 0.81,
       "mae_high": 335.58,
       "mae_low": 325.5,
-      "var_dia_pct": 0.08,
-      "vol_qtd": 318169.0,
+      "var_dia_pct": 0.03,
+      "vol_qtd": 576306.0,
       "date": "2026-12-21",
       "_tk": "VRSN",
       "tv": "https://www.tradingview.com/chart/?symbol=VRSN",
@@ -1884,7 +1884,7 @@
         327.73,
         323.93,
         330.67,
-        332.79
+        332.69
       ],
       "ema20s": [
         299.8103,
@@ -1926,28 +1926,28 @@
         322.836,
         322.9402,
         323.6764,
-        324.5444
+        324.5348
       ]
     },
     {
       "ticker": "EIX",
       "market": "EUA",
-      "close": 63.74,
+      "close": 63.65,
       "entry": 63.87,
       "stop": 60.6,
       "parcial2r": 70.41,
       "breakeven": 63.87,
       "alvo_final": 73.68,
       "r_pct": 5.12,
-      "ema20": 62.79,
-      "dist_ema": 1.51,
+      "ema20": 62.78,
+      "dist_ema": 1.38,
       "compress": 0.5,
       "cons_len": 3,
       "contr_vol": 0.91,
       "mae_high": 64.14,
       "mae_low": 62.95,
-      "var_dia_pct": 0.1,
-      "vol_qtd": 1212490.0,
+      "var_dia_pct": -0.03,
+      "vol_qtd": 2086635.0,
       "date": "2026-12-21",
       "_tk": "EIX",
       "tv": "https://www.tradingview.com/chart/?symbol=EIX",
@@ -2159,7 +2159,7 @@
         62.54,
         63.33,
         63.7,
-        63.76
+        63.65
       ],
       "ema20s": [
         56.0284,
@@ -2201,28 +2201,28 @@
         62.5056,
         62.5841,
         62.6904,
-        62.7922
+        62.7818
       ]
     },
     {
       "ticker": "PCAR3",
       "market": "B3",
-      "close": 4.08,
+      "close": 4.05,
       "entry": 4.13,
       "stop": 3.4,
       "parcial2r": 5.59,
       "breakeven": 4.13,
       "alvo_final": 6.32,
       "r_pct": 17.68,
-      "ema20": 3.79,
-      "dist_ema": 7.72,
+      "ema20": 3.78,
+      "dist_ema": 7.0,
       "compress": 0.5,
       "cons_len": 3,
       "contr_vol": 0.94,
       "mae_high": 4.21,
       "mae_low": 3.85,
-      "var_dia_pct": 3.29,
-      "vol_qtd": 8994800.0,
+      "var_dia_pct": 2.53,
+      "vol_qtd": 10433200.0,
       "date": "2026-12-21",
       "_tk": "PCAR3.SA",
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:PCAR3",
@@ -2434,7 +2434,7 @@
         4.2,
         4.2,
         4.04,
-        4.08
+        4.05
       ],
       "ema20s": [
         3.1038,
@@ -2476,28 +2476,28 @@
         3.6774,
         3.7272,
         3.757,
-        3.7878
+        3.7849
       ]
     },
     {
       "ticker": "FWONK",
       "market": "EUA",
-      "close": 111.25,
+      "close": 111.09,
       "entry": 111.28,
       "stop": 107.88,
       "parcial2r": 118.07,
       "breakeven": 111.28,
       "alvo_final": 121.46,
       "r_pct": 3.05,
-      "ema20": 109.28,
-      "dist_ema": 1.8,
+      "ema20": 109.26,
+      "dist_ema": 1.67,
       "compress": 0.52,
       "cons_len": 3,
       "contr_vol": 0.77,
       "mae_high": 111.44,
       "mae_low": 109.31,
-      "var_dia_pct": 0.74,
-      "vol_qtd": 923120.0,
+      "var_dia_pct": 0.6,
+      "vol_qtd": 1323444.0,
       "date": "2026-12-21",
       "_tk": "FWONK",
       "tv": "https://www.tradingview.com/chart/?symbol=FWONK",
@@ -2709,7 +2709,7 @@
         109.92,
         109.47,
         109.87,
-        111.2
+        111.09
       ],
       "ema20s": [
         92.1692,
@@ -2751,28 +2751,28 @@
         108.9356,
         108.9865,
         109.0706,
-        109.2734
+        109.263
       ]
     },
     {
       "ticker": "WAT",
       "market": "EUA",
-      "close": 487.62,
+      "close": 487.0,
       "entry": 490.85,
       "stop": 453.45,
       "parcial2r": 565.63,
       "breakeven": 490.85,
       "alvo_final": 603.03,
       "r_pct": 7.62,
-      "ema20": 472.01,
-      "dist_ema": 3.31,
+      "ema20": 471.95,
+      "dist_ema": 3.19,
       "compress": 0.56,
       "cons_len": 3,
       "contr_vol": 0.9,
       "mae_high": 491.03,
       "mae_low": 480.56,
-      "var_dia_pct": 0.52,
-      "vol_qtd": 288350.0,
+      "var_dia_pct": 0.39,
+      "vol_qtd": 437790.0,
       "date": "2026-12-21",
       "_tk": "WAT",
       "tv": "https://www.tradingview.com/chart/?symbol=WAT",
@@ -2984,7 +2984,7 @@
         480.32,
         484.42,
         483.29,
-        487.81
+        487.0
       ],
       "ema20s": [
         440.3633,
@@ -3026,28 +3026,28 @@
         467.3875,
         469.0097,
         470.3697,
-        472.0307
+        471.9535
       ]
     },
     {
       "ticker": "AAON",
       "market": "EUA",
-      "close": 89.2,
+      "close": 89.34,
       "entry": 89.39,
       "stop": 81.36,
       "parcial2r": 105.45,
       "breakeven": 89.39,
       "alvo_final": 113.48,
       "r_pct": 8.98,
-      "ema20": 83.22,
-      "dist_ema": 7.19,
+      "ema20": 83.23,
+      "dist_ema": 7.34,
       "compress": 0.58,
       "cons_len": 3,
       "contr_vol": 0.73,
       "mae_high": 89.8,
       "mae_low": 86.01,
-      "var_dia_pct": 0.58,
-      "vol_qtd": 520282.0,
+      "var_dia_pct": 0.73,
+      "vol_qtd": 707850.0,
       "date": "2026-12-21",
       "_tk": "AAON",
       "tv": "https://www.tradingview.com/chart/?symbol=AAON",
@@ -3259,7 +3259,7 @@
         84.89,
         87.57,
         88.73,
-        89.24
+        89.34
       ],
       "ema20s": [
         77.3883,
@@ -3301,28 +3301,28 @@
         81.3493,
         81.9417,
         82.5882,
-        83.2217
+        83.2312
       ]
     },
     {
       "ticker": "CRWD",
       "market": "EUA",
-      "close": 256.84,
+      "close": 256.12,
       "entry": 260.43,
       "stop": 222.05,
       "parcial2r": 337.19,
       "breakeven": 260.43,
       "alvo_final": 375.57,
       "r_pct": 14.74,
-      "ema20": 240.78,
-      "dist_ema": 6.67,
+      "ema20": 240.71,
+      "dist_ema": 6.4,
       "compress": 0.63,
       "cons_len": 3,
       "contr_vol": 0.82,
       "mae_high": 262.9,
       "mae_low": 246.86,
-      "var_dia_pct": -0.09,
-      "vol_qtd": 8359857.0,
+      "var_dia_pct": -0.37,
+      "vol_qtd": 9928807.0,
       "date": "2026-12-21",
       "_tk": "CRWD",
       "tv": "https://www.tradingview.com/chart/?symbol=CRWD",
@@ -3534,7 +3534,7 @@
         235.13,
         241.1,
         255.14,
-        256.34
+        256.12
       ],
       "ema20s": [
         248.8166,
@@ -3576,13 +3576,13 @@
         237.0142,
         237.4034,
         239.0926,
-        240.7352
+        240.7142
       ]
     },
     {
       "ticker": "RYTM",
       "market": "EUA",
-      "close": 127.92,
+      "close": 127.93,
       "entry": 128.1,
       "stop": 116.8,
       "parcial2r": 150.7,
@@ -3590,14 +3590,14 @@
       "alvo_final": 162.0,
       "r_pct": 8.82,
       "ema20": 122.25,
-      "dist_ema": 4.63,
+      "dist_ema": 4.64,
       "compress": 0.63,
       "cons_len": 3,
       "contr_vol": 0.2,
       "mae_high": 128.11,
       "mae_low": 127.41,
-      "var_dia_pct": 0.14,
-      "vol_qtd": 839767.0,
+      "var_dia_pct": 0.15,
+      "vol_qtd": 990577.0,
       "date": "2026-12-21",
       "_tk": "RYTM",
       "tv": "https://www.tradingview.com/chart/?symbol=RYTM",
@@ -3809,7 +3809,7 @@
         128.01,
         127.82,
         127.55,
-        127.96
+        127.93
       ],
       "ema20s": [
         91.0429,
@@ -3851,28 +3851,28 @@
         120.3204,
         121.0347,
         121.6552,
-        122.2556
+        122.2528
       ]
     },
     {
       "ticker": "OC",
       "market": "EUA",
-      "close": 129.85,
+      "close": 129.63,
       "entry": 131.16,
       "stop": 124.9,
       "parcial2r": 143.69,
       "breakeven": 131.16,
       "alvo_final": 149.96,
       "r_pct": 4.78,
-      "ema20": 125.8,
-      "dist_ema": 3.22,
+      "ema20": 125.78,
+      "dist_ema": 3.06,
       "compress": 0.64,
       "cons_len": 3,
       "contr_vol": 0.91,
       "mae_high": 131.7,
       "mae_low": 127.06,
-      "var_dia_pct": 0.11,
-      "vol_qtd": 558596.0,
+      "var_dia_pct": -0.06,
+      "vol_qtd": 860977.0,
       "date": "2026-12-21",
       "_tk": "OC",
       "tv": "https://www.tradingview.com/chart/?symbol=OC",
@@ -4084,7 +4084,7 @@
         129.07,
         129.26,
         129.94,
-        129.93
+        129.63
       ],
       "ema20s": [
         115.5691,
@@ -4126,28 +4126,28 @@
         124.4359,
         124.8954,
         125.3758,
-        125.8095
+        125.781
       ]
     },
     {
       "ticker": "SLAB",
       "market": "EUA",
-      "close": 225.37,
+      "close": 225.46,
       "entry": 225.79,
       "stop": 221.63,
       "parcial2r": 234.11,
       "breakeven": 225.79,
       "alvo_final": 238.27,
       "r_pct": 1.84,
-      "ema20": 223.88,
-      "dist_ema": 0.66,
+      "ema20": 223.89,
+      "dist_ema": 0.7,
       "compress": 0.7,
       "cons_len": 3,
       "contr_vol": 0.73,
       "mae_high": 226.0,
       "mae_low": 225.23,
-      "var_dia_pct": -0.04,
-      "vol_qtd": 330018.0,
+      "var_dia_pct": -0.0,
+      "vol_qtd": 543513.0,
       "date": "2026-12-21",
       "_tk": "SLAB",
       "tv": "https://www.tradingview.com/chart/?symbol=SLAB",
@@ -4359,7 +4359,7 @@
         225.51,
         226.0,
         225.84,
-        225.455
+        225.46
       ],
       "ema20s": [
         221.2841,
@@ -4401,13 +4401,13 @@
         223.2429,
         223.5055,
         223.7278,
-        223.8923
+        223.8928
       ]
     },
     {
       "ticker": "LNTH",
       "market": "EUA",
-      "close": 102.43,
+      "close": 102.44,
       "entry": 102.44,
       "stop": 101.93,
       "parcial2r": 103.47,
@@ -4415,14 +4415,14 @@
       "alvo_final": 103.99,
       "r_pct": 0.5,
       "ema20": 102.06,
-      "dist_ema": 0.37,
+      "dist_ema": 0.38,
       "compress": 0.72,
       "cons_len": 3,
       "contr_vol": 0.71,
       "mae_high": 102.5,
       "mae_low": 102.16,
       "var_dia_pct": 0.23,
-      "vol_qtd": 242367.0,
+      "vol_qtd": 378120.0,
       "date": "2026-12-21",
       "_tk": "LNTH",
       "tv": "https://www.tradingview.com/chart/?symbol=LNTH",
@@ -4634,7 +4634,7 @@
         102.21,
         102.42,
         102.25,
-        102.445
+        102.44
       ],
       "ema20s": [
         100.0509,
@@ -4676,28 +4676,28 @@
         101.9466,
         101.9917,
         102.0163,
-        102.0571
+        102.0566
       ]
     },
     {
       "ticker": "PEN",
       "market": "EUA",
-      "close": 326.02,
+      "close": 325.6,
       "entry": 326.44,
       "stop": 321.39,
       "parcial2r": 336.53,
       "breakeven": 326.44,
       "alvo_final": 341.58,
       "r_pct": 1.55,
-      "ema20": 323.73,
-      "dist_ema": 0.71,
+      "ema20": 323.69,
+      "dist_ema": 0.59,
       "compress": 0.73,
       "cons_len": 3,
       "contr_vol": 0.86,
       "mae_high": 326.85,
       "mae_low": 325.01,
-      "var_dia_pct": -0.04,
-      "vol_qtd": 85180.0,
+      "var_dia_pct": -0.17,
+      "vol_qtd": 134846.0,
       "date": "2026-12-21",
       "_tk": "PEN",
       "tv": "https://www.tradingview.com/chart/?symbol=PEN",
@@ -4909,7 +4909,7 @@
         325.71,
         325.51,
         325.07,
-        326.015
+        325.6
       ],
       "ema20s": [
         321.6105,
@@ -4951,28 +4951,28 @@
         323.0885,
         323.3192,
         323.4859,
-        323.7268
+        323.6873
       ]
     },
     {
       "ticker": "BIIB",
       "market": "EUA",
-      "close": 297.77,
+      "close": 297.38,
       "entry": 301.53,
       "stop": 288.32,
       "parcial2r": 327.96,
       "breakeven": 301.53,
       "alvo_final": 341.17,
       "r_pct": 4.38,
-      "ema20": 287.0,
-      "dist_ema": 3.75,
+      "ema20": 286.96,
+      "dist_ema": 3.63,
       "compress": 0.78,
       "cons_len": 3,
       "contr_vol": 0.83,
       "mae_high": 302.32,
       "mae_low": 295.65,
-      "var_dia_pct": -0.89,
-      "vol_qtd": 641183.0,
+      "var_dia_pct": -1.02,
+      "vol_qtd": 982034.0,
       "date": "2026-12-21",
       "_tk": "BIIB",
       "tv": "https://www.tradingview.com/chart/?symbol=BIIB",
@@ -5184,7 +5184,7 @@
         298.86,
         296.52,
         298.74,
-        297.59
+        297.38
       ],
       "ema20s": [
         235.3612,
@@ -5226,7 +5226,7 @@
         283.2471,
         284.5112,
         285.8663,
-        286.9829
+        286.9629
       ]
     }
   ]

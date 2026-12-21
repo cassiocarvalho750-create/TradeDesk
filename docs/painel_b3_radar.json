@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-21",
-  "captura": "21/12/2026 17:55",
+  "captura": "21/12/2026 19:24",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -11,9 +11,9 @@
       "par": "",
       "classe": "",
       "lado": "compra",
-      "close": 5.36,
+      "close": 5.31,
       "stop": 4.93,
-      "r_pct": 8.02,
+      "r_pct": 7.16,
       "forming": true,
       "date": "2026-12-21",
       "ult_candle": "2026-12-21",
@@ -22,24 +22,24 @@
       "adx_ago": null,
       "vol_fin_mi": 9.2,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:CAML3",
-      "vol_qtd": 1031400.0,
-      "var_dia_pct": 2.1,
-      "mom1": 23.0,
-      "mom3": 14.0,
-      "mom6": 15.0,
-      "alvo_2r": 6.22,
+      "vol_qtd": 1138500.0,
+      "var_dia_pct": 1.14,
+      "mom1": 21.0,
+      "mom3": 13.0,
+      "mom6": 14.0,
+      "alvo_2r": 6.07,
       "acima_ema70": true,
-      "ema70": 5.0244,
+      "ema70": 5.023,
       "ema70_incl": "sobe",
-      "quality": 49.3,
-      "didi_dist": 2.643,
-      "pos_range": 0.875,
-      "dist_max_pct": 0.37,
+      "quality": 37.4,
+      "didi_dist": 2.433,
+      "pos_range": 0.562,
+      "dist_max_pct": 1.3,
       "adx_var_pct": -16.8,
       "confluencia": false,
       "bb_primeira": true,
       "cruz_antigo": false,
-      "bb_abre_pct": 85.2,
+      "bb_abre_pct": 46.5,
       "medias_alinhadas": true,
       "engolfo_sem": null,
       "tq": {
@@ -57,7 +57,7 @@
         "nome": "Duplo fundo",
         "status": "EM_FORMACAO",
         "pescoco": 5.42,
-        "dist_pescoco": 1.1,
+        "dist_pescoco": 2.1,
         "dur": 13
       },
       "trix_sem": "vendido",
@@ -79,15 +79,14 @@
       "c3": true,
       "retr_ma": 20,
       "retr_dias": 3,
-      "incl70_pct": 0.65,
-      "dist_ema200_pct": 5.5,
-      "forca_dia": true,
+      "incl70_pct": 0.62,
+      "dist_ema200_pct": 4.5,
+      "forca_dia": false,
       "forca_det": [
         "verde",
-        "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 0.56,
+      "vol_rel_dia": 0.62,
       "high": 5.38,
       "dates": [
         "2026-10-23",
@@ -171,7 +170,7 @@
         5.21,
         5.21,
         5.25,
-        5.36
+        5.31
       ],
       "o": [
         6.391,
@@ -339,7 +338,7 @@
         5.19,
         5.1833,
         5.2233,
-        5.2733
+        5.2567
       ],
       "ma8": [
         6.344,
@@ -381,7 +380,7 @@
         5.2213,
         5.215,
         5.2013,
-        5.22
+        5.2138
       ],
       "ma20": [
         6.0295,
@@ -423,7 +422,7 @@
         5.0026,
         5.042,
         5.0859,
-        5.1323
+        5.1298
       ],
       "didi_curta": [
         0.1839,
@@ -465,7 +464,7 @@
         -0.5985,
         -0.6072,
         0.4246,
-        1.0217
+        0.8231
       ],
       "didi_longa": [
         -4.9572,
@@ -507,7 +506,7 @@
         -4.1873,
         -3.3165,
         -2.2182,
-        -1.6798
+        -1.6099
       ],
       "adx": [
         37.033,
@@ -675,7 +674,7 @@
         5.3567,
         5.3468,
         5.2733,
-        5.354
+        5.3195
       ],
       "bb_mid": [
         6.344,
@@ -717,7 +716,7 @@
         5.2213,
         5.215,
         5.2013,
-        5.22
+        5.2138
       ],
       "bb_inf": [
         6.0955,
@@ -759,7 +758,7 @@
         5.0858,
         5.0832,
         5.1292,
-        5.086
+        5.108
       ],
       "atrasado": false
     }
