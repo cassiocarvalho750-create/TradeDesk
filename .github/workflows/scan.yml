@@ -129,6 +129,11 @@ jobs:
           git add docs/ || true
           git add historico_sinais_didi.csv historico_sinais_insidebar.csv historico_confluencia.csv historico_pullback.csv historico_estrelas.csv historico_estrelas_venda.csv historico_91.csv historico_pullback_v2.csv || true
           git add setores_map.json || true
+          # qualquer outro arquivo JA RASTREADO que a rodada tenha alterado
+          # (scanner_us_tradedesk_USA.json, scanner_b3_tradedesk_BRL.json...).
+          # Sem isto sobra mudanca nao commitada e o pull --rebase abaixo falha
+          # com "cannot pull with rebase: You have unstaged changes".
+          git add -u || true
           if git diff --staged --quiet; then
             echo "Nada novo para comitar."
           else
@@ -136,7 +141,7 @@ jobs:
             # outra rodada (ou um commit seu) pode ter subido no meio do scan:
             # traz o main atual, mantem os dados novos desta rodada e tenta de novo
             for i in 1 2 3; do
-              if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+              if git pull --rebase --autostash -X theirs origin main && git push; then exit 0; fi
               git rebase --abort 2>/dev/null || true
               sleep 15
             done
