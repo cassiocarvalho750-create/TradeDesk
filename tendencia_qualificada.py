@@ -3,14 +3,14 @@
 
 Tres perguntas no SEMANAL, para compra (venda = espelho exato):
   1) topos e fundos ASCENDENTES: os 2 ultimos topos sobem e os 2 ultimos fundos sobem
-  2) medias ALINHADAS: MME9 > MME20 > MME50
-     - em retracao vale "parcial": a 9 pode ter cruzado abaixo da 20,
-       desde que a 20 siga acima da 50
+  2) medias ALINHADAS: MME9 > MME21 > MME50
+     - em retracao vale "parcial": a 9 pode ter cruzado abaixo da 21,
+       desde que a 21 siga acima da 50
   3) o preco RESPEITA as medias: nos toques historicos (minima encosta na media),
      a semana fecha acima dela na maioria das vezes
 
 Alem disso devolve:
-  media_parada : em qual media o ativo costuma se apoiar (9, 20 ou 50) —
+  media_parada : em qual media o ativo costuma se apoiar (9, 21 ou 50) —
                  quanto mais curta, mais forte a tendencia
   mensal_ok    : o MENSAL tem topos e fundos ascendentes (a escala maior manda)
 """
@@ -21,6 +21,8 @@ TOL_TOQUE = 1.005      # a minima "encosta" na media com ate 0,5% de folga
 JAN_RESP = 60          # semanas olhadas para medir o respeito as medias
 MIN_TOQUES = 4         # abaixo disso nao da para falar em historico
 TX_RESP = 0.70         # respeita em 70% dos toques
+MEDIAS = (9, 21, 50)   # as medias do semanal: a 9 acima da 21 e as duas acima
+                       # da 50. Sao 21 e nao 20 — periodo definido pelo usuario.
 PIVO = 5               # barras de cada lado no pivo semanal. 5 = leitura tolerante:
                        # ignora os repiques pequenos e enxerga so os topos e
                        # fundos que contam. Medido melhor que 3 nos dois lados.
@@ -62,7 +64,7 @@ def _respeito(w, e9, e20, e50, lado="compra"):
     Devolve (taxa, n_toques, media_de_parada)."""
     h = w["High"].values; l = w["Low"].values; c = w["Close"].values
     ini = max(1, len(c)-JAN_RESP)
-    toques = 0; ok = 0; fundo = {9: 0, 20: 0, 50: 0}
+    toques = 0; ok = 0; fundo = {MEDIAS[0]: 0, MEDIAS[1]: 0, MEDIAS[2]: 0}
     for i in range(ini, len(c)):
         if not (np.isfinite(e9[i]) and np.isfinite(e50[i])): continue
         if lado == "compra":
@@ -71,17 +73,17 @@ def _respeito(w, e9, e20, e50, lado="compra"):
             toques += 1
             if c[i] > e50[i]: ok += 1                        # nao perdeu a estrutura
             # ate onde foi buscar: a media de parada deste toque
-            if l[i] <= e50[i]*TOL_TOQUE: fundo[50] += 1
-            elif l[i] <= e20[i]*TOL_TOQUE: fundo[20] += 1
-            else: fundo[9] += 1
+            if l[i] <= e50[i]*TOL_TOQUE: fundo[MEDIAS[2]] += 1
+            elif l[i] <= e20[i]*TOL_TOQUE: fundo[MEDIAS[1]] += 1
+            else: fundo[MEDIAS[0]] += 1
         else:
             if not (h[i] >= e9[i]/TOL_TOQUE): continue
             if c[i-1] >= e9[i-1]: continue
             toques += 1
             if c[i] < e50[i]: ok += 1
-            if h[i] >= e50[i]/TOL_TOQUE: fundo[50] += 1
-            elif h[i] >= e20[i]/TOL_TOQUE: fundo[20] += 1
-            else: fundo[9] += 1
+            if h[i] >= e50[i]/TOL_TOQUE: fundo[MEDIAS[2]] += 1
+            elif h[i] >= e20[i]/TOL_TOQUE: fundo[MEDIAS[1]] += 1
+            else: fundo[MEDIAS[0]] += 1
     if toques < MIN_TOQUES: return 0.0, toques, None
     parada = max(fundo, key=lambda k: fundo[k]) if any(fundo.values()) else None
     return ok/toques, toques, parada
@@ -93,7 +95,7 @@ def avalia(d, lado="compra"):
                                  "Close":"last"}).dropna()
     if len(w) < 70: return None
     c = w["Close"]
-    e9, e20, e50 = (_ema(c, n).values for n in (9, 20, 50))
+    e9, e20, e50 = (_ema(c, n).values for n in MEDIAS)
     h = w["High"].values; l = w["Low"].values
     i = len(c)-1
 
@@ -140,7 +142,7 @@ def serie(d, lado="compra"):
                                  "Close":"last"}).dropna()
     if len(w) < 70: return None
     c = w["Close"]; h = w["High"].values; l = w["Low"].values; cv = c.values
-    e9, e20, e50 = (_ema(c, n).values for n in (9, 20, 50))
+    e9, e20, e50 = (_ema(c, n).values for n in MEDIAS)
     nw = len(cv)
 
     # --- pivos confirmados, acumulando ---
@@ -172,11 +174,11 @@ def serie(d, lado="compra"):
         if lado == "compra":
             if l[i] <= e9[i]*TOL_TOQUE and cv[i-1] > e9[i-1]:
                 toque[i] = True; respeitou[i] = cv[i] > e50[i]
-                prof[i] = 50 if l[i] <= e50[i]*TOL_TOQUE else (20 if l[i] <= e20[i]*TOL_TOQUE else 9)
+                prof[i] = MEDIAS[2] if l[i] <= e50[i]*TOL_TOQUE else (MEDIAS[1] if l[i] <= e20[i]*TOL_TOQUE else MEDIAS[0])
         else:
             if h[i] >= e9[i]/TOL_TOQUE and cv[i-1] < e9[i-1]:
                 toque[i] = True; respeitou[i] = cv[i] < e50[i]
-                prof[i] = 50 if h[i] >= e50[i]/TOL_TOQUE else (20 if h[i] >= e20[i]/TOL_TOQUE else 9)
+                prof[i] = MEDIAS[2] if h[i] >= e50[i]/TOL_TOQUE else (MEDIAS[1] if h[i] >= e20[i]/TOL_TOQUE else MEDIAS[0])
 
     p3 = np.zeros(nw, bool); taxa = np.zeros(nw); ntoq = np.zeros(nw, np.int16)
     parada = np.zeros(nw, np.int16)
