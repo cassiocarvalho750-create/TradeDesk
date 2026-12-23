@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-23",
-  "captura": "23/12/2026 16:17",
+  "captura": "23/12/2026 16:47",
   "timeframe": "1d",
   "n_entrar": 0,
   "n_radar": 6,
@@ -9,22 +9,22 @@
     {
       "ticker": "WTW",
       "market": "EUA",
-      "close": 350.88,
+      "close": 350.36,
       "entry": 352.83,
       "stop": 324.99,
       "parcial2r": 408.51,
       "breakeven": 352.83,
       "alvo_final": 436.35,
       "r_pct": 7.89,
-      "ema20": 345.97,
-      "dist_ema": 1.42,
-      "compress": 0.4,
+      "ema20": 345.92,
+      "dist_ema": 1.28,
+      "compress": 0.45,
       "cons_len": 3,
       "contr_vol": 0.69,
       "mae_high": 354.77,
       "mae_low": 348.96,
-      "var_dia_pct": -0.29,
-      "vol_qtd": 105110.0,
+      "var_dia_pct": -0.43,
+      "vol_qtd": 155973.0,
       "date": "2026-12-23",
       "_tk": "WTW",
       "tv": "https://www.tradingview.com/chart/?symbol=WTW",
@@ -194,7 +194,7 @@
         338.23,
         342.64,
         344.27,
-        350.52
+        350.24
       ],
       "price": [
         319.66,
@@ -236,7 +236,7 @@
         342.2,
         345.12,
         348.54,
-        350.89
+        350.365
       ],
       "ema20s": [
         311.9718,
@@ -278,28 +278,28 @@
         344.5751,
         344.627,
         344.9996,
-        345.5606
+        345.5106
       ]
     },
     {
       "ticker": "REGN",
       "market": "EUA",
-      "close": 1042.43,
+      "close": 1041.49,
       "entry": 1045.07,
       "stop": 997.47,
       "parcial2r": 1140.27,
       "breakeven": 1045.07,
       "alvo_final": 1187.87,
       "r_pct": 4.55,
-      "ema20": 1012.22,
-      "dist_ema": 2.98,
+      "ema20": 1012.13,
+      "dist_ema": 2.9,
       "compress": 0.46,
       "cons_len": 3,
       "contr_vol": 0.77,
       "mae_high": 1052.37,
       "mae_low": 1029.45,
-      "var_dia_pct": 0.76,
-      "vol_qtd": 169250.0,
+      "var_dia_pct": 0.67,
+      "vol_qtd": 185583.0,
       "date": "2026-12-23",
       "_tk": "REGN",
       "tv": "https://www.tradingview.com/chart/?symbol=REGN",
@@ -511,7 +511,7 @@
         1023.72,
         1029.9,
         1029.86,
-        1042.4301
+        1041.49
       ],
       "ema20s": [
         787.2225,
@@ -553,28 +553,28 @@
         1001.4724,
         1004.1798,
         1006.6255,
-        1010.0355
+        1009.946
       ]
     },
     {
       "ticker": "AMGN",
       "market": "EUA",
-      "close": 473.48,
+      "close": 473.57,
       "entry": 474.11,
       "stop": 459.44,
       "parcial2r": 503.45,
       "breakeven": 474.11,
       "alvo_final": 518.12,
       "r_pct": 3.09,
-      "ema20": 469.87,
-      "dist_ema": 0.77,
+      "ema20": 469.88,
+      "dist_ema": 0.79,
       "compress": 0.47,
       "cons_len": 3,
       "contr_vol": 0.91,
       "mae_high": 478.68,
       "mae_low": 466.22,
-      "var_dia_pct": 1.02,
-      "vol_qtd": 500422.0,
+      "var_dia_pct": 1.03,
+      "vol_qtd": 551634.0,
       "date": "2026-12-23",
       "_tk": "AMGN",
       "tv": "https://www.tradingview.com/chart/?symbol=AMGN",
@@ -786,7 +786,7 @@
         471.95,
         475.54,
         470.13,
-        473.485
+        473.54
       ],
       "ema20s": [
         425.7067,
@@ -828,28 +828,28 @@
         469.0959,
         469.7096,
         469.7496,
-        470.1054
+        470.1106
       ]
     },
     {
       "ticker": "BBIO",
       "market": "EUA",
-      "close": 89.23,
+      "close": 89.19,
       "entry": 89.52,
       "stop": 87.61,
       "parcial2r": 93.34,
       "breakeven": 89.52,
       "alvo_final": 95.25,
       "r_pct": 2.13,
-      "ema20": 88.17,
-      "dist_ema": 1.21,
+      "ema20": 88.16,
+      "dist_ema": 1.16,
       "compress": 0.54,
       "cons_len": 3,
       "contr_vol": 0.77,
       "mae_high": 89.59,
       "mae_low": 87.65,
-      "var_dia_pct": 0.5,
-      "vol_qtd": 461901.0,
+      "var_dia_pct": 0.45,
+      "vol_qtd": 517201.0,
       "date": "2026-12-23",
       "_tk": "BBIO",
       "tv": "https://www.tradingview.com/chart/?symbol=BBIO",
@@ -1061,7 +1061,7 @@
         92.11,
         92.05,
         88.71,
-        89.23
+        89.185
       ],
       "ema20s": [
         67.655,
@@ -1103,28 +1103,28 @@
         87.4683,
         87.9046,
         87.9813,
-        88.1003
+        88.096
       ]
     },
     {
       "ticker": "LH",
       "market": "EUA",
-      "close": 379.53,
+      "close": 379.48,
       "entry": 382.55,
       "stop": 370.0,
       "parcial2r": 407.65,
       "breakeven": 382.55,
       "alvo_final": 420.2,
       "r_pct": 3.28,
-      "ema20": 376.8,
-      "dist_ema": 0.72,
+      "ema20": 376.79,
+      "dist_ema": 0.71,
       "compress": 0.62,
       "cons_len": 3,
       "contr_vol": 0.79,
       "mae_high": 384.71,
       "mae_low": 378.56,
-      "var_dia_pct": 0.78,
-      "vol_qtd": 151855.0,
+      "var_dia_pct": 0.76,
+      "vol_qtd": 194583.0,
       "date": "2026-12-23",
       "_tk": "LH",
       "tv": "https://www.tradingview.com/chart/?symbol=LH",
@@ -1336,7 +1336,7 @@
         381.89,
         380.37,
         380.49,
-        379.53
+        379.25
       ],
       "ema20s": [
         320.6165,
@@ -1378,28 +1378,28 @@
         375.3146,
         375.796,
         376.2431,
-        376.5561
+        376.5295
       ]
     },
     {
       "ticker": "DGX",
       "market": "EUA",
-      "close": 269.86,
+      "close": 269.71,
       "entry": 271.68,
       "stop": 260.46,
       "parcial2r": 294.12,
       "breakeven": 271.68,
       "alvo_final": 305.34,
       "r_pct": 4.13,
-      "ema20": 266.46,
-      "dist_ema": 1.28,
+      "ema20": 266.45,
+      "dist_ema": 1.22,
       "compress": 0.66,
       "cons_len": 3,
       "contr_vol": 0.77,
       "mae_high": 271.88,
       "mae_low": 268.42,
-      "var_dia_pct": -0.59,
-      "vol_qtd": 128585.0,
+      "var_dia_pct": -0.64,
+      "vol_qtd": 145812.0,
       "date": "2026-12-23",
       "_tk": "DGX",
       "tv": "https://www.tradingview.com/chart/?symbol=DGX",
@@ -1611,7 +1611,7 @@
         271.33,
         271.81,
         268.34,
-        269.86
+        269.71
       ],
       "ema20s": [
         237.3086,
@@ -1653,7 +1653,7 @@
         264.7983,
         265.4661,
         265.7398,
-        266.1322
+        266.1179
       ]
     }
   ]
