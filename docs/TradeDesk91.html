@@ -62,6 +62,7 @@
   .badge.ativ{background:rgba(63,185,80,.18);color:var(--up);border:1px solid rgba(63,185,80,.4)}
   .badge.gap{background:rgba(227,179,65,.18);color:var(--gold);border:1px solid rgba(227,179,65,.4)}
   .badge.agu{background:rgba(107,125,146,.16);color:var(--muted)}
+  .badge.rapf{background:rgba(88,166,255,.16);color:#79b8ff;border:1px solid rgba(88,166,255,.45);white-space:nowrap}
   .badge.stp{background:rgba(240,96,58,.16);color:var(--down);border:1px solid rgba(240,96,58,.4)}
   .tag-fraco{display:inline-block;font-size:9px;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;background:rgba(107,125,146,.16);color:var(--muted);vertical-align:middle}
   tr.off td{opacity:.45}
@@ -216,13 +217,19 @@ function statusAtivo(a){
   return st;
 }
 
+// mesmo ativo e mesmo candle de sinal na aba RAPF: e uma operacao so, nao duas.
+// No backtest, os sinais do 9.1 que tambem eram RAPF renderam +0,16R; os outros, +0,02R.
+let RAPF=new Set(), rapfDia=null;
+const noRapf=a=>RAPF.has(a.ticker+"|"+a.data_sinal);
+const tagRapf=a=>noRapf(a)?` <span class="badge rapf" title="O mesmo candle também deu sinal no RAPF. É uma operação só: não entre nas duas. No backtest, os sinais do 9.1 que também eram RAPF renderam +0,16R por operação; os outros, +0,02R.">também no RAPF</span>`:"";
+
 // um card com o grafico de cada linha da tabela, na mesma ordem
 function renderGraficos(list){
   const g=$("graficos"); g.innerHTML="";
   list.filter(a=>a.graf).forEach(a=>{
     const c=document.createElement("div"); c.className="gcard";
     const gap=a.execucao==="abriu acima"?" · entrada na abertura":"";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaTrade}`;
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tagRapf(a)}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaTrade}`;
     g.appendChild(c); desenhaTrade(c.children[1],a);
   });
 }
@@ -236,7 +243,7 @@ function linhaAtivo(a){
   return `<tr class="${off?'off':''}">
     <td class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||'').replace('.SA','')} ↗</a>${fraco}${offTag}</td>
     <td><span class="mkt">${mkt}</span></td>
-    <td>${st}</td>
+    <td>${st}${tagRapf(a)}</td>
     <td class="mono">${fmt(a.preco)}</td>
     <td class="mono">${fmt(a.entrada)}</td>
     <td class="mono down">${fmt(a.stop)}</td>
@@ -278,6 +285,9 @@ function render(list, gerado){
   const nOrd=list.filter(x=>x.status==="ORDEM").length;
   const nForm=list.filter(x=>x.status==="FORMANDO").length;
   $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns) para o próximo pregão</b> · ${nForm} formando · dados de <b>${gerado||'—'}</b>`;
+  const dia=(gerado||"").slice(0,10);
+  $("meta").innerHTML+= rapfDia===null ? " · RAPF ainda não rodou" : rapfDia!==dia ? " · RAPF é de outra data: etiquetas podem faltar"
+    : ` · <b>${list.filter(noRapf).length}</b> também no RAPF`;
   tb.innerHTML=list.map(linhaAtivo).join("");
   renderGraficos(list);
 }
@@ -288,6 +298,11 @@ async function loadData(){
   try{
     const r=await fetch("painel_91.json?t="+Date.now(),{cache:"no-store"});
     if(r.ok){const d=await r.json(); gerado=d.gerado_utc||d.gerado||null; merc=d.mercado||null; window.__funil=d.funil||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
+  }catch(e){}
+  RAPF=new Set(); rapfDia=null;
+  try{
+    const r=await fetch("painel_rapf.json?t="+Date.now(),{cache:"no-store"});
+    if(r.ok){const d=await r.json(); rapfDia=(d.gerado_utc||"").slice(0,10); (d.ativos||[]).forEach(x=>RAPF.add(x.ticker+"|"+x.data_sinal));}
   }catch(e){}
   renderMercado(merc);
   if(sel==="us") ativos=ativos.filter(a=>a.market!=="B3");
