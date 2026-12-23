@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-23",
-  "captura": "23/12/2026 12:46",
+  "captura": "23/12/2026 14:29",
   "timeframe": "1d",
   "n_entrar": 1,
   "n_radar": 2,
@@ -8,18 +8,18 @@
     {
       "ticker": "NDAQ",
       "market": "EUA",
-      "close": 114.14,
-      "entry": 114.14,
+      "close": 114.21,
+      "entry": 114.21,
       "stop": 107.93,
-      "parcial2r": 126.56,
-      "breakeven": 114.14,
-      "alvo_final": 132.77,
-      "r_pct": 5.44,
+      "parcial2r": 126.77,
+      "breakeven": 114.21,
+      "alvo_final": 133.05,
+      "r_pct": 5.5,
       "ema20": 110.62,
       "compress": 0.42,
       "cons_len": 3,
-      "var_dia_pct": -0.1,
-      "vol_qtd": 280472.0,
+      "var_dia_pct": -0.04,
+      "vol_qtd": 579088.0,
       "date": "2026-12-23",
       "rompeu": false,
       "_tk": "NDAQ",
@@ -232,7 +232,7 @@
         110.45,
         112.26,
         112.27,
-        114.14
+        114.2
       ],
       "ema20s": [
         96.6483,
@@ -274,7 +274,7 @@
         109.8,
         110.0343,
         110.2472,
-        110.618
+        110.6237
       ]
     }
   ],
@@ -282,22 +282,22 @@
     {
       "ticker": "PFGC",
       "market": "EUA",
-      "close": 112.19,
-      "entry": 112.2,
+      "close": 112.06,
+      "entry": 112.39,
       "stop": 109.4,
-      "parcial2r": 117.8,
-      "breakeven": 112.2,
-      "alvo_final": 120.6,
-      "r_pct": 2.49,
-      "ema20": 110.74,
-      "dist_ema": 1.31,
-      "compress": 0.28,
+      "parcial2r": 118.36,
+      "breakeven": 112.39,
+      "alvo_final": 121.34,
+      "r_pct": 2.66,
+      "ema20": 110.73,
+      "dist_ema": 1.2,
+      "compress": 0.35,
       "cons_len": 3,
-      "contr_vol": 0.92,
+      "contr_vol": 0.93,
       "mae_high": 113.26,
       "mae_low": 110.49,
-      "var_dia_pct": 0.44,
-      "vol_qtd": 110898.0,
+      "var_dia_pct": 0.32,
+      "vol_qtd": 223260.0,
       "date": "2026-12-23",
       "_tk": "PFGC",
       "tv": "https://www.tradingview.com/chart/?symbol=PFGC",
@@ -425,7 +425,7 @@
         111.48,
         112.98,
         113.26,
-        112.199
+        112.385
       ],
       "l": [
         94.56,
@@ -509,7 +509,7 @@
         111.01,
         111.59,
         111.01,
-        112.19
+        112.055
       ],
       "ema20s": [
         95.5549,
@@ -551,28 +551,28 @@
         110.4317,
         110.542,
         110.5866,
-        110.7393
+        110.7264
       ]
     },
     {
       "ticker": "EMR",
       "market": "EUA",
-      "close": 162.35,
+      "close": 162.62,
       "entry": 162.98,
       "stop": 150.17,
       "parcial2r": 188.6,
       "breakeven": 162.98,
       "alvo_final": 201.41,
       "r_pct": 7.86,
-      "ema20": 160.25,
-      "dist_ema": 1.31,
+      "ema20": 160.28,
+      "dist_ema": 1.46,
       "compress": 0.6,
       "cons_len": 3,
       "contr_vol": 0.91,
       "mae_high": 164.0,
       "mae_low": 161.1,
-      "var_dia_pct": 0.19,
-      "vol_qtd": 188717.0,
+      "var_dia_pct": 0.36,
+      "vol_qtd": 359933.0,
       "date": "2026-12-23",
       "_tk": "EMR",
       "tv": "https://www.tradingview.com/chart/?symbol=EMR",
@@ -784,7 +784,7 @@
         159.3,
         162.52,
         162.6,
-        162.345
+        162.62
       ],
       "ema20s": [
         160.1302,
@@ -826,7 +826,7 @@
         159.4717,
         159.762,
         160.0323,
-        160.2525
+        160.2787
       ]
     }
   ]
