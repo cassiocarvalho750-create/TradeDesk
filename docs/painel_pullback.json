@@ -1,29 +1,65 @@
 {
   "gerado": "2026-12-23",
-  "gerado_utc": "2026-12-23 19:48 UTC",
+  "gerado_utc": "2026-12-23 21:23 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
       "ok": false,
-      "close": 674.75,
-      "mm200": 686.23,
+      "close": 677.26,
+      "mm200": 686.25,
       "validado": true
     },
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 166483.8,
-      "mm200": 179141.77,
+      "close": 166987.44,
+      "mm200": 179144.29,
       "validado": false
     }
   },
   "funil": {
     "total": 199,
     "liquidos": 193,
-    "c1_acima_ema200": 162,
-    "c3_mme70_subindo": 84,
-    "c2_retracao": 83
+    "c1_acima_ema200": 161,
+    "c3_mme70_subindo": 88,
+    "c2_retracao": 87,
+    "gatilho_candle_forca": 1,
+    "com_estrutura": 1,
+    "risco_na_faixa": 1,
+    "sinais": 1
   },
-  "n": 0,
-  "ativos": []
+  "n": 1,
+  "ativos": [
+    {
+      "data_sinal": "2026-12-23",
+      "entrada": 36.42,
+      "stop": 34.59,
+      "alvo_2r": 40.08,
+      "r_pct": 5.02,
+      "preco": 36.37,
+      "ema20": 35.36,
+      "retr_ma": 10,
+      "retr_dias": 0,
+      "incl70": 0.41,
+      "dist_ema200": 10.6,
+      "corpo_atr": 0.94,
+      "grupo": "estrutura",
+      "cons_n": 6,
+      "cons_vol": true,
+      "fecha_topo": 98.0,
+      "vol_rel": 1.01,
+      "mom3": 7.0,
+      "mom_fraco": false,
+      "status": "ORDEM",
+      "ordem_dia": "próximo pregão",
+      "execucao": "aguardando",
+      "stop_tocado": false,
+      "mercado_ok": false,
+      "indice": "QQQ",
+      "ticker": "IMVT",
+      "market": "EUA",
+      "tv": "https://www.tradingview.com/chart/?symbol=IMVT",
+      "forming": false
+    }
+  ]
 }

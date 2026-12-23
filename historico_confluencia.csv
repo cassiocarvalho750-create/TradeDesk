@@ -1008,3 +1008,9 @@ data,ordem_geral,prioridade,ordem_subgrupo,ticker,market,entrada,stop,alvo,r_pct
 2026-12-23,9,3,3,TRGP,EUA,312.33,288.1,385.02,7.76,True,False,False,False,12.0,11.0,18.0,medio,ABERTURA,53.8,,,,False,,
 2026-12-23,10,3,4,MRNA,EUA,249.31,208.51,371.71,16.37,True,False,False,False,28.0,37.0,313.0,forte,ABERTURA,51.4,,,,False,,
 2026-12-23,11,3,5,PAA,EUA,24.39,22.73,29.37,6.81,True,False,False,False,3.0,1.0,17.0,fraco,ABERTURA,44.2,,,,False,,
+2026-12-23,1,2,1,HR,EUA,20.8,19.81,23.77,4.76,True,False,False,False,5.0,18.0,5.0,medio,3JUNTOS,84.1,,,,True,RETANGULO,EM_FORMACAO
+2026-12-23,2,2,2,MSA,EUA,190.29,178.02,227.1,6.45,True,False,False,False,10.0,5.0,14.0,fraco,ADXHOJE,80.0,,,,True,TRIANGULO_DESC,ROMPEU
+2026-12-23,5,2,5,V,EUA,440.76,412.56,525.36,6.4,True,False,False,False,8.0,20.0,34.0,medio,ADXHOJE,49.9,,,,True,RETANGULO,ROMPEU
+2026-12-23,7,3,1,MPLX,EUA,58.64,55.49,68.09,5.37,True,False,False,False,5.0,3.0,9.0,fraco,ABERTURA,59.4,,,,False,,
+2026-12-23,8,3,2,IMVT,EUA,36.37,33.43,45.19,8.08,True,False,False,False,9.0,7.0,-5.0,fraco,ABERTURA,41.4,,,,False,,
+2026-12-23,9,3,3,NDAQ,EUA,114.24,107.93,133.17,5.52,True,False,False,False,9.0,21.0,48.0,medio,ADXHOJE,57.0,,,,False,,
