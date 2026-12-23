@@ -1,4 +1,2138 @@
 {
- "atualizado": "2026-12-22",
- "tickers": {}
+ "atualizado": "2026-12-23",
+ "tickers": {
+  "A": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Diagnostics & Research",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "AAOI": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLK",
+   "industria": "Communication Equipment",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "AAON": {
+   "em": "2026-12-23",
+   "etf_industria": "XHB",
+   "etf_setor": "XLI",
+   "industria": "Building Products & Equipment",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "AAPL": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLK",
+   "industria": "Consumer Electronics",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ABBV": {
+   "em": "2026-12-23",
+   "etf_industria": "IBB",
+   "etf_setor": "XLV",
+   "industria": "Drug Manufacturers - General",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "ABCB4": {
+   "em": "2026-12-23",
+   "etf_industria": "KRE",
+   "etf_setor": "XLF",
+   "industria": "Banks - Regional",
+   "market": "B3",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "ABEV3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Beverages - Brewers",
+   "market": "B3",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "ABNB": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Travel Services",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "ABT": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Medical Devices",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "ACA": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Engineering & Construction",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "ACGL": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Diversified",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "ACI": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Grocery Stores",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "ACM": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Engineering & Construction",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "ACMR": {
+   "em": "2026-12-23",
+   "etf_industria": "SMH",
+   "etf_setor": "XLK",
+   "industria": "Semiconductor Equipment & Materials",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ACN": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Information Technology Services",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ADC": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Retail",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "ADI": {
+   "em": "2026-12-23",
+   "etf_industria": "SMH",
+   "etf_setor": "XLK",
+   "industria": "Semiconductors",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ADP": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Application",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ADSK": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Application",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "AEE": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Regulated Electric",
+   "market": "EUA",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "AES": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Diversified",
+   "market": "EUA",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "AFG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Property & Casualty",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "AFL": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Life",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "AFRM": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Credit Services",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "AGCO": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Farm & Heavy Construction Machinery",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "AGRO3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Farm Products",
+   "market": "B3",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "AGX": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Engineering & Construction",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "AHR": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Healthcare Facilities",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "AIG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Diversified",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "AIZ": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Property & Casualty",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "AJG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance Brokers",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "AKAM": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Infrastructure",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ALAB": {
+   "em": "2026-12-23",
+   "etf_industria": "SMH",
+   "etf_setor": "XLK",
+   "industria": "Semiconductors",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ALB": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLB",
+   "industria": "Specialty Chemicals",
+   "market": "EUA",
+   "setor": "Basic Materials",
+   "setor_pt": "Materiais Básicos"
+  },
+  "ALGM": {
+   "em": "2026-12-23",
+   "etf_industria": "SMH",
+   "etf_setor": "XLK",
+   "industria": "Semiconductors",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ALGN": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Medical Instruments & Supplies",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "ALIT": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Application",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ALL": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Property & Casualty",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "ALLE": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Security & Protection Services",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "ALLY": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Credit Services",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "ALOS3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "Real Estate Services",
+   "market": "B3",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "ALSN": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Auto Parts",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "ALUP11": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Renewable",
+   "market": "B3",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "AM": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLE",
+   "industria": "Oil & Gas Midstream",
+   "market": "EUA",
+   "setor": "Energy",
+   "setor_pt": "Energia"
+  },
+  "AMCR": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Packaging & Containers",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "AMD": {
+   "em": "2026-12-23",
+   "etf_industria": "SMH",
+   "etf_setor": "XLK",
+   "industria": "Semiconductors",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "AME": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Specialty Industrial Machinery",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "AMG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Asset Management",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "AMGN": {
+   "em": "2026-12-23",
+   "etf_industria": "IBB",
+   "etf_setor": "XLV",
+   "industria": "Drug Manufacturers - General",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "AMH": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Residential",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "AMKR": {
+   "em": "2026-12-23",
+   "etf_industria": "SMH",
+   "etf_setor": "XLK",
+   "industria": "Semiconductor Equipment & Materials",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "AMP": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Asset Management",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "AMT": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Specialty",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "AMZN": {
+   "em": "2026-12-23",
+   "etf_industria": "FDN",
+   "etf_setor": "XLY",
+   "industria": "Internet Retail",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "ANET": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLK",
+   "industria": "Computer Hardware",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ANIM3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Education & Training Services",
+   "market": "B3",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "AON": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance Brokers",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "AOS": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Specialty Industrial Machinery",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "APD": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLB",
+   "industria": "Specialty Chemicals",
+   "market": "EUA",
+   "setor": "Basic Materials",
+   "setor_pt": "Materiais Básicos"
+  },
+  "APG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Engineering & Construction",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "APO": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Asset Management",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "APP": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLC",
+   "industria": "Advertising Agencies",
+   "market": "EUA",
+   "setor": "Communication Services",
+   "setor_pt": "Serviços de Comunicação"
+  },
+  "APTV": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Auto Parts",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "AR": {
+   "em": "2026-12-23",
+   "etf_industria": "XOP",
+   "etf_setor": "XLE",
+   "industria": "Oil & Gas E&P",
+   "market": "EUA",
+   "setor": "Energy",
+   "setor_pt": "Energia"
+  },
+  "ARCC": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Asset Management",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "ARMK": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Specialty Business Services",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "AROC": {
+   "em": "2026-12-23",
+   "etf_industria": "OIH",
+   "etf_setor": "XLE",
+   "industria": "Oil & Gas Equipment & Services",
+   "market": "EUA",
+   "setor": "Energy",
+   "setor_pt": "Energia"
+  },
+  "ASAI3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Grocery Stores",
+   "market": "B3",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "ASTS": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLK",
+   "industria": "Communication Equipment",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "ATI": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Metal Fabrication",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "ATO": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Regulated Gas",
+   "market": "EUA",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "ATR": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Medical Instruments & Supplies",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "AURE3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Renewable",
+   "market": "B3",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "AVAV": {
+   "em": "2026-12-23",
+   "etf_industria": "ITA",
+   "etf_setor": "XLI",
+   "industria": "Aerospace & Defense",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "AVGO": {
+   "em": "2026-12-23",
+   "etf_industria": "SMH",
+   "etf_setor": "XLK",
+   "industria": "Semiconductors",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "AVT": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLK",
+   "industria": "Electronics & Computer Distribution",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "AVTR": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Medical Instruments & Supplies",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "AVY": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Packaging & Containers",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "AWI": {
+   "em": "2026-12-23",
+   "etf_industria": "XHB",
+   "etf_setor": "XLI",
+   "industria": "Building Products & Equipment",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "AWK": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Regulated Water",
+   "market": "EUA",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "AXON": {
+   "em": "2026-12-23",
+   "etf_industria": "ITA",
+   "etf_setor": "XLI",
+   "industria": "Aerospace & Defense",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "AXP": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Credit Services",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "AXTA": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLB",
+   "industria": "Specialty Chemicals",
+   "market": "EUA",
+   "setor": "Basic Materials",
+   "setor_pt": "Materiais Básicos"
+  },
+  "AZO": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Auto Parts",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "AZZA3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Footwear & Accessories",
+   "market": "B3",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "B3SA3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Financial Data & Stock Exchanges",
+   "market": "B3",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BAH": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Consulting Services",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "BALL": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Packaging & Containers",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "BAX": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Medical Instruments & Supplies",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BBDC3": {
+   "em": "2026-12-23",
+   "etf_industria": "KRE",
+   "etf_setor": "XLF",
+   "industria": "Banks - Regional",
+   "market": "B3",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BBDC4": {
+   "em": "2026-12-23",
+   "etf_industria": "KRE",
+   "etf_setor": "XLF",
+   "industria": "Banks - Regional",
+   "market": "B3",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BBIO": {
+   "em": "2026-12-23",
+   "etf_industria": "XBI",
+   "etf_setor": "XLV",
+   "industria": "Biotechnology",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BBSE3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Diversified",
+   "market": "B3",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BBY": {
+   "em": "2026-12-23",
+   "etf_industria": "XRT",
+   "etf_setor": "XLY",
+   "industria": "Specialty Retail",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "BDX": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Medical Instruments & Supplies",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BE": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Electrical Equipment & Parts",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "BEEF3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Packaged Foods",
+   "market": "B3",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "BEN": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Asset Management",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BEPC": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Renewable",
+   "market": "EUA",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "BF-B": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Beverages - Wineries & Distilleries",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "BIIB": {
+   "em": "2026-12-23",
+   "etf_industria": "IBB",
+   "etf_setor": "XLV",
+   "industria": "Drug Manufacturers - General",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BIO": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Medical Devices",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BJ": {
+   "em": "2026-12-23",
+   "etf_industria": "XRT",
+   "etf_setor": "XLP",
+   "industria": "Discount Stores",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "BKNG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Travel Services",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "BLDR": {
+   "em": "2026-12-23",
+   "etf_industria": "XHB",
+   "etf_setor": "XLI",
+   "industria": "Building Products & Equipment",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "BLK": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Asset Management",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BMGB4": {
+   "em": "2026-12-23",
+   "etf_industria": "KRE",
+   "etf_setor": "XLF",
+   "industria": "Banks - Regional",
+   "market": "B3",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BMNR": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Capital Markets",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BMRN": {
+   "em": "2026-12-23",
+   "etf_industria": "XBI",
+   "etf_setor": "XLV",
+   "industria": "Biotechnology",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BMY": {
+   "em": "2026-12-23",
+   "etf_industria": "IBB",
+   "etf_setor": "XLV",
+   "industria": "Drug Manufacturers - General",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BPAC11": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Capital Markets",
+   "market": "B3",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BR": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Information Technology Services",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "BRK-A": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Diversified",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BRK-B": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Diversified",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BRKM5": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLB",
+   "industria": "Chemicals",
+   "market": "B3",
+   "setor": "Basic Materials",
+   "setor_pt": "Materiais Básicos"
+  },
+  "BRKR": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Medical Devices",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BRO": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance Brokers",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "BROS": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Restaurants",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "BRX": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Retail",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "BSX": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Medical Devices",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BSY": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Application",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "BTSG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLV",
+   "industria": "Health Information Services",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BTSGU": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLV",
+   "industria": "Health Information Services",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "BURL": {
+   "em": "2026-12-23",
+   "etf_industria": "XRT",
+   "etf_setor": "XLY",
+   "industria": "Apparel Retail",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "BXP": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Office",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "BYD": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Resorts & Casinos",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CACC": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Credit Services",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "CACI": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Information Technology Services",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CAG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Packaged Foods",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "CAH": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLV",
+   "industria": "Medical Distribution",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "CAML3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Packaged Foods",
+   "market": "B3",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "CART": {
+   "em": "2026-12-23",
+   "etf_industria": "FDN",
+   "etf_setor": "XLY",
+   "industria": "Internet Retail",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CASH3": {
+   "em": "2026-12-23",
+   "etf_industria": "FDN",
+   "etf_setor": "XLC",
+   "industria": "Internet Content & Information",
+   "market": "B3",
+   "setor": "Communication Services",
+   "setor_pt": "Serviços de Comunicação"
+  },
+  "CASY": {
+   "em": "2026-12-23",
+   "etf_industria": "XRT",
+   "etf_setor": "XLY",
+   "industria": "Specialty Retail",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CAVA": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Restaurants",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CB": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Property & Casualty",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "CBAV3": {
+   "em": "2026-12-23",
+   "etf_industria": "XME",
+   "etf_setor": "XLB",
+   "industria": "Aluminum",
+   "market": "B3",
+   "setor": "Basic Materials",
+   "setor_pt": "Materiais Básicos"
+  },
+  "CBOE": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Financial Data & Stock Exchanges",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "CBRE": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "Real Estate Services",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "CBRS": {
+   "em": "2026-12-23",
+   "etf_industria": "SMH",
+   "etf_setor": "XLK",
+   "industria": "Semiconductors",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CBSH": {
+   "em": "2026-12-23",
+   "etf_industria": "KRE",
+   "etf_setor": "XLF",
+   "industria": "Banks - Regional",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "CCI": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Specialty",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "CCK": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Packaging & Containers",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CCL": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Travel Services",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CDE": {
+   "em": "2026-12-23",
+   "etf_industria": "GDX",
+   "etf_setor": "XLB",
+   "industria": "Gold",
+   "market": "EUA",
+   "setor": "Basic Materials",
+   "setor_pt": "Materiais Básicos"
+  },
+  "CDNS": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Application",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CDW": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Information Technology Services",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CEAB3": {
+   "em": "2026-12-23",
+   "etf_industria": "XRT",
+   "etf_setor": "XLY",
+   "industria": "Specialty Retail",
+   "market": "B3",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CEG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Independent Power Producers",
+   "market": "EUA",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "CELH": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Beverages - Non-Alcoholic",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "CFG": {
+   "em": "2026-12-23",
+   "etf_industria": "KRE",
+   "etf_setor": "XLF",
+   "industria": "Banks - Regional",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "CGNX": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLK",
+   "industria": "Scientific & Technical Instruments",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CGON": {
+   "em": "2026-12-23",
+   "etf_industria": "XBI",
+   "etf_setor": "XLV",
+   "industria": "Biotechnology",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "CHD": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Household & Personal Products",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "CHDN": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Gambling",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CHE": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLV",
+   "industria": "Medical Care Facilities",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "CHRW": {
+   "em": "2026-12-23",
+   "etf_industria": "IYT",
+   "etf_setor": "XLI",
+   "industria": "Integrated Freight & Logistics",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "CHTR": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLC",
+   "industria": "Telecom Services",
+   "market": "EUA",
+   "setor": "Communication Services",
+   "setor_pt": "Serviços de Comunicação"
+  },
+  "CHWY": {
+   "em": "2026-12-23",
+   "etf_industria": "FDN",
+   "etf_setor": "XLY",
+   "industria": "Internet Retail",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CHYM": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Application",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CI": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLV",
+   "industria": "Healthcare Plans",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "CIFR": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Information Technology Services",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CINF": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Property & Casualty",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "CL": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Household & Personal Products",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "CLH": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Waste Management",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "CLX": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Household & Personal Products",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "CMCSA": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLC",
+   "industria": "Telecom Services",
+   "market": "EUA",
+   "setor": "Communication Services",
+   "setor_pt": "Serviços de Comunicação"
+  },
+  "CME": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Financial Data & Stock Exchanges",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "CMG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Restaurants",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CMIG4": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Regulated Electric",
+   "market": "B3",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "CMIN3": {
+   "em": "2026-12-23",
+   "etf_industria": "XME",
+   "etf_setor": "XLB",
+   "industria": "Steel",
+   "market": "B3",
+   "setor": "Basic Materials",
+   "setor_pt": "Materiais Básicos"
+  },
+  "CMS": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Regulated Electric",
+   "market": "EUA",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "CNC": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLV",
+   "industria": "Healthcare Plans",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "CNP": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Regulated Electric",
+   "market": "EUA",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "COF": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Credit Services",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "COGN3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Education & Training Services",
+   "market": "B3",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "COGT": {
+   "em": "2026-12-23",
+   "etf_industria": "XBI",
+   "etf_setor": "XLV",
+   "industria": "Biotechnology",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "COHR": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLK",
+   "industria": "Scientific & Technical Instruments",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "COIN": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Financial Data & Stock Exchanges",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "COKE": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLP",
+   "industria": "Beverages - Non-Alcoholic",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "COLB": {
+   "em": "2026-12-23",
+   "etf_industria": "KRE",
+   "etf_setor": "XLF",
+   "industria": "Banks - Regional",
+   "market": "EUA",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "COMP": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "Real Estate Services",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "COO": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Medical Instruments & Supplies",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "COP": {
+   "em": "2026-12-23",
+   "etf_industria": "XOP",
+   "etf_setor": "XLE",
+   "industria": "Oil & Gas E&P",
+   "market": "EUA",
+   "setor": "Energy",
+   "setor_pt": "Energia"
+  },
+  "COR": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLV",
+   "industria": "Medical Distribution",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "CORT": {
+   "em": "2026-12-23",
+   "etf_industria": "XBI",
+   "etf_setor": "XLV",
+   "industria": "Biotechnology",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "COST": {
+   "em": "2026-12-23",
+   "etf_industria": "XRT",
+   "etf_setor": "XLP",
+   "industria": "Discount Stores",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "CPAY": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Infrastructure",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CPFE3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Regulated Electric",
+   "market": "B3",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "CPLE3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Regulated Electric",
+   "market": "B3",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "CPNG": {
+   "em": "2026-12-23",
+   "etf_industria": "FDN",
+   "etf_setor": "XLY",
+   "industria": "Internet Retail",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CPRT": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Specialty Business Services",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "CPT": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Residential",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "CQP": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLE",
+   "industria": "Oil & Gas Midstream",
+   "market": "EUA",
+   "setor": "Energy",
+   "setor_pt": "Energia"
+  },
+  "CR": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Specialty Industrial Machinery",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "CRDO": {
+   "em": "2026-12-23",
+   "etf_industria": "SMH",
+   "etf_setor": "XLK",
+   "industria": "Semiconductors",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CRH": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLB",
+   "industria": "Building Materials",
+   "market": "EUA",
+   "setor": "Basic Materials",
+   "setor_pt": "Materiais Básicos"
+  },
+  "CRL": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Diagnostics & Research",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "CRM": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Application",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CRUS": {
+   "em": "2026-12-23",
+   "etf_industria": "SMH",
+   "etf_setor": "XLK",
+   "industria": "Semiconductors",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CRWD": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Infrastructure",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CSAN3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLE",
+   "industria": "Oil & Gas Refining & Marketing",
+   "market": "B3",
+   "setor": "Energy",
+   "setor_pt": "Energia"
+  },
+  "CSCO": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLK",
+   "industria": "Communication Equipment",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CSGP": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "Real Estate Services",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "CSL": {
+   "em": "2026-12-23",
+   "etf_industria": "XHB",
+   "etf_setor": "XLI",
+   "industria": "Building Products & Equipment",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "CSMG3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Regulated Water",
+   "market": "B3",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "CSNA3": {
+   "em": "2026-12-23",
+   "etf_industria": "XME",
+   "etf_setor": "XLB",
+   "industria": "Steel",
+   "market": "B3",
+   "setor": "Basic Materials",
+   "setor_pt": "Materiais Básicos"
+  },
+  "CSX": {
+   "em": "2026-12-23",
+   "etf_industria": "IYT",
+   "etf_setor": "XLI",
+   "industria": "Railroads",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "CTAS": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Specialty Business Services",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "CTRE": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Healthcare Facilities",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "CTSH": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Information Technology Services",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "CUBE": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Industrial",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "CVCB3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Travel Services",
+   "market": "B3",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CVNA": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Auto & Truck Dealerships",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CW": {
+   "em": "2026-12-23",
+   "etf_industria": "ITA",
+   "etf_setor": "XLI",
+   "industria": "Aerospace & Defense",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "CXSE3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLF",
+   "industria": "Insurance - Diversified",
+   "market": "B3",
+   "setor": "Financial Services",
+   "setor_pt": "Financeiro"
+  },
+  "CYRE3": {
+   "em": "2026-12-23",
+   "etf_industria": "XHB",
+   "etf_setor": "XLY",
+   "industria": "Residential Construction",
+   "market": "B3",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "CYTK": {
+   "em": "2026-12-23",
+   "etf_industria": "XBI",
+   "etf_setor": "XLV",
+   "industria": "Biotechnology",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "D": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLU",
+   "industria": "Utilities - Regulated Electric",
+   "market": "EUA",
+   "setor": "Utilities",
+   "setor_pt": "Utilities"
+  },
+  "DAL": {
+   "em": "2026-12-23",
+   "etf_industria": "JETS",
+   "etf_setor": "XLI",
+   "industria": "Airlines",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "DASH": {
+   "em": "2026-12-23",
+   "etf_industria": "FDN",
+   "etf_setor": "XLY",
+   "industria": "Internet Retail",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "DBX": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Infrastructure",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "DD": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLB",
+   "industria": "Specialty Chemicals",
+   "market": "EUA",
+   "setor": "Basic Materials",
+   "setor_pt": "Materiais Básicos"
+  },
+  "DDOG": {
+   "em": "2026-12-23",
+   "etf_industria": "IGV",
+   "etf_setor": "XLK",
+   "industria": "Software - Application",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "DDS": {
+   "em": "2026-12-23",
+   "etf_industria": "XRT",
+   "etf_setor": "XLY",
+   "industria": "Department Stores",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "DE": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLI",
+   "industria": "Farm & Heavy Construction Machinery",
+   "market": "EUA",
+   "setor": "Industrials",
+   "setor_pt": "Industrial"
+  },
+  "DECK": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Footwear & Accessories",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "DELL": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLK",
+   "industria": "Computer Hardware",
+   "market": "EUA",
+   "setor": "Technology",
+   "setor_pt": "Tecnologia"
+  },
+  "DG": {
+   "em": "2026-12-23",
+   "etf_industria": "XRT",
+   "etf_setor": "XLP",
+   "industria": "Discount Stores",
+   "market": "EUA",
+   "setor": "Consumer Defensive",
+   "setor_pt": "Consumo Básico"
+  },
+  "DGX": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Diagnostics & Research",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "DHI": {
+   "em": "2026-12-23",
+   "etf_industria": "XHB",
+   "etf_setor": "XLY",
+   "industria": "Residential Construction",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "DHR": {
+   "em": "2026-12-23",
+   "etf_industria": "IHI",
+   "etf_setor": "XLV",
+   "industria": "Diagnostics & Research",
+   "market": "EUA",
+   "setor": "Healthcare",
+   "setor_pt": "Saúde"
+  },
+  "DIRR3": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "Real Estate - Development",
+   "market": "B3",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
+  "DIS": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLC",
+   "industria": "Entertainment",
+   "market": "EUA",
+   "setor": "Communication Services",
+   "setor_pt": "Serviços de Comunicação"
+  },
+  "DKNG": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLY",
+   "industria": "Gambling",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "DKS": {
+   "em": "2026-12-23",
+   "etf_industria": "XRT",
+   "etf_setor": "XLY",
+   "industria": "Specialty Retail",
+   "market": "EUA",
+   "setor": "Consumer Cyclical",
+   "setor_pt": "Consumo Discricionário"
+  },
+  "DLR": {
+   "em": "2026-12-23",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Specialty",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  }
+ }
 }
