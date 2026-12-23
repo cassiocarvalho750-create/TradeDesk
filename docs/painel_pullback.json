@@ -1,19 +1,19 @@
 {
   "gerado": "2026-12-23",
-  "gerado_utc": "2026-12-23 18:11 UTC",
+  "gerado_utc": "2026-12-23 19:18 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
       "ok": false,
-      "close": 674.11,
+      "close": 674.28,
       "mm200": 686.23,
       "validado": true
     },
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 167046.22,
-      "mm200": 179144.58,
+      "close": 166769.56,
+      "mm200": 179143.2,
       "validado": false
     }
   },
