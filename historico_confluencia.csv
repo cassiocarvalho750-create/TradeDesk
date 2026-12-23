@@ -997,3 +997,14 @@ data,ordem_geral,prioridade,ordem_subgrupo,ticker,market,entrada,stop,alvo,r_pct
 2026-12-22,32,3,21,NWS,EUA,29.91,28.63,33.75,4.28,True,False,False,False,7.0,-4.0,5.0,fraco,ABERTURA,43.1,,,,False,,
 2026-12-22,33,3,22,NOV,EUA,17.81,16.26,22.46,8.7,True,False,False,False,12.0,-12.0,-2.0,fraco,ABERTURA,34.1,,,,False,,
 2026-12-22,34,3,23,OKE,EUA,92.38,85.23,113.83,7.74,True,False,False,False,9.0,3.0,8.0,fraco,ABERTURA,32.1,,,,False,,
+2026-12-23,1,2,1,CAH,EUA,275.41,260.28,320.8,5.49,True,False,False,False,1.0,25.0,19.0,medio,ADXHOJE,73.1,,,,True,RETANGULO,ROMPEU
+2026-12-23,2,2,2,ITT,EUA,229.35,217.23,265.71,5.28,True,False,False,False,14.0,8.0,18.0,fraco,ABERTURA,66.9,,,,True,RETANGULO,EM_FORMACAO
+2026-12-23,3,2,3,WELL,EUA,258.57,248.22,289.62,4.0,True,False,False,False,8.0,13.0,18.0,medio,ADXHOJE,61.9,,,,True,RETANGULO,EM_FORMACAO
+2026-12-23,4,2,4,PAG,EUA,213.67,211.8,219.28,0.88,True,False,False,False,1.0,3.0,18.0,fraco,3JUNTOS,57.4,,,,True,RETANGULO,EM_FORMACAO
+2026-12-23,5,2,5,KNTK,EUA,58.81,56.32,66.28,4.23,True,False,False,False,13.0,13.0,26.0,medio,ABERTURA,57.3,,,,True,BANDEIRA,ROMPEU
+2026-12-23,6,2,6,BRK-A,EUA,876549.25,826465.0,1026802.0,5.71,True,False,False,False,3.0,15.0,18.0,medio,ADXHOJE,56.5,,,,True,RETANGULO,ROMPEU
+2026-12-23,7,3,1,NUE,EUA,269.48,238.51,362.39,11.49,True,False,False,False,12.0,9.0,13.0,fraco,ABERTURA,64.6,,,,False,,
+2026-12-23,8,3,2,MSM,EUA,118.56,110.48,142.8,6.82,True,False,False,False,15.0,-4.0,3.0,fraco,ABERTURA,56.4,,,,False,,
+2026-12-23,9,3,3,TRGP,EUA,312.33,288.1,385.02,7.76,True,False,False,False,12.0,11.0,18.0,medio,ABERTURA,53.8,,,,False,,
+2026-12-23,10,3,4,MRNA,EUA,249.31,208.51,371.71,16.37,True,False,False,False,28.0,37.0,313.0,forte,ABERTURA,51.4,,,,False,,
+2026-12-23,11,3,5,PAA,EUA,24.39,22.73,29.37,6.81,True,False,False,False,3.0,1.0,17.0,fraco,ABERTURA,44.2,,,,False,,

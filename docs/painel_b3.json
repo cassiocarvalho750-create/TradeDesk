@@ -1,13 +1,13 @@
 {
   "gerado": "2026-12-23",
-  "captura": "22/12/2026 22:11",
+  "captura": "22/12/2026 22:28",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
     {
       "ticker": "CBAV3",
       "market": "B3",
-      "setor": "",
+      "setor": "Materiais Básicos",
       "par": "",
       "classe": "",
       "lado": "compra",
@@ -74,7 +74,7 @@
       "candle_vermelho": false,
       "radar": false,
       "adx_falta": null,
-      "industria": "",
+      "industria": "Aluminum",
       "ctx123": true,
       "c1": true,
       "c2": true,
