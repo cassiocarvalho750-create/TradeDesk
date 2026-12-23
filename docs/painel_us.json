@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-23",
-  "captura": "23/12/2026 18:22",
+  "captura": "23/12/2026 19:22",
   "timeframe": "1d",
   "n": 18,
   "ativos": [
@@ -22,7 +22,7 @@
       "adx_ago": 0,
       "vol_fin_mi": 90.8,
       "tv": "https://www.tradingview.com/chart/?symbol=HR",
-      "vol_qtd": 3544547.0,
+      "vol_qtd": 3544549.0,
       "var_dia_pct": 1.12,
       "mom1": 5.0,
       "mom3": 18.0,
@@ -781,9 +781,9 @@
       "timeframe": "1d",
       "didi_ago": 2,
       "adx_ago": 2,
-      "vol_fin_mi": 100.8,
+      "vol_fin_mi": 101.4,
       "tv": "https://www.tradingview.com/chart/?symbol=MPLX",
-      "vol_qtd": 1314033.0,
+      "vol_qtd": 1528155.0,
       "var_dia_pct": 0.24,
       "mom1": 5.0,
       "mom3": 3.0,
@@ -848,7 +848,7 @@
       "forca_det": [
         "verde"
       ],
-      "vol_rel_dia": 0.75,
+      "vol_rel_dia": 0.87,
       "high": 59.05,
       "dates": [
         "2026-10-28",
@@ -1542,7 +1542,7 @@
       "adx_ago": 0,
       "vol_fin_mi": 42.2,
       "tv": "https://www.tradingview.com/chart/?symbol=IMVT",
-      "vol_qtd": 1167467.0,
+      "vol_qtd": 1198472.0,
       "var_dia_pct": 4.12,
       "mom1": 9.0,
       "mom3": 7.0,
@@ -1602,7 +1602,7 @@
         "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 1.01,
+      "vol_rel_dia": 1.03,
       "high": 36.41,
       "dates": [
         "2026-10-28",
@@ -3056,9 +3056,9 @@
       "timeframe": "1d",
       "didi_ago": 2,
       "adx_ago": 0,
-      "vol_fin_mi": 409.2,
+      "vol_fin_mi": 409.3,
       "tv": "https://www.tradingview.com/chart/?symbol=NDAQ",
-      "vol_qtd": 2159109.0,
+      "vol_qtd": 2176465.0,
       "var_dia_pct": -0.01,
       "mom1": 9.0,
       "mom3": 21.0,
@@ -3817,7 +3817,7 @@
       "adx_ago": 0,
       "vol_fin_mi": 2763.8,
       "tv": "https://www.tradingview.com/chart/?symbol=V",
-      "vol_qtd": 3794431.0,
+      "vol_qtd": 3795362.0,
       "var_dia_pct": 0.02,
       "mom1": 8.0,
       "mom3": 20.0,
@@ -4577,7 +4577,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 802.9,
       "tv": "https://www.tradingview.com/chart/?symbol=WELL",
-      "vol_qtd": 2036680.0,
+      "vol_qtd": 2037547.0,
       "var_dia_pct": 1.1,
       "mom1": 9.0,
       "mom3": 13.0,
@@ -6097,9 +6097,9 @@
       "timeframe": "1d",
       "didi_ago": 2,
       "adx_ago": null,
-      "vol_fin_mi": 1509.3,
+      "vol_fin_mi": 1509.5,
       "tv": "https://www.tradingview.com/chart/?symbol=GE",
-      "vol_qtd": 2874346.0,
+      "vol_qtd": 2886847.0,
       "var_dia_pct": 1.75,
       "mom1": 11.0,
       "mom3": 12.0,
@@ -6860,7 +6860,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 531.6,
       "tv": "https://www.tradingview.com/chart/?symbol=CAH",
-      "vol_qtd": 1194123.0,
+      "vol_qtd": 1194226.0,
       "var_dia_pct": 0.24,
       "mom1": 2.0,
       "mom3": 25.0,
@@ -7619,9 +7619,9 @@
       "timeframe": "1d",
       "didi_ago": 1,
       "adx_ago": null,
-      "vol_fin_mi": 796.5,
+      "vol_fin_mi": 796.8,
       "tv": "https://www.tradingview.com/chart/?symbol=RTX",
-      "vol_qtd": 2704879.0,
+      "vol_qtd": 2732918.0,
       "var_dia_pct": 0.84,
       "mom1": 8.0,
       "mom3": 11.0,
@@ -7688,7 +7688,7 @@
         "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 0.67,
+      "vol_rel_dia": 0.68,
       "high": 209.79,
       "dates": [
         "2026-10-28",
@@ -8380,9 +8380,9 @@
       "timeframe": "1d",
       "didi_ago": 3,
       "adx_ago": 3,
-      "vol_fin_mi": 894.3,
+      "vol_fin_mi": 909.1,
       "tv": "https://www.tradingview.com/chart/?symbol=GM",
-      "vol_qtd": 4677162.0,
+      "vol_qtd": 8178353.0,
       "var_dia_pct": 1.4,
       "mom1": 11.0,
       "mom3": 13.0,
@@ -8448,7 +8448,7 @@
         "verde",
         "fecha no topo"
       ],
-      "vol_rel_dia": 0.44,
+      "vol_rel_dia": 0.77,
       "high": 91.1,
       "dates": [
         "2026-10-28",
@@ -9140,9 +9140,9 @@
       "timeframe": "1d",
       "didi_ago": 3,
       "adx_ago": 2,
-      "vol_fin_mi": 445.6,
+      "vol_fin_mi": 445.7,
       "tv": "https://www.tradingview.com/chart/?symbol=KMI",
-      "vol_qtd": 11359475.0,
+      "vol_qtd": 11361156.0,
       "var_dia_pct": 1.14,
       "mom1": 10.0,
       "mom3": 8.0,
@@ -9902,7 +9902,7 @@
       "adx_ago": 1,
       "vol_fin_mi": 52.8,
       "tv": "https://www.tradingview.com/chart/?symbol=PAA",
-      "vol_qtd": 1391749.0,
+      "vol_qtd": 1391783.0,
       "var_dia_pct": 0.87,
       "mom1": 3.0,
       "mom3": 1.0,
@@ -10652,9 +10652,9 @@
       "timeframe": "1d",
       "didi_ago": 5,
       "adx_ago": 2,
-      "vol_fin_mi": 355.7,
+      "vol_fin_mi": 356.3,
       "tv": "https://www.tradingview.com/chart/?symbol=GKOS",
-      "vol_qtd": 705193.0,
+      "vol_qtd": 748444.0,
       "var_dia_pct": 1.44,
       "mom1": 12.0,
       "mom3": 80.0,
@@ -10714,7 +10714,7 @@
         "fecha no topo",
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 0.52,
+      "vol_rel_dia": 0.55,
       "high": 279.46,
       "dates": [
         "2026-10-28",
@@ -11408,7 +11408,7 @@
       "adx_ago": null,
       "vol_fin_mi": 133.3,
       "tv": "https://www.tradingview.com/chart/?symbol=RGEN",
-      "vol_qtd": 405465.0,
+      "vol_qtd": 405471.0,
       "var_dia_pct": -0.13,
       "mom1": 8.0,
       "mom3": -5.0,
@@ -12167,7 +12167,7 @@
       "adx_ago": null,
       "vol_fin_mi": 925.0,
       "tv": "https://www.tradingview.com/chart/?symbol=COP",
-      "vol_qtd": 3891574.0,
+      "vol_qtd": 3897891.0,
       "var_dia_pct": 0.86,
       "mom1": 2.0,
       "mom3": 5.0,
@@ -12226,7 +12226,7 @@
         "verde",
         "fecha no topo"
       ],
-      "vol_rel_dia": 0.55,
+      "vol_rel_dia": 0.56,
       "high": 135.92,
       "dates": [
         "2026-10-28",
@@ -12918,9 +12918,9 @@
       "timeframe": "1d",
       "didi_ago": 3,
       "adx_ago": 1,
-      "vol_fin_mi": 139.3,
+      "vol_fin_mi": 139.1,
       "tv": "https://www.tradingview.com/chart/?symbol=BRK-A",
-      "vol_qtd": 125.0,
+      "vol_qtd": 120.0,
       "var_dia_pct": -0.04,
       "mom1": 2.0,
       "mom3": 16.0,
@@ -12929,11 +12929,11 @@
       "acima_ema70": true,
       "ema70": 830607.3349,
       "ema70_incl": "sobe",
-      "quality": 39.7,
+      "quality": 40.7,
       "didi_dist": 0.334,
-      "pos_range": 0.044,
-      "dist_max_pct": 0.39,
-      "adx_var_pct": -1.3,
+      "pos_range": 0.097,
+      "dist_max_pct": 0.37,
+      "adx_var_pct": -1.4,
       "confluencia": false,
       "bb_primeira": false,
       "cruz_antigo": false,
@@ -12985,8 +12985,8 @@
       "forca_det": [
         "acima da maxima anterior"
       ],
-      "vol_rel_dia": 0.78,
-      "high": 882476.5,
+      "vol_rel_dia": 0.75,
+      "high": 882369.0,
       "dates": [
         "2026-10-28",
         "2026-10-29",
@@ -13153,7 +13153,7 @@
         867718.0,
         869140.0,
         877460.0,
-        882476.5
+        882369.0
       ],
       "l": [
         809994.0,
@@ -13195,7 +13195,7 @@
         851847.0,
         860800.0,
         871775.0625,
-        878920.0
+        878725.0
       ],
       "ma3": [
         814661.3333,
@@ -13447,7 +13447,7 @@
         27.9742,
         26.4484,
         26.6275,
-        27.5969
+        27.581
       ],
       "dip": [
         33.6064,
@@ -13489,7 +13489,7 @@
         35.0797,
         33.5407,
         39.179,
-        42.2217
+        42.1515
       ],
       "dim": [
         3.8856,
@@ -13531,7 +13531,7 @@
         26.6817,
         24.4041,
         22.0953,
-        20.6163
+        20.6413
       ],
       "bb_sup": [
         826549.4394,

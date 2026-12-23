@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-23",
-  "captura": "23/12/2026 18:22",
+  "captura": "23/12/2026 19:22",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -22,7 +22,7 @@
       "adx_ago": null,
       "vol_fin_mi": 65.9,
       "tv": "https://www.tradingview.com/chart/?symbol=WLK",
-      "vol_qtd": 998335.0,
+      "vol_qtd": 998415.0,
       "var_dia_pct": -1.53,
       "mom1": -5.0,
       "mom3": -17.0,

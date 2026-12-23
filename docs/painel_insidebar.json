@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-23",
-  "captura": "23/12/2026 18:22",
+  "captura": "23/12/2026 19:22",
   "timeframe": "1d",
   "n_entrar": 0,
   "n_radar": 6,
@@ -24,7 +24,7 @@
       "mae_high": 1052.37,
       "mae_low": 1029.45,
       "var_dia_pct": 0.84,
-      "vol_qtd": 359902.0,
+      "vol_qtd": 360512.0,
       "date": "2026-12-23",
       "_tk": "REGN",
       "tv": "https://www.tradingview.com/chart/?symbol=REGN",
@@ -298,8 +298,8 @@
       "contr_vol": 0.92,
       "mae_high": 478.68,
       "mae_low": 466.22,
-      "var_dia_pct": 0.97,
-      "vol_qtd": 1715407.0,
+      "var_dia_pct": 1.1,
+      "vol_qtd": 1781837.0,
       "date": "2026-12-23",
       "_tk": "AMGN",
       "tv": "https://www.tradingview.com/chart/?symbol=AMGN",
@@ -385,7 +385,7 @@
         464.99,
         475.71,
         472.53,
-        469.32
+        468.72
       ],
       "h": [
         445.9741,
@@ -848,8 +848,8 @@
       "contr_vol": 0.77,
       "mae_high": 89.59,
       "mae_low": 87.65,
-      "var_dia_pct": -0.2,
-      "vol_qtd": 1046849.0,
+      "var_dia_pct": 0.0,
+      "vol_qtd": 1046910.0,
       "date": "2026-12-23",
       "_tk": "BBIO",
       "tv": "https://www.tradingview.com/chart/?symbol=BBIO",
@@ -935,7 +935,7 @@
         91.62,
         91.85,
         91.87,
-        88.97
+        88.79
       ],
       "h": [
         69.64,
@@ -1124,7 +1124,7 @@
       "mae_high": 384.71,
       "mae_low": 378.56,
       "var_dia_pct": 0.82,
-      "vol_qtd": 472883.0,
+      "vol_qtd": 513512.0,
       "date": "2026-12-23",
       "_tk": "LH",
       "tv": "https://www.tradingview.com/chart/?symbol=LH",

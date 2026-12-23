@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-23",
-  "gerado_utc": "2026-12-23 21:23 UTC",
+  "gerado_utc": "2026-12-23 22:23 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -20,9 +20,9 @@
   "funil": {
     "total": 199,
     "liquidos": 193,
-    "c1_acima_ema200": 161,
-    "c3_mme70_subindo": 88,
-    "c2_retracao": 87,
+    "c1_acima_ema200": 162,
+    "c3_mme70_subindo": 89,
+    "c2_retracao": 88,
     "gatilho_candle_forca": 1,
     "com_estrutura": 1,
     "risco_na_faixa": 1,
@@ -47,7 +47,7 @@
       "cons_n": 6,
       "cons_vol": true,
       "fecha_topo": 98.0,
-      "vol_rel": 1.01,
+      "vol_rel": 1.03,
       "mom3": 7.0,
       "mom_fraco": false,
       "status": "ORDEM",

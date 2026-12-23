@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-23",
-  "captura": "23/12/2026 18:22",
+  "captura": "23/12/2026 19:22",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -22,7 +22,7 @@
       "adx_ago": null,
       "vol_fin_mi": 76.5,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:HAPV3",
-      "vol_qtd": 12660400.0,
+      "vol_qtd": 12659100.0,
       "var_dia_pct": -4.62,
       "mom1": -15.0,
       "mom3": -24.0,
