@@ -8,7 +8,7 @@ SCANNER RAPF — correcao no diario dentro de tendencia de alta no mensal e sema
     e no semanal a ordem COMPLETA: 9 acima da 21 e a 21 acima da 50
   CONTEXTO NO DIARIO
     o preco cai e as medias de 9, 21 e 50 estao as TRES apontadas para baixo
-    (a 9 pode estar abaixo da 21 e da 50)
+    (a 9 pode estar abaixo da 21 e da 50), e a 9 vem caindo ha pelo menos 2 pregoes
   GATILHO
     o candle que vira a media de 9 para cima. Quando ele vira as tres de uma vez,
     a linha sai marcada (viraram = 3)
@@ -19,9 +19,15 @@ SCANNER RAPF — correcao no diario dentro de tendencia de alta no mensal e sema
     objetivos 2:1 e 3:1
   Nao usa MME70, candle de forca nem EMA200.
 
-Medido (225 ativos, nov/2020 a set/2026, teste_rapf.py), por operacao:
+REGRA ATUAL medida com slippage de 0,10% por lado (teste_rapf_2d.py, 1.299 operacoes):
+  2:1 +0,14R (38% de acerto)   3:1 +0,24R (30%)   metade em cada +0,19R
+  Queda minima da 9 (teste_rapf_q9.py): 1 dia +0,12/+0,21R | 2 dias +0,14/+0,24R |
+  3 dias +0,13/+0,22R. Quando a 9 caiu so 1 dia: +0,01/+0,07R. Diferenca nao conclusiva.
+  A 50 caindo na vespera (teste_rapf_50.py): +0,12/+0,21R, contra +0,10/+0,19R com ela livre.
+
+Escolha do gatilho e do stop, medida antes SEM slippage e com 1 dia de queda (teste_rapf.py):
                                      n       2:1       3:1
-  vira a 9, stop no suporte       1577    +0,16R    +0,26R   <- regra adotada
+  vira a 9, stop no suporte       1577    +0,16R    +0,26R   <- gatilho e stop adotados
   vira a 9, stop no candle        1682    +0,06R    +0,09R
   viram as 3, stop no suporte     1247    +0,18R    +0,26R
   viram as 3, stop no candle      1353    +0,12R    +0,15R
@@ -39,6 +45,7 @@ import numpy as np, pandas as pd
 TICK = 0.01
 R_MIN, R_MAX = 0.005, 0.15      # mesmo corte do backtest
 PIVO = 3                        # suporte = minima mais baixa que as 3 de cada lado
+QUEDA_9 = 2                     # pregoes seguidos, no minimo, com a MME9 caindo antes do gatilho
 JAN_PIVO = 80                   # ate onde procurar o suporte
 N_GRAF = 70                     # candles no grafico
 DIR = os.path.dirname(os.path.abspath(__file__))
@@ -65,6 +72,8 @@ def sinal_em(d, i, e9, e21, e50, funil=None):
     M = (e9, e21, e50)
     if not all(m[i-1] <= m[i-2] for m in M): return None
     cnt("tres_caindo")
+    if not all(e9[i-k] <= e9[i-k-1] for k in range(1, QUEDA_9+1)): return None
+    cnt("mme9_caindo_2d")
     if not e9[i] > e9[i-1]: return None
     cnt("mme9_virou")
     viraram = sum(bool(m[i] > m[i-1]) for m in M)

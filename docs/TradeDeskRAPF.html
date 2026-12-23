@@ -152,7 +152,7 @@
 <!-- [/humor_sp500_web] -->
 
 <div class="mkts" id="mkts"></div>
-<div class="regras"><b>Filtro:</b> mensal com 9 &gt; 21 &gt; 50 apontadas para cima e semanal qualificado, com a 9 acima da 21 e a 21 acima da 50. <b>Diário:</b> o preço cai e as médias de 9, 21 e 50 estão as três apontadas para baixo. <b>Gatilho:</b> o candle que vira a média de 9 para cima. <b>Entrada:</b> compra stop 1 centavo acima da máxima desse candle, depois de fechado. <b>Stop:</b> 1 centavo abaixo do último suporte. <b>Objetivos:</b> 2:1 e 3:1.</div>
+<div class="regras"><b>Filtro:</b> mensal com 9 &gt; 21 &gt; 50 apontadas para cima e semanal qualificado, com a 9 acima da 21 e a 21 acima da 50. <b>Diário:</b> o preço cai e as médias de 9, 21 e 50 estão as três apontadas para baixo, com a de 9 caindo há pelo menos 2 pregões. <b>Gatilho:</b> o candle que vira a média de 9 para cima. <b>Entrada:</b> compra stop 1 centavo acima da máxima desse candle, depois de fechado. <b>Stop:</b> 1 centavo abaixo do último suporte. <b>Objetivos:</b> 2:1 e 3:1.</div>
 <div class="meta" id="meta">Carregando dados publicados…</div>
 
 <div class="wrap">
@@ -168,8 +168,9 @@
 <div class="graficos" id="graficos"></div>
 
 <footer>
-  <b>Backtest</b> (225 ativos, nov/2020 a set/2026, 1.577 operações): saindo tudo no 2:1, 37% de acerto e <b>+0,16R</b>; tudo no 3:1, 29% e <b>+0,26R</b>; metade em cada, +0,21R. Tempo típico na operação: 14 a 17 pregões.<br>
-  <b>Stop:</b> no último suporte rendeu mais que na mínima do candle do gatilho (+0,06R no 2:1 e +0,09R no 3:1). <b>Gatilho:</b> esperar as três médias virarem deu praticamente o mesmo (+0,18R e +0,26R), com menos sinais.<br>
+  <b>Backtest</b> (225 ativos, nov/2020 a set/2026, 1.299 operações, já com slippage de 0,10% por lado): saindo tudo no 2:1, 38% de acerto e <b>+0,14R</b>; tudo no 3:1, 30% e <b>+0,24R</b>; metade em cada, +0,19R. Tempo típico na operação: 15 a 18 pregões. Em 2022 o setup perdeu, e em 2025 e 2026 ficou perto de zero.<br>
+  <b>Queda da média de 9:</b> quando ela caiu só 1 pregão antes de virar, o ganho foi quase nulo (+0,01R no 2:1). Por isso são exigidos 2.<br>
+  <b>Stop:</b> em medição anterior, sem slippage, no último suporte rendeu mais que na mínima do candle do gatilho (+0,06R no 2:1 e +0,09R no 3:1). <b>Gatilho:</b> esperar as três médias virarem deu praticamente o mesmo (+0,18R e +0,26R), com menos sinais.<br>
   <b>Atenção:</b> o mesmo setup nos ativos barrados pelo filtro mensal + semanal rendeu igual. E a cesta do teste só tem empresas que existem hoje, o que melhora qualquer resultado de compra.<br>
   Os sinais ficam gravados em historico_rapf.csv para acompanhamento. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
@@ -265,7 +266,7 @@ function render(list, gerado){
     if(!gerado){ $("meta").textContent="O RAPF ainda não rodou."; tb.innerHTML=`<tr><td colspan="11" class="empty">Sem dados ainda. Rode o scanner para a aba aparecer preenchida.</td></tr>`; return; }
     const f=window.__funil||{};
     $("meta").innerHTML=`Nenhum sinal do RAPF · dados de <b>${gerado||'—'}</b>`
-      + (f.liquidos?` · funil: ${f.liquidos} líquidos com o semanal em ordem → <b>${f.tres_caindo||0}</b> com as três médias caindo no diário → <b>${f.mme9_virou||0}</b> com a 9 virando para cima → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
+      + (f.liquidos?` · funil: ${f.liquidos} líquidos com o semanal em ordem → <b>${f.tres_caindo||0}</b> com as três médias caindo no diário → <b>${f.mme9_caindo_2d||0}</b> com a 9 caindo há 2 pregões ou mais → <b>${f.mme9_virou||0}</b> com a 9 virando para cima → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
     tb.innerHTML=`<tr><td colspan="11" class="empty">Nenhum ativo deu o gatilho do RAPF hoje.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
     return;
   }

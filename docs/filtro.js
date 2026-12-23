@@ -16,7 +16,7 @@
   const aviso=t=>{cx.innerHTML=`<div class="ft av">${t}</div>`;};
   // resultado medido na cesta de backtest (225 ativos, nov/2020 a set/2026)
   const MED={"didi|compra":["+0,108R","+0,176R"],"didi|venda":["−0,139R","−0,152R"],
-             "rapf|compra":["+0,209R","+0,223R"],"9.1|compra":["+0,101R","+0,396R"],"retorno|compra":["+0,218R","+0,328R"]};
+             "rapf|compra":["+0,188R","+0,189R"],"9.1|compra":["+0,101R","+0,396R"],"retorno|compra":["+0,218R","+0,328R"]};
   fetch("painel_filtro.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(p=>{
     if(!p){ aviso("Filtro de tendência ainda não rodou. Os cards abaixo são da rodada anterior, sem filtro."); return; }
     if(!(setup in p.ligado)){ aviso("Este setup é novo e ainda não passou pelo filtro de tendência. Rode o scanner."); return; }
