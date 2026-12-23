@@ -115,6 +115,7 @@
   </div>
   <div class="statusbar"><span class="dot" id="dot"></span><span id="status">Pronto.</span></div>
 </header>
+<script src="filtro.js" data-setup="confluencia_venda" data-lado="venda"></script>
 <!-- [humor_sp500_web] painel de humor do S&P 500 -->
 <div id="humorSP" style="max-width:1200px;margin:14px auto 0 auto;padding:0 16px"></div>
 <script>
@@ -267,24 +268,17 @@ function card(a){
   if(a.bb_fraca) tags+=`<span class="tag t-off" title="A Bollinger abriu menos de 5% no dia do sinal">BB fraca</span>`;
 // ETIQUETAS INFORMATIVAS (dez/2026) — figura de reversao e TRIX semanal.
 // Em 14.794 sinais do DIDI nenhuma separou resultado: contexto, nao filtro.
-// TENDENCIA QUALIFICADA no semanal — a mare. Tres perguntas: topos e fundos na
-// direcao da tendencia (pivo de 5 semanas), medias 9>20>50 alinhadas (aceita a
-// retracao com a 9 sob a 20) e o preco respeitando as medias nos toques.
-// MEDIDO: nao separa resultado (qualificada +0,129R contra +0,155R do conjunto).
-// Serve para ORDENAR os cards — os qualificados vem primeiro —, nunca para filtrar.
+// TENDENCIA QUALIFICADA: mensal + semanal, calculada em filtro_tendencia.py.
+// E FILTRO: so chegam aqui os ativos liberados. O selo mostra o diagnostico.
 function tagTQ(a){
-  const q=a.tq; if(!q) return "";
-  const p=[`topos e fundos: ${q.p1_topos_fundos?"sim":"não"}`,
-           `médias: ${q.p2_medias==="plena"?"alinhadas (9>20>50)":q.p2_medias==="retracao"?"em retração (20>50, a 9 cruzou abaixo)":"não alinhadas"}`,
-           `respeita as médias: ${q.p3_respeita?"sim":"não"} (${q.respeito_pct}% de ${q.respeito_toques} toques)`].join(" · ");
-  const extra=[q.media_parada?`Costuma se apoiar na média de ${q.media_parada}`:null,
-               q.mensal_ok===true?"Mensal com topos e fundos na mesma direção":
-               q.mensal_ok===false?"Mensal NÃO acompanha":null].filter(Boolean).join(". ");
-  const med=`Medido em 14.511 sinais: a tendência qualificada deu +0,129R contra +0,155R do conjunto. `
-           +`Não é filtro de entrada — serve para ordenar o que olhar primeiro.`;
-  if(q.qualificada) return `<span class="tq" title="${p}. ${extra}. ${med}">TENDÊNCIA QUALIFICADA${q.media_parada?" · MM"+q.media_parada:""}</span>`;
-  const faltam=[!q.p1_topos_fundos?"topos/fundos":null,q.p2_medias==="nao"?"médias":null,!q.p3_respeita?"respeito":null].filter(Boolean);
-  return `<span class="tqp" title="${p}. ${extra}. ${med}">SEMANAL · FALTA ${faltam.join(" e ").toUpperCase()}</span>`;
+  const q=a.tq; if(!q||!q.liberado) return "";
+  const p=["Mensal: médias 9<21<50 alinhadas e apontadas para baixo",
+           "Semanal: topos e fundos caindo",
+           q.p2_medias==="plena"?"médias 9<21<50":"em retração (21<50, a 9 cruzou a 21)",
+           `respeitou as médias em ${q.respeito_pct}% de ${q.respeito_toques} toques`,
+           q.media_parada?`costuma parar na média de ${q.media_parada}`:null,
+           q.apoio_agora?`encostou agora na média de ${q.apoio_agora}`:null].filter(Boolean).join(" · ");
+  return `<span class="tq" title="${p}">TENDÊNCIA QUALIFICADA${q.apoio_agora?" · NA MM"+q.apoio_agora:""}</span>`;
 }
 function tagRev(a){
   const f=a.fig_rev; if(!f) return "";

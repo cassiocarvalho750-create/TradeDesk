@@ -25,7 +25,7 @@ def main():
     days = a.days if a.days is not None else sc.default_days_back(tf)
     sufxo = "" if tf=="1d" else f"_{tf}"
     print(f"Scanner ETFs Setoriais (DIDI+ADX+BB) | {len(uni)} ETFs | tf {tf} | ultimos {days} candle(s)\n")
-    hits=sc.scan(uni, days, batch=getattr(a,"batch",True), chunk=a.chunk, timeframe=tf)
+    hits=sc.scan(uni, days, batch=getattr(a,"batch",True), chunk=a.chunk, timeframe=tf, setup="etf")
     # injeta o nome do setor em cada hit
     for h in hits:
         h["setor"]=eu.setor_de(h["ticker"])

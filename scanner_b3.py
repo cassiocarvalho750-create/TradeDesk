@@ -62,7 +62,8 @@ def main():
     if hits:
         print(f"  buscando P/E e Market Cap de {len(hits)} ativo(s) com sinal...")
         sc.enrich_fundamentals(hits)
-        sc.build_panel_data(hits, out_path=f"painel_b3{sufxo}.json", timeframe=tf)
+    # grava mesmo com 0 sinais: senao a pagina continua mostrando os cards da rodada anterior
+    sc.build_panel_data(hits, out_path=f"painel_b3{sufxo}.json", timeframe=tf)
     # relatorio HTML e JSON do TradeDesk seguem so com os sinais normais
     hits=[h for h in hits if not h.get("cruz_antigo")]
     hits.sort(key=lambda h:(not h["forming"], h["ticker"]))

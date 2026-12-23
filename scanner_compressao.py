@@ -173,6 +173,9 @@ def main():
     print(f"Scanner COMPRESSAO DIDI | {len(uni)} ativos\n")
 
     US_MIN = float(getattr(rb, "US_MIN_VOL_FIN_MI", 5.0)); B3_MIN = float(getattr(rb, "B3_MIN_VOL_FIN_MI", 5.0))
+    import filtro_tendencia as ft
+    pode = {l: set(ft.libera(uni, l, "compressao")) for l in ("compra", "venda")}   # mensal + semanal primeiro
+    uni = [t for t in uni if t in pode["compra"] or t in pode["venda"]]
     dados = sc.fetch_batch(uni, timeframe="1d", chunk=a.chunk)
     hoje = pd.Timestamp(datetime.date.today())
     hits = []; funil = {"total": 0, "liquidos": 0, "compra": 0, "venda": 0}
@@ -184,7 +187,7 @@ def main():
             if not sc._liquidez_ok(tk, d, US_MIN, B3_MIN): continue
             funil["liquidos"] += 1
             r = avalia(d)
-            if not r: continue
+            if not r or tk not in pode[r["lado"]]: continue
             market = "B3" if tk.endswith(".SA") else "EUA"
             r.update(ticker=tk, market=market, tv=sc.tv_url(tk),
                      forming=bool(d.index[-1].normalize() == hoje and not _mercado_fechado(market)))

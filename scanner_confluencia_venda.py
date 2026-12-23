@@ -111,10 +111,18 @@ def main():
 
     cheio = {}
     for fonte in (didi_ats, figs):
-        for k, x in fonte.items(): cheio.setdefault(k, x.get("ticker") or k)
+        for k, x in fonte.items():
+            t = x.get("ticker") or k
+            # o painel do DIDI grava a B3 sem o .SA: sem isto o Yahoo nao acha o ativo
+            if x.get("market") == "B3" and not t.endswith(".SA"): t += ".SA"
+            cheio.setdefault(k, t)
     cand = sorted(set(didi_ats) | set(figs))
+    # mensal + semanal primeiro (os paineis de origem ja vem filtrados; aqui e a garantia)
+    import filtro_tendencia as ft
+    _lib = set(ft.libera([cheio[k] for k in cand], "venda", "confluencia_venda"))
+    cand = [k for k in cand if cheio[k] in _lib]
     if not cand:
-        print("  nenhum candidato (rode o scanner do DIDI e o de figuras baixistas antes)"); return
+        print("  nenhum candidato liberado hoje: o painel sai vazio")   # grava vazio, senao a pagina repete ontem
     print(f"  candidatos: {len(cand)} — baixando o diario")
 
     diario = sc.fetch_batch([cheio[k] for k in cand], timeframe="1d", chunk=a.chunk)
@@ -194,14 +202,8 @@ def main():
             queda_antes=(f.get("queda_antes") if f else None),
             h4det=h4.get(k),
         )
-        # Tendencia Qualificada do semanal (ordena os cards, nao filtra)
-        try:
-            import tendencia_qualificada as _tq
-            _d = diario.get(cheio[k])
-            if _d is not None and len(_d) > 400:
-                x["tq"] = _tq.avalia(_d, "venda")
-        except Exception:
-            pass
+        # diagnostico do mensal + semanal para o selo do card
+        x["tq"] = ft.estado(cheio[k], "venda")
         # etiquetas informativas (dez/2026): figura de reversao de TOPO e TRIX semanal
         if dd and dd.get("trix_sem"):
             x["fig_rev"] = dd.get("fig_rev"); x["trix_sem"] = dd.get("trix_sem")

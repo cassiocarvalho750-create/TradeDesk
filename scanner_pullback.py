@@ -244,6 +244,8 @@ def main():
 
     US_MIN = float(getattr(rb, "US_MIN_VOL_FIN_MI", 5.0))
     B3_MIN = float(getattr(rb, "B3_MIN_VOL_FIN_MI", 5.0))
+    import filtro_tendencia as ft
+    uni = ft.libera(uni, "compra", "retorno")   # mensal + semanal primeiro
     dados = sc.fetch_batch(uni, timeframe="1d", chunk=a.chunk)
     hoje = pd.Timestamp(datetime.date.today())
     hits = []; funil = {"total": 0, "liquidos": 0}

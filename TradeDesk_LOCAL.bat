@@ -19,6 +19,8 @@ if not exist _local mkdir _local
 REM copia as paginas (de docs) e os JSON recem-gerados (da raiz) para _local.
 REM _local e ignorado pelo Git, entao nada disso vira conflito.
 copy /Y docs\TradeDesk*.html _local\ >nul 2>&1
+copy /Y docs\filtro.js _local\ >nul 2>&1
+copy /Y painel_filtro.json _local\ >nul 2>&1
 copy /Y painel_us*.json _local\ >nul 2>&1
 copy /Y painel_b3*.json _local\ >nul 2>&1
 copy /Y painel_etf*.json _local\ >nul 2>&1

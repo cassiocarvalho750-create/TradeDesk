@@ -36,14 +36,14 @@ def main():
     batch=getattr(a,"batch",True)
     print("  [Forex]")
     hits_fx = sc.scan(pares, days, batch=batch, chunk=a.chunk,
-                      timeframe=tf, skip_liquidez=True)
+                      timeframe=tf, skip_liquidez=True, setup="forex")
     hits_fx_v = sc.scan(pares, days, batch=batch, chunk=a.chunk,
-                        timeframe=tf, skip_liquidez=True, lado="venda")
+                        timeframe=tf, skip_liquidez=True, setup="forex", lado="venda")
     print("  [Commodities]")
     hits_cm = sc.scan(commod, days, batch=batch, chunk=a.chunk,
-                      timeframe=tf, skip_liquidez=False)
+                      timeframe=tf, skip_liquidez=False, setup="forex")
     hits_cm_v = sc.scan(commod, days, batch=batch, chunk=a.chunk,
-                        timeframe=tf, skip_liquidez=False, lado="venda")
+                        timeframe=tf, skip_liquidez=False, setup="forex", lado="venda")
 
     def enrich(hits):
         for h in hits:

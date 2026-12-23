@@ -106,6 +106,8 @@ def main():
     elif a.market=="us": uni=[t for t in uni if not t.endswith(".SA")]
     print(f"Scanner QULLAMAGGIE | {len(uni)} ativos\n")
 
+    import filtro_tendencia as ft
+    uni = ft.libera(uni, "compra", "qulla")   # mensal + semanal primeiro
     dados = sc.fetch_batch(uni, timeframe="1d", chunk=a.chunk)
     hits = []; funil = {"total": 0, "lideres": 0}
     for tk, d in dados.items():

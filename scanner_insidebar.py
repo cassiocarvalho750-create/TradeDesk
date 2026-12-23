@@ -172,6 +172,8 @@ def scan(tickers, batch=True, chunk=100):
         if not r: return
         if r.get("hoje"): r["hoje"]["_tk"]=tk; hoje.append(r["hoje"])
         if r.get("romp"): r["romp"]["_tk"]=tk; romp.append(r["romp"])
+    import filtro_tendencia as ft
+    tickers=ft.libera(tickers,"compra","insidebar")   # mensal + semanal primeiro
     if batch:
         data=_fetch_batch(tickers, chunk=chunk)
         print(f"  baixados {len(data)}/{len(tickers)}")

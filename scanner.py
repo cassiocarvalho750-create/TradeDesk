@@ -312,11 +312,7 @@ try:
     import tags_extra as _tags
 except Exception:
     _tags = None
-try:
-    import tendencia_qualificada as _tq
-except Exception:
-    _tq = None
-_TQ_CACHE = {}
+import filtro_tendencia as _ft   # quais ativos podem ser operados (mensal + semanal)
 
 
 def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=None, vermelho_alta=False, radar=False):
@@ -455,19 +451,9 @@ def _evaluate(tk, d, days_back, today, timeframe="1d", lado="compra", didi_ext=N
                     if not (_a1 > _a0): adx_falta.append("ADX caindo")
                 except Exception:
                     adx_falta = None
-            # ---- TENDENCIA QUALIFICADA no semanal (a mare) + veto do mensal ----
-            # Tres perguntas: topos e fundos na direcao da tendencia, medias
-            # alinhadas (9>20>50, aceitando retracao com a 9 sob a 20), e o
-            # preco respeitando as medias nos toques historicos.
-            # Medido: NAO separa resultado (qualificada +0,129R contra +0,155R
-            # do conjunto). Entra para ORDENAR os cards, nunca para filtrar.
-            _tqd = None
-            if _tq is not None and timeframe == "1d":
-                _ck = (tk, lado)
-                if _ck not in _TQ_CACHE:
-                    try: _TQ_CACHE[_ck] = _tq.avalia(s, lado)
-                    except Exception: _TQ_CACHE[_ck] = None
-                _tqd = _TQ_CACHE[_ck]
+            # ---- mensal + semanal: diagnostico do filtro de tendencia, para o selo ----
+            # Vem do filtro (10 anos de historico), nunca dos 3 anos deste scanner.
+            _tqd = _ft.estado(tk, lado) if timeframe == "1d" else None
             # ---- etiquetas extras: figura de reversao + TRIX semanal ----
             _fig_rev = None; _trix_sem = None; _trix_sem_n = None
             if _tags is not None and timeframe == "1d":
@@ -722,7 +708,7 @@ def contexto_forca(sg, pos):
         return None
 
 
-def scan(tickers, days_back=1, batch=True, chunk=100, timeframe="1d", skip_liquidez=False, lado="compra", didi_ext=None, vermelho_alta=False, radar=False, venda_tambem=False):
+def scan(tickers, days_back=1, batch=True, chunk=100, timeframe="1d", skip_liquidez=False, lado="compra", didi_ext=None, vermelho_alta=False, radar=False, venda_tambem=False, setup="didi"):
     """Retorna lista de sinais nos ultimos `days_back` candles do timeframe dado.
 
     timeframe: '1d' (diario, padrao), '2h', '1h', '15m', '5m'.
@@ -735,7 +721,12 @@ def scan(tickers, days_back=1, batch=True, chunk=100, timeframe="1d", skip_liqui
     volume real confiavel e e liquido por natureza).
     venda_tambem=True -> alem do `lado` pedido, avalia tambem a VENDA (espelho) nos MESMOS
     dados ja baixados (sem novo download). Os sinais de venda saem com lado="venda".
+    setup -> chave em filtro_tendencia.LIGADO. No diario, cada lado so analisa os ativos
+    liberados pelo mensal + semanal.
     """
+    lados = [lado] + (["venda"] if (venda_tambem and lado != "venda") else [])
+    pode = {l: set(_ft.libera(tickers, l, setup) if timeframe == "1d" else tickers) for l in lados}
+    tickers = [t for t in tickers if any(t in pode[l] for l in lados)]
     hits=[]
     today = pd.Timestamp(datetime.date.today())
     try:
@@ -756,8 +747,8 @@ def scan(tickers, days_back=1, batch=True, chunk=100, timeframe="1d", skip_liqui
                 continue
             if not skip_liquidez and not _liquidez_ok(tk, d, US_MIN, B3_MIN):
                 continue
-            hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado=lado, didi_ext=didi_ext, vermelho_alta=vermelho_alta, radar=radar))
-            if venda_tambem and lado != "venda":
+            if tk in pode[lado]: hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado=lado, didi_ext=didi_ext, vermelho_alta=vermelho_alta, radar=radar))
+            if venda_tambem and lado != "venda" and tk in pode["venda"]:
                 hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado="venda", radar=radar))
     else:
         for i,tk in enumerate(tickers,1):
@@ -767,8 +758,8 @@ def scan(tickers, days_back=1, batch=True, chunk=100, timeframe="1d", skip_liqui
                 time.sleep(0.02); continue
             if not skip_liquidez and not _liquidez_ok(tk, d, US_MIN, B3_MIN):
                 time.sleep(0.01); continue
-            hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado=lado, didi_ext=didi_ext, vermelho_alta=vermelho_alta, radar=radar))
-            if venda_tambem and lado != "venda":
+            if tk in pode[lado]: hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado=lado, didi_ext=didi_ext, vermelho_alta=vermelho_alta, radar=radar))
+            if venda_tambem and lado != "venda" and tk in pode["venda"]:
                 hits.extend(_evaluate(tk, d, days_back, today, timeframe=timeframe, lado="venda", radar=radar))
             time.sleep(0.03)
     return hits

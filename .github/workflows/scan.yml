@@ -60,6 +60,12 @@ jobs:
           FLAGS="--timeframe $TF"
           if [ "$QUICK" = "true" ]; then FLAGS="$FLAGS --quick"; fi
           echo "Mercado=$MERCADO Quick=$QUICK Timeframe=$TF"
+          # FILTRO DE TENDENCIA (mensal + semanal): gera a lista de ativos que os setups
+          # do diario podem analisar. Vem antes de todos os scanners.
+          if [ "$TF" = "1d" ]; then
+            if [ "$QUICK" = "true" ]; then python filtro_tendencia.py --quick || echo "filtro falhou (cada scanner tenta de novo)"
+            else python filtro_tendencia.py || echo "filtro falhou (cada scanner tenta de novo)"; fi
+          fi
           if [ "$MERCADO" = "us" ] || [ "$MERCADO" = "ambos" ]; then
             python scanner_us.py $FLAGS || echo "scanner_us falhou (seguindo)"
           fi
@@ -113,7 +119,7 @@ jobs:
         run: |
           mkdir -p docs
           date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/ultimo_scan.txt
-          for f in painel_humor.json painel_qulla.json painel_us.json painel_b3.json painel_us_2h.json painel_b3_2h.json painel_etf.json painel_etf_2h.json painel_us_1wk.json painel_b3_1wk.json painel_us_4h.json painel_b3_4h.json painel_forex.json painel_forex_venda.json painel_insidebar.json painel_pullback.json painel_91.json painel_compressao.json painel_consolidacao.json painel_consolidacao_venda.json painel_confluencia.json painel_confluencia_venda.json painel_setores_forca.json painel_us_radar.json painel_b3_radar.json painel_us_venda.json painel_b3_venda.json painel_us_radar_venda.json painel_b3_radar_venda.json \
+          for f in painel_humor.json painel_filtro.json painel_qulla.json painel_us.json painel_b3.json painel_us_2h.json painel_b3_2h.json painel_etf.json painel_etf_2h.json painel_us_1wk.json painel_b3_1wk.json painel_us_4h.json painel_b3_4h.json painel_forex.json painel_forex_venda.json painel_insidebar.json painel_pullback.json painel_91.json painel_compressao.json painel_consolidacao.json painel_consolidacao_venda.json painel_confluencia.json painel_confluencia_venda.json painel_setores_forca.json painel_us_radar.json painel_b3_radar.json painel_us_venda.json painel_b3_venda.json painel_us_radar_venda.json painel_b3_radar_venda.json \
                    scanner_us.json scanner_b3.json \
                    scanner_us_tradedesk_USA.json scanner_b3_tradedesk_BRL.json \
                    scanner_us.html scanner_b3.html \
