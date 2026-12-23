@@ -260,7 +260,7 @@ def main():
                          "sem_dado_4h": len(passou123) - len(h4),
                          "estrelas": {n: sum(1 for x in hits if x["estrelas"] == n) for n in (4, 3, 2, 1)}},
                "ativos": hits}
-    open("painel_confluencia_venda.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False))
+    open("painel_confluencia_venda.json", "w", encoding="utf-8").write(json.dumps(sc.sem_nan(payload), ensure_ascii=False))
     print(f"\n  {len(hits)} ativo(s) | JSON: painel_confluencia_venda.json")
 
 

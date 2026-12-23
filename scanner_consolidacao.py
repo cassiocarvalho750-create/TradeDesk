@@ -305,7 +305,7 @@ def main():
                "params": {"lb_min": LB_MIN, "lb_max": LB_MAX, "alt_max": ALT_MAX,
                           "plano": PLANO, "mastro_min": MASTRO_MIN, "ajuste_min": AJUSTE_MIN},
                "funil": funil, "n": len(hits), "ativos": hits}
-    open("painel_consolidacao.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False))
+    open("painel_consolidacao.json", "w", encoding="utf-8").write(json.dumps(sc.sem_nan(payload), ensure_ascii=False))
     print("  JSON: painel_consolidacao.json")
 
 

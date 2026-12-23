@@ -215,7 +215,7 @@ def main():
     payload = {"gerado": datetime.date.today().isoformat(),
                "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                "funil": funil, "n": len(hits), "ativos": hits}
-    open("painel_91.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False, indent=2))
+    open("painel_91.json", "w", encoding="utf-8").write(json.dumps(sc.sem_nan(payload), ensure_ascii=False, indent=2))
     print("  JSON: painel_91.json")
     try:
         registrar(hits)

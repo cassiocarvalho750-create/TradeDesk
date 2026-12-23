@@ -163,6 +163,78 @@ def _resample_ohlcv(d, regra):
         r = r.dropna(subset=ohlc, how="all")
     return r
 
+def sem_nan(x):
+    """Troca NaN/infinito por None. Um unico NaN no JSON faz o navegador recusar o
+    painel INTEIRO e a pagina dizer "Sem dados"."""
+    if isinstance(x, dict): return {k: sem_nan(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)): return [sem_nan(v) for v in x]
+    if isinstance(x, (float, np.floating)): return float(x) if np.isfinite(x) else None
+    return x
+
+# ---- CANDLE SEM FECHAMENTO ----
+# De madrugada (depois das 20h de Nova York) o Yahoo as vezes entrega o candle do dia
+# SEM o preco de fechamento. Com Close vazio nenhuma regra passa e o scanner sai zerado
+# (aconteceu em 16/12 e 22/12/2026). Aqui o candle do dia e refeito com as barras de 1h do
+# pregao; se nem elas vierem, ele e descartado e vale o ultimo candle completo.
+_REFEITOS = {}          # (ticker, dia) -> candle refeito, ou None se nao deu
+SEM_FECHAMENTO = {}     # ticker -> "refeito" | "descartado"  (para o aviso da pagina)
+
+def _candle_de_1h(h, tk, dia):
+    """Candle diario de `dia` a partir das barras de 1h (so horario de pregao)."""
+    if h is None or len(h) == 0: return None
+    h = h.copy(); h.columns = [str(c).capitalize() for c in h.columns]
+    h = h.dropna(subset=["Close"])
+    if len(h) == 0: return None
+    ix = h.index if h.index.tz is not None else h.index.tz_localize("UTC")
+    b3 = tk.endswith(".SA")
+    h.index = ix.tz_convert("America/Sao_Paulo" if b3 else "America/New_York").tz_localize(None)
+    h = h[h.index.normalize() == dia]
+    if not b3: h = h.between_time("09:30", "15:59")
+    if len(h) == 0: return None
+    return {"Open": float(h["Open"].iloc[0]), "High": float(h["High"].max()), "Low": float(h["Low"].min()),
+            "Close": float(h["Close"].iloc[-1]), "Volume": float(h["Volume"].sum())}
+
+def conserta_fechamento(dados, diario=True):
+    """dados: {ticker: DataFrame}. Garante que nenhum candle fique sem fechamento."""
+    if diario:
+        quebrado = {tk: d.index[-1].normalize() for tk, d in dados.items()
+                    if len(d) and "Close" in d.columns and pd.isna(d["Close"].iloc[-1])
+                    and not tk.endswith(("=X", "=F"))}
+        falta = [tk for tk, dia in quebrado.items() if (tk, dia) not in _REFEITOS]
+        if falta:
+            import yfinance as yf
+            print(f"  [aviso] {len(falta)} ativo(s) sem o fechamento do ultimo candle: refazendo com barras de 1h")
+            for k in range(0, len(falta), 100):
+                part = falta[k:k+100]
+                try:
+                    df = yf.download(part, period="5d", interval="1h", auto_adjust=True,
+                                     group_by="ticker", threads=True, progress=False)
+                except Exception: df = None
+                for tk in part:
+                    r = None
+                    try:
+                        if df is not None and not df.empty:
+                            h = df[tk] if isinstance(df.columns, pd.MultiIndex) else df
+                            r = _candle_de_1h(h, tk, quebrado[tk])
+                    except Exception: r = None
+                    _REFEITOS[(tk, quebrado[tk])] = r
+        for tk, dia in quebrado.items():
+            r = _REFEITOS.get((tk, dia))
+            if r:
+                d = dados[tk].copy()
+                for col, v in r.items():
+                    if col in d.columns: d[col] = d[col].astype(float); d.iloc[-1, d.columns.get_loc(col)] = v
+                dados[tk] = d
+            SEM_FECHAMENTO[tk] = "refeito" if r else "descartado"
+        if falta:
+            ok = sum(1 for tk in falta if _REFEITOS.get((tk, quebrado[tk])))
+            print(f"  [aviso] refeitos {ok} | descartados {len(falta)-ok}")
+    for tk in list(dados):
+        d = dados[tk]
+        if "Close" in d.columns and d["Close"].isna().any(): dados[tk] = d[d["Close"].notna()]
+    return dados
+
+
 def fetch_intraday_ok(ticker, timeframe="1d"):
     """Busca dados no timeframe pedido, incluindo o candle corrente (em formacao).
     Para 2h, baixa 1h e reamostra."""
@@ -174,7 +246,7 @@ def fetch_intraday_ok(ticker, timeframe="1d"):
         d.columns = [c.capitalize() for c in d.columns]
         if d.index.tz is not None: d.index = d.index.tz_localize(None)
         if regra: d = _resample_ohlcv(d, regra)
-        return d
+        return conserta_fechamento({ticker: d}, diario=(interval == "1d"))[ticker]
     except Exception:
         return pd.DataFrame()
 
@@ -221,7 +293,7 @@ def fetch_batch(tickers, timeframe="1d", chunk=100, pause=1.0, retries=2):
                 if regra and not d.empty: d = _resample_ohlcv(d, regra)
                 if not d.empty: out[tk] = d
         time.sleep(pause)
-    return out
+    return conserta_fechamento(out, diario=(interval == "1d"))
 
 def market_of(tk): return "B3" if tk.endswith(".SA") else "EUA"
 
@@ -897,7 +969,7 @@ def build_panel_data(hits, n_bars=40, out_path="painel_didi.json", timeframe="1d
     ))
     payload = {"gerado": str(datetime.date.today()), "captura": captura_str,
                "timeframe": timeframe, "n": len(ativos), "ativos": ativos}
-    open(out_path,"w",encoding="utf-8").write(json.dumps(payload,ensure_ascii=False,indent=2))
+    open(out_path,"w",encoding="utf-8").write(json.dumps(sem_nan(payload),ensure_ascii=False,indent=2))
     print(f"  Painel JSON: {out_path} ({len(ativos)} ativo(s))")
     # registrar sinais do dia (forward testing) — SO no diario (1d)
     if timeframe=="1d" and registrar:

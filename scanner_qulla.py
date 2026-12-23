@@ -151,7 +151,7 @@ def main():
 
     # JSON
     payload = {"gerado": datetime.date.today().isoformat(), "n": len(hits), "ativos": hits}
-    open(f"painel_qulla.json","w",encoding="utf-8").write(json.dumps(payload,ensure_ascii=False,indent=2))
+    open(f"painel_qulla.json","w",encoding="utf-8").write(json.dumps(sc.sem_nan(payload),ensure_ascii=False,indent=2))
     print(f"  JSON: painel_qulla.json")
 
     # registro da CONFLUENCIA (forward testing): tira a foto DIDI x Qulla e grava

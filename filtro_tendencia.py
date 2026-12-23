@@ -72,6 +72,14 @@ def _grava(m):
     m["n_analisados"] = sum(1 for e in m["estados"].values() if e["liq"])
     m["n_mensal"] = {l: sum(1 for e in m["estados"].values() if e["liq"] and e[l]["mensal_ok"]) for l in LADOS}
     with open(ARQ, "w", encoding="utf-8") as f: json.dump(m, f, ensure_ascii=False)
+    # qualidade dos dados por mercado: data do ultimo candle e quantos vieram sem fechamento
+    dq = {}
+    for e in m["estados"].values():
+        q = dq.setdefault(e["mercado"], {"n": 0, "refeito": 0, "descartado": 0, "_c": {}})
+        q["n"] += 1; q["_c"][e["candle"]] = q["_c"].get(e["candle"], 0) + 1
+        if e.get("fech"): q[e["fech"]] += 1
+    for q in dq.values(): c = q.pop("_c"); q["candle"] = max(c, key=c.get)
+    m["dados"] = dq
     # versao enxuta para as paginas: so a lista e as contagens
     lista = {l: [{"t": t.replace(".SA", ""), "m": m["estados"][t]["mercado"],
                   "p": m["estados"][t][l]["media_parada"], "a": m["estados"][t][l]["apoio_agora"],
@@ -79,7 +87,7 @@ def _grava(m):
     with open(os.path.join(DIR, "painel_filtro.json"), "w", encoding="utf-8") as f:
         json.dump({"gerado": m["gerado"], "gerado_utc": m["gerado_utc"], "ligado": LIGADO,
                    "n_analisados": m["n_analisados"], "n_mensal": m["n_mensal"],
-                   "n_sem_historico": len(m["sem_historico"]), "lista": lista}, f, ensure_ascii=False)
+                   "n_sem_historico": len(m["sem_historico"]), "dados": m["dados"], "lista": lista}, f, ensure_ascii=False)
 
 
 def garante(tickers):
@@ -104,6 +112,8 @@ def garante(tickers):
             print(f"  [filtro] {t}: {ex}"); m["falhou"].append(t); continue
         if not e["compra"] or not e["compra"]["mensal_hist"]: m["sem_historico"].append(t); continue
         e["mercado"] = _mercado(t)
+        e["candle"] = d.index[-1].strftime("%Y-%m-%d")
+        e["fech"] = sc.SEM_FECHAMENTO.get(t)   # None = veio completo do Yahoo
         e["liq"] = True if e["mercado"] == "Forex" else bool(sc._liquidez_ok(t, d, us, b3))
         m["estados"][t] = e
     _grava(m)

@@ -210,7 +210,7 @@ def main():
                "params": {"hist_comp": HIST_COMP, "pct_comp": PCT_COMP, "jan_agulhada": JAN_AGU,
                           "jan_recente": JAN_REC, "incl_lb": INCL_LB, "incl_min": INCL_MIN},
                "funil": funil, "n": len(hits), "ativos": hits}
-    open("painel_compressao.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False))
+    open("painel_compressao.json", "w", encoding="utf-8").write(json.dumps(sc.sem_nan(payload), ensure_ascii=False))
     print("  JSON: painel_compressao.json")
 
 

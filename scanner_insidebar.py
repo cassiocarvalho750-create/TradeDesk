@@ -52,7 +52,7 @@ def _fetch_batch(tickers, chunk=100):
                 if len(d) >= 50: out[tk] = d
             except Exception:
                 continue
-    return out
+    return sc.conserta_fechamento(out)
 
 def _mkt(tk): return "B3" if tk.endswith(".SA") else "EUA"
 
@@ -158,7 +158,7 @@ def build_panel(grupos, n_bars=40, out_path="painel_insidebar.json"):
     payload={"gerado":str(datetime.date.today()),"captura":captura,"timeframe":"1d",
              "n_entrar":len(entrar),"n_radar":len(radar),
              "entrar":entrar,"ativos":radar}
-    open(out_path,"w",encoding="utf-8").write(json.dumps(payload,ensure_ascii=False,indent=2))
+    open(out_path,"w",encoding="utf-8").write(json.dumps(sc.sem_nan(payload),ensure_ascii=False,indent=2))
     print(f"  Painel JSON: {out_path} (entrar hoje: {len(entrar)} | radar IB: {len(radar)})")
     return out_path
 

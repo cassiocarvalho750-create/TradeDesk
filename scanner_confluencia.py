@@ -316,7 +316,7 @@ def main():
                          "estrelas": {n: sum(1 for x in hits if x["estrelas"] == n) for n in (4, 3, 2, 1)},
                          "avaliacao": sum(1 for x in hits if x.get("avaliacao"))},
                "ativos": hits}
-    open("painel_confluencia.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False))
+    open("painel_confluencia.json", "w", encoding="utf-8").write(json.dumps(sc.sem_nan(payload), ensure_ascii=False))
     print(f"\n  {len(hits)} ativo(s) | JSON: painel_confluencia.json")
 
 

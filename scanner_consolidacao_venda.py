@@ -184,7 +184,7 @@ def main():
     payload = {"gerado": datetime.date.today().isoformat(),
                "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                "lado": "venda", "funil": funil, "n": len(hits), "ativos": hits}
-    open("painel_consolidacao_venda.json", "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False))
+    open("painel_consolidacao_venda.json", "w", encoding="utf-8").write(json.dumps(sc.sem_nan(payload), ensure_ascii=False))
     print("  JSON: painel_consolidacao_venda.json")
 
 

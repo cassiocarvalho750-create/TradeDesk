@@ -21,11 +21,16 @@
     if(!p){ aviso("Filtro de tendência ainda não rodou. Os cards abaixo são da rodada anterior, sem filtro."); return; }
     if(!p.ligado[setup]){ aviso("Filtro de tendência desligado neste setup: todos os ativos são analisados."); return; }
     const quando=new Date(p.gerado_utc).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-    cx.innerHTML=lados.map(l=>{
+    // o Yahoo as vezes entrega o candle do dia sem fechamento: dizer com que dado a pagina foi feita
+    const dm=s=>s.split("-").reverse().slice(0,2).join("/"), D=p.dados||{};
+    const cand=["EUA","B3"].filter(k=>D[k]).map(k=>`${k} ${dm(D[k].candle)}`).join(", ");
+    const ruim=Object.keys(D).filter(k=>D[k].descartado>D[k].n*0.2);
+    const alerta=ruim.length?`<div class="ft av" style="margin-bottom:8px">O Yahoo não entregou o fechamento do dia para ${ruim.join(" e ")}. Os cards usam o candle de ${dm(D[ruim[0]].candle)}. Rode de novo mais tarde.</div>`:"";
+    cx.innerHTML=alerta+lados.map(l=>{
       const L=p.lista[l], sinal=l==="compra"?">":"<", dir=l==="compra"?"cima":"baixo", tf=l==="compra"?"subindo":"caindo";
       const g={}; L.forEach(x=>(g[x.m]=g[x.m]||[]).push(x));
       const m=MED[setup+"|"+l];
-      return `<details class="ft" style="margin-bottom:8px"><summary><b>Filtro de tendência · ${l}</b>: ${L.length} ativos liberados de ${p.n_analisados} · mensal a favor em ${p.n_mensal[l]} · ${quando}</summary>
+      return `<details class="ft" style="margin-bottom:8px"><summary><b>Filtro de tendência · ${l}</b>: ${L.length} ativos liberados de ${p.n_analisados} · mensal a favor em ${p.n_mensal[l]} · ${quando}${cand?` · candles: ${cand}`:""}</summary>
       <div class="cp">Mensal: médias 9 ${sinal} 21 ${sinal} 50, as três apontadas para ${dir}. Semanal: topos e fundos ${tf}, médias alinhadas (a 9 pode cruzar a 21 na retração) e histórico de respeito às médias. ${p.n_sem_historico} ativos ficaram fora por terem menos de 50 meses de histórico.
       ${m?`<br>No backtest, por operação: liberados ${m[0]}, barrados ${m[1]}.`:""}
       ${Object.keys(g).sort().map(k=>`<h4>${k} (${g[k].length})</h4><div class="ls">${g[k].map(x=>`<span title="${x.x==="retracao"?"Semanal em retração. ":""}${x.p?"Costuma parar na média de "+x.p+". ":""}">${x.t}${x.a?`<i>na ${x.a}</i>`:""}</span>`).join("")}</div>`).join("")}
