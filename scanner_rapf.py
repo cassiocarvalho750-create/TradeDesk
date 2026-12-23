@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""
+============================================================================
+SCANNER RAPF — correcao no diario dentro de tendencia de alta no mensal e semanal
+============================================================================
+  FILTRO (filtro_tendencia.py)
+    mensal com 9 > 21 > 50 apontadas para cima + semanal qualificado,
+    e no semanal a ordem COMPLETA: 9 acima da 21 e a 21 acima da 50
+  CONTEXTO NO DIARIO
+    o preco cai e as medias de 9, 21 e 50 estao as TRES apontadas para baixo
+    (a 9 pode estar abaixo da 21 e da 50)
+  GATILHO
+    o candle que vira a media de 9 para cima. Quando ele vira as tres de uma vez,
+    a linha sai marcada (viraram = 3)
+  EXECUCAO
+    compra stop 1 centavo acima da maxima do candle do gatilho, ja fechado
+    stop 1 centavo abaixo do ULTIMO SUPORTE (ultimo fundo 3x3; se o preco ja
+    furou esse fundo, vale a minima mais baixa desde entao)
+    objetivos 2:1 e 3:1
+  Nao usa MME70, candle de forca nem EMA200.
+
+Medido (225 ativos, nov/2020 a set/2026, teste_rapf.py), por operacao:
+                                     n       2:1       3:1
+  vira a 9, stop no suporte       1577    +0,16R    +0,26R   <- regra adotada
+  vira a 9, stop no candle        1682    +0,06R    +0,09R
+  viram as 3, stop no suporte     1247    +0,18R    +0,26R
+  viram as 3, stop no candle      1353    +0,12R    +0,15R
+  O stop no suporte e melhor de forma consistente. Entre os gatilhos ha empate:
+  ficou a 9 sozinha, que da mais sinais. O mesmo setup nos ativos BARRADOS pelo
+  filtro rendeu o mesmo (+0,19R / +0,26R).
+
+USO:  python scanner_rapf.py [--quick] [--market us|b3]
+Gera painel_rapf.json e grava historico_rapf.csv (forward test).
+============================================================================
+"""
+import argparse, csv, datetime, json, os
+import numpy as np, pandas as pd
+
+TICK = 0.01
+R_MIN, R_MAX = 0.005, 0.15      # mesmo corte do backtest
+PIVO = 3                        # suporte = minima mais baixa que as 3 de cada lado
+JAN_PIVO = 80                   # ate onde procurar o suporte
+N_GRAF = 70                     # candles no grafico
+DIR = os.path.dirname(os.path.abspath(__file__))
+HIST = os.path.join(DIR, "historico_rapf.csv")
+
+
+def ema(s, n): return s.ewm(span=n, adjust=False).mean().values
+
+
+def suporte(l, i):
+    """(preco, posicao) do ultimo suporte conhecido no candle i."""
+    for j in range(i-PIVO, max(PIVO, i-JAN_PIVO), -1):
+        if l[j] <= l[j-PIVO:j+PIVO+1].min():
+            k = j + int(np.argmin(l[j:i+1]))
+            return float(l[k]), k
+    return float(l[i]), i
+
+
+def sinal_em(d, i, e9, e21, e50, funil=None):
+    """Avalia o candle i como gatilho. Devolve dict ou None."""
+    def cnt(k):
+        if funil is not None: funil[k] = funil.get(k, 0) + 1
+    if i < 210 or i >= len(d): return None
+    M = (e9, e21, e50)
+    if not all(m[i-1] <= m[i-2] for m in M): return None
+    cnt("tres_caindo")
+    if not e9[i] > e9[i-1]: return None
+    cnt("mme9_virou")
+    viraram = sum(bool(m[i] > m[i-1]) for m in M)
+    h = d["High"].values; l = d["Low"].values; c = d["Close"].values
+    sup, k = suporte(l, i)
+    entrada = round(float(h[i]) + TICK, 2); stop = round(sup - TICK, 2)
+    risco = entrada - stop
+    if risco <= 0 or not (R_MIN <= risco/entrada <= R_MAX): return None
+    cnt("risco_na_faixa")
+    m3 = (c[i]/c[i-63] - 1.0)*100
+    return {"data_sinal": d.index[i].strftime("%Y-%m-%d"), "entrada": entrada, "stop": stop,
+            "alvo_2r": round(entrada + 2*risco, 2), "alvo_3r": round(entrada + 3*risco, 2),
+            "r_pct": round(risco/entrada*100, 2), "preco": round(float(c[i]), 2),
+            "viraram": viraram, "suporte_data": d.index[k].strftime("%Y-%m-%d"),
+            "mom3": None if np.isnan(m3) else round(float(m3), 0)}
+
+
+def dados_grafico(d, r, e9, e21, e50):
+    """Se o ativo abriu ACIMA do gatilho, a compra sai na abertura e o risco e contado dela."""
+    ini = max(0, len(d) - N_GRAF); pos = lambda x: int(d.index.get_loc(pd.Timestamp(x)) - ini)
+    rr = lambda v: None if not np.isfinite(v) else round(float(v), 2)
+    ent = float(d["Open"].iloc[-1]) if r["execucao"] == "abriu acima" else r["entrada"]
+    risco = ent - r["stop"]
+    r.update(ent_graf=round(ent, 2), alvo2_graf=round(ent + 2*risco, 2), alvo3_graf=round(ent + 3*risco, 2))
+    r["graf"] = {"d": [x.strftime("%Y-%m-%d") for x in d.index[ini:]],
+                 **{k: [rr(v) for v in d[col].values[ini:]] for k, col in
+                    (("o", "Open"), ("h", "High"), ("l", "Low"), ("c", "Close"))},
+                 "m9": [rr(v) for v in e9[ini:]], "m20": [rr(v) for v in e21[ini:]],
+                 "m50": [rr(v) for v in e50[ini:]], "i": pos(r["data_sinal"]), "s": max(0, pos(r["suporte_data"]))}
+
+
+def avalia(tk, d, forming, funil=None):
+    """Linhas do ativo: ORDEM (candle fechado) e/ou FORMANDO (candle de hoje)."""
+    import scanner as sc
+    if len(d) < 220: return []
+    e9, e21, e50 = (ema(d["Close"], n) for n in (9, 21, 50))
+    n = len(d); out = []
+    s = sinal_em(d, n-2 if forming else n-1, e9, e21, e50, funil)
+    # pregao faltando na serie: o "ultimo candle fechado" pode ser velho e a ordem ja ter vencido
+    if s and tk not in sc.DIAS_FALTANDO:
+        s["status"] = "ORDEM"; s["stop_tocado"] = False; s["execucao"] = "aguardando"
+        s["ordem_dia"] = "hoje" if forming else "próximo pregão"
+        if forming:
+            o, hh, ll = (float(d[k].iloc[-1]) for k in ("Open", "High", "Low"))
+            if o > s["entrada"]: s["execucao"] = "abriu acima"
+            elif hh >= s["entrada"]: s["execucao"] = "ativada"
+            s["stop_tocado"] = bool(s["execucao"] != "aguardando" and ll <= s["stop"])
+            s["preco"] = round(float(d["Close"].iloc[-1]), 2)
+        out.append(s)
+    if forming:
+        f = sinal_em(d, n-1, e9, e21, e50)
+        if f:
+            f.update(status="FORMANDO", ordem_dia="amanhã, se confirmar", execucao="—", stop_tocado=False)
+            out.append(f)
+    for r in out: dados_grafico(d, r, e9, e21, e50)
+    return out
+
+
+def registrar(linhas):
+    """Forward test: grava os sinais de candle FECHADO, sem duplicar (data_sinal, ticker)."""
+    campos = ["data_sinal", "ticker", "market", "entrada", "stop", "alvo_2r", "alvo_3r", "r_pct",
+              "viraram", "suporte_data", "mom3", "registrado_em"]
+    ja = set()
+    if os.path.exists(HIST):
+        with open(HIST, encoding="utf-8") as f:
+            for r in csv.DictReader(f): ja.add((r["data_sinal"], r["ticker"]))
+    novos = [x for x in linhas if x["status"] == "ORDEM" and (x["data_sinal"], x["ticker"]) not in ja]
+    novo_arq = not os.path.exists(HIST)
+    with open(HIST, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
+        if novo_arq: w.writeheader()
+        agora = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        for x in novos: w.writerow({**x, "registrado_em": agora})
+    print(f"  [registro RAPF] +{len(novos)} sinais em historico_rapf.csv")
+
+
+def main():
+    import scanner as sc, run_backtest_v2 as rb, filtro_tendencia as ft
+    try: from registro_sinais import _mercado_fechado
+    except Exception: _mercado_fechado = lambda m: False
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--market", choices=["b3", "us", "all"], default="all")
+    ap.add_argument("--chunk", type=int, default=100)
+    a = ap.parse_args()
+    uni = rb.get_universe(quick=a.quick)
+    if a.market == "b3": uni = [t for t in uni if t.endswith(".SA")]
+    elif a.market == "us": uni = [t for t in uni if not t.endswith(".SA")]
+    print(f"Scanner RAPF | {len(uni)} ativos\n")
+    uni = ft.libera(uni, "compra", "rapf")   # mensal + semanal primeiro
+    if ft.LIGADO["rapf"]:                     # e no semanal a ordem completa 9 > 21 > 50
+        uni = [t for t in uni if (ft.estado(t, "compra") or {}).get("p2_medias") == "plena"]
+    funil = {"semanal_ordenado": len(uni), "liquidos": 0}
+    dados = sc.fetch_batch(uni, timeframe="1d", chunk=a.chunk)
+    us, b3 = float(getattr(rb, "US_MIN_VOL_FIN_MI", 5.0)), float(getattr(rb, "B3_MIN_VOL_FIN_MI", 5.0))
+    hoje = pd.Timestamp(datetime.date.today()); hits = []; erros = 0
+    for tk, d in dados.items():
+        try:
+            if d is None or len(d) < 220 or not sc._liquidez_ok(tk, d, us, b3): continue
+            funil["liquidos"] += 1
+            market = "B3" if tk.endswith(".SA") else "EUA"
+            forming = bool(d.index[-1].normalize() == hoje and not _mercado_fechado(market))
+            for r in avalia(tk, d, forming, funil):
+                st = (sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("setor_pt", "")
+                r.update(ticker=tk, market=market, tv=sc.tv_url(tk), forming=forming, setor=st)
+                hits.append(r)
+        except Exception as e:
+            erros += 1; print(f"  [erro] {tk}: {e}")
+    if erros and erros >= max(1, funil["liquidos"]): raise RuntimeError("RAPF: todos os ativos deram erro")
+    hits.sort(key=lambda x: (x["status"] != "ORDEM", -x["viraram"], x["r_pct"]))
+    print(f"\n  [funil] {funil} | {len(hits)} linha(s)\n")
+    for x in hits:
+        print(f"  {x['ticker'].replace('.SA',''):<8}{x['status']:<10}{x['execucao']:<13}entrada {x['entrada']:>9} "
+              f"stop {x['stop']:>9} 2:1 {x['alvo_2r']:>9} 3:1 {x['alvo_3r']:>9} risco {x['r_pct']:.1f}% viraram {x['viraram']}")
+    payload = {"gerado": datetime.date.today().isoformat(),
+               "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+               "funil": funil, "n": len(hits), "ativos": hits}
+    with open("painel_rapf.json", "w", encoding="utf-8") as f:
+        f.write(json.dumps(sc.sem_nan(payload), ensure_ascii=False))
+    try: registrar(hits)
+    except Exception as e: print(f"  [registro RAPF] falhou: {e}")
+
+
+if __name__ == "__main__":
+    main()

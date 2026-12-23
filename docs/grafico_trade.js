@@ -33,6 +33,8 @@
     const P=niv.map(x=>({...x,y:Y(x.v),t:Y(x.v)})).sort((p,q)=>p.t-q.t), M=17;
     for(let i=1;i<P.length;i++) if(P[i].t<P[i-1].t+M) P[i].t=P[i-1].t+M;
     const sobra=P[P.length-1].t-(H-B-4); if(sobra>0){P[P.length-1].t-=sobra; for(let i=P.length-2;i>=0;i--) if(P[i].t>P[i+1].t-M) P[i].t=P[i+1].t-M;}
+    // suporte que define o stop: pontilhado do fundo ate o candle do sinal
+    if(g.s!=null&&g.s<g.i) s+=`<path d="M${f(X(g.s))} ${f(Y(a.stop))}H${f(xs)}" stroke="#f0603a" stroke-width="1.4" stroke-dasharray="2 4"/><circle cx="${f(X(g.s))}" cy="${f(Y(g.l[g.s]))}" r="5" fill="none" stroke="#f0603a" stroke-width="1.6"/>`;
     P.forEach(p=>{ s+=`<path d="M${f(xs)} ${f(p.y)}H${f(xf)}L${f(xf+8)} ${f(p.t)}" fill="none" stroke="${p.c}" stroke-width="1.4" ${p.k==="Entrada"||p.k==="Stop"?"":'stroke-dasharray="5 3"'}/>`
       +`<text class="nv" x="${f(xf+11)}" y="${f(p.t+4)}">${p.k}<tspan dx="6">${n2(p.v)}</tspan></text>`; });
     s+=`<text x="${L}" y="${H-6}">${dm(g.d[0])}</text><text x="${f(xs)}" y="${H-6}" text-anchor="middle">${dm(g.d[g.i])}</text>`;
@@ -40,5 +42,7 @@
   }
   const obs=new ResizeObserver(es=>es.forEach(e=>{const el=e.target,w=Math.round(e.contentRect.width); if(w>0&&w!==el._w){el._w=w; el.innerHTML=svg(el._a,w);}}));
   window.desenhaTrade=(el,a)=>{ if(!a.graf||!a.graf.c||!a.graf.c.length) return; el.classList.add("gt"); el._a=a; obs.observe(el); };
-  window.legendaTrade='<div class="gt-leg"><span><i style="background:#b58af4"></i>MME9</span><span><i style="background:#d29922"></i>EMA20</span><span><i style="background:#7c8cf0"></i>EMA50</span><span><i style="background:#b58af4;opacity:.4;height:10px"></i>candle do sinal</span></div>';
+  // nomes das medias mudam por setup: legendaMedias("MME9","MME21","MME50",true)
+  window.legendaMedias=(a,b,c,sup)=>`<div class="gt-leg"><span><i style="background:#b58af4"></i>${a}</span><span><i style="background:#d29922"></i>${b}</span><span><i style="background:#7c8cf0"></i>${c}</span><span><i style="background:#b58af4;opacity:.4;height:10px"></i>candle do sinal</span>${sup?'<span><i style="width:9px;height:9px;border:1.6px solid #f0603a;border-radius:50%;background:none"></i>suporte do stop</span>':""}</div>`;
+  window.legendaTrade=legendaMedias("MME9","EMA20","EMA50");
 })();

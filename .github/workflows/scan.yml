@@ -8,7 +8,7 @@ on:
         required: false
         default: "ambos"
         type: choice
-        options: ["ambos", "us", "b3", "etf", "forex", "insidebar", "qulla", "pullback", "91", "compressao", "consolidacao", "confluencia"]
+        options: ["ambos", "us", "b3", "etf", "forex", "insidebar", "qulla", "pullback", "91", "rapf", "compressao", "consolidacao", "confluencia"]
       quick:
         description: "Teste rápido (~40 ativos)"
         required: false
@@ -97,6 +97,9 @@ jobs:
           if [ "$TF" = "1d" ] && { [ "$MERCADO" = "91" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_91.py || echo "scanner_91 falhou (seguindo)"
           fi
+          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "rapf" ] || [ "$MERCADO" = "ambos" ]; }; then
+            python scanner_rapf.py || echo "scanner_rapf falhou (seguindo)"
+          fi
           if [ "$TF" = "1d" ] && { [ "$MERCADO" = "compressao" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_compressao.py || echo "scanner_compressao falhou (seguindo)"
           fi
@@ -119,7 +122,7 @@ jobs:
         run: |
           mkdir -p docs
           date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/ultimo_scan.txt
-          for f in painel_humor.json painel_filtro.json painel_qulla.json painel_us.json painel_b3.json painel_us_2h.json painel_b3_2h.json painel_etf.json painel_etf_2h.json painel_us_1wk.json painel_b3_1wk.json painel_us_4h.json painel_b3_4h.json painel_forex.json painel_forex_venda.json painel_insidebar.json painel_pullback.json painel_91.json painel_compressao.json painel_consolidacao.json painel_consolidacao_venda.json painel_confluencia.json painel_confluencia_venda.json painel_setores_forca.json painel_us_radar.json painel_b3_radar.json painel_us_venda.json painel_b3_venda.json painel_us_radar_venda.json painel_b3_radar_venda.json \
+          for f in painel_humor.json painel_filtro.json painel_qulla.json painel_us.json painel_b3.json painel_us_2h.json painel_b3_2h.json painel_etf.json painel_etf_2h.json painel_us_1wk.json painel_b3_1wk.json painel_us_4h.json painel_b3_4h.json painel_forex.json painel_forex_venda.json painel_insidebar.json painel_pullback.json painel_91.json painel_rapf.json painel_compressao.json painel_consolidacao.json painel_consolidacao_venda.json painel_confluencia.json painel_confluencia_venda.json painel_setores_forca.json painel_us_radar.json painel_b3_radar.json painel_us_venda.json painel_b3_venda.json painel_us_radar_venda.json painel_b3_radar_venda.json \
                    scanner_us.json scanner_b3.json \
                    scanner_us_tradedesk_USA.json scanner_b3_tradedesk_BRL.json \
                    scanner_us.html scanner_b3.html \
@@ -135,6 +138,7 @@ jobs:
           git add docs/ || true
           git add historico_sinais_didi.csv historico_sinais_insidebar.csv historico_confluencia.csv historico_pullback.csv historico_estrelas.csv historico_estrelas_venda.csv historico_91.csv historico_pullback_v2.csv || true
           git add setores_map.json || true
+          git add historico_rapf.csv || true
           # qualquer outro arquivo JA RASTREADO que a rodada tenha alterado
           # (scanner_us_tradedesk_USA.json, scanner_b3_tradedesk_BRL.json...).
           # Sem isto sobra mudanca nao commitada e o pull --rebase abaixo falha

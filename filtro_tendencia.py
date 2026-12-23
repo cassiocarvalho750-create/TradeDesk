@@ -21,6 +21,7 @@ LIGADO = {
     "etf": True,
     "forex": True,              # pares e commodities
     "9.1": True,
+    "rapf": True,               # RAPF: correcao no diario com o semanal ainda em ordem
     "retorno": True,            # Retorno a media
     "qulla": True,
     "consolidacao": True,       # figuras altistas
