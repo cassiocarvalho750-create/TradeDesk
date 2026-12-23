@@ -122,6 +122,26 @@ def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None):
     }
 
 
+N_GRAF = 40            # candles no grafico do card
+
+
+def dados_grafico(d, r, e9, e20, e50):
+    """Candles e niveis para o grafico da pagina. Se o ativo abriu ACIMA do gatilho a compra
+    sai na abertura, entao o risco e os objetivos 2:1 e 3:1 sao contados dela."""
+    n = len(d); ini = max(0, n - N_GRAF)
+    i = d.index.get_loc(pd.Timestamp(r["data_sinal"])) if pd.Timestamp(r["data_sinal"]) in d.index else n-1
+    rr = lambda v: None if not np.isfinite(v) else round(float(v), 2)
+    ent = float(d["Open"].iloc[-1]) if r.get("execucao") == "abriu acima" else r["entrada"]
+    risco = ent - r["stop"]
+    r["ent_graf"] = round(ent, 2)
+    r["alvo2_graf"] = round(ent + 2*risco, 2); r["alvo3_graf"] = round(ent + 3*risco, 2)
+    r["graf"] = {"d": [x.strftime("%Y-%m-%d") for x in d.index[ini:]],
+                 **{k: [rr(v) for v in d[col].values[ini:]] for k, col in
+                    (("o", "Open"), ("h", "High"), ("l", "Low"), ("c", "Close"))},
+                 "m9": [rr(v) for v in e9[ini:]], "m20": [rr(v) for v in e20[ini:]],
+                 "m50": [rr(v) for v in e50[ini:]], "i": int(i - ini)}
+
+
 def avalia(tk, d, forming, funil=None):
     """Linhas do ativo: ORDEM (candle fechado) e/ou FORMANDO (candle de hoje)."""
     def conta(k):
@@ -155,6 +175,7 @@ def avalia(tk, d, forming, funil=None):
             f["status"] = "FORMANDO"; f["ordem_dia"] = "amanhã, se confirmar"
             f["execucao"] = "—"; f["stop_tocado"] = False
             out.append(f)
+    for r in out: dados_grafico(d, r, e9, e20, e50)
     if out: conta("sinais")
     return out
 

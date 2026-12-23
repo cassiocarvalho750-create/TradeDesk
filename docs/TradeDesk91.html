@@ -72,6 +72,10 @@
   .mk small{color:var(--muted)}
   .regras{max-width:1200px;margin:0 auto;padding:10px 24px 0;font-size:12px;color:var(--muted);line-height:1.6}
   .regras b{color:var(--ink)}
+  .graficos{max-width:1200px;margin:0 auto;padding:0 24px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+  .gcard{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px;min-width:0}
+  .gcard .cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+  .gcard .cab .r{margin-left:auto;font-size:12px;color:#9fb0c3}
   footer{padding:16px 24px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center}
 </style>
 </head>
@@ -160,6 +164,7 @@
     <tbody id="tbody"><tr><td colspan="11" class="empty">Carregando…</td></tr></tbody>
   </table>
 </div>
+<div class="graficos" id="graficos"></div>
 
 <footer>
   <b>Contexto:</b> fechamento acima da EMA200 · mínima encostou na EMA20 ou EMA50 nos últimos 10 pregões · MME70 subindo mais de 0,15% em 5 pregões.
@@ -184,6 +189,7 @@
   </div>
 </dialog>
 
+<script src="grafico_trade.js"></script>
 <script>
 "use strict";
 const LS_REPO="td_repo", LS_TOK="td_token";
@@ -193,7 +199,7 @@ function setStatus(msg, kind){ $("status").textContent=msg; const d=$("dot"); d.
 function fmt(v,d){return v==null?"—":Number(v).toFixed(d==null?2:d);}
 function pctTag(v){ if(v==null) return "—"; const s=(v>0?"+":"")+Math.round(v)+"%"; return `<span class="mom${v>=60?' big':''}">${s}</span>`; }
 
-function linhaAtivo(a){
+function statusAtivo(a){
   let st;
   if(a.status==="ORDEM"){
     st=`<span class="badge ordem" title="Candle do sinal já fechou">ordem ${a.ordem_dia||""}</span>`;
@@ -206,6 +212,22 @@ function linhaAtivo(a){
   }else{
     st=`<span class="badge form" title="O candle de hoje ainda está aberto. Só vira sinal se fechar assim.">formando</span>`;
   }
+  return st;
+}
+
+// um card com o grafico de cada linha da tabela, na mesma ordem
+function renderGraficos(list){
+  const g=$("graficos"); g.innerHTML="";
+  list.filter(a=>a.graf).forEach(a=>{
+    const c=document.createElement("div"); c.className="gcard";
+    const gap=a.execucao==="abriu acima"?" · entrada na abertura":"";
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaTrade}`;
+    g.appendChild(c); desenhaTrade(c.children[1],a);
+  });
+}
+
+function linhaAtivo(a){
+  const st=statusAtivo(a);
   const off=a.mercado_ok===false;
   const mkt=a.market||"";
   const fraco=a.mom_fraco?`<span class="tag-fraco" title="Momentum de 3 meses negativo: o ativo cumpre o contexto mas vem fraco no trimestre">3M negativo</span>`:"";
@@ -239,6 +261,7 @@ function renderMercado(m){
 function render(list, gerado){
   const tb=$("tbody");
   if(!list.length){
+    $("graficos").innerHTML="";
     const f=window.__funil||{};
     $("meta").innerHTML=`Nenhum sinal do 9.1 · dados de <b>${gerado||'—'}</b>`
       + (f.liquidos?` · funil: ${f.liquidos} líquidos → <b>${f.c1_acima_ema200||0}</b> acima da EMA200 → <b>${f.c3_mme70_subindo||0}</b> com MME70 subindo → <b>${f.c2_retracao||0}</b> em retração (1+2+3) → <b>${f.gatilho_mme9_virou||0}</b> com a MME9 virando hoje → <b>${f.candle_forca||0}</b> com candle de força → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
@@ -255,6 +278,7 @@ function render(list, gerado){
   const nForm=list.filter(x=>x.status==="FORMANDO").length;
   $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns) para o próximo pregão</b> · ${nForm} formando · dados de <b>${gerado||'—'}</b>`;
   tb.innerHTML=list.map(linhaAtivo).join("");
+  renderGraficos(list);
 }
 
 async function loadData(){
