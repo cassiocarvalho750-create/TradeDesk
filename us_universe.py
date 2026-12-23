@@ -114,6 +114,27 @@ US_INDICES = [
     "ZION","ZM","ZS","ZTS","ZWS",
 ]
 
+# Incluidos em 23/12/2026: membros do S&P 500 e do S&P MidCap 400 que faltavam na lista
+# acima (ela e de jul/2026). Ex.: ROIV, que entrou no S&P 500 em 21/12/2026.
+US_INCLUIDOS_2026_12 = [
+    "ALK","ALV","AN","ANF","APPF","ASB","ASH","AVNT","BBWI","BC",
+    "BCO","BDC","BHF","BILL","CAR","CBT","CDP","CHH","CLF","CNH",
+    "CNO","CNX","COLM","CROX","CUZ","CVLT","CXT","DLB","DOCS","DUOL",
+    "EEFT","EGP","ELF","EPR","ESAB","ESNT","EXLS","EXPO","FCN","FERG",
+    "FFIN","FHI","FN","FOUR","FTI","G","GATX","GEF","GHC","GNTX",
+    "GPK","GXO","HAE","HGV","HLNE","HOG","HOMB","HRB","HWC","HZN",
+    "IBOC","INGR","IPGP","IRT","JAZZ","JHX","KBH","KBR","KD","KNF",
+    "KRC","KRG","LIVN","LOPE","LPX","M","MAT","MMS","MOG-A","MORN",
+    "MTDR","MTG","MTN","MUR","MZTI","NJR","NOVT","NVST","NVT","NXST",
+    "OGS","OLED","OLLI","OPCH","OVV","OZK","PATH","PBF","PCTY","PEGA",
+    "PII","PK","PLNT","POR","POST","PSN","PVH","QLYS","RBA","RH",
+    "RIG","RLI","RNR","ROIV","SAIC","SBRA","SHC","SIGI","SKYD","SLGN",
+    "SLM","SMG","SON","SR","ST","STWD","SYNA","THO","TNL","TREX",
+    "TXCP","UFPI","VC","VMRK","VNT","VVV","VYLR","WEX","WFRD","WHR",
+    "WING","XRAY","YETI",
+]
+US_INDICES = sorted(set(US_INDICES) | set(US_INCLUIDOS_2026_12))
+
 B3_TODAS = [
     "ABCB4.SA","ABEV3.SA","AESB3.SA","AGRO3.SA","ALOS3.SA","ALUP11.SA","ANIM3.SA","ASAI3.SA","AURE3.SA","AZUL4.SA",
     "AZZA3.SA","B3SA3.SA","BBAS3.SA","BBDC3.SA","BBDC4.SA","BBSE3.SA","BEEF3.SA","BMGB4.SA","BPAC11.SA","BPAN4.SA",
