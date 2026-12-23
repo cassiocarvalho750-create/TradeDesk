@@ -390,3 +390,5 @@ data,ordem_geral,estrelas,ordem_subgrupo,combo,ticker,market,entrada,stop,alvo_3
 2026-12-23,13,1,7,5 (sem figura),NDAQ,EUA,114.24,107.93,133.17,5.52,False,True,False,False,,,,False,,57.0,False,False,,False,True,20,4,1.18,18.0,
 2026-12-23,14,1,8,5 (sem figura),GKOS,EUA,279.45,248.64,371.88,11.03,False,True,False,False,,,,False,,50.2,True,False,,True,False,20,8,3.17,54.6,
 2026-12-23,15,1,9,5 (sem figura),RGEN,EUA,181.99,165.11,232.63,9.28,False,True,False,False,,,,False,,48.9,True,False,,True,True,50,5,0.67,13.9,
+2026-12-23,8,1,2,7+5,SBRA,EUA,22.4,21.32,25.64,4.82,False,True,False,True,RETANGULO,14,52,True,22.49,61.8,True,False,,False,False,20,4,1.01,13.2,
+2026-12-23,11,1,5,7+5,DESK3,B3,20.4,20.02,21.54,1.86,False,True,False,True,RETANGULO,14,86,True,20.52,58.8,False,True,,False,False,20,6,0.53,11.6,

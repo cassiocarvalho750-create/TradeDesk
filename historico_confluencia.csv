@@ -1014,3 +1014,5 @@ data,ordem_geral,prioridade,ordem_subgrupo,ticker,market,entrada,stop,alvo,r_pct
 2026-12-23,7,3,1,MPLX,EUA,58.64,55.49,68.09,5.37,True,False,False,False,5.0,3.0,9.0,fraco,ABERTURA,59.4,,,,False,,
 2026-12-23,8,3,2,IMVT,EUA,36.37,33.43,45.19,8.08,True,False,False,False,9.0,7.0,-5.0,fraco,ABERTURA,41.4,,,,False,,
 2026-12-23,9,3,3,NDAQ,EUA,114.24,107.93,133.17,5.52,True,False,False,False,9.0,21.0,48.0,medio,ADXHOJE,57.0,,,,False,,
+2026-12-23,5,2,5,SBRA,EUA,22.4,21.32,25.64,4.82,True,False,False,False,8.0,15.0,19.0,medio,ATRASADO,61.8,,,,True,RETANGULO,EM_FORMACAO
+2026-12-23,6,2,6,DESK3,B3,20.4,20.02,21.54,1.86,True,False,False,False,2.0,5.0,16.0,fraco,CRUZ_6_10D,58.8,,,,True,RETANGULO,EM_FORMACAO
