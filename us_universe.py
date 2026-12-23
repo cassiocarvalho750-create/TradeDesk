@@ -153,6 +153,24 @@ B3_TODAS = [
     "VULC3.SA","WEGE3.SA","WIZC3.SA","YDUQ3.SA",
 ]
 
+# Revisao de 23/12/2026 com a composicao do IBrX 100 e do SMLL.
+# Codigos trocados: o antigo saiu da bolsa e o Yahoo nao o acha mais.
+B3_TROCADOS = {
+    "ELET3.SA": "AXIA3.SA", "ELET6.SA": "AXIA6.SA", "EMBR3.SA": "EMBJ3.SA",
+    "NTCO3.SA": "NATU3.SA", "MRFG3.SA": "MBRF3.SA", "BRFS3.SA": "MBRF3.SA",
+    "PETZ3.SA": "AUAU3.SA", "GUAR3.SA": "RIAA3.SA", "TRPL4.SA": "ISAE4.SA",
+    "CCRO3.SA": "MOTV3.SA",
+}
+B3_INCLUIDOS_2026_12 = [
+    "ALPA4.SA","ARML3.SA","AUAU3.SA","AXIA3.SA","AXIA6.SA","BMOB3.SA","BRBI11.SA","BRSR6.SA",
+    "CURY3.SA","DESK3.SA","ECOR3.SA","EMBJ3.SA","EVEN3.SA","FESA4.SA","GGPS3.SA","GRND3.SA",
+    "HBSA3.SA","ISAE4.SA","JSLG3.SA","LAVV3.SA","LOGG3.SA","MBRF3.SA","MDNE3.SA","MILS3.SA",
+    "NATU3.SA","OPCT3.SA","ORVR3.SA","PGMN3.SA","PINE4.SA","PLPL3.SA","PNVL3.SA","POMO3.SA",
+    "PRNR3.SA","RIAA3.SA","SAUD3.SA","SMFT3.SA","SOJA3.SA","TEND3.SA","TFCO4.SA","TGMA3.SA",
+    "VLID3.SA","VTRU3.SA",
+]
+B3_TODAS = sorted((set(B3_TODAS) - set(B3_TROCADOS)) | set(B3_TROCADOS.values()) | set(B3_INCLUIDOS_2026_12))
+
 def get_us_indices(): return list(US_INDICES)
 def get_b3_todas():   return list(B3_TODAS)
 def get_us_large():   return list(US_INDICES)

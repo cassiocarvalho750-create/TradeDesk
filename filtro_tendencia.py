@@ -84,6 +84,14 @@ def _grava(m):
         c = q.pop("_c"); q["candle"] = max(c, key=c.get)
         f = q.pop("_f"); q["faltando"] = sorted(x for x, n in f.items() if n > 0.2*q["n"])
     m["dados"] = dq
+    # por que cada ativo NAO esta na lista de compra: M=medias do mensal fora de ordem, I=alguma
+    # delas nao aponta para cima, T=topos e fundos do semanal, S=medias do semanal, R=respeito, L=liquidez
+    def motivo(e):
+        x = e["compra"]
+        return "".join(k for k, ruim in (("M", not x["mensal_alinhado"]), ("I", not x["mensal_apontado"]),
+            ("T", not x["p1_topos_fundos"]), ("S", x["p2_medias"] == "nao"), ("R", not x["p3_respeita"]),
+            ("L", not e["liq"])) if ruim)
+    barrados = {t: motivo(e) for t, e in m["estados"].items() if not (e["compra"]["liberado"] and e["liq"])}
     # versao enxuta para as paginas: so a lista e as contagens
     lista = {l: [{"t": t.replace(".SA", ""), "m": m["estados"][t]["mercado"],
                   "p": m["estados"][t][l]["media_parada"], "a": m["estados"][t][l]["apoio_agora"],
@@ -91,7 +99,8 @@ def _grava(m):
     with open(os.path.join(DIR, "painel_filtro.json"), "w", encoding="utf-8") as f:
         json.dump({"gerado": m["gerado"], "gerado_utc": m["gerado_utc"], "ligado": LIGADO,
                    "n_analisados": m["n_analisados"], "n_mensal": m["n_mensal"],
-                   "n_sem_historico": len(m["sem_historico"]), "dados": m["dados"], "lista": lista}, f, ensure_ascii=False)
+                   "n_sem_historico": len(m["sem_historico"]), "dados": m["dados"], "barrados_compra": barrados,
+                   "sem_historico": sorted(m["sem_historico"]), "nao_baixaram": sorted(m["falhou"]), "lista": lista}, f, ensure_ascii=False)
 
 
 def garante(tickers):
