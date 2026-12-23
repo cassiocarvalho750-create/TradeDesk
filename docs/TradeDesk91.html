@@ -218,10 +218,10 @@ function statusAtivo(a){
 }
 
 // mesmo ativo e mesmo candle de sinal na aba RAPF: e uma operacao so, nao duas.
-// No backtest, os sinais do 9.1 que tambem eram RAPF renderam +0,16R; os outros, +0,02R.
+// No backtest, os sinais do 9.1 que tambem eram RAPF renderam +0,12R; os outros, +0,03R.
 let RAPF=new Set(), rapfDia=null;
 const noRapf=a=>RAPF.has(a.ticker+"|"+a.data_sinal);
-const tagRapf=a=>noRapf(a)?` <span class="badge rapf" title="O mesmo candle também deu sinal no RAPF. É uma operação só: não entre nas duas. No backtest, os sinais do 9.1 que também eram RAPF renderam +0,16R por operação; os outros, +0,02R.">também no RAPF</span>`:"";
+const tagRapf=a=>noRapf(a)?` <span class="badge rapf" title="O mesmo candle também deu sinal no RAPF. É uma operação só: não entre nas duas. No backtest, os sinais do 9.1 que também eram RAPF renderam +0,12R por operação; os outros, +0,03R.">também no RAPF</span>`:"";
 
 // um card com o grafico de cada linha da tabela, na mesma ordem
 function renderGraficos(list){

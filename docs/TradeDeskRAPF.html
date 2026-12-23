@@ -152,7 +152,7 @@
 <!-- [/humor_sp500_web] -->
 
 <div class="mkts" id="mkts"></div>
-<div class="regras"><b>Filtro:</b> mensal com 9 &gt; 21 &gt; 50 apontadas para cima e semanal qualificado, com a 9 acima da 21 e a 21 acima da 50. <b>Diário:</b> o preço cai e as médias de 9, 21 e 50 estão as três apontadas para baixo, com a de 9 caindo há pelo menos 2 pregões. <b>Gatilho:</b> o candle que vira a média de 9 para cima. <b>Entrada:</b> compra stop 1 centavo acima da máxima desse candle, depois de fechado. <b>Stop:</b> 1 centavo abaixo do último suporte. <b>Objetivos:</b> 2:1 e 3:1.</div>
+<div class="regras"><b>Filtro:</b> mensal com 9 &gt; 21 &gt; 50 apontadas para cima e semanal qualificado, com a 9 acima da 21 e a 21 acima da 50. <b>Diário:</b> o preço cai e as médias de 9 e 21 estão apontadas para baixo, a de 9 há pelo menos 2 pregões. A de 50 pode estar subindo ou caindo. <b>Gatilho:</b> o candle que vira a média de 9 para cima. <b>Entrada:</b> compra stop 1 centavo acima da máxima desse candle, depois de fechado. <b>Stop:</b> 1 centavo abaixo do último suporte. <b>Objetivos:</b> 2:1 e 3:1.</div>
 <div class="meta" id="meta">Carregando dados publicados…</div>
 
 <div class="wrap">
@@ -160,18 +160,19 @@
     <thead><tr>
       <th>Ativo</th><th>Merc</th><th>Status</th>
       <th>Preço</th><th title="Compra stop 1 centavo acima da máxima do candle do gatilho. Se o ativo abriu acima dela, é o preço de abertura.">Entrada</th><th>Stop</th><th>2:1</th><th>3:1</th>
-      <th>Risco</th><th>Viraram</th><th>Sinal</th>
+      <th>Risco</th><th title="Médias que caíam na véspera e viraram para cima no candle do sinal">Viraram</th><th title="Direção da média de 50 no candle do sinal">MM50</th><th>Sinal</th>
     </tr></thead>
-    <tbody id="tbody"><tr><td colspan="11" class="empty">Carregando…</td></tr></tbody>
+    <tbody id="tbody"><tr><td colspan="12" class="empty">Carregando…</td></tr></tbody>
   </table>
 </div>
 <div class="graficos" id="graficos"></div>
 
 <footer>
-  <b>Backtest</b> (225 ativos, nov/2020 a set/2026, 1.299 operações, já com slippage de 0,10% por lado): saindo tudo no 2:1, 38% de acerto e <b>+0,14R</b>; tudo no 3:1, 30% e <b>+0,24R</b>; metade em cada, +0,19R. Tempo típico na operação: 15 a 18 pregões. Em 2022 o setup perdeu, e em 2025 e 2026 ficou perto de zero.<br>
+  <b>Backtest</b> (225 ativos, nov/2020 a set/2026, 1.963 operações, já com slippage de 0,10% por lado): saindo tudo no 2:1, 38% de acerto e <b>+0,11R</b>; tudo no 3:1, 29% e <b>+0,20R</b>; metade em cada, +0,16R. Tempo típico na operação: 14 a 17 pregões. Em 2022 o setup perdeu, e em 2025 e 2026 ficou perto de zero.<br>
+  <b>Média de 50:</b> com ela caindo na véspera, +0,14R no 2:1 e +0,24R no 3:1; com ela subindo, +0,06R e +0,14R. A diferença pode ser acaso.<br>
   <b>Queda da média de 9:</b> quando ela caiu só 1 pregão antes de virar, o ganho foi quase nulo (+0,01R no 2:1). Por isso são exigidos 2.<br>
   <b>Stop:</b> em medição anterior, sem slippage, no último suporte rendeu mais que na mínima do candle do gatilho (+0,06R no 2:1 e +0,09R no 3:1). <b>Gatilho:</b> esperar as três médias virarem deu praticamente o mesmo (+0,18R e +0,26R), com menos sinais.<br>
-  <b>Atenção:</b> o mesmo setup nos ativos barrados pelo filtro mensal + semanal rendeu igual. E a cesta do teste só tem empresas que existem hoje, o que melhora qualquer resultado de compra.<br>
+  <b>Atenção:</b> o mesmo setup nos ativos barrados pelo filtro mensal + semanal rendeu igual ou um pouco mais. E a cesta do teste só tem empresas que existem hoje, o que melhora qualquer resultado de compra.<br>
   Os sinais ficam gravados em historico_rapf.csv para acompanhamento. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
 
@@ -243,7 +244,8 @@ function linhaAtivo(a){
     <td class="mono up">${fmt(a.alvo2_graf)}</td>
     <td class="mono up">${fmt(a.alvo3_graf)}</td>
     <td class="mono">${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%</td>
-    <td>${a.viraram===3?"9, 21 e 50":a.viraram===2?"duas":"só a 9"}</td>
+    <td>${(a.quais||[9]).length===1?"só a 9":(a.quais||[]).join(", ").replace(/, (\d+)$/," e $1")}</td>
+    <td>${a.ma50||"—"}</td>
     <td class="mono">${(a.data_sinal||"").split("-").reverse().slice(0,2).join("/")}</td>
   </tr>`;
 }
@@ -263,11 +265,11 @@ function render(list, gerado){
   const tb=$("tbody");
   if(!list.length){
     $("graficos").innerHTML="";
-    if(!gerado){ $("meta").textContent="O RAPF ainda não rodou."; tb.innerHTML=`<tr><td colspan="11" class="empty">Sem dados ainda. Rode o scanner para a aba aparecer preenchida.</td></tr>`; return; }
+    if(!gerado){ $("meta").textContent="O RAPF ainda não rodou."; tb.innerHTML=`<tr><td colspan="12" class="empty">Sem dados ainda. Rode o scanner para a aba aparecer preenchida.</td></tr>`; return; }
     const f=window.__funil||{};
     $("meta").innerHTML=`Nenhum sinal do RAPF · dados de <b>${gerado||'—'}</b>`
-      + (f.liquidos?` · funil: ${f.liquidos} líquidos com o semanal em ordem → <b>${f.tres_caindo||0}</b> com as três médias caindo no diário → <b>${f.mme9_caindo_2d||0}</b> com a 9 caindo há 2 pregões ou mais → <b>${f.mme9_virou||0}</b> com a 9 virando para cima → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
-    tb.innerHTML=`<tr><td colspan="11" class="empty">Nenhum ativo deu o gatilho do RAPF hoje.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
+      + (f.liquidos?` · funil: ${f.liquidos} líquidos com o semanal em ordem → <b>${f.medias_caindo||0}</b> com as médias de 9 e 21 caindo no diário → <b>${f.mme9_caindo_2d||0}</b> com a 9 caindo há 2 pregões ou mais → <b>${f.mme9_virou||0}</b> com a 9 virando para cima → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
+    tb.innerHTML=`<tr><td colspan="12" class="empty">Nenhum ativo deu o gatilho do RAPF hoje.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
     return;
   }
   // ordens antes de "formando"; depois quem virou mais medias; depois o menor risco

@@ -7,11 +7,11 @@ SCANNER RAPF — correcao no diario dentro de tendencia de alta no mensal e sema
     mensal com 9 > 21 > 50 apontadas para cima + semanal qualificado,
     e no semanal a ordem COMPLETA: 9 acima da 21 e a 21 acima da 50
   CONTEXTO NO DIARIO
-    o preco cai e as medias de 9, 21 e 50 estao as TRES apontadas para baixo
-    (a 9 pode estar abaixo da 21 e da 50), e a 9 vem caindo ha pelo menos 2 pregoes
+    o preco cai e as medias de 9 e 21 estao apontadas para baixo, a 9 ha pelo menos
+    2 pregoes. A media de 50 fica LIVRE: pode estar subindo ou caindo (desde 23/12/2026)
   GATILHO
-    o candle que vira a media de 9 para cima. Quando ele vira as tres de uma vez,
-    a linha sai marcada (viraram = 3)
+    o candle que vira a media de 9 para cima. A pagina mostra quais medias viraram
+    nesse candle (estavam caindo na vespera e passaram a subir)
   EXECUCAO
     compra stop 1 centavo acima da maxima do candle do gatilho, ja fechado
     stop 1 centavo abaixo do ULTIMO SUPORTE (ultimo fundo 3x3; se o preco ja
@@ -19,8 +19,9 @@ SCANNER RAPF — correcao no diario dentro de tendencia de alta no mensal e sema
     objetivos 2:1 e 3:1
   Nao usa MME70, candle de forca nem EMA200.
 
-REGRA ATUAL medida com slippage de 0,10% por lado (teste_rapf_2d.py, 1.299 operacoes):
-  2:1 +0,14R (38% de acerto)   3:1 +0,24R (30%)   metade em cada +0,19R
+REGRA ATUAL (50 livre) com slippage de 0,10% por lado (teste_rapf_50livre.py, 1.963 operacoes):
+  2:1 +0,11R (38% de acerto)   3:1 +0,20R (29%)   metade em cada +0,16R
+  so com a 50 caindo na vespera (1.299): +0,14R / +0,24R | com a 50 subindo (664): +0,06R / +0,14R
   Queda minima da 9 (teste_rapf_q9.py): 1 dia +0,12/+0,21R | 2 dias +0,14/+0,24R |
   3 dias +0,13/+0,22R. Quando a 9 caiu so 1 dia: +0,01/+0,07R. Diferenca nao conclusiva.
   A 50 caindo na vespera (teste_rapf_50.py): +0,12/+0,21R, contra +0,10/+0,19R com ela livre.
@@ -45,6 +46,7 @@ import numpy as np, pandas as pd
 TICK = 0.01
 R_MIN, R_MAX = 0.005, 0.15      # mesmo corte do backtest
 PIVO = 3                        # suporte = minima mais baixa que as 3 de cada lado
+EXIGE_50_CAINDO = False         # True volta a exigir a MME50 caindo na vespera
 QUEDA_9 = 2                     # pregoes seguidos, no minimo, com a MME9 caindo antes do gatilho
 JAN_PIVO = 80                   # ate onde procurar o suporte
 N_GRAF = 70                     # candles no grafico
@@ -70,13 +72,15 @@ def sinal_em(d, i, e9, e21, e50, funil=None):
         if funil is not None: funil[k] = funil.get(k, 0) + 1
     if i < 210 or i >= len(d): return None
     M = (e9, e21, e50)
-    if not all(m[i-1] <= m[i-2] for m in M): return None
-    cnt("tres_caindo")
+    caia = [bool(m[i-1] <= m[i-2]) for m in M]
+    if not (caia[0] and caia[1] and (caia[2] or not EXIGE_50_CAINDO)): return None
+    cnt("medias_caindo")
     if not all(e9[i-k] <= e9[i-k-1] for k in range(1, QUEDA_9+1)): return None
     cnt("mme9_caindo_2d")
     if not e9[i] > e9[i-1]: return None
     cnt("mme9_virou")
-    viraram = sum(bool(m[i] > m[i-1]) for m in M)
+    virou = [k for k, m, q in zip((9, 21, 50), M, caia) if q and m[i] > m[i-1]]   # caia na vespera e agora sobe
+    viraram = len(virou)
     h = d["High"].values; l = d["Low"].values; c = d["Close"].values
     sup, k = suporte(l, i)
     entrada = round(float(h[i]) + TICK, 2); stop = round(sup - TICK, 2)
@@ -87,7 +91,8 @@ def sinal_em(d, i, e9, e21, e50, funil=None):
     return {"data_sinal": d.index[i].strftime("%Y-%m-%d"), "entrada": entrada, "stop": stop,
             "alvo_2r": round(entrada + 2*risco, 2), "alvo_3r": round(entrada + 3*risco, 2),
             "r_pct": round(risco/entrada*100, 2), "preco": round(float(c[i]), 2),
-            "viraram": viraram, "suporte_data": d.index[k].strftime("%Y-%m-%d"),
+            "viraram": viraram, "quais": virou, "ma50": "subindo" if e50[i] > e50[i-1] else "caindo",
+            "suporte_data": d.index[k].strftime("%Y-%m-%d"),
             "mom3": None if np.isnan(m3) else round(float(m3), 0)}
 
 
