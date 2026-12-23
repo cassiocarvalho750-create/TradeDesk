@@ -16,7 +16,7 @@
   const aviso=t=>{cx.innerHTML=`<div class="ft av">${t}</div>`;};
   // resultado medido na cesta de backtest (225 ativos, nov/2020 a set/2026)
   const MED={"didi|compra":["+0,108R","+0,176R"],"didi|venda":["−0,139R","−0,152R"],
-             "9.1|compra":["+0,045R","+0,508R"],"retorno|compra":["+0,218R","+0,328R"]};
+             "9.1|compra":["+0,113R","+0,295R"],"retorno|compra":["+0,218R","+0,328R"]};
   fetch("painel_filtro.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(p=>{
     if(!p){ aviso("Filtro de tendência ainda não rodou. Os cards abaixo são da rodada anterior, sem filtro."); return; }
     if(!p.ligado[setup]){ aviso("Filtro de tendência desligado neste setup: todos os ativos são analisados."); return; }
@@ -24,8 +24,8 @@
     // o Yahoo as vezes entrega o candle do dia sem fechamento: dizer com que dado a pagina foi feita
     const dm=s=>s.split("-").reverse().slice(0,2).join("/"), D=p.dados||{};
     const cand=["EUA","B3"].filter(k=>D[k]).map(k=>`${k} ${dm(D[k].candle)}`).join(", ");
-    const ruim=Object.keys(D).filter(k=>D[k].descartado>D[k].n*0.2);
-    const alerta=ruim.length?`<div class="ft av" style="margin-bottom:8px">O Yahoo não entregou o fechamento do dia para ${ruim.join(" e ")}. Os cards usam o candle de ${dm(D[ruim[0]].candle)}. Rode de novo mais tarde.</div>`:"";
+    const ruim=Object.keys(D).filter(k=>(D[k].faltando||[]).length);
+    const alerta=ruim.length?`<div class="ft av" style="margin-bottom:8px"><b>Dados incompletos.</b> O Yahoo não entregou o pregão de ${ruim.map(k=>D[k].faltando.map(dm).join(", ")+" ("+k+")").join(" e ")}. Os sinais desses ativos podem estar errados: não opere por esta rodada e rode de novo mais tarde.</div>`:"";
     cx.innerHTML=alerta+lados.map(l=>{
       const L=p.lista[l], sinal=l==="compra"?">":"<", dir=l==="compra"?"cima":"baixo", tf=l==="compra"?"subindo":"caindo";
       const g={}; L.forEach(x=>(g[x.m]=g[x.m]||[]).push(x));

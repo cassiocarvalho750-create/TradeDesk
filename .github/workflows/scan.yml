@@ -8,7 +8,7 @@ on:
         required: false
         default: "ambos"
         type: choice
-        options: ["ambos", "us", "b3", "etf", "forex", "insidebar", "qulla", "pullback", "compressao", "consolidacao", "confluencia"]
+        options: ["ambos", "us", "b3", "etf", "forex", "insidebar", "qulla", "pullback", "91", "compressao", "consolidacao", "confluencia"]
       quick:
         description: "Teste rápido (~40 ativos)"
         required: false

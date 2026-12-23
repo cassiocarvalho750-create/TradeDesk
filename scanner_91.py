@@ -11,12 +11,18 @@ Setup medido em dez/2026 (_dl5, _dl6, _dl7 em C:\\TradeDesk):
     3) MME70 subindo mais de 0,15% em 5 pregoes
   GATILHO (9.1 estrito)
     a MME9 vinha caindo ha 3 candles e VIRA para cima no candle de sinal
+    e esse candle tem que ser um CANDLE DE FORCA (dez/2026): verde, fechando no
+    quarto superior, com corpo de pelo menos 0,8 ATR. Mesma regua do Retorno a media.
   EXECUCAO
     compra stop 1 centavo acima da maxima do candle de sinal
     stop 1 centavo abaixo da minima do mesmo candle
     saida INTEIRA no primeiro fechamento abaixo da EMA20 (sem parcial)
 
-Resultado medido (225 ativos, 2023-2026, 1.864 trades):
+Medido com o filtro mensal + semanal (225 ativos, nov/2020 a set/2026):
+  com candle de forca    286 trades, 32% de acerto, +0,11R
+  sem exigir a forca     994 trades, 28% de acerto, +0,05R  (diferenca nao conclusiva)
+
+Medicao antiga, SEM o filtro e SEM candle de forca (225 ativos, 2023-2026, 1.864 trades):
   34% de acerto, +0,683R por trade, cerca de 466 sinais por ano.
   Referencias: 9.1 sem o contexto 1+2+3 rende +0,544R; um candle qualquer
   dentro de 1+2+3, com a mesma mecanica, rende +0,644R. Ou seja: o contexto e
@@ -46,6 +52,7 @@ RETR_JAN = 10          # pregoes para a retracao (criterio 2)
 RETR_TOL = 1.005       # encostar = chegar a 0,5% da media
 INCL_LIM = 0.15        # criterio 3: MME70 em 5 pregoes
 R_MIN, R_MAX = 0.005, 0.15
+EXIGE_FORCA = True     # o candle que vira a MME9 tem que ser candle de forca (False desliga)
 DIR = os.path.dirname(os.path.abspath(__file__))
 HIST = os.path.join(DIR, "historico_91.csv")
 
@@ -53,7 +60,16 @@ HIST = os.path.join(DIR, "historico_91.csv")
 def ema(s, n): return s.ewm(span=n, adjust=False).mean()
 
 
-def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None):
+def candle_forca(d, i):
+    """(ok, corpo em ATR) — a definicao do Retorno a media, sem copia-la."""
+    from scanner_pullback import atr, FECHA_TOPO, CORPO_ATR
+    at = atr(d.iloc[:i+1])[-1]
+    o, h, l, c = (float(d[k].iloc[i]) for k in ("Open", "High", "Low", "Close"))
+    if not np.isfinite(at) or at <= 0 or h <= l: return False, None
+    return bool(c > o and (c-l)/(h-l) >= FECHA_TOPO and (c-o) >= CORPO_ATR*at), round((c-o)/at, 2)
+
+
+def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None):
     """Avalia o setup com o candle i como candle de sinal. Devolve dict ou None.
     Com funil, conta quantos ativos morreram em cada etapa — e o que explica um
     dia de zero sinal sem voce precisar desconfiar do scanner."""
@@ -80,6 +96,9 @@ def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None):
     if not (e9[i] > e9[i-1] and e9[i-1] <= e9[i-2] and e9[i-2] <= e9[i-3] and e9[i-3] <= e9[i-4]):
         return None
     cnt("gatilho_mme9_virou")
+    ok_forca, corpo_atr = candle_forca(d, i)
+    if (EXIGE_FORCA if forca is None else forca) and not ok_forca: return None
+    cnt("candle_forca")
     entrada = round(float(h[i]) + TICK, 2)
     stop = round(float(l[i]) - TICK, 2)
     risco = entrada - stop
@@ -95,7 +114,7 @@ def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None):
         "r_pct": round(rp*100, 2),
         "preco": round(float(c[i]), 2),
         "mme9": round(float(e9[i]), 2), "ema20": round(float(e20[i]), 2),
-        "retr_ma": retr_ma, "retr_dias": retr_dias,
+        "retr_ma": retr_ma, "retr_dias": retr_dias, "corpo_atr": corpo_atr,
         "incl70": round(float(incl70), 2),
         "dist_ema200": round((float(c[i])/float(e200[i]) - 1.0)*100, 1),
         "mom3": None if np.isnan(m3) else round(float(m3), 0),
@@ -114,7 +133,10 @@ def avalia(tk, d, forming, funil=None):
     n = len(d); out = []
     i_fech = n-2 if forming else n-1
     s = sinal_em(d, i_fech, e9, e20, e50, e70, e200, funil)
-    if s:
+    # Com pregao faltando na serie, o "ultimo candle fechado" pode ser de dias atras e a ordem
+    # ja ter vencido (HEI, 23/12/2026). Nesse caso nao ha ordem.
+    import scanner as _sc
+    if s and tk not in _sc.DIAS_FALTANDO:
         s["status"] = "ORDEM"
         if forming:
             o = float(d["Open"].iloc[-1]); hh = float(d["High"].iloc[-1]); ll = float(d["Low"].iloc[-1])
@@ -203,6 +225,7 @@ def main():
     print(f"\n  [funil] {funil['total']} ativos | {funil['liquidos']} liquidos | "
           f"{funil.get('c1_acima_ema200',0)} acima da EMA200 | {funil.get('c3_mme70_subindo',0)} com MME70 subindo | "
           f"{funil.get('c2_retracao',0)} em retracao (1+2+3) | {funil.get('gatilho_mme9_virou',0)} com a MME9 virando | "
+          f"{funil.get('candle_forca',0)} com candle de forca | "
           f"{funil.get('risco_na_faixa',0)} com risco na faixa | {len(hits)} linha(s)\n")
     print("=" * 76)
     print(f"  {'ATIVO':<10}{'STATUS':<10}{'EXECUCAO':<13}{'ENTRADA':>9}{'STOP':>9}{'R%':>7}{'3M':>7}  RETRACAO")

@@ -75,10 +75,13 @@ def _grava(m):
     # qualidade dos dados por mercado: data do ultimo candle e quantos vieram sem fechamento
     dq = {}
     for e in m["estados"].values():
-        q = dq.setdefault(e["mercado"], {"n": 0, "refeito": 0, "descartado": 0, "_c": {}})
+        q = dq.setdefault(e["mercado"], {"n": 0, "refeito": 0, "descartado": 0, "_c": {}, "_f": {}})
         q["n"] += 1; q["_c"][e["candle"]] = q["_c"].get(e["candle"], 0) + 1
         if e.get("fech"): q[e["fech"]] += 1
-    for q in dq.values(): c = q.pop("_c"); q["candle"] = max(c, key=c.get)
+        for x in e.get("falta") or []: q["_f"][x] = q["_f"].get(x, 0) + 1
+    for q in dq.values():
+        c = q.pop("_c"); q["candle"] = max(c, key=c.get)
+        f = q.pop("_f"); q["faltando"] = sorted(x for x, n in f.items() if n > 0.2*q["n"])
     m["dados"] = dq
     # versao enxuta para as paginas: so a lista e as contagens
     lista = {l: [{"t": t.replace(".SA", ""), "m": m["estados"][t]["mercado"],
@@ -114,6 +117,7 @@ def garante(tickers):
         e["mercado"] = _mercado(t)
         e["candle"] = d.index[-1].strftime("%Y-%m-%d")
         e["fech"] = sc.SEM_FECHAMENTO.get(t)   # None = veio completo do Yahoo
+        e["falta"] = [x.strftime("%Y-%m-%d") for x in sc.DIAS_FALTANDO.get(t, [])]
         e["liq"] = True if e["mercado"] == "Forex" else bool(sc._liquidez_ok(t, d, us, b3))
         m["estados"][t] = e
     _grava(m)

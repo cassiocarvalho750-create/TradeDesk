@@ -171,67 +171,90 @@ def sem_nan(x):
     if isinstance(x, (float, np.floating)): return float(x) if np.isfinite(x) else None
     return x
 
-# ---- CANDLE SEM FECHAMENTO ----
-# De madrugada (depois das 20h de Nova York) o Yahoo as vezes entrega o candle do dia
-# SEM o preco de fechamento. Com Close vazio nenhuma regra passa e o scanner sai zerado
-# (aconteceu em 16/12 e 22/12/2026). Aqui o candle do dia e refeito com as barras de 1h do
-# pregao; se nem elas vierem, ele e descartado e vale o ultimo candle completo.
+# ---- PREGAO FALTANDO ----
+# O Yahoo as vezes entrega um dia SEM fechamento, ou simplesmente sem o dia. Dois estragos ja vistos:
+#   22/12/2026 a noite: o ULTIMO candle veio vazio -> nenhum sinal em aba nenhuma;
+#   23/12/2026: o dia 22 sumiu do MEIO da serie -> o 9.1 mostrou como "ordem de hoje" um
+#   sinal do dia 21, ja vencido (HEI), e as medias foram calculadas pulando um pregao.
+# Aqui cada serie e comparada com o calendario real dos ultimos 5 pregoes (tirado das barras
+# de 1h de SPY e BOVA11, entao feriado nao conta como falta) e o dia que falta e refeito com
+# as barras de 1h do proprio ativo.
 _REFEITOS = {}          # (ticker, dia) -> candle refeito, ou None se nao deu
-SEM_FECHAMENTO = {}     # ticker -> "refeito" | "descartado"  (para o aviso da pagina)
+_CALENDARIO = {}        # "us"/"b3" -> dias de pregao, ou None se nao deu para saber
+SEM_FECHAMENTO = {}     # ticker -> "refeito" | "descartado" (ficou buraco na serie)
+DIAS_FALTANDO = {}      # ticker -> dias que faltaram e nao puderam ser refeitos
 
-def _candle_de_1h(h, tk, dia):
-    """Candle diario de `dia` a partir das barras de 1h (so horario de pregao)."""
-    if h is None or len(h) == 0: return None
+def _baixa_1h(tickers):
+    import yfinance as yf
+    try:
+        df = yf.download(tickers, period="5d", interval="1h", auto_adjust=True,
+                         group_by="ticker", threads=True, progress=False)
+    except Exception: return {}
+    if df is None or df.empty: return {}
+    if not isinstance(df.columns, pd.MultiIndex): return {tickers[0]: df}
+    tem = set(df.columns.get_level_values(0))
+    return {t: df[t] for t in tickers if t in tem}
+
+def _candles_de_1h(h, tk):
+    """{dia: candle diario} a partir das barras de 1h (so horario de pregao)."""
+    if h is None or len(h) == 0: return {}
     h = h.copy(); h.columns = [str(c).capitalize() for c in h.columns]
     h = h.dropna(subset=["Close"])
-    if len(h) == 0: return None
+    if len(h) == 0: return {}
     ix = h.index if h.index.tz is not None else h.index.tz_localize("UTC")
     b3 = tk.endswith(".SA")
     h.index = ix.tz_convert("America/Sao_Paulo" if b3 else "America/New_York").tz_localize(None)
-    h = h[h.index.normalize() == dia]
     if not b3: h = h.between_time("09:30", "15:59")
-    if len(h) == 0: return None
-    return {"Open": float(h["Open"].iloc[0]), "High": float(h["High"].max()), "Low": float(h["Low"].min()),
-            "Close": float(h["Close"].iloc[-1]), "Volume": float(h["Volume"].sum())}
+    return {dia: {"Open": float(g["Open"].iloc[0]), "High": float(g["High"].max()), "Low": float(g["Low"].min()),
+                  "Close": float(g["Close"].iloc[-1]), "Volume": float(g["Volume"].sum())}
+            for dia, g in h.groupby(h.index.normalize())}
+
+def _calendario(bolsa):
+    if bolsa not in _CALENDARIO:
+        ref = "BOVA11.SA" if bolsa == "b3" else "SPY"
+        dias = sorted(_candles_de_1h(_baixa_1h([ref]).get(ref), ref))
+        _CALENDARIO[bolsa] = dias or None
+        if not dias: print(f"  [aviso] sem o calendario de pregoes ({ref}): so da para checar candle vazio")
+    return _CALENDARIO[bolsa]
 
 def conserta_fechamento(dados, diario=True):
-    """dados: {ticker: DataFrame}. Garante que nenhum candle fique sem fechamento."""
-    if diario:
-        quebrado = {tk: d.index[-1].normalize() for tk, d in dados.items()
-                    if len(d) and "Close" in d.columns and pd.isna(d["Close"].iloc[-1])
-                    and not tk.endswith(("=X", "=F"))}
-        falta = [tk for tk, dia in quebrado.items() if (tk, dia) not in _REFEITOS]
-        if falta:
-            import yfinance as yf
-            print(f"  [aviso] {len(falta)} ativo(s) sem o fechamento do ultimo candle: refazendo com barras de 1h")
-            for k in range(0, len(falta), 100):
-                part = falta[k:k+100]
-                try:
-                    df = yf.download(part, period="5d", interval="1h", auto_adjust=True,
-                                     group_by="ticker", threads=True, progress=False)
-                except Exception: df = None
-                for tk in part:
-                    r = None
-                    try:
-                        if df is not None and not df.empty:
-                            h = df[tk] if isinstance(df.columns, pd.MultiIndex) else df
-                            r = _candle_de_1h(h, tk, quebrado[tk])
-                    except Exception: r = None
-                    _REFEITOS[(tk, quebrado[tk])] = r
-        for tk, dia in quebrado.items():
-            r = _REFEITOS.get((tk, dia))
-            if r:
-                d = dados[tk].copy()
-                for col, v in r.items():
-                    if col in d.columns: d[col] = d[col].astype(float); d.iloc[-1, d.columns.get_loc(col)] = v
-                dados[tk] = d
-            SEM_FECHAMENTO[tk] = "refeito" if r else "descartado"
-        if falta:
-            ok = sum(1 for tk in falta if _REFEITOS.get((tk, quebrado[tk])))
-            print(f"  [aviso] refeitos {ok} | descartados {len(falta)-ok}")
+    """dados: {ticker: DataFrame}. Nenhum candle sem fechamento e nenhum pregao recente faltando."""
+    falta = {}
     for tk in list(dados):
         d = dados[tk]
-        if "Close" in d.columns and d["Close"].isna().any(): dados[tk] = d[d["Close"].notna()]
+        if d is None or len(d) == 0 or "Close" not in d.columns: continue
+        vazios = d["Close"].isna()
+        acao = diario and not tk.startswith("^") and (tk.endswith(".SA") or not ("." in tk or "=" in tk))
+        if acao:
+            bons = set(d.index[~vazios].normalize()[-15:])
+            cal = _calendario("b3" if tk.endswith(".SA") else "us")
+            if cal is None: cal = list(d.index[-5:][vazios.values[-5:]].normalize())
+            f = [x for x in cal if x not in bons and x > d.index[0]]
+            if f: falta[tk] = f
+        if vazios.any(): dados[tk] = d[~vazios]
+    novos = [tk for tk, f in falta.items() if any((tk, x) not in _REFEITOS for x in f)]
+    if novos:
+        dias = sorted({x for tk in novos for x in falta[tk]})
+        print(f"  [aviso] {len(novos)} ativo(s) com pregao faltando ({', '.join(x.strftime('%d/%m') for x in dias)}): refazendo com barras de 1h")
+        for k in range(0, len(novos), 100):
+            part = novos[k:k+100]; h = _baixa_1h(part)
+            for tk in part:
+                try: r = _candles_de_1h(h.get(tk), tk)
+                except Exception: r = {}
+                for x in falta[tk]: _REFEITOS[(tk, x)] = r.get(x)
+    for tk, f in falta.items():
+        d = dados[tk]; linhas = {x: _REFEITOS[(tk, x)] for x in f if _REFEITOS.get((tk, x))}
+        if linhas:
+            novo = pd.DataFrame.from_dict(linhas, orient="index")
+            novo = novo[[k for k in novo.columns if k in d.columns]]
+            dados[tk] = pd.concat([d, novo]).sort_index()
+        ruins = [x for x in f if x not in linhas]
+        SEM_FECHAMENTO[tk] = "descartado" if ruins else "refeito"
+        if ruins: DIAS_FALTANDO[tk] = ruins
+        else: DIAS_FALTANDO.pop(tk, None)
+    if novos:
+        ruim = sum(1 for tk in novos if SEM_FECHAMENTO[tk] == "descartado")
+        print(f"  [aviso] refeitos {len(novos)-ruim} | continuam com buraco {ruim}")
     return dados
 
 

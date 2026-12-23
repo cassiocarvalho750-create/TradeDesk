@@ -164,7 +164,10 @@ def avalia(tk, d, market, idx_close, forming, funil=None):
     n = len(d); out = []
     i_fech = n-2 if forming else n-1
     s = sinal_em(d, i_fech, e10, e20, e50, e70, e200, at, funil)
-    if s:
+    # Com pregao faltando na serie, o "ultimo candle fechado" pode ser de dias atras e a ordem
+    # ja ter vencido (HEI, 23/12/2026). Nesse caso nao ha ordem.
+    import scanner as _sc
+    if s and tk not in _sc.DIAS_FALTANDO:
         s["status"] = "ORDEM"
         if forming:
             o = float(d["Open"].iloc[-1]); hh = float(d["High"].iloc[-1]); ll = float(d["Low"].iloc[-1])
