@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
 """
 ============================================================================
-SCANNER 9.1 ESTRITO DENTRO DE 1 + 2 + 3
+SCANNER 9.1 ESTRITO
 ============================================================================
-Setup medido em dez/2026 (_dl5, _dl6, _dl7 em C:\\TradeDesk):
-
-  CONTEXTO (os criterios 1, 2 e 3 do TradeDesk)
+  ANTES DE TUDO: filtro mensal + semanal (filtro_tendencia.py)
+  CONTEXTO
     1) fechamento acima da EMA200
     2) a minima encostou na EMA20 ou na EMA50 (ate +0,5%) nos ultimos 10 pregoes
-    3) MME70 subindo mais de 0,15% em 5 pregoes
+    (a MME70 subindo e o candle de forca sairam do setup em 23/12/2026)
   GATILHO (9.1 estrito)
     a MME9 vinha caindo ha 3 candles e VIRA para cima no candle de sinal
-    e esse candle tem que ser um CANDLE DE FORCA (dez/2026): verde, fechando no
-    quarto superior, com corpo de pelo menos 0,8 ATR. Mesma regua do Retorno a media.
   EXECUCAO
     compra stop 1 centavo acima da maxima do candle de sinal
     stop 1 centavo abaixo da minima do mesmo candle
     saida INTEIRA no primeiro fechamento abaixo da EMA20 (sem parcial)
 
 Medido com o filtro mensal + semanal (225 ativos, nov/2020 a set/2026):
-  com candle de forca    286 trades, 32% de acerto, +0,11R
-  sem exigir a forca     994 trades, 28% de acerto, +0,05R  (diferenca nao conclusiva)
+  regra atual                               2.145 trades, 30% de acerto, +0,10R
+  exigindo MME70 subindo                      994 trades, 28% de acerto, +0,05R
+  exigindo MME70 subindo + candle de forca    286 trades, 32% de acerto, +0,11R
+  exigindo so candle de forca                 606 trades, 33% de acerto, +0,20R
+  (nenhuma dessas diferencas e conclusiva)
 
-Medicao antiga, SEM o filtro e SEM candle de forca (225 ativos, 2023-2026, 1.864 trades):
+Medicao antiga, SEM o filtro e COM a MME70 subindo (225 ativos, 2023-2026, 1.864 trades):
   34% de acerto, +0,683R por trade, cerca de 466 sinais por ano.
   Referencias: 9.1 sem o contexto 1+2+3 rende +0,544R; um candle qualquer
   dentro de 1+2+3, com a mesma mecanica, rende +0,644R. Ou seja: o contexto e
@@ -52,7 +52,9 @@ RETR_JAN = 10          # pregoes para a retracao (criterio 2)
 RETR_TOL = 1.005       # encostar = chegar a 0,5% da media
 INCL_LIM = 0.15        # criterio 3: MME70 em 5 pregoes
 R_MIN, R_MAX = 0.005, 0.15
-EXIGE_FORCA = True     # o candle que vira a MME9 tem que ser candle de forca (False desliga)
+# Retirados do setup em 23/12/2026, a pedido. True volta a exigir.
+EXIGE_FORCA = False    # o candle que vira a MME9 tem que ser candle de forca
+EXIGE_MME70 = False    # MME70 subindo mais de 0,15% em 5 pregoes
 DIR = os.path.dirname(os.path.abspath(__file__))
 HIST = os.path.join(DIR, "historico_91.csv")
 
@@ -69,7 +71,7 @@ def candle_forca(d, i):
     return bool(c > o and (c-l)/(h-l) >= FECHA_TOPO and (c-o) >= CORPO_ATR*at), round((c-o)/at, 2)
 
 
-def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None):
+def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None, mme70=None):
     """Avalia o setup com o candle i como candle de sinal. Devolve dict ou None.
     Com funil, conta quantos ativos morreram em cada etapa — e o que explica um
     dia de zero sinal sem voce precisar desconfiar do scanner."""
@@ -82,8 +84,7 @@ def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None):
     cnt("c1_acima_ema200")
     # 3) MME70 subindo
     incl70 = (e70[i]/e70[i-5] - 1.0)*100.0
-    if not (incl70 > INCL_LIM): return None
-    cnt("c3_mme70_subindo")
+    if (EXIGE_MME70 if mme70 is None else mme70) and not (incl70 > INCL_LIM): return None
     # 2) retracao: a minima encostou na EMA20 ou na EMA50 nos ultimos 10 pregoes
     retr_ma = retr_dias = None
     for k in range(RETR_JAN):
@@ -98,7 +99,6 @@ def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None):
     cnt("gatilho_mme9_virou")
     ok_forca, corpo_atr = candle_forca(d, i)
     if (EXIGE_FORCA if forca is None else forca) and not ok_forca: return None
-    cnt("candle_forca")
     entrada = round(float(h[i]) + TICK, 2)
     stop = round(float(l[i]) - TICK, 2)
     risco = entrada - stop
@@ -217,7 +217,7 @@ def main():
     uni = rb.get_universe(quick=a.quick)
     if a.market == "b3": uni = [t for t in uni if t.endswith(".SA")]
     elif a.market == "us": uni = [t for t in uni if not t.endswith(".SA")]
-    print(f"Scanner 9.1 ESTRITO + 1/2/3 | {len(uni)} ativos\n")
+    print(f"Scanner 9.1 ESTRITO | {len(uni)} ativos\n")
 
     US_MIN = float(getattr(rb, "US_MIN_VOL_FIN_MI", 5.0))
     B3_MIN = float(getattr(rb, "B3_MIN_VOL_FIN_MI", 5.0))
@@ -244,9 +244,8 @@ def main():
 
     hits.sort(key=lambda x: (x["status"] != "ORDEM", x["mom_fraco"], -(x["mom3"] or 0)))
     print(f"\n  [funil] {funil['total']} ativos | {funil['liquidos']} liquidos | "
-          f"{funil.get('c1_acima_ema200',0)} acima da EMA200 | {funil.get('c3_mme70_subindo',0)} com MME70 subindo | "
-          f"{funil.get('c2_retracao',0)} em retracao (1+2+3) | {funil.get('gatilho_mme9_virou',0)} com a MME9 virando | "
-          f"{funil.get('candle_forca',0)} com candle de forca | "
+          f"{funil.get('c1_acima_ema200',0)} acima da EMA200 | "
+          f"{funil.get('c2_retracao',0)} em retracao | {funil.get('gatilho_mme9_virou',0)} com a MME9 virando | "
           f"{funil.get('risco_na_faixa',0)} com risco na faixa | {len(hits)} linha(s)\n")
     print("=" * 76)
     print(f"  {'ATIVO':<10}{'STATUS':<10}{'EXECUCAO':<13}{'ENTRADA':>9}{'STOP':>9}{'R%':>7}{'3M':>7}  RETRACAO")

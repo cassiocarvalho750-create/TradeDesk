@@ -84,7 +84,7 @@
 <header>
   <div class="toprow">
     <h1>TradeDesk · 9.1 estrito</h1>
-    <span class="sub">MME9 vira para cima com candle de força, dentro de 1 + 2 + 3 e do filtro de tendência · <b>+0,11R no backtest</b></span>
+    <span class="sub">MME9 vira para cima em retração, dentro do filtro de tendência · <b>+0,10R no backtest</b></span>
     <span class="spacer"></span>
     <div class="controls">
       <select id="mercado" title="Mercado">
@@ -151,7 +151,7 @@
 <!-- [/humor_sp500_web] -->
 
 <div class="mkts" id="mkts"></div>
-<div class="regras"><b>Setup:</b> fechamento acima da EMA200 · a mínima encostou na EMA20 ou na EMA50 nos últimos 10 pregões · MME70 subindo mais de 0,15% em 5 pregões · a MME9 vinha caindo há 3 candles e <b>vira para cima</b> no candle de sinal, que tem que ser um <b>candle de força</b>: verde, fechando no quarto superior, com corpo de pelo menos 0,8 ATR. <b>Entrada:</b> compra stop 1 centavo acima da máxima do candle de sinal. <b>Stop:</b> 1 centavo abaixo da mínima do mesmo candle. <b>Saída:</b> inteira no primeiro fechamento abaixo da EMA20 — sem parcial e sem alvo fixo.</div>
+<div class="regras"><b>Setup:</b> fechamento acima da EMA200 · a mínima encostou na EMA20 ou na EMA50 nos últimos 10 pregões · a MME9 vinha caindo há 3 candles e <b>vira para cima</b> no candle de sinal. <b>Entrada:</b> compra stop 1 centavo acima da máxima do candle de sinal. <b>Stop:</b> 1 centavo abaixo da mínima do mesmo candle. <b>Saída:</b> inteira no primeiro fechamento abaixo da EMA20 — sem parcial e sem alvo fixo.</div>
 <div class="meta" id="meta">Carregando dados publicados…</div>
 
 <div class="wrap">
@@ -167,11 +167,11 @@
 <div class="graficos" id="graficos"></div>
 
 <footer>
-  <b>Contexto:</b> fechamento acima da EMA200 · mínima encostou na EMA20 ou EMA50 nos últimos 10 pregões · MME70 subindo mais de 0,15% em 5 pregões.
-  <b>Gatilho:</b> a MME9 vinha caindo há 3 candles e vira para cima com um candle de força. <b>Execução:</b> compra stop 1 centavo acima da máxima do candle de sinal, stop 1 centavo abaixo da mínima dele,
+  <b>Contexto:</b> fechamento acima da EMA200 · mínima encostou na EMA20 ou EMA50 nos últimos 10 pregões.
+  <b>Gatilho:</b> a MME9 vinha caindo há 3 candles e vira para cima. <b>Execução:</b> compra stop 1 centavo acima da máxima do candle de sinal, stop 1 centavo abaixo da mínima dele,
   e saída <b>inteira</b> no primeiro fechamento abaixo da EMA20 — sem parcial e sem alvo fixo.<br>
-  Backtest da regra atual, com filtro de tendência e candle de força (225 ativos, nov/2020 a set/2026, 286 trades): <b>32% de acerto e +0,11R por trade</b>. Sem exigir o candle de força: 994 trades, 28% e +0,05R, diferença que não é conclusiva. O acerto baixo é do setup: são muitas perdas pequenas e poucos ganhos grandes.
-  Medição antiga, sem o filtro e sem o candle de força (2023–2026, 1.864 trades): +0,68R. Na régua dela: o 9.1 sem o contexto 1+2+3 rende +0,54R, e um candle qualquer dentro de 1+2+3 com a mesma mecânica rende +0,64R — o que paga é o contexto mais a mecânica.
+  Backtest da regra atual, com o filtro de tendência (225 ativos, nov/2020 a set/2026, 2.145 trades): <b>30% de acerto e +0,10R por trade</b>. O acerto baixo é do setup: são muitas perdas pequenas e poucos ganhos grandes.
+  Medição antiga, sem o filtro e com a MME70 subindo (2023–2026, 1.864 trades): +0,68R. Na régua dela: o 9.1 sem o contexto 1+2+3 rende +0,54R, e um candle qualquer dentro de 1+2+3 com a mesma mecânica rende +0,64R — o que paga é o contexto mais a mecânica.
   <b>Não espere confirmação</b> no candle de entrada (candle verde ou mínima maior): foi medido e derruba de +0,69R para +0,37R, porque a entrada sai mais cara.<br>
   Os sinais ficam gravados em historico_91.csv para o forward test. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
@@ -264,8 +264,8 @@ function render(list, gerado){
     $("graficos").innerHTML="";
     const f=window.__funil||{};
     $("meta").innerHTML=`Nenhum sinal do 9.1 · dados de <b>${gerado||'—'}</b>`
-      + (f.liquidos?` · funil: ${f.liquidos} líquidos → <b>${f.c1_acima_ema200||0}</b> acima da EMA200 → <b>${f.c3_mme70_subindo||0}</b> com MME70 subindo → <b>${f.c2_retracao||0}</b> em retração (1+2+3) → <b>${f.gatilho_mme9_virou||0}</b> com a MME9 virando hoje → <b>${f.candle_forca||0}</b> com candle de força → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
-    tb.innerHTML=`<tr><td colspan="11" class="empty">Nenhuma ação com a MME9 virando para cima em candle de força dentro de 1+2+3 hoje.<br>O scan rodou normalmente. Com o filtro de tendência e o candle de força, dias sem nenhum sinal são comuns.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
+      + (f.liquidos?` · funil: ${f.liquidos} líquidos → <b>${f.c1_acima_ema200||0}</b> acima da EMA200 → <b>${f.c2_retracao||0}</b> em retração → <b>${f.gatilho_mme9_virou||0}</b> com a MME9 virando hoje → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
+    tb.innerHTML=`<tr><td colspan="11" class="empty">Nenhuma ação com a MME9 virando para cima em retração hoje.<br>O scan rodou normalmente.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
     return;
   }
   list.sort((a,b)=>{
