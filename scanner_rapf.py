@@ -183,6 +183,7 @@ def main():
             forming = bool(d.index[-1].normalize() == hoje and not _mercado_fechado(market))
             for r in avalia(tk, d, forming, funil):
                 st = (sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("setor_pt", "")
+                r["mensal_tf"] = (ft.estado(tk, "compra") or {}).get("mensal_tf")   # etiqueta, nao filtra
                 r.update(ticker=tk, market=market, tv=sc.tv_url(tk), forming=forming, setor=st)
                 hits.append(r)
         except Exception as e:

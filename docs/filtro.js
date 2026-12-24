@@ -39,3 +39,18 @@
     }).join("");
   }).catch(()=>aviso("Não consegui ler o filtro de tendência."));
 })();
+
+/* ETIQUETA do mensal (topos e fundos de meses fechados). So informa: nao barra ninguem.
+   Uso no card: ${tagMensal(a.mensal_tf,"compra")} */
+window.tagMensal=(e,lado)=>{
+  const T={subindo:["TOPOS E FUNDOS SUBINDO","Os 2 últimos topos e os 2 últimos fundos do mensal estão subindo."],
+    caindo:["TOPOS E FUNDOS CAINDO","Os 2 últimos topos e os 2 últimos fundos do mensal estão caindo."],
+    rompeu:["ACIMA DO ÚLTIMO TOPO","Topos e fundos não estão em ordem, mas o último mês fechou acima do último topo."],
+    perdeu:["ABAIXO DO ÚLTIMO FUNDO","Topos e fundos não estão em ordem, e o último mês fechou abaixo do último fundo."],
+    lateral:["LATERAL","Topos e fundos não estão em ordem, e o preço segue entre o último fundo e o último topo do mensal."],
+    poucos:["POUCOS TOPOS E FUNDOS","Ainda não há 2 topos e 2 fundos confirmados no mensal."]}[e];
+  if(!T) return "";
+  const alta=["subindo","rompeu"].includes(e), baixa=["caindo","perdeu"].includes(e), favor=lado==="venda"?baixa:alta, contra=lado==="venda"?alta:baixa;
+  const [f,c]=favor?["63,185,80","#3fb950"]:contra?["240,96,58","#ff8a65"]:e==="lateral"?["227,179,65","#e3b341"]:["107,125,146","#aab7c6"];
+  return ` <span class="tagmes" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${f},.14);color:${c};border:1px solid rgba(${f},.45)" title="${T[1]} O topo ou fundo só vale depois de 3 meses. É informação, não filtro: nos testes, nenhuma situação do mensal se mostrou claramente melhor.">MENSAL: ${T[0]}</span>`;
+};

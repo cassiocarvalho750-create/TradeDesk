@@ -54,6 +54,30 @@ def _pivos_no_tempo(h, l, k):
     return out
 
 
+PIVO_MES = 3           # meses de cada lado do pivo mensal (so para a etiqueta)
+
+
+def estrutura_mensal(d):
+    """ETIQUETA, nao filtro: como estao os topos e fundos do mensal em cada mes FECHADO.
+      subindo  os 2 ultimos topos e os 2 ultimos fundos sobem
+      caindo   os 2 ultimos topos e os 2 ultimos fundos caem
+      rompeu   sem essa ordem, mas o mes fechou acima do ultimo topo
+      perdeu   sem essa ordem, e o mes fechou abaixo do ultimo fundo
+      lateral  sem essa ordem, e o preco segue entre o ultimo fundo e o ultimo topo
+      poucos   ainda nao ha 2 topos e 2 fundos confirmados"""
+    m = d.resample("ME").agg({"High":"max","Low":"min","Close":"last"}).dropna()
+    h, l, c = (m[x].values.astype(float) for x in ("High","Low","Close")); out = []
+    for i, (T, F) in enumerate(_pivos_no_tempo(h, l, PIVO_MES)):
+        if len(T) < 2 or len(F) < 2: out.append("poucos"); continue
+        t1, t2, f1, f2 = h[T[0]], h[T[1]], l[F[0]], l[F[1]]
+        if t2 > t1 and f2 > f1 and c[i] >= f2: out.append("subindo")
+        elif t2 < t1 and f2 < f1 and c[i] <= t2: out.append("caindo")
+        elif c[i] > t2: out.append("rompeu")
+        elif c[i] < f2: out.append("perdeu")
+        else: out.append("lateral")
+    return pd.Series(out, index=m.index + pd.Timedelta(days=1), dtype=object)
+
+
 def serie(d, lado="compra"):
     """Diagnostico para todos os pregoes de d (diario). None se faltar historico."""
     sg = 1 if lado == "compra" else -1
@@ -108,6 +132,7 @@ def serie(d, lado="compra"):
     out = est.reindex(dias, method="ffill").join(me.reindex(dias, method="ffill"))
     for k in ("p1_topos_fundos","p3_respeita","qualificada","mensal_alinhado","mensal_apontado","mensal_hist"):
         out[k] = out[k].eq(True)
+    out["mensal_tf"] = estrutura_mensal(d).reindex(dias, method="ffill")
     out["mensal_ok"] = out.mensal_alinhado & out.mensal_apontado
     out["liberado"] = out.mensal_ok & out.qualificada
     return out

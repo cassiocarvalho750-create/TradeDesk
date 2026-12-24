@@ -235,6 +235,7 @@ def main():
             market = "B3" if tk.endswith(".SA") else "EUA"
             forming = bool(d.index[-1].normalize() == hoje and not _mercado_fechado(market))
             for r in avalia(tk, d, forming, funil):
+                r["mensal_tf"] = (ft.estado(tk, "compra") or {}).get("mensal_tf")   # etiqueta, nao filtra
                 r.update(ticker=tk, market=market, tv=sc.tv_url(tk), forming=forming,
                          setor=(sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("setor_pt", ""),
                          industria=(sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("industria", ""))

@@ -229,7 +229,7 @@ function renderGraficos(list){
   list.filter(a=>a.graf).forEach(a=>{
     const c=document.createElement("div"); c.className="gcard";
     const gap=a.execucao==="abriu acima"?" · entrada na abertura":"";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tagRapf(a)}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaTrade}`;
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tagRapf(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaTrade}`;
     g.appendChild(c); desenhaTrade(c.children[1],a);
   });
 }
