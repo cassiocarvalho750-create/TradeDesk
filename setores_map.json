@@ -2350,6 +2350,15 @@
    "setor": "Utilities",
    "setor_pt": "Utilities"
   },
+  "EGP": {
+   "em": "2026-12-24",
+   "etf_industria": null,
+   "etf_setor": "XLRE",
+   "industria": "REIT - Industrial",
+   "market": "EUA",
+   "setor": "Real Estate",
+   "setor_pt": "Imobiliário"
+  },
   "EHC": {
    "em": "2026-12-23",
    "etf_industria": null,
@@ -2547,6 +2556,15 @@
    "market": "EUA",
    "setor": "Real Estate",
    "setor_pt": "Imobiliário"
+  },
+  "ET": {
+   "em": "2026-12-24",
+   "etf_industria": null,
+   "etf_setor": "XLE",
+   "industria": "Oil & Gas Midstream",
+   "market": "EUA",
+   "setor": "Energy",
+   "setor_pt": "Energia"
   },
   "ETR": {
    "em": "2026-12-23",
