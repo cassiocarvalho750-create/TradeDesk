@@ -1,13 +1,13 @@
 {
   "gerado": "2026-12-24",
-  "captura": "23/12/2026 21:41",
+  "captura": "24/12/2026 14:14",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
     {
       "ticker": "DESK3",
       "market": "B3",
-      "setor": "",
+      "setor": "Serviços de Comunicação",
       "par": "",
       "classe": "",
       "lado": "compra",
@@ -83,7 +83,7 @@
       "candle_vermelho": false,
       "radar": false,
       "adx_falta": null,
-      "industria": "",
+      "industria": "Telecom Services",
       "ctx123": true,
       "c1": true,
       "c2": true,

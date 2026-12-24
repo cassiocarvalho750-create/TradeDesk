@@ -1,13 +1,13 @@
 {
   "gerado": "2026-12-24",
-  "captura": "23/12/2026 21:41",
+  "captura": "24/12/2026 14:14",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
     {
       "ticker": "EMBJ3",
       "market": "B3",
-      "setor": "",
+      "setor": "Industrial",
       "par": "",
       "classe": "",
       "lado": "compra",
@@ -22,7 +22,7 @@
       "adx_ago": null,
       "vol_fin_mi": 604.6,
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:EMBJ3",
-      "vol_qtd": 5460600.0,
+      "vol_qtd": 5461900.0,
       "var_dia_pct": 2.96,
       "mom1": 8.0,
       "mom3": 18.0,
@@ -78,7 +78,7 @@
       "adx_falta": [
         "ADX abaixo do DI-"
       ],
-      "industria": "",
+      "industria": "Aerospace & Defense",
       "ctx123": true,
       "c1": true,
       "c2": true,

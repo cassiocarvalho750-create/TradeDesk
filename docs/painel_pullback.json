@@ -1,19 +1,19 @@
 {
   "gerado": "2026-12-24",
-  "gerado_utc": "2026-12-24 00:43 UTC",
+  "gerado_utc": "2026-12-24 17:15 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
       "ok": false,
-      "close": 677.26,
-      "mm200": 686.25,
+      "close": 681.96,
+      "mm200": 686.63,
       "validado": true
     },
     "B3": {
       "indice": "IBOV",
       "ok": false,
-      "close": 166987.44,
-      "mm200": 179077.19,
+      "close": 166987.0,
+      "mm200": 179077.18,
       "validado": false
     }
   },
@@ -25,10 +25,10 @@
     "c2_retracao": 98,
     "gatilho_candle_forca": 3,
     "risco_na_faixa": 3,
-    "sinais": 3,
+    "sinais": 4,
     "com_estrutura": 1
   },
-  "n": 3,
+  "n": 4,
   "ativos": [
     {
       "data_sinal": "2026-12-23",
@@ -36,7 +36,7 @@
       "stop": 34.59,
       "alvo_2r": 40.08,
       "r_pct": 5.02,
-      "preco": 36.37,
+      "preco": 36.15,
       "ema20": 35.35,
       "retr_ma": 10,
       "retr_dias": 0,
@@ -51,23 +51,23 @@
       "mom3": 7.0,
       "mom_fraco": false,
       "status": "ORDEM",
-      "ordem_dia": "próximo pregão",
-      "execucao": "aguardando",
+      "ordem_dia": "hoje",
+      "execucao": "ativada",
       "stop_tocado": false,
       "mercado_ok": false,
       "indice": "QQQ",
       "ticker": "IMVT",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=IMVT",
-      "forming": false
+      "forming": true
     },
     {
       "data_sinal": "2026-12-23",
       "entrada": 129.67,
-      "stop": 125.0,
-      "alvo_2r": 139.01,
-      "r_pct": 3.6,
-      "preco": 129.44,
+      "stop": 124.95,
+      "alvo_2r": 139.11,
+      "r_pct": 3.64,
+      "preco": 130.34,
       "ema20": 124.09,
       "retr_ma": 10,
       "retr_dias": 0,
@@ -82,15 +82,15 @@
       "mom3": 23.0,
       "mom_fraco": false,
       "status": "ORDEM",
-      "ordem_dia": "próximo pregão",
-      "execucao": "aguardando",
+      "ordem_dia": "hoje",
+      "execucao": "abriu acima",
       "stop_tocado": false,
       "mercado_ok": false,
       "indice": "QQQ",
       "ticker": "BCO",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=BCO",
-      "forming": false
+      "forming": true
     },
     {
       "data_sinal": "2026-12-23",
@@ -122,6 +122,37 @@
       "market": "B3",
       "tv": "https://www.tradingview.com/chart/?symbol=BMFBOVESPA:EMBJ3",
       "forming": false
+    },
+    {
+      "data_sinal": "2026-12-24",
+      "entrada": 59.59,
+      "stop": 58.66,
+      "alvo_2r": 61.45,
+      "r_pct": 1.56,
+      "preco": 59.54,
+      "ema20": 57.5,
+      "retr_ma": 10,
+      "retr_dias": 3,
+      "incl70": 0.36,
+      "dist_ema200": 7.8,
+      "corpo_atr": 0.83,
+      "grupo": "direto",
+      "cons_n": 0,
+      "cons_vol": null,
+      "fecha_topo": 95.0,
+      "vol_rel": 0.2,
+      "mom3": 7.0,
+      "mom_fraco": false,
+      "status": "FORMANDO",
+      "ordem_dia": "amanhã, se confirmar",
+      "execucao": "—",
+      "stop_tocado": false,
+      "mercado_ok": false,
+      "indice": "QQQ",
+      "ticker": "MPLX",
+      "market": "EUA",
+      "tv": "https://www.tradingview.com/chart/?symbol=MPLX",
+      "forming": true
     }
   ]
 }
