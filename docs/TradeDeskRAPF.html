@@ -158,11 +158,11 @@
 <div class="wrap">
   <table>
     <thead><tr>
-      <th>Ativo</th><th>Merc</th><th>Status</th>
+      <th>Ativo</th><th>Merc</th><th>Status</th><th title="Força da tendência longa, de 0 a 100. Os mais fortes aparecem primeiro.">Força</th>
       <th>Preço</th><th title="Compra stop 1 centavo acima da máxima do candle do gatilho. Se o ativo abriu acima dela, é o preço de abertura.">Entrada</th><th>Stop</th><th>2:1</th><th>3:1</th>
       <th>Risco</th><th title="Médias que caíam na véspera e viraram para cima no candle do sinal">Viraram</th><th title="Direção da média de 50 no candle do sinal">MM50</th><th>Sinal</th>
     </tr></thead>
-    <tbody id="tbody"><tr><td colspan="12" class="empty">Carregando…</td></tr></tbody>
+    <tbody id="tbody"><tr><td colspan="13" class="empty">Carregando…</td></tr></tbody>
   </table>
 </div>
 <div class="graficos" id="graficos"></div>
@@ -172,6 +172,7 @@
   <b>Média de 50:</b> com ela caindo na véspera, +0,14R no 2:1 e +0,24R no 3:1; com ela subindo, +0,06R e +0,14R. A diferença pode ser acaso.<br>
   <b>Queda da média de 9:</b> quando ela caiu só 1 pregão antes de virar, o ganho foi quase nulo (+0,01R no 2:1). Por isso são exigidos 2.<br>
   <b>Stop:</b> em medição anterior, sem slippage, no último suporte rendeu mais que na mínima do candle do gatilho (+0,06R no 2:1 e +0,09R no 3:1). <b>Gatilho:</b> esperar as três médias virarem deu praticamente o mesmo (+0,18R e +0,26R), com menos sinais.<br>
+  <b>Força (0 a 100):</b> os cards vêm dos mais fortes para os mais fracos na tendência longa. Em dias com 3 sinais ou mais, a metade mais forte rendeu +0,24R e a mais fraca, +0,04R. Use para escolher, não para descartar: acima de 75 não rendeu mais que entre 50 e 75, e nos ativos barrados pelo filtro a nota não fez diferença.<br>
   <b>Atenção:</b> o mesmo setup nos ativos barrados pelo filtro mensal + semanal rendeu igual ou um pouco mais. E a cesta do teste só tem empresas que existem hoje, o que melhora qualquer resultado de compra.<br>
   Os sinais ficam gravados em historico_rapf.csv para acompanhamento. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
@@ -223,7 +224,7 @@ function renderGraficos(list){
   list.filter(a=>a.graf).forEach(a=>{
     const c=document.createElement("div"); c.className="gcard";
     const gap=a.execucao==="abriu acima"?" · entrada na abertura":"";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tres(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaMedias("MME9","MME21","MME50",true)}`;
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tres(a)}${tagForca(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaMedias("MME9","MME21","MME50",true)}`;
     g.appendChild(c); desenhaTrade(c.children[1],a);
   });
 }
@@ -238,6 +239,7 @@ function linhaAtivo(a){
     <td class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||'').replace('.SA','')} ↗</a>${fraco}${offTag}</td>
     <td><span class="mkt">${mkt}</span></td>
     <td>${st}</td>
+    <td>${tagForca(a,true)}</td>
     <td class="mono">${fmt(a.preco)}</td>
     <td class="mono">${fmt(a.ent_graf)}</td>
     <td class="mono down">${fmt(a.stop)}</td>
@@ -265,15 +267,15 @@ function render(list, gerado){
   const tb=$("tbody");
   if(!list.length){
     $("graficos").innerHTML="";
-    if(!gerado){ $("meta").textContent="O RAPF ainda não rodou."; tb.innerHTML=`<tr><td colspan="12" class="empty">Sem dados ainda. Rode o scanner para a aba aparecer preenchida.</td></tr>`; return; }
+    if(!gerado){ $("meta").textContent="O RAPF ainda não rodou."; tb.innerHTML=`<tr><td colspan="13" class="empty">Sem dados ainda. Rode o scanner para a aba aparecer preenchida.</td></tr>`; return; }
     const f=window.__funil||{};
     $("meta").innerHTML=`Nenhum sinal do RAPF · dados de <b>${gerado||'—'}</b>`
       + (f.liquidos?` · funil: ${f.liquidos} líquidos com o semanal em ordem → <b>${f.medias_caindo||0}</b> com as médias de 9 e 21 caindo no diário → <b>${f.mme9_caindo_2d||0}</b> com a 9 caindo há 2 pregões ou mais → <b>${f.mme9_virou||0}</b> com a 9 virando para cima → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
-    tb.innerHTML=`<tr><td colspan="12" class="empty">Nenhum ativo deu o gatilho do RAPF hoje.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
+    tb.innerHTML=`<tr><td colspan="13" class="empty">Nenhum ativo deu o gatilho do RAPF hoje.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
     return;
   }
-  // ordens antes de "formando"; depois quem virou mais medias; depois o menor risco
-  list.sort((a,b)=>((a.status==="ORDEM"?0:1)-(b.status==="ORDEM"?0:1))||(b.viraram-a.viraram)||(a.r_pct-b.r_pct));
+  // ordens antes de "formando"; depois a tendencia longa mais forte; depois o menor risco
+  list.sort((a,b)=>((a.status==="ORDEM"?0:1)-(b.status==="ORDEM"?0:1))||porForca(a,b)||(a.r_pct-b.r_pct));
   const nOrd=list.filter(x=>x.status==="ORDEM").length;
   const nForm=list.filter(x=>x.status==="FORMANDO").length;
   $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns)</b> · ${nForm} formando · dados de <b>${gerado||'—'}</b>`;

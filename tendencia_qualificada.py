@@ -78,6 +78,31 @@ def estrutura_mensal(d):
     return pd.Series(out, index=m.index + pd.Timedelta(days=1), dtype=object)
 
 
+# FORCA DA TENDENCIA LONGA (0 a 100): ordena os sinais de compra, NAO filtra.
+# Regua: decis de cada medida nos sinais de RAPF e 9.1 do backtest (nov/2020 a set/2026).
+REGUA_FORCA = {
+    "alta12":  [-0.1315, 0.1156, 0.1826, 0.2536, 0.3213, 0.3981, 0.4921, 0.6318, 0.8351, 1.3268, 46.6758],  # alta em 12 meses
+    "mensal9": [-0.0804, 0.0203, 0.0355, 0.0502, 0.0642, 0.0802, 0.0964, 0.1198, 0.1525, 0.2112, 0.7505],   # preco vs MME9 mensal
+    "sem50":   [-0.0311, 0.0440, 0.0652, 0.0846, 0.1060, 0.1274, 0.1523, 0.1879, 0.2359, 0.3356, 1.2201],   # preco vs MME50 semanal
+    "abertura":[0.0018, 0.0381, 0.0488, 0.0620, 0.0753, 0.0867, 0.0997, 0.1184, 0.1457, 0.1966, 0.4389],    # MME21 vs MME50 semanal
+    "dia200":  [-0.0579, 0.0297, 0.0508, 0.0679, 0.0871, 0.1076, 0.1296, 0.1611, 0.2035, 0.2920, 1.1270]}   # preco vs MME200 diaria
+
+
+def forca(d):
+    """Nota de 0 a 100 e as 5 medidas que a formam (em %), com o candle mais recente de d.
+    Medido (teste_nota_forca.py), entre sinais do MESMO DIA, metade mais forte x mais fraca:
+    RAPF +0,24R x +0,04R | 9.1 +0,17R x +0,11R (aqui a diferenca pode ser acaso).
+    Acima de 75 nao rendeu mais que entre 50 e 75; nos ativos barrados nao funcionou."""
+    c = d["Close"]; m = c.resample("ME").last().dropna(); w = c.resample("W-FRI").last().dropna(); p = float(c.iloc[-1])
+    if len(m) < 14 or len(w) < 60 or len(c) < 220: return None
+    w50 = _ema(w, 50).iloc[-1]
+    x = {"alta12": p/m.iloc[-13]-1, "mensal9": p/_ema(m, 9).iloc[-1]-1, "sem50": p/w50-1,
+         "abertura": _ema(w, 21).iloc[-1]/w50-1, "dia200": p/_ema(c, 200).iloc[-1]-1}
+    if not all(np.isfinite(v) for v in x.values()): return None
+    nota = np.mean([np.interp(v, REGUA_FORCA[k], range(0, 101, 10)) for k, v in x.items()])
+    return {"nota": int(round(float(nota))), **{k: round(float(v)*100, 1) for k, v in x.items()}}
+
+
 def serie(d, lado="compra"):
     """Diagnostico para todos os pregoes de d (diario). None se faltar historico."""
     sg = 1 if lado == "compra" else -1

@@ -54,3 +54,20 @@ window.tagMensal=(e,lado)=>{
   const [f,c]=favor?["63,185,80","#3fb950"]:contra?["240,96,58","#ff8a65"]:e==="lateral"?["227,179,65","#e3b341"]:["107,125,146","#aab7c6"];
   return ` <span class="tagmes" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${f},.14);color:${c};border:1px solid rgba(${f},.45)" title="${T[1]} O topo ou fundo só vale depois de 3 meses. É informação, não filtro: nos testes, nenhuma situação do mensal se mostrou claramente melhor.">MENSAL: ${T[0]}</span>`;
 };
+
+/* FORCA DA TENDENCIA LONGA, 0 a 100 (RAPF e 9.1). Ordena os cards, nao barra ninguem. */
+window.notaForca=a=>a.forca&&a.forca.nota!=null?a.forca.nota:null;
+window.porForca=(a,b)=>(notaForca(b)??-1)-(notaForca(a)??-1);
+window.tagForca=(a,curta)=>{
+  const f=a.forca, n=notaForca(a); if(n==null) return curta?"—":"";
+  const [r,c]=n>=50?["63,185,80","#3fb950"]:n>=25?["107,125,146","#c3ccd6"]:["227,179,65","#e3b341"];
+  const p=v=>(v>0?"+":"")+String(v).replace(".",",")+"%";
+  const t=`Força da tendência longa, de 0 a 100. Alta em 12 meses: ${p(f.alta12)}. Preço contra a média de 9 do mensal: ${p(f.mensal9)}, a de 50 do semanal: ${p(f.sem50)} e a de 200 do diário: ${p(f.dia200)}. Média de 21 contra a de 50 no semanal: ${p(f.abertura)}. Serve para escolher entre sinais do mesmo dia. Acima de 75 não rendeu mais que entre 50 e 75.`;
+  return ` <span class="tagforca" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="${t}">${curta?"":"FORÇA "}${n}</span>`;
+};
+/* CORPO do candle do sinal em ATR (so no 9.1). Informa, nao barra. */
+window.tagCorpo=a=>{
+  const v=a.corpo_atr; if(v==null) return "";
+  const ok=v>=0.4, [r,c]=ok?["63,185,80","#3fb950"]:["227,179,65","#e3b341"];
+  return ` <span class="tagcorpo" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="Tamanho do corpo do candle do sinal, medido em ATR (a variação média de um dia). No backtest do 9.1, com 0,4 ATR ou mais: +0,17R por operação; menor que isso: −0,07R. É informação, não filtro.">${ok?"CORPO":"CORPO PEQUENO"} ${v.toFixed(2).replace(".",",").replace("-","−")} ATR</span>`;
+};

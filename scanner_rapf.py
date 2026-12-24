@@ -140,12 +140,13 @@ def avalia(tk, d, forming, funil=None):
 def registrar(linhas):
     """Forward test: grava os sinais de candle FECHADO, sem duplicar (data_sinal, ticker)."""
     campos = ["data_sinal", "ticker", "market", "entrada", "stop", "alvo_2r", "alvo_3r", "r_pct",
-              "viraram", "suporte_data", "mom3", "registrado_em"]
+              "viraram", "suporte_data", "mom3", "registrado_em", "forca_nota"]
     ja = set()
     if os.path.exists(HIST):
         with open(HIST, encoding="utf-8") as f:
             for r in csv.DictReader(f): ja.add((r["data_sinal"], r["ticker"]))
     novos = [x for x in linhas if x["status"] == "ORDEM" and (x["data_sinal"], x["ticker"]) not in ja]
+    import filtro_tendencia; filtro_tendencia.ajusta_cabecalho(HIST, campos)
     novo_arq = not os.path.exists(HIST)
     with open(HIST, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
@@ -184,12 +185,15 @@ def main():
             for r in avalia(tk, d, forming, funil):
                 st = (sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("setor_pt", "")
                 r["mensal_tf"] = (ft.estado(tk, "compra") or {}).get("mensal_tf")   # etiqueta, nao filtra
+                r["forca"] = (ft.estado(tk, "compra") or {}).get("forca")           # ordena, nao filtra
+                r["forca_nota"] = (r["forca"] or {}).get("nota")
                 r.update(ticker=tk, market=market, tv=sc.tv_url(tk), forming=forming, setor=st)
                 hits.append(r)
         except Exception as e:
             erros += 1; print(f"  [erro] {tk}: {e}")
     if erros and erros >= max(1, funil["liquidos"]): raise RuntimeError("RAPF: todos os ativos deram erro")
-    hits.sort(key=lambda x: (x["status"] != "ORDEM", -x["viraram"], x["r_pct"]))
+    # mais fortes na tendencia longa primeiro (ordem de leitura, ninguem sai da lista)
+    hits.sort(key=lambda x: (x["status"] != "ORDEM", -(x["forca_nota"] if x["forca_nota"] is not None else -1), x["r_pct"]))
     print(f"\n  [funil] {funil} | {len(hits)} linha(s)\n")
     for x in hits:
         print(f"  {x['ticker'].replace('.SA',''):<8}{x['status']:<10}{x['execucao']:<13}entrada {x['entrada']:>9} "

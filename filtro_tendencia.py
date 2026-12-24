@@ -37,6 +37,7 @@ ARQ = os.path.join(DIR, "filtro_tendencia.json")
 ANOS = "10y"
 LADOS = ("compra", "venda")
 _MEM = None
+VERSAO = 2              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
 
 
 def _hoje(): return datetime.date.today().isoformat()
@@ -49,8 +50,8 @@ def _le():
         try:
             with open(ARQ, encoding="utf-8") as f: _MEM = json.load(f)
         except Exception: _MEM = {}
-    if _MEM.get("gerado") != _hoje():
-        _MEM = {"gerado": _hoje(), "estados": {}, "sem_historico": [], "falhou": []}
+    if _MEM.get("gerado") != _hoje() or _MEM.get("versao") != VERSAO:
+        _MEM = {"gerado": _hoje(), "versao": VERSAO, "estados": {}, "sem_historico": [], "falhou": []}
     return _MEM
 
 
@@ -124,6 +125,7 @@ def garante(tickers):
         except Exception as ex:
             print(f"  [filtro] {t}: {ex}"); m["falhou"].append(t); continue
         if not e["compra"] or not e["compra"]["mensal_hist"]: m["sem_historico"].append(t); continue
+        e["compra"]["forca"] = tq.forca(d)     # so ordena os cards do RAPF e do 9.1
         e["mercado"] = _mercado(t)
         e["candle"] = d.index[-1].strftime("%Y-%m-%d")
         e["fech"] = sc.SEM_FECHAMENTO.get(t)   # None = veio completo do Yahoo
@@ -148,6 +150,20 @@ def estado(tk, lado):
     """Diagnostico para o selo do card (None se o ativo nao foi avaliado hoje)."""
     e = _le()["estados"].get(tk)
     return e[lado] if e else None
+
+
+def ajusta_cabecalho(arq, campos):
+    """Historico em CSV que ganhou coluna nova: regrava com o cabecalho atual, sem perder linhas."""
+    import csv
+    if not os.path.exists(arq): return
+    with open(arq, encoding="utf-8", newline="") as f:
+        r = csv.DictReader(f); velho = r.fieldnames or []; linhas = list(r)
+    if velho == campos: return
+    campos_ok = campos + [c for c in velho if c and c not in campos]
+    if campos_ok != campos: raise RuntimeError(f"{arq}: coluna desconhecida {campos_ok[len(campos):]}")
+    with open(arq + ".tmp", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore"); w.writeheader(); w.writerows(linhas)
+    os.replace(arq + ".tmp", arq)
 
 
 def main():

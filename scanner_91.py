@@ -183,7 +183,7 @@ def avalia(tk, d, forming, funil=None):
 def registrar(linhas):
     """Forward test: grava os sinais de candle FECHADO, sem duplicar (data_sinal, ticker)."""
     campos = ["data_sinal", "ticker", "market", "entrada", "stop", "alvo_2r", "r_pct",
-              "mom3", "retr_ma", "retr_dias", "incl70", "dist_ema200", "registrado_em"]
+              "mom3", "retr_ma", "retr_dias", "incl70", "dist_ema200", "registrado_em", "forca_nota", "corpo_atr"]
     ja = set()
     if os.path.exists(HIST):
         with open(HIST, encoding="utf-8") as f:
@@ -191,6 +191,7 @@ def registrar(linhas):
     novos = [x for x in linhas if x["status"] == "ORDEM" and (x["data_sinal"], x["ticker"]) not in ja]
     if not novos:
         print("  [registro 9.1] 0 novos (ja registrados)"); return
+    import filtro_tendencia; filtro_tendencia.ajusta_cabecalho(HIST, campos)
     novo_arq = not os.path.exists(HIST)
     with open(HIST, "a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
@@ -236,6 +237,8 @@ def main():
             forming = bool(d.index[-1].normalize() == hoje and not _mercado_fechado(market))
             for r in avalia(tk, d, forming, funil):
                 r["mensal_tf"] = (ft.estado(tk, "compra") or {}).get("mensal_tf")   # etiqueta, nao filtra
+                r["forca"] = (ft.estado(tk, "compra") or {}).get("forca")           # ordena, nao filtra
+                r["forca_nota"] = (r["forca"] or {}).get("nota")
                 r.update(ticker=tk, market=market, tv=sc.tv_url(tk), forming=forming,
                          setor=(sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("setor_pt", ""),
                          industria=(sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("industria", ""))
@@ -243,7 +246,8 @@ def main():
         except Exception as e:
             print(f"  [erro] {tk}: {e}")
 
-    hits.sort(key=lambda x: (x["status"] != "ORDEM", x["mom_fraco"], -(x["mom3"] or 0)))
+    # mais fortes na tendencia longa primeiro (ordem de leitura, ninguem sai da lista)
+    hits.sort(key=lambda x: (x["status"] != "ORDEM", -(x["forca_nota"] if x["forca_nota"] is not None else -1), -(x["mom3"] or 0)))
     print(f"\n  [funil] {funil['total']} ativos | {funil['liquidos']} liquidos | "
           f"{funil.get('c1_acima_ema200',0)} acima da EMA200 | "
           f"{funil.get('c2_retracao',0)} em retracao | {funil.get('gatilho_mme9_virou',0)} com a MME9 virando | "

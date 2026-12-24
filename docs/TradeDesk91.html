@@ -159,11 +159,11 @@
 <div class="wrap">
   <table>
     <thead><tr>
-      <th>Ativo</th><th>Merc</th><th>Status</th>
+      <th>Ativo</th><th>Merc</th><th>Status</th><th title="Força da tendência longa, de 0 a 100. Os mais fortes aparecem primeiro.">Força</th>
       <th>Preço</th><th>Compra stop</th><th>Stop</th><th>Retração</th><th>R%</th>
       <th>3M</th><th>MME9</th><th>Sinal</th>
     </tr></thead>
-    <tbody id="tbody"><tr><td colspan="11" class="empty">Carregando…</td></tr></tbody>
+    <tbody id="tbody"><tr><td colspan="12" class="empty">Carregando…</td></tr></tbody>
   </table>
 </div>
 <div class="graficos" id="graficos"></div>
@@ -175,6 +175,7 @@
   Backtest da regra atual, com o filtro de tendência (225 ativos, nov/2020 a set/2026, 2.145 trades): <b>30% de acerto e +0,10R por trade</b>. O acerto baixo é do setup: são muitas perdas pequenas e poucos ganhos grandes.
   Medição antiga, sem o filtro e com a MME70 subindo (2023–2026, 1.864 trades): +0,68R. Na régua dela: o 9.1 sem o contexto 1+2+3 rende +0,54R, e um candle qualquer dentro de 1+2+3 com a mesma mecânica rende +0,64R — o que paga é o contexto mais a mecânica.
   <b>Não espere confirmação</b> no candle de entrada (candle verde ou mínima maior): foi medido e derruba de +0,69R para +0,37R, porque a entrada sai mais cara.<br>
+  <b>Força (0 a 100):</b> os cards vêm dos mais fortes para os mais fracos na tendência longa. Em dias com 3 sinais ou mais, a metade mais forte rendeu +0,17R e a mais fraca, +0,11R; a diferença pode ser acaso. <b>Corpo do candle:</b> com 0,4 ATR ou mais, +0,17R; menor, −0,07R. Nenhum dos dois barra ativos.<br>
   Os sinais ficam gravados em historico_91.csv para o forward test. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
 
@@ -229,7 +230,7 @@ function renderGraficos(list){
   list.filter(a=>a.graf).forEach(a=>{
     const c=document.createElement("div"); c.className="gcard";
     const gap=a.execucao==="abriu acima"?" · entrada na abertura":"";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tagRapf(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaTrade}`;
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tagRapf(a)}${tagForca(a)}${tagCorpo(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaTrade}`;
     g.appendChild(c); desenhaTrade(c.children[1],a);
   });
 }
@@ -244,6 +245,7 @@ function linhaAtivo(a){
     <td class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||'').replace('.SA','')} ↗</a>${fraco}${offTag}</td>
     <td><span class="mkt">${mkt}</span></td>
     <td>${st}${tagRapf(a)}</td>
+    <td>${tagForca(a,true)}</td>
     <td class="mono">${fmt(a.preco)}</td>
     <td class="mono">${fmt(a.entrada)}</td>
     <td class="mono down">${fmt(a.stop)}</td>
@@ -273,14 +275,13 @@ function render(list, gerado){
     const f=window.__funil||{};
     $("meta").innerHTML=`Nenhum sinal do 9.1 · dados de <b>${gerado||'—'}</b>`
       + (f.liquidos?` · funil: ${f.liquidos} líquidos → <b>${f.c1_acima_ema200||0}</b> acima da EMA200 → <b>${f.c2_retracao||0}</b> em retração → <b>${f.gatilho_mme9_virou||0}</b> com a MME9 virando hoje → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
-    tb.innerHTML=`<tr><td colspan="11" class="empty">Nenhuma ação com a MME9 virando para cima em retração hoje.<br>O scan rodou normalmente.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
+    tb.innerHTML=`<tr><td colspan="12" class="empty">Nenhuma ação com a MME9 virando para cima em retração hoje.<br>O scan rodou normalmente.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
     return;
   }
   list.sort((a,b)=>{
     const ma=a.mercado_ok===true?0:1, mb=b.mercado_ok===true?0:1; if(ma!==mb) return ma-mb;   // mercado liberado primeiro
     const sa=a.status==="ORDEM"?0:1, sb=b.status==="ORDEM"?0:1; if(sa!==sb) return sa-sb;     // ordem antes de formando
-    if(!!a.mom_fraco!==!!b.mom_fraco) return a.mom_fraco?1:-1;                                 // 3M 10-30% por ultimo
-    return (b.mom3||0)-(a.mom3||0);
+    return porForca(a,b)||(b.mom3||0)-(a.mom3||0);                                           // tendencia longa mais forte primeiro
   });
   const nOrd=list.filter(x=>x.status==="ORDEM").length;
   const nForm=list.filter(x=>x.status==="FORMANDO").length;
