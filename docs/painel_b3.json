@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-24",
-  "captura": "23/12/2026 21:11",
+  "captura": "23/12/2026 21:41",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -56,7 +56,15 @@
         "mensal_hist": true,
         "mensal_tf": "rompeu",
         "mensal_ok": true,
-        "liberado": true
+        "liberado": true,
+        "forca": {
+          "nota": 46,
+          "alta12": 19.9,
+          "mensal9": 8.7,
+          "sem50": 13.6,
+          "abertura": 8.2,
+          "dia200": 11.6
+        }
       },
       "fig_rev": {
         "tipo": "DUPLO_FUNDO",

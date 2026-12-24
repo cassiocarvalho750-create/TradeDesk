@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-24",
-  "gerado_utc": "2026-12-24 00:12 UTC",
+  "gerado_utc": "2026-12-24 00:43 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -13,7 +13,7 @@
       "indice": "IBOV",
       "ok": false,
       "close": 166987.44,
-      "mm200": 179144.29,
+      "mm200": 179077.19,
       "validado": false
     }
   },
@@ -37,7 +37,7 @@
       "alvo_2r": 40.08,
       "r_pct": 5.02,
       "preco": 36.37,
-      "ema20": 35.36,
+      "ema20": 35.35,
       "retr_ma": 10,
       "retr_dias": 0,
       "incl70": 0.41,
@@ -47,7 +47,7 @@
       "cons_n": 6,
       "cons_vol": true,
       "fecha_topo": 98.0,
-      "vol_rel": 1.03,
+      "vol_rel": 1.04,
       "mom3": 7.0,
       "mom_fraco": false,
       "status": "ORDEM",
@@ -78,7 +78,7 @@
       "cons_n": 0,
       "cons_vol": null,
       "fecha_topo": 95.0,
-      "vol_rel": 1.02,
+      "vol_rel": 1.01,
       "mom3": 23.0,
       "mom_fraco": false,
       "status": "ORDEM",

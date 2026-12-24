@@ -1,6 +1,6 @@
 {
   "gerado": "2026-12-24",
-  "captura": "23/12/2026 21:11",
+  "captura": "23/12/2026 21:41",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -56,7 +56,15 @@
         "mensal_hist": true,
         "mensal_tf": "subindo",
         "mensal_ok": true,
-        "liberado": true
+        "liberado": true,
+        "forca": {
+          "nota": 70,
+          "alta12": 31.3,
+          "mensal9": 18.9,
+          "sem50": 25.4,
+          "abertura": 9.9,
+          "dia200": 23.1
+        }
       },
       "fig_rev": null,
       "trix_sem": "comprado",
