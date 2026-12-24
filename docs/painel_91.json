@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-23",
-  "gerado_utc": "2026-12-23 23:19 UTC",
+  "gerado": "2026-12-24",
+  "gerado_utc": "2026-12-24 00:13 UTC",
   "funil": {
     "total": 223,
     "liquidos": 217,
@@ -374,6 +374,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "rompeu",
       "ticker": "ROIV",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=ROIV",
@@ -743,6 +744,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "lateral",
       "ticker": "STE",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=STE",
@@ -1112,6 +1114,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "subindo",
       "ticker": "NBIX",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=NBIX",
@@ -1481,6 +1484,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "subindo",
       "ticker": "R",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=R",
@@ -1850,6 +1854,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "subindo",
       "ticker": "AIZ",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=AIZ",
@@ -2219,6 +2224,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "subindo",
       "ticker": "CCK",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=CCK",
@@ -2588,6 +2594,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "lateral",
       "ticker": "BALL",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=BALL",
@@ -2957,6 +2964,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "subindo",
       "ticker": "KIM",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=KIM",
@@ -3326,6 +3334,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "rompeu",
       "ticker": "SJM",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=SJM",
@@ -3695,6 +3704,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "subindo",
       "ticker": "CNO",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=CNO",
@@ -4064,6 +4074,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "rompeu",
       "ticker": "MET",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=MET",
@@ -4433,6 +4444,7 @@
         ],
         "i": 39
       },
+      "mensal_tf": "subindo",
       "ticker": "RVMD",
       "market": "EUA",
       "tv": "https://www.tradingview.com/chart/?symbol=RVMD",

@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-23",
-  "captura": "23/12/2026 20:18",
+  "gerado": "2026-12-24",
+  "captura": "23/12/2026 21:11",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -14,7 +14,7 @@
       "close": 20.4,
       "stop": 20.02,
       "r_pct": 1.86,
-      "forming": true,
+      "forming": false,
       "date": "2026-12-23",
       "ult_candle": "2026-12-23",
       "timeframe": "1d",
@@ -54,6 +54,7 @@
         "mensal_alinhado": true,
         "mensal_apontado": true,
         "mensal_hist": true,
+        "mensal_tf": "rompeu",
         "mensal_ok": true,
         "liberado": true
       },
