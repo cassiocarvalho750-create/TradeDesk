@@ -174,8 +174,8 @@
   <b>Média de 50:</b> com ela caindo na véspera, +0,14R no 2:1 e +0,24R no 3:1; com ela subindo, +0,06R e +0,14R. A diferença pode ser acaso.<br>
   <b>Queda da média de 9:</b> quando ela caiu só 1 pregão antes de virar, o ganho foi quase nulo (+0,01R no 2:1). Por isso são exigidos 2.<br>
   <b>Stop:</b> em medição anterior, sem slippage, no último suporte rendeu mais que na mínima do candle do gatilho (+0,06R no 2:1 e +0,09R no 3:1). <b>Gatilho:</b> esperar as três médias virarem deu praticamente o mesmo (+0,18R e +0,26R), com menos sinais.<br>
-  <b>Ordem dos cards:</b> primeiro quem fez o topo de 10 anos há mais tempo, depois a Força. <b>Topo:</b> há até 1 mês, +0,01R (663 sinais); de 1 a 3 meses, +0,15R (832); há mais de 3 meses, +0,40R (468). Foi a única de 70 medidas que resistiu ao teste. A cesta só tem empresas que existem hoje, o que favorece quem caiu e voltou. <b>Força (0 a 100):</b> só desempata; a vantagem medida é fraca e pode ser acaso.<br>
-  <b>Embolado (0 a 100):</b> mede se o diário andou de lado cruzando as médias nos últimos 40 pregões. Com 80 ou mais, o ativo vai para o fim da lista. No backtest, os embolados renderam o mesmo que os outros (+0,16R). Por isso ele não é barrado.<br>
+  <b>Ordem dos cards:</b> primeiro quem fez o topo de 10 anos há mais tempo. Dentro de cada faixa, vem antes quem está respirando (não embolado e com a média de 9 sem afundar abaixo da de 50), menos na faixa de até 1 mês, onde isso não ajudou. Depois, a Força. <b>Topo:</b> há até 1 mês, +0,01R (663 sinais); de 1 a 3 meses, +0,15R (832); há mais de 3 meses, +0,40R (468). Foi a única de 70 medidas que resistiu ao teste. A cesta só tem empresas que existem hoje, o que favorece quem caiu e voltou. <b>Força (0 a 100):</b> só desempata; a vantagem medida é fraca e pode ser acaso.<br>
+  <b>Embolado (0 a 100):</b> mede se o diário andou de lado cruzando as médias nos últimos 40 pregões. Com 80 ou mais, o ativo vai para o fim do seu grupo. No backtest, os embolados renderam o mesmo que os outros (+0,16R). Por isso ele não é barrado.<br>
   <b>Atenção:</b> o mesmo setup nos ativos barrados pelo filtro mensal + semanal rendeu igual ou um pouco mais. E a cesta do teste só tem empresas que existem hoje, o que melhora qualquer resultado de compra.<br>
   Os sinais ficam gravados em historico_rapf.csv para acompanhamento. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
@@ -278,8 +278,8 @@ function render(list, gerado){
     tb.innerHTML=`<tr><td colspan="14" class="empty">Nenhum ativo deu o gatilho do RAPF hoje.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
     return;
   }
-  // ordens antes de "formando"; embolados no fim; topo mais antigo; Forca; menor risco
-  list.sort((a,b)=>((a.status==="ORDEM"?0:1)-(b.status==="ORDEM"?0:1))||porForca(a,b)||(a.r_pct-b.r_pct));
+  // ordens antes de "formando"; depois porRapf (filtro.js); depois o menor risco
+  list.sort((a,b)=>((a.status==="ORDEM"?0:1)-(b.status==="ORDEM"?0:1))||porRapf(a,b)||(a.r_pct-b.r_pct));
   const nOrd=list.filter(x=>x.status==="ORDEM").length;
   const nForm=list.filter(x=>x.status==="FORMANDO").length;
   $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns)</b> · ${nForm} formando · dados de <b>${gerado||'—'}</b>`;

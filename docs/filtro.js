@@ -74,12 +74,17 @@ window.tagCorpo=a=>{
   return ` <span class="tagcorpo" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="Tamanho do corpo do candle do sinal, medido em ATR (a variação média de um dia). No backtest do 9.1, com 0,4 ATR ou mais: +0,17R por operação; menor que isso: −0,07R. É informação, não filtro.">${ok?"CORPO":"CORPO PEQUENO"} ${v.toFixed(2).replace(".",",").replace("-","−")} ATR</span>`;
 };
 
+// ordem do RAPF (igual a ordem() do scanner_rapf.py): topo mais antigo; respirando primeiro, menos na
+// faixa de topo ate 1 mes; embolado no fim do grupo; Forca
+window.porRapf=(a,b)=>{ const resp=x=>faixaTopo(x)&&!(x.respirando&&!ehEmbolado(x))?1:0;
+  return (faixaTopo(b)-faixaTopo(a))||(resp(a)-resp(b))||(ehEmbolado(a)-ehEmbolado(b))||((notaForca(b)??-1)-(notaForca(a)??-1)); };
+
 /* EMBOLADO, 0 a 100 (RAPF e 9.1): com 80 ou mais o card vai para o fim. Nao barra ninguem. */
 window.ehEmbolado=a=>a.embolado&&a.embolado.nota>=80?1:0;
 window.tagEmbolado=a=>{
   if(!ehEmbolado(a)) return "";
   const e=a.embolado, v=(n,u,p)=>n+" "+(n===1?u:p);
-  return ` <span class="tagemb" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(240,96,58,.14);color:#ff8a65;border:1px solid rgba(240,96,58,.45)" title="Andou de lado nos últimos 40 pregões, cruzando as médias. O fechamento trocou de lado da média de 50 ${v(e.vezes50,"vez","vezes")}, a de 9 cruzou a de 21 ${v(e.cruz9x21,"vez","vezes")}, ${e.corta50}% dos candles atravessam a de 50, e as três médias ficaram em média a ${String(e.leque).replace(".",",")} ATR uma da outra. Vai para o fim da lista. No backtest, os embolados não renderam menos de forma clara.">EMBOLADO ${e.nota}</span>`;
+  return ` <span class="tagemb" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(240,96,58,.14);color:#ff8a65;border:1px solid rgba(240,96,58,.45)" title="Andou de lado nos últimos 40 pregões, cruzando as médias. O fechamento trocou de lado da média de 50 ${v(e.vezes50,"vez","vezes")}, a de 9 cruzou a de 21 ${v(e.cruz9x21,"vez","vezes")}, ${e.corta50}% dos candles atravessam a de 50, e as três médias ficaram em média a ${String(e.leque).replace(".",",")} ATR uma da outra. Perde prioridade na ordem. No backtest, os embolados não renderam menos de forma clara.">EMBOLADO ${e.nota}</span>`;
 };
 
 /* HA QUANTO TEMPO FOI O TOPO DE 10 ANOS (RAPF e 9.1). Ordena, nao barra. lado: "rapf" ou "91" */

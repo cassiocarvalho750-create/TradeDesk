@@ -138,7 +138,26 @@ def avalia(tk, d, forming, funil=None):
         dados_grafico(d, r, e9, e21, e50)
         r["embolado"] = embolado.nota(d, d.index.get_loc(pd.Timestamp(r["data_sinal"])))    # ordena, nao filtra
         r["embolado_nota"] = (r["embolado"] or {}).get("nota")
+        # respirando: no candle do sinal a MME9 esta no maximo 0,25 ATR abaixo da MME50
+        i = d.index.get_loc(pd.Timestamp(r["data_sinal"])); k = slice(i-13, i+1)
+        h, l, pc = d["High"].values, d["Low"].values, d["Close"].shift().values
+        at = float(np.maximum(h[k]-l[k], np.maximum(abs(h[k]-pc[k]), abs(l[k]-pc[k]))).mean())
+        r["respirando"] = bool(at > 0 and (e9[i]-e50[i])/at > -0.25)
     return out
+
+
+def ordem(x):
+    """Ordem de leitura (ninguem sai da lista), medida em teste_topo_filtro.py com 1.963 sinais:
+      1) candle ja fechado antes de "formando"
+      2) topo de 10 anos ha mais de 3 meses, depois de 1 a 3 meses, depois ate 1 mes
+      3) fora da ultima faixa, quem esta respirando vem antes: +0,52R x +0,29R com topo antigo e
+         +0,18R x +0,13R na faixa do meio (o topo e o que separa; respirar pode ser acaso)
+      4) embolado no fim do grupo   5) Forca   6) menor risco
+    A pagina repete esta ordem em filtro.js (porRapf): mude nos dois."""
+    fx = (x.get("topo10") or {}).get("faixa", 0); emb = (x.get("embolado_nota") or 0) >= 80
+    n = x.get("forca_nota")
+    return (x["status"] != "ORDEM", -fx, bool(fx) and not (x.get("respirando") and not emb), emb,
+            -(n if n is not None else -1), x["r_pct"])
 
 
 def registrar(linhas):
@@ -198,8 +217,7 @@ def main():
         except Exception as e:
             erros += 1; print(f"  [erro] {tk}: {e}")
     if erros and erros >= max(1, funil["liquidos"]): raise RuntimeError("RAPF: todos os ativos deram erro")
-    # embolados no fim; antes deles, topo de 10 anos mais antigo e depois a Forca (ordem de leitura, ninguem sai da lista)
-    hits.sort(key=lambda x: (x["status"] != "ORDEM", (x["embolado_nota"] or 0) >= 80, -(x["topo10"] or {}).get("faixa", 0), -(x["forca_nota"] if x["forca_nota"] is not None else -1), x["r_pct"]))
+    hits.sort(key=ordem)
     print(f"\n  [funil] {funil} | {len(hits)} linha(s)\n")
     for x in hits:
         print(f"  {x['ticker'].replace('.SA',''):<8}{x['status']:<10}{x['execucao']:<13}entrada {x['entrada']:>9} "
