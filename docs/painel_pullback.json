@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-24",
-  "gerado_utc": "2026-12-24 22:19 UTC",
+  "gerado": "2026-12-25",
+  "gerado_utc": "2026-12-25 13:14 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -76,7 +76,7 @@
       "grupo": "direto",
       "cons_n": 0,
       "cons_vol": null,
-      "fecha_topo": 98.0,
+      "fecha_topo": 97.0,
       "vol_rel": 0.27,
       "mom3": 12.0,
       "mom_fraco": false,

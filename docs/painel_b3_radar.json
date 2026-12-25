@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-24",
-  "captura": "24/12/2026 19:18",
+  "gerado": "2026-12-25",
+  "captura": "25/12/2026 10:13",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -64,6 +64,12 @@
           "sem50": 25.4,
           "abertura": 9.9,
           "dia200": 23.1
+        },
+        "topo10": {
+          "pregoes": 30,
+          "data": "2026-11-10",
+          "faixa": 1,
+          "dist": -1.0
         }
       },
       "fig_rev": null,
