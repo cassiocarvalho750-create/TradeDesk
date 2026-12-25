@@ -133,14 +133,18 @@ def avalia(tk, d, forming, funil=None):
         if f:
             f.update(status="FORMANDO", ordem_dia="amanhã, se confirmar", execucao="—", stop_tocado=False)
             out.append(f)
-    for r in out: dados_grafico(d, r, e9, e21, e50)
+    import embolado
+    for r in out:
+        dados_grafico(d, r, e9, e21, e50)
+        r["embolado"] = embolado.nota(d, d.index.get_loc(pd.Timestamp(r["data_sinal"])))    # ordena, nao filtra
+        r["embolado_nota"] = (r["embolado"] or {}).get("nota")
     return out
 
 
 def registrar(linhas):
     """Forward test: grava os sinais de candle FECHADO, sem duplicar (data_sinal, ticker)."""
     campos = ["data_sinal", "ticker", "market", "entrada", "stop", "alvo_2r", "alvo_3r", "r_pct",
-              "viraram", "suporte_data", "mom3", "registrado_em", "forca_nota"]
+              "viraram", "suporte_data", "mom3", "registrado_em", "forca_nota", "embolado_nota", "topo_pregoes"]
     ja = set()
     if os.path.exists(HIST):
         with open(HIST, encoding="utf-8") as f:
@@ -187,13 +191,15 @@ def main():
                 r["mensal_tf"] = (ft.estado(tk, "compra") or {}).get("mensal_tf")   # etiqueta, nao filtra
                 r["forca"] = (ft.estado(tk, "compra") or {}).get("forca")           # ordena, nao filtra
                 r["forca_nota"] = (r["forca"] or {}).get("nota")
+                r["topo10"] = (ft.estado(tk, "compra") or {}).get("topo10")         # ordena, nao filtra
+                r["topo_pregoes"] = (r["topo10"] or {}).get("pregoes")
                 r.update(ticker=tk, market=market, tv=sc.tv_url(tk), forming=forming, setor=st)
                 hits.append(r)
         except Exception as e:
             erros += 1; print(f"  [erro] {tk}: {e}")
     if erros and erros >= max(1, funil["liquidos"]): raise RuntimeError("RAPF: todos os ativos deram erro")
-    # mais fortes na tendencia longa primeiro (ordem de leitura, ninguem sai da lista)
-    hits.sort(key=lambda x: (x["status"] != "ORDEM", -(x["forca_nota"] if x["forca_nota"] is not None else -1), x["r_pct"]))
+    # embolados no fim; antes deles, topo de 10 anos mais antigo e depois a Forca (ordem de leitura, ninguem sai da lista)
+    hits.sort(key=lambda x: (x["status"] != "ORDEM", (x["embolado_nota"] or 0) >= 80, -(x["topo10"] or {}).get("faixa", 0), -(x["forca_nota"] if x["forca_nota"] is not None else -1), x["r_pct"]))
     print(f"\n  [funil] {funil} | {len(hits)} linha(s)\n")
     for x in hits:
         print(f"  {x['ticker'].replace('.SA',''):<8}{x['status']:<10}{x['execucao']:<13}entrada {x['entrada']:>9} "

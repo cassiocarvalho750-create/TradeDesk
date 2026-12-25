@@ -90,9 +90,9 @@ REGUA_FORCA = {
 
 def forca(d):
     """Nota de 0 a 100 e as 5 medidas que a formam (em %), com o candle mais recente de d.
-    Medido (teste_nota_forca.py), entre sinais do MESMO DIA, metade mais forte x mais fraca:
-    RAPF +0,24R x +0,04R | 9.1 +0,17R x +0,11R (aqui a diferenca pode ser acaso).
-    Acima de 75 nao rendeu mais que entre 50 e 75; nos ativos barrados nao funcionou."""
+    Desempata dentro de cada faixa do topo (topo10). Vantagem fraca: em dias com 3+ sinais o RAPF
+    fez +0,24R na metade forte e +0,04R na fraca, mas isso NAO resiste ao desconto por testar 70
+    medidas (teste_ordem.py) nem se repete nos ativos barrados. No 9.1 a diferenca pode ser acaso."""
     c = d["Close"]; m = c.resample("ME").last().dropna(); w = c.resample("W-FRI").last().dropna(); p = float(c.iloc[-1])
     if len(m) < 14 or len(w) < 60 or len(c) < 220: return None
     w50 = _ema(w, 50).iloc[-1]
@@ -101,6 +101,20 @@ def forca(d):
     if not all(np.isfinite(v) for v in x.values()): return None
     nota = np.mean([np.interp(v, REGUA_FORCA[k], range(0, 101, 10)) for k, v in x.items()])
     return {"nota": int(round(float(nota))), **{k: round(float(v)*100, 1) for k, v in x.items()}}
+
+
+FAIXAS_TOPO = (21, 63)   # pregoes: ate 1 mes, de 1 a 3 meses, mais de 3 meses
+
+
+def topo10(d):
+    """Ha quantos pregoes foi o topo mais alto do historico (10 anos). ORDENA, nao filtra.
+    RAPF liberado, 1.963 sinais (teste_ordem2.py): ate 21 pregoes +0,01R | 22 a 63 +0,15R |
+    mais de 63 +0,40R. Unica das 70 medidas que passou no desconto por tentativas (p 0,04).
+    No 9.1 nenhuma passou. Cuidado: a cesta so tem empresas que existem hoje, o que favorece
+    quem caiu e voltou."""
+    h = d["High"].values.astype(float); p = int(np.nanargmax(h)); n = len(h) - 1 - p
+    return {"pregoes": n, "data": d.index[p].strftime("%Y-%m-%d"), "faixa": sum(n > k for k in FAIXAS_TOPO),
+            "dist": round((float(d["Close"].iloc[-1])/h[p] - 1)*100, 1)}
 
 
 def serie(d, lado="compra"):

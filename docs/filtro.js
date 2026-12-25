@@ -57,12 +57,14 @@ window.tagMensal=(e,lado)=>{
 
 /* FORCA DA TENDENCIA LONGA, 0 a 100 (RAPF e 9.1). Ordena os cards, nao barra ninguem. */
 window.notaForca=a=>a.forca&&a.forca.nota!=null?a.forca.nota:null;
-window.porForca=(a,b)=>(notaForca(b)??-1)-(notaForca(a)??-1);
+const faixaTopo=a=>a.topo10?a.topo10.faixa:0;
+// embolados no fim; antes deles, topo de 10 anos mais antigo; dentro da faixa, a Forca
+window.porForca=(a,b)=>(ehEmbolado(a)-ehEmbolado(b))||(faixaTopo(b)-faixaTopo(a))||((notaForca(b)??-1)-(notaForca(a)??-1));
 window.tagForca=(a,curta)=>{
   const f=a.forca, n=notaForca(a); if(n==null) return curta?"—":"";
   const [r,c]=n>=50?["63,185,80","#3fb950"]:n>=25?["107,125,146","#c3ccd6"]:["227,179,65","#e3b341"];
   const p=v=>(v>0?"+":"")+String(v).replace(".",",")+"%";
-  const t=`Força da tendência longa, de 0 a 100. Alta em 12 meses: ${p(f.alta12)}. Preço contra a média de 9 do mensal: ${p(f.mensal9)}, a de 50 do semanal: ${p(f.sem50)} e a de 200 do diário: ${p(f.dia200)}. Média de 21 contra a de 50 no semanal: ${p(f.abertura)}. Serve para escolher entre sinais do mesmo dia. Acima de 75 não rendeu mais que entre 50 e 75.`;
+  const t=`Força da tendência longa, de 0 a 100. Alta em 12 meses: ${p(f.alta12)}. Preço contra a média de 9 do mensal: ${p(f.mensal9)}, a de 50 do semanal: ${p(f.sem50)} e a de 200 do diário: ${p(f.dia200)}. Média de 21 contra a de 50 no semanal: ${p(f.abertura)}. Desempata entre ativos com topo na mesma faixa de tempo. A vantagem medida é fraca e pode ser acaso.`;
   return ` <span class="tagforca" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="${t}">${curta?"":"FORÇA "}${n}</span>`;
 };
 /* CORPO do candle do sinal em ATR (so no 9.1). Informa, nao barra. */
@@ -70,4 +72,22 @@ window.tagCorpo=a=>{
   const v=a.corpo_atr; if(v==null) return "";
   const ok=v>=0.4, [r,c]=ok?["63,185,80","#3fb950"]:["227,179,65","#e3b341"];
   return ` <span class="tagcorpo" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="Tamanho do corpo do candle do sinal, medido em ATR (a variação média de um dia). No backtest do 9.1, com 0,4 ATR ou mais: +0,17R por operação; menor que isso: −0,07R. É informação, não filtro.">${ok?"CORPO":"CORPO PEQUENO"} ${v.toFixed(2).replace(".",",").replace("-","−")} ATR</span>`;
+};
+
+/* EMBOLADO, 0 a 100 (RAPF e 9.1): com 80 ou mais o card vai para o fim. Nao barra ninguem. */
+window.ehEmbolado=a=>a.embolado&&a.embolado.nota>=80?1:0;
+window.tagEmbolado=a=>{
+  if(!ehEmbolado(a)) return "";
+  const e=a.embolado, v=(n,u,p)=>n+" "+(n===1?u:p);
+  return ` <span class="tagemb" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(240,96,58,.14);color:#ff8a65;border:1px solid rgba(240,96,58,.45)" title="Andou de lado nos últimos 40 pregões, cruzando as médias. O fechamento trocou de lado da média de 50 ${v(e.vezes50,"vez","vezes")}, a de 9 cruzou a de 21 ${v(e.cruz9x21,"vez","vezes")}, ${e.corta50}% dos candles atravessam a de 50, e as três médias ficaram em média a ${String(e.leque).replace(".",",")} ATR uma da outra. Vai para o fim da lista. No backtest, os embolados não renderam menos de forma clara.">EMBOLADO ${e.nota}</span>`;
+};
+
+/* HA QUANTO TEMPO FOI O TOPO DE 10 ANOS (RAPF e 9.1). Ordena, nao barra. lado: "rapf" ou "91" */
+window.tagTopo=(a,setup,curta)=>{
+  const t=a.topo10; if(!t) return curta?"—":"";
+  const n=t.pregoes, m=Math.round(n/21), an=Math.floor(n/252), pl=(k,u,p)=>k+" "+(k===1?u:p);
+  const q=n===0?"hoje":n<=63?pl(n,"pregão","pregões"):n<252?pl(m,"mês","meses"):pl(an,"ano","anos");
+  const [r,c]=t.faixa===2?["63,185,80","#3fb950"]:t.faixa===1?["107,125,146","#c3ccd6"]:["227,179,65","#e3b341"];
+  const res=setup==="rapf"?"No backtest do RAPF: topo há até 1 mês, +0,01R; de 1 a 3 meses, +0,15R; há mais de 3 meses, +0,40R.":"No 9.1 essa ordem não mostrou vantagem confiável: está aqui só para organizar.";
+  return ` <span class="tagtopo" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="O topo mais alto dos últimos 10 anos foi em ${t.data.split("-").reverse().join("/")}, ${n===0?"hoje":"há "+pl(n,"pregão","pregões")}. O preço está ${String(Math.abs(t.dist)).replace(".",",")}% abaixo dele. ${res} É ordem, não filtro.">${curta?q:"TOPO "+(n===0?"HOJE":"HÁ "+q.toUpperCase())}</span>`;
 };

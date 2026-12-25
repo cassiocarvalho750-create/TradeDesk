@@ -175,7 +175,11 @@ def avalia(tk, d, forming, funil=None):
             f["status"] = "FORMANDO"; f["ordem_dia"] = "amanhã, se confirmar"
             f["execucao"] = "—"; f["stop_tocado"] = False
             out.append(f)
-    for r in out: dados_grafico(d, r, e9, e20, e50)
+    import embolado
+    for r in out:
+        dados_grafico(d, r, e9, e20, e50)
+        r["embolado"] = embolado.nota(d, d.index.get_loc(pd.Timestamp(r["data_sinal"])))    # ordena, nao filtra
+        r["embolado_nota"] = (r["embolado"] or {}).get("nota")
     if out: conta("sinais")
     return out
 
@@ -183,7 +187,7 @@ def avalia(tk, d, forming, funil=None):
 def registrar(linhas):
     """Forward test: grava os sinais de candle FECHADO, sem duplicar (data_sinal, ticker)."""
     campos = ["data_sinal", "ticker", "market", "entrada", "stop", "alvo_2r", "r_pct",
-              "mom3", "retr_ma", "retr_dias", "incl70", "dist_ema200", "registrado_em", "forca_nota", "corpo_atr"]
+              "mom3", "retr_ma", "retr_dias", "incl70", "dist_ema200", "registrado_em", "forca_nota", "corpo_atr", "embolado_nota", "topo_pregoes"]
     ja = set()
     if os.path.exists(HIST):
         with open(HIST, encoding="utf-8") as f:
@@ -239,6 +243,8 @@ def main():
                 r["mensal_tf"] = (ft.estado(tk, "compra") or {}).get("mensal_tf")   # etiqueta, nao filtra
                 r["forca"] = (ft.estado(tk, "compra") or {}).get("forca")           # ordena, nao filtra
                 r["forca_nota"] = (r["forca"] or {}).get("nota")
+                r["topo10"] = (ft.estado(tk, "compra") or {}).get("topo10")         # ordena, nao filtra
+                r["topo_pregoes"] = (r["topo10"] or {}).get("pregoes")
                 r.update(ticker=tk, market=market, tv=sc.tv_url(tk), forming=forming,
                          setor=(sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("setor_pt", ""),
                          industria=(sc.setor_map().get(tk.replace(".SA", "").upper(), {}) or {}).get("industria", ""))
@@ -246,8 +252,8 @@ def main():
         except Exception as e:
             print(f"  [erro] {tk}: {e}")
 
-    # mais fortes na tendencia longa primeiro (ordem de leitura, ninguem sai da lista)
-    hits.sort(key=lambda x: (x["status"] != "ORDEM", -(x["forca_nota"] if x["forca_nota"] is not None else -1), -(x["mom3"] or 0)))
+    # embolados no fim; antes deles, topo de 10 anos mais antigo e depois a Forca (ordem de leitura, ninguem sai da lista)
+    hits.sort(key=lambda x: (x["status"] != "ORDEM", (x["embolado_nota"] or 0) >= 80, -(x["topo10"] or {}).get("faixa", 0), -(x["forca_nota"] if x["forca_nota"] is not None else -1), -(x["mom3"] or 0)))
     print(f"\n  [funil] {funil['total']} ativos | {funil['liquidos']} liquidos | "
           f"{funil.get('c1_acima_ema200',0)} acima da EMA200 | "
           f"{funil.get('c2_retracao',0)} em retracao | {funil.get('gatilho_mme9_virou',0)} com a MME9 virando | "

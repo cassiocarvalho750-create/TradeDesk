@@ -37,7 +37,7 @@ ARQ = os.path.join(DIR, "filtro_tendencia.json")
 ANOS = "10y"
 LADOS = ("compra", "venda")
 _MEM = None
-VERSAO = 2              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
+VERSAO = 3              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
 
 
 def _hoje(): return datetime.date.today().isoformat()
@@ -126,6 +126,7 @@ def garante(tickers):
             print(f"  [filtro] {t}: {ex}"); m["falhou"].append(t); continue
         if not e["compra"] or not e["compra"]["mensal_hist"]: m["sem_historico"].append(t); continue
         e["compra"]["forca"] = tq.forca(d)     # so ordena os cards do RAPF e do 9.1
+        e["compra"]["topo10"] = tq.topo10(d)   # idem: ha quanto tempo foi o topo de 10 anos
         e["mercado"] = _mercado(t)
         e["candle"] = d.index[-1].strftime("%Y-%m-%d")
         e["fech"] = sc.SEM_FECHAMENTO.get(t)   # None = veio completo do Yahoo
