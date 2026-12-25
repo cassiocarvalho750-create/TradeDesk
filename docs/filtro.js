@@ -16,7 +16,7 @@
   const aviso=t=>{cx.innerHTML=`<div class="ft av">${t}</div>`;};
   // resultado medido na cesta de backtest (225 ativos, nov/2020 a set/2026)
   const MED={"didi|compra":["+0,108R","+0,176R"],"didi|venda":["−0,139R","−0,152R"],
-             "rapf|compra":["+0,157R","+0,192R"],"9.1|compra":["+0,101R","+0,396R"],"retorno|compra":["+0,218R","+0,328R"]};
+             "rapf|compra":["+0,157R","+0,192R"],"9.1|compra":["+0,150R","+0,242R"],"retorno|compra":["+0,218R","+0,328R"]};
   fetch("painel_filtro.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(p=>{
     if(!p){ aviso("Filtro de tendência ainda não rodou. Os cards abaixo são da rodada anterior, sem filtro."); return; }
     if(!(setup in p.ligado)){ aviso("Este setup é novo e ainda não passou pelo filtro de tendência. Rode o scanner."); return; }
@@ -71,7 +71,7 @@ window.tagForca=(a,curta)=>{
 window.tagCorpo=a=>{
   const v=a.corpo_atr; if(v==null) return "";
   const ok=v>=0.4, [r,c]=ok?["63,185,80","#3fb950"]:["227,179,65","#e3b341"];
-  return ` <span class="tagcorpo" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="Tamanho do corpo do candle do sinal, medido em ATR (a variação média de um dia). No backtest do 9.1, com 0,4 ATR ou mais: +0,17R por operação; menor que isso: −0,07R. É informação, não filtro.">${ok?"CORPO":"CORPO PEQUENO"} ${v.toFixed(2).replace(".",",").replace("-","−")} ATR</span>`;
+  return ` <span class="tagcorpo" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="Tamanho do corpo do candle do sinal, medido em ATR (a variação média de um dia). No backtest do 9.1, com 0,4 ATR ou mais: +0,18R por operação; menor que isso: +0,08R. A diferença pode ser acaso. É informação, não filtro.">${ok?"CORPO":"CORPO PEQUENO"} ${v.toFixed(2).replace(".",",").replace("-","−")} ATR</span>`;
 };
 
 // ordem do RAPF (igual a ordem() do scanner_rapf.py): topo mais antigo; respirando primeiro, menos na

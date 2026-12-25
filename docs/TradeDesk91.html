@@ -86,7 +86,7 @@
 <header>
   <div class="toprow">
     <h1>TradeDesk · 9.1 estrito</h1>
-    <span class="sub">MME9 vira para cima em retração, dentro do filtro de tendência · <b>+0,10R no backtest</b></span>
+    <span class="sub">MME9 vira para cima em retração, dentro do filtro de tendência · <b>+0,15R no backtest</b></span>
     <span class="spacer"></span>
     <div class="controls">
       <select id="mercado" title="Mercado">
@@ -155,7 +155,7 @@
 <!-- [/humor_sp500_web] -->
 
 <div class="mkts" id="mkts"></div>
-<div class="regras"><b>Setup:</b> fechamento acima da EMA200 · a mínima encostou na EMA20 ou na EMA50 nos últimos 10 pregões · a MME9 vinha caindo há 3 candles e <b>vira para cima</b> no candle de sinal. <b>Entrada:</b> compra stop 1 centavo acima da máxima do candle de sinal. <b>Stop:</b> 1 centavo abaixo da mínima do mesmo candle. <b>Saída:</b> inteira no primeiro fechamento abaixo da EMA20 — sem parcial e sem alvo fixo.</div>
+<div class="regras"><b>Setup:</b> fechamento acima da EMA200 · a mínima encostou na EMA20 ou na EMA50 nos últimos 10 pregões · a MME9 vinha caindo há 3 candles e <b>vira para cima</b> no candle de sinal. <b>Entrada:</b> compra stop 1 centavo acima da máxima do candle de sinal, depois de fechado. <b>Stop:</b> 1 centavo abaixo do último suporte. <b>Saída:</b> inteira no alvo 3:1.</div>
 <div class="meta" id="meta">Carregando dados publicados…</div>
 
 <div class="wrap">
@@ -163,7 +163,7 @@
     <thead><tr>
       <th>Ativo</th><th>Merc</th><th>Status</th><th title="Há quanto tempo foi o topo mais alto dos últimos 10 anos. Os mais antigos aparecem primeiro.">Topo</th><th title="Força da tendência longa, de 0 a 100. Desempata dentro de cada faixa do topo.">Força</th>
       <th>Preço</th><th>Compra stop</th><th>Stop</th><th>Retração</th><th>R%</th>
-      <th>3M</th><th>MME9</th><th>Sinal</th>
+      <th>3M</th><th title="Entrada mais 3 vezes o risco">Alvo 3:1</th><th>Sinal</th>
     </tr></thead>
     <tbody id="tbody"><tr><td colspan="13" class="empty">Carregando…</td></tr></tbody>
   </table>
@@ -171,14 +171,11 @@
 <div class="graficos" id="graficos"></div>
 
 <footer>
-  <b>Contexto:</b> fechamento acima da EMA200 · mínima encostou na EMA20 ou EMA50 nos últimos 10 pregões.
-  <b>Gatilho:</b> a MME9 vinha caindo há 3 candles e vira para cima. <b>Execução:</b> compra stop 1 centavo acima da máxima do candle de sinal, stop 1 centavo abaixo da mínima dele,
-  e saída <b>inteira</b> no primeiro fechamento abaixo da EMA20 — sem parcial e sem alvo fixo.<br>
-  Backtest da regra atual, com o filtro de tendência (225 ativos, nov/2020 a set/2026, 2.145 trades): <b>30% de acerto e +0,10R por trade</b>. O acerto baixo é do setup: são muitas perdas pequenas e poucos ganhos grandes.
-  Medição antiga, sem o filtro e com a MME70 subindo (2023–2026, 1.864 trades): +0,68R. Na régua dela: o 9.1 sem o contexto 1+2+3 rende +0,54R, e um candle qualquer dentro de 1+2+3 com a mesma mecânica rende +0,64R — o que paga é o contexto mais a mecânica.
-  <b>Não espere confirmação</b> no candle de entrada (candle verde ou mínima maior): foi medido e derruba de +0,69R para +0,37R, porque a entrada sai mais cara.<br>
-  <b>Ordem dos cards:</b> primeiro quem fez o topo de 10 anos há mais tempo, depois a <b>Força (0 a 100)</b>. É a mesma ordem do RAPF, só para organizar: no 9.1, nenhuma das 70 medidas testadas mostrou vantagem confiável para ordenar. <b>Corpo do candle:</b> com 0,4 ATR ou mais, +0,17R; menor, −0,07R. Nenhum dos dois barra ativos.<br>
-  <b>Embolado (0 a 100):</b> mede se o diário andou de lado cruzando as médias nos últimos 40 pregões. Com 80 ou mais, o ativo vai para o fim da lista. No backtest, os embolados renderam −0,03R e os outros, +0,12R, mas a diferença pode ser acaso. Por isso ele não é barrado.<br>
+  <b>Backtest da regra atual</b> (225 ativos, nov/2020 a set/2026, 1.988 operações com o filtro de tendência, já com slippage de 0,10% por lado): saindo tudo no 3:1, 32% de acerto e <b>+0,15R</b>; no 2:1, 38% e +0,07R. Tempo típico na operação: 17 pregões. Em 2022 o setup perdeu (−0,46R), e em 2025 e 2026 ficou perto de zero.<br>
+  <b>Por que o stop mudou</b> (25/12/2026): na mínima do candle ele ficava perto demais. Nos mesmos sinais com alvo 3:1, passar para o último suporte levou o resultado de +0,03R para +0,15R.<br>
+  <b>9.1 e RAPF:</b> 8 em cada 10 sinais do 9.1 também são RAPF, com a mesma entrada e o mesmo stop. É uma operação só.<br>
+  <b>Ordem dos cards:</b> primeiro quem fez o topo de 10 anos há mais tempo, depois a <b>Força (0 a 100)</b>. É a mesma ordem do RAPF, só para organizar: no 9.1, nenhuma das 70 medidas testadas mostrou vantagem confiável para ordenar. <b>Corpo do candle:</b> com 0,4 ATR ou mais, +0,18R; menor, +0,08R; pode ser acaso. Nenhum dos dois barra ativos.<br>
+  <b>Embolado (0 a 100):</b> mede se o diário andou de lado cruzando as médias nos últimos 40 pregões. Com 80 ou mais, o ativo vai para o fim da lista, mas não é barrado.<br>
   Os sinais ficam gravados em historico_91.csv para o forward test. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
 
@@ -222,10 +219,10 @@ function statusAtivo(a){
 }
 
 // mesmo ativo e mesmo candle de sinal na aba RAPF: e uma operacao so, nao duas.
-// No backtest, os sinais do 9.1 que tambem eram RAPF renderam +0,12R; os outros, +0,03R.
+// No backtest, os sinais do 9.1 que tambem eram RAPF renderam +0,18R; os outros, +0,02R.
 let RAPF=new Set(), rapfDia=null;
 const noRapf=a=>RAPF.has(a.ticker+"|"+a.data_sinal);
-const tagRapf=a=>noRapf(a)?` <span class="badge rapf" title="O mesmo candle também deu sinal no RAPF. É uma operação só: não entre nas duas. No backtest, os sinais do 9.1 que também eram RAPF renderam +0,12R por operação; os outros, +0,03R.">também no RAPF</span>`:"";
+const tagRapf=a=>noRapf(a)?` <span class="badge rapf" title="O mesmo candle também deu sinal no RAPF. A entrada e o stop são os mesmos: é uma operação só. No backtest, os sinais do 9.1 que também eram RAPF renderam +0,18R por operação; os outros, +0,02R.">também no RAPF</span>`:"";
 
 // um card com o grafico de cada linha da tabela, na mesma ordem
 function renderGraficos(list){
@@ -233,7 +230,7 @@ function renderGraficos(list){
   list.filter(a=>a.graf).forEach(a=>{
     const c=document.createElement("div"); c.className="gcard";
     const gap=a.execucao==="abriu acima"?" · entrada na abertura":"";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tagRapf(a)}${tagTopo(a,"91")}${tagForca(a)}${tagCorpo(a)}${tagEmbolado(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaTrade}`;
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tagRapf(a)}${tagTopo(a,"91")}${tagForca(a)}${tagCorpo(a)}${tagEmbolado(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaMedias("MME9","EMA20","EMA50",true)}`;
     g.appendChild(c); desenhaTrade(c.children[1],a);
   });
 }
@@ -256,7 +253,7 @@ function linhaAtivo(a){
     <td class="mono">EMA${a.retr_ma} · ${a.retr_dias}d</td>
     <td class="mono">${a.r_pct==null?"—":a.r_pct.toFixed(1)+"%"}</td>
     <td class="mono">${pctTag(a.mom3)}</td>
-    <td class="mono">${fmt(a.mme9)}</td>
+    <td class="mono up">${fmt(a.alvo3_graf)}</td>
     <td class="mono">${(a.data_sinal||"").split("-").reverse().slice(0,2).join("/")}</td>
   </tr>`;
 }

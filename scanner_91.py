@@ -12,24 +12,18 @@ SCANNER 9.1 ESTRITO
     a MME9 vinha caindo ha 3 candles e VIRA para cima no candle de sinal
   EXECUCAO
     compra stop 1 centavo acima da maxima do candle de sinal
-    stop 1 centavo abaixo da minima do mesmo candle
-    saida INTEIRA no primeiro fechamento abaixo da EMA20 (sem parcial)
+    stop 1 centavo abaixo do ULTIMO SUPORTE (mesma regra do RAPF)
+    saida INTEIRA no alvo 3:1
 
-Medido com o filtro mensal + semanal (225 ativos, nov/2020 a set/2026):
-  regra atual                               2.145 trades, 30% de acerto, +0,10R
-  exigindo MME70 subindo                      994 trades, 28% de acerto, +0,05R
-  exigindo MME70 subindo + candle de forca    286 trades, 32% de acerto, +0,11R
-  exigindo so candle de forca                 606 trades, 33% de acerto, +0,20R
-  (nenhuma dessas diferencas e conclusiva)
-
-Medicao antiga, SEM o filtro e COM a MME70 subindo (225 ativos, 2023-2026, 1.864 trades):
-  34% de acerto, +0,683R por trade, cerca de 466 sinais por ano.
-  Referencias: 9.1 sem o contexto 1+2+3 rende +0,544R; um candle qualquer
-  dentro de 1+2+3, com a mesma mecanica, rende +0,644R. Ou seja: o contexto e
-  a mecanica e que pagam; o gatilho da MME9 serve para deixar a lista do
-  tamanho de um dia de trabalho.
-  NAO use confirmacao no candle de entrada (candle verde / minima maior):
-  medido, derruba de +0,69R para +0,37R, porque voce paga a entrada mais cara.
+REGRA ATUAL (teste_91_final.py: 225 ativos, nov/2020 a set/2026, com o filtro mensal +
+semanal e slippage de 0,10% por lado, 1.988 operacoes):
+  3:1  32% de acerto, +0,15R   |   2:1  38% de acerto, +0,07R
+  por ano no 3:1: 2021 +0,23  2022 -0,46  2023 +0,46  2024 +0,41  2025 -0,09  2026 +0,01
+  1.601 desses sinais tambem sao RAPF, com a mesma entrada e o mesmo stop.
+Ate 25/12/2026 o stop era a minima do candle e a saida, o fechamento abaixo da EMA20:
+  +0,02R com slippage. Nos mesmos sinais com alvo 3:1 (teste_forca3.py): stop no suporte
+  +0,15R x stop no candle +0,03R; a diferenca se repete nos ativos barrados pelo filtro.
+  Candle de forca: com o stop no suporte a vantagem dele deixa de ser clara.
 
 Status de cada linha:
   ORDEM     -> o candle de sinal ja FECHOU; a ordem vale no proximo pregao
@@ -55,6 +49,7 @@ R_MIN, R_MAX = 0.005, 0.15
 # Retirados do setup em 23/12/2026, a pedido. True volta a exigir.
 EXIGE_FORCA = False    # o candle que vira a MME9 tem que ser candle de forca
 EXIGE_MME70 = False    # MME70 subindo mais de 0,15% em 5 pregoes
+STOP_SUPORTE = True    # stop 1 centavo abaixo do ultimo suporte e alvo 3:1 (desde 25/12/2026)
 DIR = os.path.dirname(os.path.abspath(__file__))
 HIST = os.path.join(DIR, "historico_91.csv")
 
@@ -71,7 +66,7 @@ def candle_forca(d, i):
     return bool(c > o and (c-l)/(h-l) >= FECHA_TOPO and (c-o) >= CORPO_ATR*at), round((c-o)/at, 2)
 
 
-def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None, mme70=None):
+def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None, mme70=None, no_suporte=None):
     """Avalia o setup com o candle i como candle de sinal. Devolve dict ou None.
     Com funil, conta quantos ativos morreram em cada etapa — e o que explica um
     dia de zero sinal sem voce precisar desconfiar do scanner."""
@@ -100,7 +95,10 @@ def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None, mme70=None):
     ok_forca, corpo_atr = candle_forca(d, i)
     if (EXIGE_FORCA if forca is None else forca) and not ok_forca: return None
     entrada = round(float(h[i]) + TICK, 2)
-    stop = round(float(l[i]) - TICK, 2)
+    # stop no ultimo suporte, com a mesma regra do RAPF; STOP_SUPORTE = False volta a minima do candle
+    from scanner_rapf import suporte
+    sup, ks = suporte(l, i) if (STOP_SUPORTE if no_suporte is None else no_suporte) else (float(l[i]), i)
+    stop = round(sup - TICK, 2)
     risco = entrada - stop
     if risco <= 0: return None
     rp = risco/entrada
@@ -110,7 +108,8 @@ def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None, mme70=None):
     return {
         "data_sinal": d.index[i].strftime("%Y-%m-%d"),
         "entrada": entrada, "stop": stop,
-        "alvo_2r": round(entrada + 2*risco, 2),
+        "alvo_2r": round(entrada + 2*risco, 2), "alvo_3r": round(entrada + 3*risco, 2),
+        "suporte_data": d.index[ks].strftime("%Y-%m-%d"),
         "r_pct": round(rp*100, 2),
         "preco": round(float(c[i]), 2),
         "mme9": round(float(e9[i]), 2), "ema20": round(float(e20[i]), 2),
@@ -122,7 +121,7 @@ def sinal_em(d, i, e9, e20, e50, e70, e200, funil=None, forca=None, mme70=None):
     }
 
 
-N_GRAF = 40            # candles no grafico do card
+N_GRAF = 70            # candles no grafico do card
 
 
 def dados_grafico(d, r, e9, e20, e50):
@@ -139,7 +138,8 @@ def dados_grafico(d, r, e9, e20, e50):
                  **{k: [rr(v) for v in d[col].values[ini:]] for k, col in
                     (("o", "Open"), ("h", "High"), ("l", "Low"), ("c", "Close"))},
                  "m9": [rr(v) for v in e9[ini:]], "m20": [rr(v) for v in e20[ini:]],
-                 "m50": [rr(v) for v in e50[ini:]], "i": int(i - ini)}
+                 "m50": [rr(v) for v in e50[ini:]], "i": int(i - ini),
+                 "s": max(0, int(d.index.get_loc(pd.Timestamp(r["suporte_data"])) - ini))}
 
 
 def avalia(tk, d, forming, funil=None):
@@ -187,7 +187,7 @@ def avalia(tk, d, forming, funil=None):
 def registrar(linhas):
     """Forward test: grava os sinais de candle FECHADO, sem duplicar (data_sinal, ticker)."""
     campos = ["data_sinal", "ticker", "market", "entrada", "stop", "alvo_2r", "r_pct",
-              "mom3", "retr_ma", "retr_dias", "incl70", "dist_ema200", "registrado_em", "forca_nota", "corpo_atr", "embolado_nota", "topo_pregoes"]
+              "mom3", "retr_ma", "retr_dias", "incl70", "dist_ema200", "registrado_em", "forca_nota", "corpo_atr", "embolado_nota", "topo_pregoes", "alvo_3r", "suporte_data"]
     ja = set()
     if os.path.exists(HIST):
         with open(HIST, encoding="utf-8") as f:
