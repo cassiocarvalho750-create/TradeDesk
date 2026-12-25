@@ -129,6 +129,13 @@ jobs:
                    scanner_us_2h.html scanner_b3_2h.html; do
             [ -f "$f" ] && cp "$f" docs/ || true
           done
+          # fichas dos ativos liberados (botao "Analisar com Claude"): copia para o site
+          if [ "$(ls ativos/*.txt 2>/dev/null | wc -l)" -gt 0 ]; then
+            mkdir -p docs/ativos
+            # rodada completa troca tudo; o teste rapido (~40 ativos) so atualiza os dele
+            if [ "$(ls ativos/*.txt | wc -l)" -gt 100 ]; then rm -f docs/ativos/*.txt; fi
+            cp ativos/*.txt docs/ativos/
+          fi
           ls -la docs/
 
       - name: Commit dos resultados (historico)

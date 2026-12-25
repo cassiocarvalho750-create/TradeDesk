@@ -133,6 +133,10 @@ def garante(tickers):
         e["falta"] = [x.strftime("%Y-%m-%d") for x in sc.DIAS_FALTANDO.get(t, [])]
         e["liq"] = True if e["mercado"] == "Forex" else bool(sc._liquidez_ok(t, d, us, b3))
         m["estados"][t] = e
+        if e["liq"] and any(e[l]["liberado"] for l in LADOS):    # ficha para o botao "Analisar com Claude"
+            try:
+                import ficha_ativo; ficha_ativo.grava(t, d, e, e["mercado"])
+            except Exception as ex: print(f"  [ficha] {t}: {ex}")
     _grava(m)
     return m
 
