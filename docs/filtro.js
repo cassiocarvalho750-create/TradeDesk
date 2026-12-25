@@ -67,11 +67,11 @@ window.tagForca=(a,curta)=>{
   const t=`Força da tendência longa, de 0 a 100. Alta em 12 meses: ${p(f.alta12)}. Preço contra a média de 9 do mensal: ${p(f.mensal9)}, a de 50 do semanal: ${p(f.sem50)} e a de 200 do diário: ${p(f.dia200)}. Média de 21 contra a de 50 no semanal: ${p(f.abertura)}. Desempata entre ativos com topo na mesma faixa de tempo. A vantagem medida é fraca e pode ser acaso.`;
   return ` <span class="tagforca" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="${t}">${curta?"":"FORÇA "}${n}</span>`;
 };
-/* CORPO do candle do sinal em ATR (so no 9.1). Informa, nao barra. */
-window.tagCorpo=a=>{
+/* CORPO do candle do sinal em ATR (RAPF e 9.1). Informa: nao barra nem ordena. setup: "rapf" ou "91" */
+window.tagCorpo=(a,setup)=>{
   const v=a.corpo_atr; if(v==null) return "";
   const ok=v>=0.4, [r,c]=ok?["63,185,80","#3fb950"]:["227,179,65","#e3b341"];
-  return ` <span class="tagcorpo" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="Tamanho do corpo do candle do sinal, medido em ATR (a variação média de um dia). No backtest do 9.1, com 0,4 ATR ou mais: +0,18R por operação; menor que isso: +0,08R. A diferença pode ser acaso. É informação, não filtro.">${ok?"CORPO":"CORPO PEQUENO"} ${v.toFixed(2).replace(".",",").replace("-","−")} ATR</span>`;
+  return ` <span class="tagcorpo" style="display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:5px;vertical-align:middle;white-space:nowrap;background:rgba(${r},.14);color:${c};border:1px solid rgba(${r},.45)" title="Tamanho do corpo do candle do sinal, medido em ATR (a variação média de um dia). ${setup==="rapf"?"No backtest do RAPF com alvo 3:1, com 0,4 ATR ou mais: +0,22R por operação; menor que isso: +0,16R.":"No backtest do 9.1, com 0,4 ATR ou mais: +0,18R por operação; menor que isso: +0,08R."} A diferença pode ser acaso. É informação, não filtro.">${ok?"CORPO":"CORPO PEQUENO"} ${v.toFixed(2).replace(".",",").replace("-","−")} ATR</span>`;
 };
 
 // ordem do RAPF (igual a ordem() do scanner_rapf.py): topo mais antigo; respirando primeiro, menos na

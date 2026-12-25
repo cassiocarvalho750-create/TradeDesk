@@ -142,6 +142,8 @@ def avalia(tk, d, forming, funil=None):
         i = d.index.get_loc(pd.Timestamp(r["data_sinal"])); k = slice(i-13, i+1)
         h, l, pc = d["High"].values, d["Low"].values, d["Close"].shift().values
         at = float(np.maximum(h[k]-l[k], np.maximum(abs(h[k]-pc[k]), abs(l[k]-pc[k]))).mean())
+        from scanner_91 import candle_forca
+        r["corpo_atr"] = candle_forca(d, i)[1]              # etiqueta, nao filtra nem ordena
         r["respirando"] = bool(at > 0 and (e9[i]-e50[i])/at > -0.25)
     return out
 
@@ -163,7 +165,7 @@ def ordem(x):
 def registrar(linhas):
     """Forward test: grava os sinais de candle FECHADO, sem duplicar (data_sinal, ticker)."""
     campos = ["data_sinal", "ticker", "market", "entrada", "stop", "alvo_2r", "alvo_3r", "r_pct",
-              "viraram", "suporte_data", "mom3", "registrado_em", "forca_nota", "embolado_nota", "topo_pregoes"]
+              "viraram", "suporte_data", "mom3", "registrado_em", "forca_nota", "embolado_nota", "topo_pregoes", "corpo_atr"]
     ja = set()
     if os.path.exists(HIST):
         with open(HIST, encoding="utf-8") as f:

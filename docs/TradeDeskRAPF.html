@@ -175,6 +175,7 @@
   <b>Queda da média de 9:</b> quando ela caiu só 1 pregão antes de virar, o ganho foi quase nulo (+0,01R no 2:1). Por isso são exigidos 2.<br>
   <b>Stop:</b> em medição anterior, sem slippage, no último suporte rendeu mais que na mínima do candle do gatilho (+0,06R no 2:1 e +0,09R no 3:1). <b>Gatilho:</b> esperar as três médias virarem deu praticamente o mesmo (+0,18R e +0,26R), com menos sinais.<br>
   <b>Ordem dos cards:</b> primeiro quem fez o topo de 10 anos há mais tempo. Dentro de cada faixa, vem antes quem está respirando (não embolado e com a média de 9 sem afundar abaixo da de 50), menos na faixa de até 1 mês, onde isso não ajudou. Depois, a Força. <b>Topo:</b> há até 1 mês, +0,01R (663 sinais); de 1 a 3 meses, +0,15R (832); há mais de 3 meses, +0,40R (468). Foi a única de 70 medidas que resistiu ao teste. A cesta só tem empresas que existem hoje, o que favorece quem caiu e voltou. <b>Força (0 a 100):</b> só desempata; a vantagem medida é fraca e pode ser acaso.<br>
+  <b>Corpo do candle do sinal:</b> com 0,4 ATR ou mais, +0,22R no 3:1; menor, +0,16R. A diferença pode ser acaso: use só como desempate.<br>
   <b>Embolado (0 a 100):</b> mede se o diário andou de lado cruzando as médias nos últimos 40 pregões. Com 80 ou mais, o ativo vai para o fim do seu grupo. No backtest, os embolados renderam o mesmo que os outros (+0,16R). Por isso ele não é barrado.<br>
   <b>Atenção:</b> o mesmo setup nos ativos barrados pelo filtro mensal + semanal rendeu igual ou um pouco mais. E a cesta do teste só tem empresas que existem hoje, o que melhora qualquer resultado de compra.<br>
   Os sinais ficam gravados em historico_rapf.csv para acompanhamento. Sinais técnicos para análise própria. Não é recomendação de investimento.
@@ -227,7 +228,7 @@ function renderGraficos(list){
   list.filter(a=>a.graf).forEach(a=>{
     const c=document.createElement("div"); c.className="gcard";
     const gap=a.execucao==="abriu acima"?" · entrada na abertura":"";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tres(a)}${tagTopo(a,"rapf")}${tagForca(a)}${tagEmbolado(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaMedias("MME9","MME21","MME50",true)}`;
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tres(a)}${tagTopo(a,"rapf")}${tagForca(a)}${tagCorpo(a,"rapf")}${tagEmbolado(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaMedias("MME9","MME21","MME50",true)}`;
     g.appendChild(c); desenhaTrade(c.children[1],a);
   });
 }
