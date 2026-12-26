@@ -37,7 +37,7 @@ ARQ = os.path.join(DIR, "filtro_tendencia.json")
 ANOS = "10y"
 LADOS = ("compra", "venda")
 _MEM = None
-VERSAO = 3              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
+VERSAO = 4              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
 
 
 def _hoje(): return datetime.date.today().isoformat()
@@ -132,8 +132,13 @@ def garante(tickers):
         e["fech"] = sc.SEM_FECHAMENTO.get(t)   # None = veio completo do Yahoo
         e["falta"] = [x.strftime("%Y-%m-%d") for x in sc.DIAS_FALTANDO.get(t, [])]
         e["liq"] = True if e["mercado"] == "Forex" else bool(sc._liquidez_ok(t, d, us, b3))
+        # RAPF e 9.1 no SEMANAL: aproveita os 10 anos ja baixados; so exige o mensal
+        if e["liq"] and e["compra"]["mensal_ok"] and e["mercado"] in ("EUA", "B3"):
+            try:
+                import scanner_semanal_rapf; e["sem50"], e["semanal_rapf"] = scanner_semanal_rapf.avalia(d, e["mercado"])
+            except Exception as ex: print(f"  [semanal] {t}: {ex}")
         m["estados"][t] = e
-        if e["liq"] and any(e[l]["liberado"] for l in LADOS):    # ficha para o botao "Analisar com Claude"
+        if e["liq"] and (any(e[l]["liberado"] for l in LADOS) or e.get("semanal_rapf")):    # ficha para o botao "Analisar com Claude"
             try:
                 import ficha_ativo; ficha_ativo.grava(t, d, e, e["mercado"])
             except Exception as ex: print(f"  [ficha] {t}: {ex}")

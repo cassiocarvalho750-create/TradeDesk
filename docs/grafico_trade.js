@@ -11,7 +11,7 @@
   const n2=v=>Number(v).toFixed(2), dm=s=>s.split("-").reverse().slice(0,2).join("/");
   let seq=0;
   function svg(a,W){
-    const g=a.graf, n=g.c.length, estreito=W<460, H=estreito?270:310, T=12, B=24, L=4, R=11+Math.max(...[a.alvo3_graf,a.ent_graf].map(v=>n2(v).length))*7.2+58;
+    const g=a.graf, n=g.c.length, longo=new Date(g.d[n-1])-new Date(g.d[0])>2e10, dt=x=>dm(x)+(longo?"/"+x.slice(2,4):""), estreito=W<460, H=estreito?270:310, T=12, B=24, L=4, R=11+Math.max(...[a.alvo3_graf,a.ent_graf].map(v=>n2(v).length))*7.2+58;
     const niv=[{k:"3:1",v:a.alvo3_graf,c:"#3fb950"},{k:"2:1",v:a.alvo2_graf,c:"#3fb950"},
                {k:"Entrada",v:a.ent_graf,c:"#58a6ff"},{k:"Stop",v:a.stop,c:"#f0603a"}];
     const ys=[...g.h,...g.l,...niv.map(x=>x.v)].filter(v=>v!=null);
@@ -37,7 +37,7 @@
     if(g.s!=null&&g.s<g.i) s+=`<path d="M${f(X(g.s))} ${f(Y(a.stop))}H${f(xs)}" stroke="#f0603a" stroke-width="1.4" stroke-dasharray="2 4"/><circle cx="${f(X(g.s))}" cy="${f(Y(g.l[g.s]))}" r="5" fill="none" stroke="#f0603a" stroke-width="1.6"/>`;
     P.forEach(p=>{ s+=`<path d="M${f(xs)} ${f(p.y)}H${f(xf)}L${f(xf+8)} ${f(p.t)}" fill="none" stroke="${p.c}" stroke-width="1.4" ${p.k==="Entrada"||p.k==="Stop"?"":'stroke-dasharray="5 3"'}/>`
       +`<text class="nv" x="${f(xf+11)}" y="${f(p.t+4)}">${p.k}<tspan dx="6">${n2(p.v)}</tspan></text>`; });
-    s+=`<text x="${L}" y="${H-6}">${dm(g.d[0])}</text><text x="${f(xs)}" y="${H-6}" text-anchor="middle">${dm(g.d[g.i])}</text>`;
+    s+=`<text x="${L}" y="${H-6}">${dt(g.d[0])}</text><text x="${f(xs)}" y="${H-6}" text-anchor="middle">${dt(g.d[g.i])}</text>`;
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Candles de ${a.ticker}: entrada ${n2(a.ent_graf)}, stop ${n2(a.stop)}, objetivo 2:1 em ${n2(a.alvo2_graf)} e 3:1 em ${n2(a.alvo3_graf)}">${s}</svg>`;
   }
   const obs=new ResizeObserver(es=>es.forEach(e=>{const el=e.target,w=Math.round(e.contentRect.width); if(w>0&&w!==el._w){el._w=w; el.innerHTML=svg(el._a,w);}}));

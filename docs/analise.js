@@ -20,6 +20,7 @@
     TradeDeskConfluencia:["Confluência (compra)","Figura de consolidação somada ao DIDI no diário e no gráfico de 4 horas.","figura com DIDI: 43% de acerto e +0,12R; a confirmação no 4h não foi medida"],
     TradeDeskConfluenciaVenda:["Confluência (venda)","Figura de baixa somada ao DIDI de venda.","as vendas perderam no backtest"],
     TradeDeskCompressao:["Compressão do DIDI (observação)","As três médias do DIDI estão juntas, prestes a cruzar. É lista de observação, não sinal de entrada.","não medido"],
+    TradeDeskSemanalRAPF:["RAPF ou 9.1 no gráfico SEMANAL (compra)","Mensal com as médias 9, 21 e 50 em ordem e subindo; no semanal, a média de 50 subindo e o candle semanal que vira a média de 9 para cima depois de uma correção. Compra 1 centavo acima da máxima desse candle semanal, na semana seguinte; stop abaixo do último suporte do semanal; alvos 2:1 e 3:1.","46% de acerto e +0,33R no 2:1; 41% e +0,49R no 3:1, com cerca de 3 a 4 meses por operação. Comprar uma semana qualquer dos mesmos ativos rendeu parecido, então o gatilho não mostrou vantagem própria"],
     TradeDeskForex:["DIDI em moedas e commodities","Mesmo setup do DIDI, aplicado a pares de moedas e commodities.","não medido"]};
   S.TradeDeskConfluenciaQulla=S.TradeDeskConfluencia;
   const setup=S[PAG]||["(setup da página "+PAG+")","",""];
@@ -45,7 +46,7 @@
 
 2) NOTÍCIAS: pesquise na web os fatos relevantes e recentes, com data e fonte: último resultado e projeções da empresa, data do próximo balanço, oferta de compra ou fusão em andamento, processos ou decisões de reguladores, venda ou compra por diretores, mudança em índice, situação do setor. Diga se algum fato explica o movimento do gráfico. Se houver oferta de compra, compare o preço dela com meus alvos.
 
-3) GRÁFICO: analise nesta ordem. Mensal: tendência, posição em relação ao topo histórico, se está esticado. Semanal: topos e fundos, médias, se a correção é saudável ou virou consolidação. Diário: qualidade do gatilho, suporte do stop, resistências até os alvos, volume, embolado ou respirando.
+3) GRÁFICO: analise nesta ordem. Mensal: tendência, posição em relação ao topo histórico, se está esticado. Semanal: topos e fundos, médias, se a correção é saudável ou virou consolidação. ${PAG==="TradeDeskSemanalRAPF"?"O gatilho desta operação está no SEMANAL: avalie nele a qualidade do gatilho e use o diário só como apoio. Diário:":"Diário: qualidade do gatilho,"} suporte do stop, resistências até os alvos, volume, embolado ou respirando.
 
 4) CONCLUSÃO: o que está a favor, o que está contra, o que invalidaria a operação e se os alvos cabem antes da próxima resistência e do próximo balanço. Termine com uma leitura clara: favorável, neutra ou desfavorável, e o grau de confiança. Seja crítico: não force um lado e diga o que não deu para verificar.
 
