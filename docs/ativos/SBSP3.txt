@@ -9,7 +9,7 @@ filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | 
 forca da tendencia longa (0 a 100): 8
 
 == MENSAL
-topos: 2022-11 10.49 | 2024-03 14.98 | 2024-08 17.79 | 2026-04 34.35
+topos: 2022-10 10.49 | 2024-03 14.98 | 2024-08 17.79 | 2026-04 34.35
 fundos: 2023-03 7.65 | 2024-06 12.47 | 2024-12 15.29 | 2026-08 22.54
 data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2023-01;9.58;9.62;8.83;9.47;354.42M;8.93;8.10;7.30
