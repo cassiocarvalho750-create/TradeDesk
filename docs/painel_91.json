@@ -1,10 +1,10 @@
 {
-  "gerado": "2026-12-25",
-  "gerado_utc": "2026-12-25 22:19 UTC",
+  "gerado": "2026-12-26",
+  "gerado_utc": "2026-12-26 13:17 UTC",
   "funil": {
     "total": 223,
-    "liquidos": 217,
-    "c1_acima_ema200": 186,
+    "liquidos": 216,
+    "c1_acima_ema200": 187,
     "c2_retracao": 184,
     "gatilho_mme9_virou": 18,
     "risco_na_faixa": 18,

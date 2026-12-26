@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-25",
-  "gerado_utc": "2026-12-25 22:19 UTC",
+  "gerado": "2026-12-26",
+  "gerado_utc": "2026-12-26 13:17 UTC",
   "mercado": {
     "EUA": {
       "indice": "QQQ",
@@ -19,10 +19,10 @@
   },
   "funil": {
     "total": 223,
-    "liquidos": 217,
-    "c1_acima_ema200": 186,
-    "c3_mme70_subindo": 105,
-    "c2_retracao": 104,
+    "liquidos": 216,
+    "c1_acima_ema200": 187,
+    "c3_mme70_subindo": 106,
+    "c2_retracao": 105,
     "gatilho_candle_forca": 3,
     "risco_na_faixa": 3,
     "sinais": 3

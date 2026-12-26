@@ -1,6 +1,6 @@
 {
-  "gerado": "2026-12-25",
-  "captura": "25/12/2026 19:17",
+  "gerado": "2026-12-26",
+  "captura": "26/12/2026 10:16",
   "timeframe": "1d",
   "n": 1,
   "ativos": [
@@ -50,7 +50,7 @@
         "respeito_pct": 100,
         "respeito_toques": 13,
         "media_parada": 9,
-        "apoio_agora": 21,
+        "apoio_agora": null,
         "mensal_alinhado": true,
         "mensal_apontado": true,
         "mensal_hist": true,

@@ -1,11 +1,11 @@
-FICHA DO ATIVO AUDNZD_X | mercado: Forex | ultimo candle: 2026-12-25
+FICHA DO ATIVO AUDNZD_X | mercado: Forex | ultimo candle: 2026-12-26
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
 preco: 1.21 | variacao: 1 mes -0.0%, 3 meses -2.5%, 6 meses -0.5%, 12 meses +3.7%
 topo mais alto do historico (ate 10 anos): 1.26 em 2026-10-28, ha 42 pregoes; preco -4.1% em relacao a ele
-ATR de 14 dias: 0.0070 (0.6% do preco) | volume medio de 20 dias: -
-filtro de tendencia liberou para: compra | semanal com medias em ordem: retracao | respeito as medias no semanal: 100% de 34 toques | estrutura do mensal: subindo
+ATR de 14 dias: 0.0068 (0.6% do preco) | volume medio de 20 dias: -
+filtro de tendencia liberou para: compra | semanal com medias em ordem: retracao | respeito as medias no semanal: 100% de 33 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 6
 
 == MENSAL
@@ -65,7 +65,6 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 topos: 2025-05-16 1.09 | 2025-11-14 1.16 | 2026-05-29 1.23 | 2026-10-30 1.26
 fundos: 2024-12-27 1.09 | 2025-04-25 1.06 | 2026-05-29 1.20 | 2026-08-07 1.19
 data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
-2025-11-07;1.14;1.16;1.14;1.15;-;1.13;1.12;1.11
 2025-11-14;1.16;1.16;1.15;1.16;-;1.14;1.12;1.11
 2025-11-21;1.15;1.16;1.14;1.15;-;1.14;1.12;1.11
 2025-11-28;1.15;1.15;1.14;1.14;-;1.14;1.13;1.11
@@ -125,6 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;1.22;1.22;1.21;1.21;-;1.22;1.22;1.20
 2026-12-18;1.21;1.21;1.20;1.21;-;1.22;1.22;1.20
 2026-12-25;1.21;1.21;1.21;1.21;-;1.22;1.22;1.20
+2027-01-01;1.21;1.21;1.21;1.21;-;1.22;1.22;1.20
 
 == DIARIO
 topos: 2026-10-14 1.25 | 2026-10-28 1.26 | 2026-12-04 1.23 | 2026-12-22 1.21
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;1.21;1.21;1.21;1.21;-;1.21;1.21;1.22;1.21
 2026-12-23;1.21;1.21;1.21;1.21;-;1.21;1.21;1.22;1.21
 2026-12-24;1.21;1.21;1.21;1.21;-;1.21;1.21;1.22;1.21
-2026-12-25;1.21;1.21;1.21;1.21;-;1.21;1.21;1.22;1.21
+2026-12-26;1.21;1.21;1.21;1.21;-;1.21;1.21;1.22;1.21

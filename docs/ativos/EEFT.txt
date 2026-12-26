@@ -5,7 +5,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 preco: 71.84 | variacao: 1 mes +6.2%, 3 meses +9.5%, 6 meses +2.0%, 12 meses -8.3%
 topo mais alto do historico (ate 10 anos): 171.25 em 2019-07-11, ha 1875 pregoes; preco -58.0% em relacao a ele
 ATR de 14 dias: 2.40 (3.3% do preco) | volume medio de 20 dias: 0.94M
-filtro de tendencia liberou para: venda | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 28 toques | estrutura do mensal: caindo
+filtro de tendencia liberou para: venda | semanal com medias em ordem: retracao | respeito as medias no semanal: 100% de 28 toques | estrutura do mensal: caindo
 forca da tendencia longa (0 a 100): 5
 
 == MENSAL
