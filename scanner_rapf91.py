@@ -7,7 +7,9 @@ RAPF + 9.1 DIARIO NUMA LISTA SO, COM A ENTRADA DO DIDI NO GRAFICO DE 1 HORA
   2) 1 HORA  para esses ativos: DIDI (mesmas regras da aba do DIDI), medias de 9, 21 e 50 e figuras.
              Ninguem sai da lista: quem tem entrada pelo DIDI vem primeiro.
   PRAZO      a entrada do DIDI no 1h vale do ultimo candle de 1h do dia do gatilho ate o fim do pregao seguinte
-             (o mesmo desenho da aba semanal: um candle do tempo maior). AINDA NAO MEDIDO em backtest.
+             (o mesmo desenho da aba semanal: um candle do tempo maior).
+  BACKTEST   teste_1h.py, fev/2024 a dez/2026, 658 entradas: -0,05R no 3:1, contra +0,04R da entrada normal do diario
+             nos mesmos gatilhos. Stop < 2%: -0,4R. O 1h serve de leitura, nao de motivo para entrar.
 
   python scanner_rapf91.py            usa os paineis que a rodada acabou de gerar
   python scanner_rapf91.py --rapido   so atualiza o 1h: usa a lista do diario ja publicada em docs/
