@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeDesk · Outros scanners</title>
+<style>
+  :root{--bg:#0a0e14;--panel:#111823;--line:#1e2a38;--ink:#e6edf3;--sub:#9fb0c3;--muted:#7f92a7;--up:#3fb950;--down:#f0603a;--accent:#b58af4;--gold:#e3b341}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  header{padding:16px 24px;border-bottom:1px solid var(--line)}
+  .toprow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  h1{margin:0 12px 0 0;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .btn{display:inline-block;font:inherit;font-size:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:6px;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .btn:hover{border-color:var(--accent)} .btn:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}
+  .btn:disabled{opacity:.45;cursor:not-allowed} .fim{margin-left:auto}
+  .status{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);min-height:20px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+  .dot.run{background:var(--gold)} .dot.ok{background:var(--up)} .dot.err{background:var(--down)}
+  main{max-width:1100px;margin:0 auto;padding:18px 24px 40px}
+  .intro{margin:0 0 6px;font-size:14px;line-height:1.55;color:var(--sub);max-width:75ch}
+  h2{margin:26px 0 4px;font-size:15px}
+  .item{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:4px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .nome{font-size:14px;font-weight:600} .desc{font-size:13px;line-height:1.5;color:var(--sub);margin-top:2px}
+  .quando{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.4} .quando span{color:var(--muted)}
+  .acoes{display:flex;gap:8px;justify-content:flex-end;min-width:128px}
+  dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:18px;max-width:460px;width:92%;font-size:13px;line-height:1.6}
+  dialog::backdrop{background:rgba(0,0,0,.6)} dialog p{margin:0 0 10px;color:var(--sub)}
+  dialog input{width:100%;margin-bottom:10px;padding:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;font-family:monospace}
+  @media(max-width:640px){header,main{padding-left:16px;padding-right:16px} .item{grid-template-columns:minmax(0,1fr)} .acoes{justify-content:flex-start;margin-top:6px} .quando br{display:none} .fim{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="toprow">
+    <h1>Outros scanners</h1>
+    <a class="btn" href="TradeDeskSemanalRAPF.html">Semanal RAPF + 9.1</a>
+    <a class="btn" href="TradeDeskRAPF.html">Diário RAPF + 9.1</a>
+    <button class="btn fim" id="cfgBtn" title="Repositório e token">⚙</button>
+  </div>
+  <div class="status" role="status"><span class="dot" id="dot"></span><span id="status">Nada aqui roda sozinho. Cada scanner só roda quando você mandar.</span></div>
+</header>
+<main>
+  <p class="intro">Tudo o que ficou fora do uso diário está guardado aqui. "Abrir" mostra a última rodada; "Rodar" atualiza só aquele scanner. Os resultados são por operação, no backtest de 225 ativos, com filtro de tendência e slippage.</p>
+  <div id="lista"></div>
+</main>
+<dialog id="cfg">
+  <p>Para rodar na nuvem, informe o repositório e um token fine-grained com permissão de Actions: write.</p>
+  <input id="repo" placeholder="usuario/repositorio" aria-label="Repositório">
+  <input id="token" type="password" placeholder="token (github_pat_...)" aria-label="Token">
+  <button class="btn" id="cfgSave">Salvar</button> <button class="btn" id="cfgCancel">Cancelar</button>
+</dialog>
+<script>
+"use strict";
+// [nome, pagina, descricao, painel (ultimas_rodadas.json), mercado do workflow, tempo grafico]
+const GRUPOS=[
+ ["Compra no diário",[
+  ["DIDI (Agulhada)","TradeDesk.html","O setup do DIDI em todos os ativos, com o radar. +0,07R.","us","didi"],
+  ["Qullamägi","TradeDeskQulla.html","Líder de momentum rompendo uma consolidação curta. +0,44R, mas só 93 casos.","qulla","qulla"],
+  ["Inside bar","TradeDeskInsidebar.html","Rompimento do inside bar perto da média de 20. +0,18R.","insidebar","insidebar"],
+  ["Retorno à média","TradeDeskPullback.html","Ativo forte que recua até as médias. +0,15R, dependente de poucos ganhos grandes.","pullback","pullback"],
+  ["Consolidações","TradeDeskConsolidacao.html","Bandeiras, triângulos e retângulos. +0,05R, perto de zero.","consolidacao","consolidacao"],
+  ["Compressão do DIDI","TradeDeskCompressao.html","Médias do DIDI juntas, prestes a cruzar. Lista de observação.","compressao","compressao"],
+  ["Confluência","TradeDeskConfluencia.html","Figura somada ao DIDI. Usa os outros painéis, então roda todos os scanners. +0,12R.","confluencia","ambos"],
+  ["Confluência DIDI + Qullamägi","TradeDeskConfluenciaQulla.html","Cruza os painéis já publicados. Não tem rodada própria.",null,null]]],
+ ["DIDI em outros tempos gráficos",[
+  ["DIDI semanal","TradeDeskSemanal.html","O setup do DIDI no gráfico semanal.","us_1wk","didi","1wk"],
+  ["DIDI 4 horas","TradeDesk4h.html","O setup do DIDI no gráfico de 4 horas.","us_4h","didi","4h"],
+  ["DIDI 2 horas","TradeDesk2h.html","O setup do DIDI no gráfico de 2 horas.","us_2h","didi","2h"]]],
+ ["Venda",[
+  ["DIDI venda","TradeDeskVenda.html","Espelho da compra. −0,16R: perdeu no backtest.","us_venda","didi"],
+  ["Consolidações venda","TradeDeskConsolidacaoVenda.html","Figuras de baixa. −0,28R: perdeu no backtest.","consolidacao_venda","consolidacao_venda"],
+  ["Confluência venda","TradeDeskConfluenciaVenda.html","Figura de baixa somada ao DIDI. Roda todos os scanners.","confluencia_venda","ambos"]]],
+ ["Outros mercados",[
+  ["Setores (ETFs)","TradeDeskSetores.html","DIDI nos ETFs e força dos setores.","etf","etf"],
+  ["Forex e commodities","TradeDeskForex.html","DIDI em moedas e commodities. Sem backtest.","forex","forex"]]],
+ ["Ferramentas",[
+  ["Checklist do pullback","ChecklistPullback.html","Conferência antes da entrada.",null,null],
+  ["Controle da mesa","TradeDesk_Prop_Mesa.html","Controle da mesa proprietária.",null,null],
+  ["Por que eu confio no meu sistema","motivacao.html","Texto de motivação.",null,null],
+  ["Página pública","publico.html","Versão do DIDI para mostrar a outras pessoas. Usa a rodada do DIDI.",null,null]]]];
+const $=id=>document.getElementById(id), WORKFLOW="scan.yml";
+const cfg=()=>({repo:localStorage.getItem("td_repo")||"",token:localStorage.getItem("td_token")||""});
+function st(t,k){ $("status").textContent=t; $("dot").className="dot"+(k?" "+k:""); }
+const trava=v=>document.querySelectorAll("[data-m]").forEach(b=>b.disabled=v);
+$("lista").innerHTML=GRUPOS.map(([g,L])=>`<h2>${g}</h2>`+L.map(([n,p,d,q,m,tf])=>`<div class="item"><div><div class="nome">${n}</div><div class="desc">${d}</div></div>
+  <div class="quando">${q?`<span>Última rodada</span><br> <b data-q="${q}" style="font-weight:400">—</b>`:""}</div>
+  <div class="acoes"><a class="btn" href="${p}">Abrir</a>${m?`<button class="btn" data-m="${m}" data-tf="${tf||"1d"}" data-n="${n}">Rodar</button>`:""}</div></div>`).join("")).join("");
+async function datas(){ try{ const r=await fetch("ultimas_rodadas.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return; const d=await r.json(); document.querySelectorAll("[data-q]").forEach(e=>e.textContent=d[e.dataset.q]||"ainda não rodou"); }catch(e){} }
+const cab=t=>({"Accept":"application/vnd.github+json","Authorization":"Bearer "+t,"X-GitHub-Api-Version":"2022-11-28"});
+async function roda(b){
+  const {repo,token}=cfg(); if(!repo||!token){ abre(); st("Configure o repositório e o token primeiro.","err"); return; }
+  trava(true); st(`Pedindo a rodada: ${b.dataset.n}…`,"run");
+  try{
+    const r=await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW}/dispatches`,{method:"POST",headers:cab(token),body:JSON.stringify({ref:"main",inputs:{mercado:b.dataset.m,quick:false,timeframe:b.dataset.tf}})});
+    if(r.status!==204){ trava(false); st(`O GitHub recusou o pedido (${r.status}). Confira o repositório e o token em ⚙.`,"err"); return; }
+    st(`${b.dataset.n}: rodando na nuvem. Leva alguns minutos.`,"run"); acompanha(repo,token,b.dataset.n,Date.now());
+  }catch(e){ trava(false); st("Sem conexão com o GitHub. Tente de novo.","err"); }
+}
+function acompanha(repo,token,nome,ini){
+  const t=setInterval(async()=>{
+    if(Date.now()-ini>30*60e3){ clearInterval(t); trava(false); st("A rodada passou de 30 minutos. Veja a aba Actions no GitHub.","err"); return; }
+    try{ const d=await (await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW}/runs?per_page=1`,{headers:cab(token),cache:"no-store"})).json(), r=(d.workflow_runs||[])[0];
+      if(!r||new Date(r.created_at).getTime()<ini-60e3||r.status!=="completed") return;
+      clearInterval(t); trava(false);
+      if(r.conclusion==="success"){ st(`${nome}: pronto. Já pode abrir.`,"ok"); setTimeout(datas,5000); } else st(`${nome}: a rodada terminou com erro. Veja a aba Actions no GitHub.`,"err");
+    }catch(e){}
+  },10000);
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-m]"); if(b) roda(b); });
+function abre(){ const c=cfg(); $("repo").value=c.repo; $("token").value=c.token; $("cfg").showModal(); }
+$("cfgBtn").onclick=abre; $("cfgCancel").onclick=()=>$("cfg").close();
+$("cfgSave").onclick=()=>{ localStorage.setItem("td_repo",$("repo").value.trim()); localStorage.setItem("td_token",$("token").value.trim()); $("cfg").close(); st("Configuração salva.","ok"); };
+datas();
+</script>
+</body>
+</html>

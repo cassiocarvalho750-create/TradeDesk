@@ -107,14 +107,10 @@
         <option value="us">EUA</option>
         <option value="b3">B3</option>
       </select>
-      <button class="btn primary" id="runBtn">Rodar scanner agora</button>
+      <button class="btn primary" id="runBtn" title="Atualiza o semanal e o diário de uma vez">Rodar scanner agora</button>
       <button class="btn ghost" id="reloadBtn" title="Recarregar dados já publicados">Recarregar</button>
-      <a href="TradeDesk.html" class="btn ghost" style="text-decoration:none">← Ações (Agulhada)</a>
-      <a href="TradeDeskRAPF.html" class="btn ghost" style="text-decoration:none">RAPF + 9.1 diário →</a>
-      <a href="TradeDeskPullback.html" class="btn ghost" style="text-decoration:none">Retorno à média →</a>
-      <a href="TradeDeskConfluencia.html" class="btn ghost" style="text-decoration:none">⭐ Confluência</a>
-      <a href="ChecklistPullback.html" class="btn ghost" style="text-decoration:none">✓ Checklist</a>
-      <a href="TradeDeskCompressao.html" class="btn ghost" style="text-decoration:none">Compressão DIDI →</a>
+      <a href="TradeDeskRAPF.html" class="btn" style="text-decoration:none">Diário RAPF + 9.1</a>
+      <a href="OutrosScanners.html" class="btn ghost" style="text-decoration:none">Outros scanners</a>
       <button class="btn ghost" id="cfgBtn" title="Configurar repositório e token">⚙</button>
     </div>
   </div>
@@ -386,7 +382,7 @@ async function ghDispatch(){
     const url=`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
     const res=await fetch(url,{method:"POST",headers:{
       "Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"},
-      body:JSON.stringify({ref:"main",inputs:{mercado:"semanal_rapf",quick:false}})});
+      body:JSON.stringify({ref:"main",inputs:{mercado:"principal",quick:false}})});
     if(res.status===204){ setStatus("Scan disparado. Rodando na nuvem — isso leva alguns minutos.","run"); pollRun(repo,token); }
     else{ const t=await res.text(); setStatus("Falha ao disparar ("+res.status+"). Verifique repo/token/branch.","err"); console.error(t); $("runBtn").disabled=false; }
   }catch(e){ setStatus("Erro de rede ao disparar: "+e.message,"err"); $("runBtn").disabled=false; }

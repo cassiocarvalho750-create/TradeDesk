@@ -100,10 +100,9 @@
       </select>
       <button class="btn primary" id="runBtn">Rodar scanner agora</button>
       <button class="btn ghost" id="reloadBtn" title="Recarregar dados já publicados">Recarregar</button>
-      <a href="TradeDesk.html" class="btn ghost" style="text-decoration:none">← Agulhada</a>
-      <a href="TradeDeskConsolidacao.html" class="btn ghost" style="text-decoration:none">Consolidações compra →</a>
-      <a href="TradeDeskVenda.html" class="btn ghost" style="text-decoration:none">DIDI venda →</a>
-      <a href="TradeDeskConfluenciaVenda.html" class="btn ghost" style="text-decoration:none">⭐ Confluência venda →</a>
+      <a href="OutrosScanners.html" class="btn" style="text-decoration:none">← Outros scanners</a>
+      <a href="TradeDeskSemanalRAPF.html" class="btn ghost" style="text-decoration:none">Semanal RAPF + 9.1</a>
+      <a href="TradeDeskRAPF.html" class="btn ghost" style="text-decoration:none">Diário RAPF + 9.1</a>
       <button class="btn ghost" id="cfgBtn" title="Configurar repositório e token">⚙</button>
     </div>
   </div>
@@ -319,7 +318,7 @@ async function ghDispatch(){
     const url=`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
     const res=await fetch(url,{method:"POST",headers:{
       "Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"},
-      body:JSON.stringify({ref:"main",inputs:{mercado:"consolidacao",quick:false}})});
+      body:JSON.stringify({ref:"main",inputs:{mercado:"consolidacao_venda",quick:false}})});
     if(res.status===204){ setStatus("Scan disparado. Rodando na nuvem — isso leva alguns minutos.","run"); pollRun(repo,token); }
     else{ const t=await res.text(); setStatus("Falha ao disparar ("+res.status+"). Verifique repo/token/branch.","err"); console.error(t); $("runBtn").disabled=false; }
   }catch(e){ setStatus("Erro de rede ao disparar: "+e.message,"err"); $("runBtn").disabled=false; }

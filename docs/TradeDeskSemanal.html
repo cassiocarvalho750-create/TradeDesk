@@ -119,10 +119,9 @@
       </select>
       <button class="btn primary" id="runBtn">Rodar scanner agora</button>
       <button class="btn ghost" id="reloadBtn" title="Recarregar dados já publicados">Recarregar</button>
-      <a href="TradeDesk2h.html" class="btn ghost" style="text-decoration:none">Gráfico 2h →</a>
-      <a href="TradeDeskSetores.html" class="btn ghost" style="text-decoration:none">Setores →</a>
-      <a href="TradeDesk.html" class="btn ghost" style="text-decoration:none">← Diário</a>
-      <a href="TradeDeskQulla.html" class="btn ghost" style="text-decoration:none">Qullamäggie →</a>
+      <a href="OutrosScanners.html" class="btn" style="text-decoration:none">← Outros scanners</a>
+      <a href="TradeDeskSemanalRAPF.html" class="btn ghost" style="text-decoration:none">Semanal RAPF + 9.1</a>
+      <a href="TradeDeskRAPF.html" class="btn ghost" style="text-decoration:none">Diário RAPF + 9.1</a>
       <a href="TradeDeskConfluencia.html?tf=1wk" class="btn ghost" style="text-decoration:none">⭐ Confluência →</a>
       <button class="btn ghost" id="cfgBtn" title="Configurar repositório e token">⚙</button>
     </div>
@@ -410,7 +409,7 @@ function cfg(){return {repo:localStorage.getItem(LS_REPO)||"", token:localStorag
 async function ghDispatch(){
   const {repo,token}=cfg();
   if(!repo||!token){ openCfg(); setStatus("Configure repositório e token primeiro.","err"); return; }
-  const mercado=$("mercado").value;
+  const mercado=$("mercado").value==="ambos"?"didi":$("mercado").value;   // EUA + B3, sem os outros scanners
   setStatus("Disparando scan na nuvem…","run"); $("runBtn").disabled=true;
   try{
     const url=`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`;

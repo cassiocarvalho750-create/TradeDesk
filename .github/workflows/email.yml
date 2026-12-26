@@ -1,9 +1,10 @@
 name: email-diario
 
 on:
-  schedule:
-    # 14h de Brasilia (BRT = UTC-3) => 17h UTC. Seg-Sex.
-    - cron: "0 17 * * 1-5"
+  # ENVIO AUTOMATICO DESLIGADO em 26/12/2026, a pedido. Para religar, tire o # das duas linhas abaixo.
+  # 14h de Brasilia (BRT = UTC-3) => 17h UTC. Seg-Sex.
+  # schedule:
+  #   - cron: "0 17 * * 1-5"
   workflow_dispatch:   # permite disparar manualmente pra testar
 
 jobs:

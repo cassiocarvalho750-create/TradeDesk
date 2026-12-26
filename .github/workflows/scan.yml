@@ -6,9 +6,9 @@ on:
       mercado:
         description: "Mercado a varrer"
         required: false
-        default: "ambos"
+        default: "principal"
         type: choice
-        options: ["ambos", "us", "b3", "etf", "forex", "insidebar", "qulla", "pullback", "rapf91", "rapf91_1h", "91", "rapf", "semanal_rapf", "compressao", "consolidacao", "confluencia"]
+        options: ["principal", "ambos", "didi", "us", "b3", "etf", "forex", "insidebar", "qulla", "pullback", "rapf91", "rapf91_1h", "91", "rapf", "semanal_rapf", "compressao", "consolidacao", "consolidacao_venda", "confluencia"]
       quick:
         description: "Teste rápido (~40 ativos)"
         required: false
@@ -20,8 +20,10 @@ on:
         default: "1d"
         type: choice
         options: ["1d", "2h", "4h", "1wk"]
-  schedule:
-    - cron: "0 18 * * 1-5"
+  # RODADA AUTOMATICA DESLIGADA em 26/12/2026, a pedido: o scanner so roda quando mandado.
+  # Para religar (dias uteis, 15h de Brasilia), tire o # das duas linhas abaixo.
+  # schedule:
+  #   - cron: "0 18 * * 1-5"
 
 permissions:
   contents: write
@@ -53,7 +55,7 @@ jobs:
 
       - name: Rodar scanner
         env:
-          MERCADO: ${{ inputs.mercado || 'ambos' }}
+          MERCADO: ${{ inputs.mercado || 'principal' }}
           QUICK:   ${{ inputs.quick || 'false' }}
           TF:      ${{ inputs.timeframe || '1d' }}
         run: |
@@ -67,10 +69,11 @@ jobs:
             if [ "$QUICK" = "true" ]; then python filtro_tendencia.py --quick || echo "filtro falhou (cada scanner tenta de novo)"
             else python filtro_tendencia.py || echo "filtro falhou (cada scanner tenta de novo)"; fi
           fi
-          if [ "$MERCADO" = "us" ] || [ "$MERCADO" = "ambos" ]; then
+          # "principal" = so as abas Semanal e Diario do RAPF + 9.1 | "didi" = EUA + B3 | "ambos" = todos os scanners
+          if [ "$MERCADO" = "us" ] || [ "$MERCADO" = "didi" ] || [ "$MERCADO" = "ambos" ]; then
             python scanner_us.py $FLAGS || echo "scanner_us falhou (seguindo)"
           fi
-          if [ "$MERCADO" = "b3" ] || [ "$MERCADO" = "ambos" ]; then
+          if [ "$MERCADO" = "b3" ] || [ "$MERCADO" = "didi" ] || [ "$MERCADO" = "ambos" ]; then
             python scanner_b3.py $FLAGS || echo "scanner_b3 falhou (seguindo)"
           fi
           if [ "$MERCADO" = "etf" ] || [ "$MERCADO" = "ambos" ]; then
@@ -95,19 +98,19 @@ jobs:
           if [ "$TF" = "1d" ] && { [ "$MERCADO" = "pullback" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_pullback.py || echo "scanner_pullback falhou (seguindo)"
           fi
-          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "91" ] || [ "$MERCADO" = "rapf91" ] || [ "$MERCADO" = "ambos" ]; }; then
+          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "91" ] || [ "$MERCADO" = "rapf91" ] || [ "$MERCADO" = "principal" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_91.py || echo "scanner_91 falhou (seguindo)"
           fi
-          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "rapf" ] || [ "$MERCADO" = "rapf91" ] || [ "$MERCADO" = "ambos" ]; }; then
+          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "rapf" ] || [ "$MERCADO" = "rapf91" ] || [ "$MERCADO" = "principal" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_rapf.py || echo "scanner_rapf falhou (seguindo)"
           fi
           # RAPF + 9.1 numa lista so, com o DIDI no grafico de 1 hora (le os paineis dos dois scanners acima)
           case "$MERCADO" in
             rapf91_1h) python scanner_rapf91.py --rapido || echo "scanner_rapf91 falhou (seguindo)" ;;
-            rapf91|91|rapf|ambos) if [ "$TF" = "1d" ]; then python scanner_rapf91.py || echo "scanner_rapf91 falhou (seguindo)"; fi ;;
+            principal|rapf91|91|rapf|ambos) if [ "$TF" = "1d" ]; then python scanner_rapf91.py || echo "scanner_rapf91 falhou (seguindo)"; fi ;;
           esac
           # RAPF e 9.1 no SEMANAL: os sinais ja sairam do filtro, aqui so monta a lista
-          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "semanal_rapf" ] || [ "$MERCADO" = "ambos" ]; }; then
+          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "semanal_rapf" ] || [ "$MERCADO" = "principal" ] || [ "$MERCADO" = "ambos" ]; }; then
             if [ "$QUICK" = "true" ]; then python scanner_semanal_rapf.py --quick || echo "scanner_semanal_rapf falhou (seguindo)"
             else python scanner_semanal_rapf.py || echo "scanner_semanal_rapf falhou (seguindo)"; fi
           fi
@@ -140,6 +143,7 @@ jobs:
                    scanner_us_2h.html scanner_b3_2h.html; do
             [ -f "$f" ] && cp "$f" docs/ || true
           done
+          python ultimas_rodadas.py || true
           # fichas dos ativos liberados (botao "Analisar com Claude"): copia para o site
           if [ "$(ls ativos/*.txt 2>/dev/null | wc -l)" -gt 0 ]; then
             mkdir -p docs/ativos

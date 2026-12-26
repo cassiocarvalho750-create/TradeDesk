@@ -104,15 +104,11 @@
         <option value="us">EUA</option>
         <option value="b3">B3</option>
       </select>
-      <button class="btn primary" id="runBtn" title="Refaz tudo: filtro, diário e 1 hora">Rodar scanner agora</button>
+      <button class="btn primary" id="runBtn" title="Atualiza o semanal, o diário e o 1 hora de uma vez">Rodar scanner agora</button>
       <button class="btn" id="run1h" title="Usa a lista do diário já publicada e atualiza só o gráfico de 1 hora">Atualizar só o 1h</button>
       <button class="btn ghost" id="reloadBtn" title="Recarregar dados já publicados">Recarregar</button>
-      <a href="TradeDesk.html" class="btn ghost" style="text-decoration:none">← Ações (Agulhada)</a>
-      <a href="TradeDeskSemanalRAPF.html" class="btn ghost" style="text-decoration:none">Semanal RAPF + 9.1 →</a>
-      <a href="TradeDeskPullback.html" class="btn ghost" style="text-decoration:none">Retorno à média →</a>
-      <a href="TradeDeskConfluencia.html" class="btn ghost" style="text-decoration:none">⭐ Confluência</a>
-      <a href="ChecklistPullback.html" class="btn ghost" style="text-decoration:none">✓ Checklist</a>
-      <a href="TradeDeskCompressao.html" class="btn ghost" style="text-decoration:none">Compressão DIDI →</a>
+      <a href="TradeDeskSemanalRAPF.html" class="btn" style="text-decoration:none">Semanal RAPF + 9.1</a>
+      <a href="OutrosScanners.html" class="btn ghost" style="text-decoration:none">Outros scanners</a>
       <button class="btn ghost" id="cfgBtn" title="Configurar repositório e token">⚙</button>
     </div>
   </div>
@@ -402,7 +398,7 @@ function openCfg(){const c=cfg();$("repo").value=c.repo;$("token").value=c.token
 $("cfgBtn").onclick=openCfg;
 $("cfgCancel").onclick=()=>$("cfg").close();
 $("cfgSave").onclick=()=>{localStorage.setItem(LS_REPO,$("repo").value.trim());localStorage.setItem(LS_TOK,$("token").value.trim());$("cfg").close();setStatus("Configuração salva.","ok");};
-$("runBtn").onclick=()=>ghDispatch("rapf91"); $("run1h").onclick=()=>ghDispatch("rapf91_1h");
+$("runBtn").onclick=()=>ghDispatch("principal"); $("run1h").onclick=()=>ghDispatch("rapf91_1h");
 $("reloadBtn").onclick=()=>{setStatus("Recarregando…","run");loadData().then(n=>setStatus(n?"Atualizado.":"Sem dados publicados ainda.","ok"));};
 $("mercado").onchange=loadData;
 

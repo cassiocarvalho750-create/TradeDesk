@@ -64,11 +64,9 @@
         <option value="4h">4h</option>
         <option value="1wk">Semanal</option>
       </select>
-      <a href="TradeDesk.html" class="btn ghost" id="didiLink">DIDI →</a>
-      <a href="TradeDeskQulla.html" class="btn ghost">Qullamäggie →</a>
-      <a href="TradeDeskPullback.html" class="btn ghost">Pullback EMA20 →</a>
-      <a href="TradeDeskCompressao.html" class="btn ghost">Compressão DIDI →</a>
-      <a href="TradeDeskConsolidacao.html" class="btn ghost">Consolidações →</a>
+      <a href="OutrosScanners.html" class="btn" style="text-decoration:none">← Outros scanners</a>
+      <a href="TradeDeskSemanalRAPF.html" class="btn ghost" style="text-decoration:none">Semanal RAPF + 9.1</a>
+      <a href="TradeDeskRAPF.html" class="btn ghost" style="text-decoration:none">Diário RAPF + 9.1</a>
       <button class="btn" id="reloadBtn">Recarregar</button>
     </div>
   </div>
@@ -143,7 +141,7 @@ if(!TF_INFO[TF]) TF="1d";
 function aplicaTF(){
   const t=TF_INFO[TF];
   $("tfSel").value=TF;
-  $("didiLink").href=t.pag;
+  if($("didiLink")) $("didiLink").href=t.pag;
   $("subtit").textContent= TF==="1d"
     ? "DIDI (Agulhada) × Qullamäggie × figuras de consolidação — prioridade de entrada"
     : `DIDI no ${t.nome} × Qullamäggie e consolidação no diário — prioridade de entrada`;
