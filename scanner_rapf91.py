@@ -10,6 +10,8 @@ RAPF + 9.1 DIARIO NUMA LISTA SO, COM A ENTRADA DO DIDI NO GRAFICO DE 1 HORA
              (o mesmo desenho da aba semanal: um candle do tempo maior).
   BACKTEST   teste_1h.py, fev/2024 a dez/2026, 658 entradas: -0,05R no 3:1, contra +0,04R da entrada normal do diario
              nos mesmos gatilhos. Stop < 2%: -0,4R. O 1h serve de leitura, nao de motivo para entrar.
+  STOP       ultimo fundo do 1h; se ele fica a menos de 2% da entrada, passa para o stop do diario e os alvos sao
+             refeitos (teste_1h_stops.py, 129 casos no RAPF: 2:1 de -0,30R para +0,10R; com 2% ou mais, tanto faz)
 
   python scanner_rapf91.py            usa os paineis que a rodada acabou de gerar
   python scanner_rapf91.py --rapido   so atualiza o 1h: usa a lista do diario ja publicada em docs/
@@ -25,6 +27,8 @@ PREGAO = {"EUA": ("America/New_York", "09:30", "16:00"), "B3": (BR, "10:00", "18
 ATRASO = {"EUA": 0, "B3": 15}          # minutos: o Yahoo entrega a B3 com atraso
 ESC = 0.4                              # um candle de 1h anda ~0,4 do que anda um diario: tolerancias das figuras
 MIN_CANDLES = 120
+STOP_MIN = 2.0                         # % da entrada: abaixo disso o stop do 1h da lugar ao do diario
+RISCO_MAX = 15.0                       # % (mesmo teto do RAPF e do 9.1)
 GRUPO = {"entrada": 0, "formando": 1, "recente": 2, "radar": 3, "nao": 4}
 
 
@@ -168,6 +172,16 @@ def le_1h(tk, d, gatilhos, agora):
     return r
 
 
+def ajusta_stop(n, stop_dia):
+    """Stop do 1h perto demais (< STOP_MIN) -> stop do diario, com os alvos recalculados. Guarda o do 1h em stop_1h."""
+    n = {**n, "stop_de": "1h"}; ent = n["entrada"]
+    if n["r_pct"] >= STOP_MIN or not stop_dia or stop_dia >= n["stop"]: return n
+    q = ent - stop_dia; rp = q/ent*100
+    if rp > RISCO_MAX: return n
+    return {**n, "stop_de": "diario", "stop_1h": n["stop"], "r_pct_1h": n["r_pct"], "stop": round(stop_dia, 2),
+            "alvo2": round(ent + 2*q, 2), "alvo3": round(ent + 3*q, 2), "r_pct": round(rp, 1)}
+
+
 def ordem(x): return (GRUPO[x["estado"]], x["ha"] or 0, -sum(x["ok"].values()))
 
 
@@ -183,6 +197,7 @@ def monta_hora(lista, ant, dados, agora):
         if r is None: continue
         visto.add(t)
         if a["status"] == "ANTERIOR" and not r["vale"]: continue              # gatilho velho sem entrada do DIDI no prazo
+        if r.get("niveis"): r["niveis"] = ajusta_stop(r["niveis"], a["stop"])
         hora.append({**r, "ticker": t, "market": mercado(t), "tv": sc.tv_url(t) + "&interval=60", "setups": a["setups"], "status_diario": a["status"],
                      "data_diario": a["data_sinal"], "entrada_diario": a["entrada"], "stop_diario": a["stop"], **{k: v for k, v in execucao(a, d, agora).items() if a["status"] != "FORMANDO"}})
     return sorted(hora, key=ordem)

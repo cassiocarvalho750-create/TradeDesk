@@ -185,7 +185,7 @@
 <div class="graficos dia" id="diario"></div>
 
 <footer>
-  <b>DIDI no 1 hora</b> (160 ativos, fev/2024 a dez/2026, com slippage de 0,10% por lado): <b>não melhorou a operação</b>. Foram 658 entradas, com −0,05R no 3:1 e −0,03R no 2:1. Nos mesmos gatilhos, a entrada normal do diário deu +0,04R e +0,03R. Entrar num candle de 1h qualquer deu quase o mesmo. <b>Stop a menos de 2% da entrada perdeu cerca de 0,4R por operação</b>; com 2% ou mais, +0,05R. Use o 1 hora como leitura, não como motivo para entrar.<br>
+  <b>DIDI no 1 hora</b> (160 ativos, fev/2024 a dez/2026, com slippage de 0,10% por lado): <b>não melhorou a operação</b>. Foram 658 entradas, com −0,05R no 3:1 e −0,03R no 2:1. Nos mesmos gatilhos, a entrada normal do diário deu +0,04R e +0,03R. Entrar num candle de 1h qualquer deu quase o mesmo. <b>Stop a menos de 2% da entrada perdeu cerca de 0,4R por operação</b>; com 2% ou mais, +0,05R. Por isso, quando o fundo do 1h está a menos de 2%, o card usa o stop do diário e refaz os alvos: nos 129 casos do RAPF, isso levou o 2:1 de −0,30R para +0,10R. Use o 1 hora como leitura, não como motivo para entrar.<br>
   <b>Entrada pelo diário</b> (225 ativos, nov/2020 a set/2026, com slippage de 0,10% por lado): <b>RAPF</b> +0,20R no 3:1 e +0,11R no 2:1 (1.963 operações); <b>9.1</b> +0,15R e +0,07R (1.988). 8 em cada 10 sinais do 9.1 também são RAPF, com a mesma entrada e o mesmo stop. Em 2022 os dois perderam, e em 2025 e 2026 ficaram perto de zero.<br>
   <b>Ordem do diário:</b> topo de 10 anos mais antigo primeiro; dentro da faixa, quem está respirando; depois a Força. No RAPF, topo há mais de 3 meses rendeu +0,40R (468 sinais); de 1 a 3 meses, +0,15R (832); até 1 mês, +0,01R (663). Embolado vai para o fim do grupo, mas não é barrado.<br>
   <b>Atenção:</b> a cesta só tem empresas que existem hoje, o que melhora qualquer resultado de compra. As figuras são detecção automática, só para leitura.<br>
@@ -262,8 +262,9 @@ function tagDidi(a){
 const tagsFig=a=>(a.figuras||[]).map(f=>`<span class="badge fig" style="color:${corFigura(f)}" title="${f.lado==="venda"?"Figura de topo: alerta contra a compra":"Figura a favor da compra"}. Detecção automática, confira no gráfico.">${f.nome} ${f.estado==="ROMPEU"?(f.ha?"rompeu há "+candles(f.ha):"rompeu"):"formando"}</span>`).join(" ");
 function situacao(a){
   const t=[], n=a.niveis;
-  if(n){ t.push(`${a.estado==="formando"?"Se o candle fechar assim, entrada":"Entrada"} do DIDI no candle de ${hm(n.data)}: compra a ${fmt(n.entrada)}, stop no último fundo em ${fmt(n.stop)} (risco ${n.r_pct.toFixed(1)}%), alvos ${fmt(n.alvo2)} (2:1) e ${fmt(n.alvo3)} (3:1).`);
-    if(n.r_pct<2) t.push("Stop a menos de 2%: no backtest, entradas assim perderam cerca de 0,4R por operação.");
+  if(n){ t.push(`${a.estado==="formando"?"Se o candle fechar assim, entrada":"Entrada"} do DIDI no candle de ${hm(n.data)}: compra a ${fmt(n.entrada)}, ${n.stop_de==="diario"?`stop no fundo do diário em ${fmt(n.stop)}`:`stop no último fundo do 1h em ${fmt(n.stop)}`} (risco ${n.r_pct.toFixed(1)}%), alvos ${fmt(n.alvo2)} (2:1) e ${fmt(n.alvo3)} (3:1).`);
+    if(n.stop_de==="diario") t.push(`O fundo do 1h, em ${fmt(n.stop_1h)}, ficava a só ${n.r_pct_1h.toFixed(1)}% da entrada.`);
+    else if(n.r_pct<2) t.push("Stop a menos de 2%: no backtest, entradas assim perderam cerca de 0,4R por operação.");
     if(a.cruz_ha>5) t.push(`Cruzamento antigo, de ${candles(a.cruz_ha)} antes.`);
     if(!a.vale) t.push(a.status_diario==="FORMANDO"?"O gatilho do diário ainda não fechou.":"Essa entrada está fora do prazo do gatilho diário."); }
   if(a.estado!=="entrada"&&a.estado!=="formando"){ const falta=[["didi","MM3 acima da MM8 e subindo"],["bb","Bollinger abrindo"],["adx","ADX comprado e subindo"],["candle","candle de alta"]].filter(x=>!a.ok[x[0]]).map(x=>x[1]);
