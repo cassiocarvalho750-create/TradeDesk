@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Baixa ~2 anos de candles de 1 hora da cesta de backtest (os ativos de prices_todos/) para prices_1h/.
-Rode no Windows, dentro de C:\\TradeDesk:   python baixar_1h.py
-Precisa de: pip install yfinance pandas. Pode rodar de novo: o que ja baixou e pulado."""
-import glob, os, time
+"""Baixa ~2 anos de candles de 1 hora da cesta de backtest (cesta_1h.txt) para prices_1h/.
+Roda no GitHub (.github/workflows/baixar_1h.yml), que guarda o resultado no ramo dados-1h."""
+import os, time
 import pandas as pd, yfinance as yf
 
 os.makedirs("prices_1h", exist_ok=True)
-tks = sorted(os.path.basename(f)[:-4].upper() for f in glob.glob("prices_todos/*.csv"))
+tks = open("cesta_1h.txt").read().split()
 falta = [t for t in tks if not os.path.exists(f"prices_1h/{t.lower()}.csv")]; ok = 0
 print(f"{len(tks)} ativos na cesta, {len(falta)} para baixar")
 for k in range(0, len(falta), 20):
@@ -25,4 +24,4 @@ for k in range(0, len(falta), 20):
         d.index = d.index.tz_localize("UTC") if d.index.tz is None else d.index.tz_convert("UTC")
         d.index.name = "utc"; d[["Open", "High", "Low", "Close", "Volume"]].round(4).to_csv(f"prices_1h/{t.lower()}.csv"); ok += 1
     print(f"  {min(k+20, len(falta))}/{len(falta)} vistos, {ok} salvos"); time.sleep(1)
-print(f"Pronto: {len(glob.glob('prices_1h/*.csv'))} arquivos em prices_1h")
+print(f"Pronto: {len(os.listdir('prices_1h'))} arquivos em prices_1h")

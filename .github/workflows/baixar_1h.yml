@@ -1,0 +1,43 @@
+name: Baixar candles de 1 hora (backtest)
+
+# Roda sozinho quando este arquivo muda, ou pelo botao "Run workflow".
+# Guarda os dados no ramo dados-1h, separado do site. O ramo pode ser apagado depois.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/baixar_1h.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Baixar do Yahoo
+        run: python baixar_1h.py
+      - name: Guardar no ramo dados-1h
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          n=$(ls prices_1h/*.csv 2>/dev/null | wc -l)
+          echo "$n ativos"
+          if [ "$n" -lt 100 ]; then echo "Poucos ativos: nada guardado"; exit 1; fi
+          mkdir -p /tmp/dados
+          tar czf /tmp/dados/prices_1h.tgz prices_1h
+          ls -la /tmp/dados
+          cd /tmp/dados
+          git init -q -b dados-1h
+          git config user.name  "tradedesk-bot"
+          git config user.email "actions@github.com"
+          git add prices_1h.tgz
+          git commit -q -m "candles de 1h: $n ativos [skip ci]"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" dados-1h
