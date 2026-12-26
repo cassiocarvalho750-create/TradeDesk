@@ -145,8 +145,18 @@ def main():
     hits.sort(key=ordem); funil["sinais"] = len(hits)
     print(f"\n  [semanal RAPF + 9.1] {funil}")
     for x in hits: print(f"  {x['ticker'].replace('.SA',''):<8}{x['status']:<10}{'+'.join(x['setups']):<10}entrada {x['entrada']:>9} stop {x['stop']:>9} risco {x['r_pct']:.1f}% empilhadas {x['empilhadas']}")
+    # o DIARIO desses mesmos ativos, com a entrada do DIDI primeiro; no empate, a ordem do semanal
+    import diario_semanal as ds
+    dia, visto = [], set()
+    for x in hits:
+        t = x["ticker"]
+        if t in visto or not est[t].get("diario"): continue
+        visto.add(t); dia.append({**est[t]["diario"], "ticker": t, "market": x["market"], "tv": sc.tv_url(t) + "&interval=D", "setor": x["setor"],
+                                  "setups": x["setups"], "status_semanal": x["status"], "liberado": x["liberado"]})
+    dia.sort(key=ds.ordem)
+    print("  [diario dos mesmos ativos] " + (", ".join(f"{x['ticker'].replace('.SA','')} {x['estado']}" + "".join(f" | {f['nome']}" for f in x["figuras"]) for x in dia) or "nenhum"))
     p = {"gerado": datetime.date.today().isoformat(), "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-         "funil": funil, "n": len(hits), "ativos": hits}
+         "funil": funil, "n": len(hits), "ativos": hits, "diario": dia}
     with open("painel_semanal_rapf.json", "w", encoding="utf-8") as f: f.write(json.dumps(sc.sem_nan(p), ensure_ascii=False))
     try: registrar(hits)
     except Exception as ex: print(f"  [registro semanal] falhou: {ex}")

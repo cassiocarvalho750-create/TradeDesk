@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""
+LEITURA DO DIARIO para os ativos que deram gatilho no semanal (scanner_semanal_rapf.py).
+Nao filtra ninguem: mostra o diario de cada um e ordena por quem tem ENTRADA PELO DIDI.
+
+  DIDI      as mesmas regras da aba do DIDI: MA3 cruzou a MA8 (ate 10 pregoes; mais de 5 = cruzamento
+            antigo), Bollinger 8,2 abrindo, ADX 8 comprado e subindo, candle verde ou vermelho de alta
+  FIGURAS   reversao (figuras_reversao.py) e consolidacao (scanner_consolidacao.py), so para leitura
+"""
+import numpy as np, pandas as pd
+
+RECENTE = 3                     # entrada do DIDI de ate 3 pregoes atras ainda aparece em segundo
+N_GRAF, N_MAX = 110, 190        # pregoes no grafico; cresce ate N_MAX para caber a figura inteira
+NOMES = {"DUPLO_FUNDO": "W (duplo fundo)", "TRES_RIOS": "3 rios", "OCO_INVERTIDO": "OCO invertido",
+         "DUPLO_TOPO": "M (duplo topo)", "TRES_MONTANHAS": "3 montanhas", "OCO": "OCO",
+         "BANDEIRA": "bandeira", "FLAMULA": "flâmula", "CUNHA": "cunha", "RETANGULO": "retângulo",
+         "TRIANGULO_SIM": "triângulo simétrico", "TRIANGULO_ASC": "triângulo ascendente",
+         "TRIANGULO_DESC": "triângulo descendente"}
+GRUPO = {"entrada": 0, "recente": 1, "radar": 2, "nao": 3}
+
+
+def _pivo(l, i, k=3):
+    """Ultimo fundo 3x3 ja confirmado no candle i: o stop da aba do DIDI."""
+    for j in range(i-k, k-1, -1):
+        if l[j] == l[j-k:j+k+1].min(): return float(l[j])
+    return None
+
+
+def didi(d):
+    """Situacao do DIDI no ultimo candle + series para desenhar."""
+    import bt_engine as bt
+    d = d.tail(600); c = d["Close"]; n = len(d)
+    s = bt.compute_signals_windowed(d, didi_window=10, adx_window=3, vermelho_alta=True)
+    b = {k: s[k].fillna(False).values.astype(bool) for k in ("signal_win", "radar", "didi_cross", "adx_comprado", "adx_rising_today", "bb_trigger", "candle_verde", "candle_vermelho_alta", "didi_recent", "didi_ok_hoje")}
+    ha = next((k for k in range(RECENTE+1) if b["signal_win"][n-1-k]), None)
+    st = "entrada" if ha == 0 else "recente" if ha is not None else "radar" if b["radar"][-1] else "nao"
+    cruz = lambda i: next((k for k in range(11) if b["didi_cross"][i-k]), None)
+    if st == "radar":            # mesma exigencia da aba do DIDI: cruzamento novo e preco acima da MME70 subindo
+        e70 = c.ewm(span=70, adjust=False).mean().values
+        if (cruz(n-1) is None or cruz(n-1) > 5) or not (c.iloc[-1] >= e70[-1] and (e70[-1]/e70[-6]-1)*100 > 0.15): st = "nao"
+    i = n-1-(ha or 0); r = {"estado": st, "ha": ha, "cruz_ha": cruz(i),
+         "ok": {"didi": bool(b["didi_recent"][-1] and b["didi_ok_hoje"][-1]), "adx": bool(b["adx_comprado"][-1] and b["adx_rising_today"][-1]),
+                "bb": bool(b["bb_trigger"][-1]), "candle": bool(b["candle_verde"][-1] or b["candle_vermelho_alta"][-1])}}
+    if ha is not None:
+        ent = float(c.iloc[i]); sup = _pivo(d["Low"].values.astype(float), i)
+        if sup is not None and sup < ent:
+            q = ent - sup; r["niveis"] = {"data": d.index[i].strftime("%Y-%m-%d"), "entrada": round(ent, 2), "stop": round(sup, 2),
+                                          "alvo2": round(ent+2*q, 2), "alvo3": round(ent+3*q, 2), "r_pct": round(q/ent*100, 1)}
+    m = {k: bt.sma(c, k) for k in (3, 8, 20)}; sd = c.rolling(8).std()
+    r["_s"] = {"m3": m[3], "m8": m[8], "m20": m[20], "bs": m[8]+2*sd, "bi": m[8]-2*sd, "dc": (m[3]/m[8]-1)*100, "dl": (m[20]/m[8]-1)*100,
+               "adx": s["adx"], "dip": s["dip"], "dim": s["dim"]}
+    return r
+
+
+def figuras(d):
+    """Figuras vivas no ultimo candle. Pontos em indice absoluto de d."""
+    import figuras_reversao as fr, scanner_consolidacao as co
+    n = len(d); h, l, c = (d[k].values.astype(float) for k in ("High", "Low", "Close")); z = max(0, n-260); out = []
+    for lado, f in fr.ativas_hoje(h[z:], l[z:], c[z:]).items():
+        if not f: continue
+        p = [q+z for q in f["piv"]]; topo0 = lado == "venda"          # venda comeca num topo, compra num fundo
+        out.append({"nome": NOMES[f["tipo"]], "lado": lado, "estado": f["estado"], "ha": f.get("ha"), "tipo": "reversao",
+                    "nivel": round(float(f["pescoco"]), 2), "dist": round((f["pescoco"]/c[-1]-1)*100, 1),
+                    "pts": [[q, round(float((h if (k % 2 == 0) == topo0 else l)[q]), 2)] for k, q in enumerate(p)]})
+    x = co.avalia(d)
+    if x:
+        s = n - co.SPARK + x["x_ini"]; L = len(x["linha_sup"]); romp = x["status"] == "ROMPEU"
+        out.append({"nome": NOMES.get(x["tipo"], x["tipo"].lower()), "lado": "compra", "estado": "ROMPEU" if romp else "FORMANDO", "ha": 0 if romp else None,
+                    "tipo": "consolidacao", "nivel": x["gatilho"], "dist": round((x["gatilho"]/c[-1]-1)*100, 1),
+                    "sup": [[s, x["linha_sup"][0]], [s+L-1, x["linha_sup"][-1]]], "inf": [[s, x["linha_inf"][0]], [s+L-1, x["linha_inf"][-1]]]})
+    return out
+
+
+def avalia(d, mercado):
+    """Tudo que o card do diario precisa. d = candles diarios com historico longo."""
+    from scanner_semanal_rapf import ema
+    d = d.dropna(subset=["Close"]); n = len(d); r = didi(d); S = r.pop("_s"); F = figuras(d)
+    com = [p[0] for f in F for p in f.get("pts", []) + f.get("sup", [])]
+    ini = max(0, n-N_MAX, min([n-N_GRAF] + [k-4 for k in com]))
+    rr = lambda v, k=2: None if not np.isfinite(v) else round(float(v), k)
+    for f in F:
+        for k in ("pts", "sup", "inf"):
+            if k in f: f[k] = [[p-ini, v] for p, v in f[k]]
+    serie = lambda s, k=2: [rr(v, k) for v in s.reindex(d.index[ini:]).values.astype(float)]
+    c = d["Close"]
+    r["graf"] = {"d": [x.strftime("%Y-%m-%d") for x in d.index[ini:]],
+                 **{k: serie(d[v]) for k, v in (("o", "Open"), ("h", "High"), ("l", "Low"), ("c", "Close"))},
+                 **{f"e{k}": [rr(v) for v in ema(c, k)[ini:]] for k in (9, 21, 50)},
+                 **{k: serie(v, 3 if k in ("dc", "dl") else 1 if k in ("adx", "dip", "dim") else 2) for k, v in S.items()}}
+    r["figuras"], r["preco"], r["candle"] = F, rr(c.iloc[-1]), d.index[-1].strftime("%Y-%m-%d")
+    try:
+        from registro_sinais import _mercado_fechado, _agora_brt
+        r["aberto"] = bool(r["candle"] == _agora_brt().strftime("%Y-%m-%d") and not _mercado_fechado(mercado))
+    except Exception: r["aberto"] = False
+    return r
+
+
+def ordem(x):
+    """Entrada do DIDI hoje, entrada recente, radar (so falta o ADX), depois quem tem mais condicoes prontas.
+    No empate vale a ordem do semanal (sort estavel)."""
+    return (GRUPO[x["estado"]], x["ha"] or 0, -sum(x["ok"].values()))

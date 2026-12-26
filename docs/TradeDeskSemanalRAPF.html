@@ -76,6 +76,15 @@
   .gcard{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px;min-width:0}
   .gcard .cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
   .gcard .cab .r{margin-left:auto;font-size:12px;color:#9fb0c3}
+  .secao{max-width:1200px;margin:0 auto;padding:10px 24px 14px}
+  .secao h2{margin:0 0 4px;font-size:16px;font-weight:700}
+  .secao p{margin:0;font-size:13px;line-height:1.55;color:#9fb0c3;max-width:80ch}
+  .graficos.dia{grid-template-columns:minmax(0,1fr)}
+  .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+  .par>div{min-width:0} .par h3{margin:0 0 6px;font-size:12px;font-weight:600;color:#9fb0c3}
+  .sit{font-size:13px;line-height:1.5;color:#c3cfdb;margin:0 0 12px}
+  .badge.didi{background:#58a6ff;color:#04182f}
+  .badge.fig{border:1px solid currentColor;background:transparent}
   footer{padding:16px 24px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center}
   .badge,td.mono,thead th{white-space:nowrap} .wrap thead th,.wrap tbody td{padding-left:6px;padding-right:6px}
 </style>
@@ -170,11 +179,18 @@
 </div>
 <div class="graficos" id="graficos"></div>
 
+<div class="secao" id="secDia" hidden>
+  <h2>Os mesmos ativos no diário</h2>
+  <p>Primeiro quem tem entrada pelo DIDI no último candle. Depois quem deu entrada nos últimos 3 pregões, quem está no radar (só falta o ADX) e os demais. Ninguém sai da lista. <span id="resDia"></span></p>
+</div>
+<div class="graficos dia" id="diario"></div>
+
 <footer>
   <b>Backtest</b> (225 ativos, nov/2020 a set/2026, 630 operações, já com slippage de 0,10% por lado): saindo tudo no 3:1, 41% de acerto e <b>+0,49R</b>; no 2:1, 46% e +0,33R. Tempo típico: 76 pregões, cerca de 3 meses e meio. Só 2022 perdeu (−0,11R).<br>
   <b>O gatilho não é o que faz ganhar:</b> comprar uma semana qualquer dos mesmos ativos, com o mesmo stop e os mesmos alvos, rendeu +0,54R. O ganho vem de segurar por mais tempo ativos em tendência de alta. O gatilho serve para organizar a entrada.<br>
   <b>Médias empilhadas:</b> +0,55R (512 operações), contra +0,25R das demais (118). A diferença pode ser acaso. Com a 21 abaixo da 50 houve só 11 casos.<br>
   <b>Risco:</b> o stop fica em média a 12% da entrada e são aceitos até 30%. Com o mesmo risco por operação, a posição é bem menor que no diário.<br>
+  <b>DIDI no diário:</b> comprar a entrada do DIDI diário que surge em até 10 pregões depois do gatilho semanal, com o stop dela, rendeu +0,42R no 3:1 (613 operações), contra +0,28R das outras entradas do DIDI com o mesmo mensal e a média de 50 semanal subindo. A diferença pode ser acaso. As figuras são só leitura: no backtest do DIDI elas não melhoraram o resultado.<br>
   <b>Atenção:</b> a cesta só tem empresas que existem hoje, e isso pesa mais em operações longas como estas. O mesmo gatilho sem o filtro do mensal rendeu +0,57R.<br>
   Os sinais ficam gravados em historico_semanal_rapf.csv. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
@@ -193,6 +209,7 @@
 </dialog>
 
 <script src="grafico_trade.js"></script>
+<script src="grafico_diario.js"></script>
 <script>
 "use strict";
 const LS_REPO="td_repo", LS_TOK="td_token";
@@ -230,6 +247,41 @@ function renderGraficos(list){
     const gap=a.execucao==="abriu acima"?" · entrada na abertura":"";
     c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagSetup(a)} ${statusAtivo(a)} ${tagMedias(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaMedias("MME9","MME21","MME50",true)}`;
     g.appendChild(c); desenhaTrade(c.children[1],a);
+  });
+}
+
+// ---- os mesmos ativos no DIARIO: entrada do DIDI, medias 9/21/50 e figuras ----
+const pregoes=n=>n===1?"1 pregão":n+" pregões";
+function tagDidi(a){
+  if(a.estado==="entrada") return `<span class="badge didi" title="As três condições do DIDI se completaram no último candle">entrada pelo DIDI</span>`;
+  if(a.estado==="recente") return `<span class="badge ativ" title="A entrada do DIDI foi há ${pregoes(a.ha)}">DIDI há ${pregoes(a.ha)}</span>`;
+  if(a.estado==="radar") return `<span class="badge form" title="Cruzamento e Bollinger prontos; falta o ADX confirmar">radar do DIDI</span>`;
+  return `<span class="badge agu">sem entrada do DIDI</span>`;
+}
+const tagsFig=a=>(a.figuras||[]).map(f=>`<span class="badge fig" style="color:${corFigura(f)}" title="${f.lado==="venda"?"Figura de topo: alerta contra a compra":"Figura a favor da compra"}. Detecção automática, confira no gráfico.">${f.nome} ${f.estado==="ROMPEU"?(f.ha?"rompeu há "+pregoes(f.ha):"rompeu"):"formando"}</span>`).join(" ");
+function situacao(a){
+  const t=[], n=a.niveis;
+  if(n){ t.push(`Entrada do DIDI em ${n.data.split("-").reverse().slice(0,2).join("/")}: compra a ${fmt(n.entrada)}, stop no último pivô em ${fmt(n.stop)} (risco ${n.r_pct.toFixed(1)}%), alvos ${fmt(n.alvo2)} (2:1) e ${fmt(n.alvo3)} (3:1).`);
+    if(a.cruz_ha>5) t.push(`Cruzamento antigo, de ${pregoes(a.cruz_ha)} antes.`); }
+  if(a.estado!=="entrada"){ const falta=[["didi","MM3 acima da MM8 e subindo"],["bb","Bollinger abrindo"],["adx","ADX comprado e subindo"],["candle","candle de alta"]].filter(x=>!a.ok[x[0]]).map(x=>x[1]);
+    if(falta.length) t.push(`${n?"No último candle falta":"Para o DIDI falta"}: ${falta.join(", ")}.`); }
+  (a.figuras||[]).forEach(f=>{ const v=f.lado==="venda", N=f.nome[0].toUpperCase()+f.nome.slice(1), d=Math.abs(f.dist).toFixed(1);
+    t.push(f.estado==="ROMPEU"?`${N}: já ${v?"perdeu":"rompeu"} ${fmt(f.nivel)}.`:`${N}: ${v?"confirma a queda abaixo de":"rompe acima de"} ${fmt(f.nivel)}, a ${d}% do preço.`); });
+  if(!(a.figuras||[]).length) t.push("Nenhuma figura em formação.");
+  if(a.aberto) t.push("O pregão ainda está aberto: pode mudar até o fechamento.");
+  return t.join(" ");
+}
+function renderDiario(list){
+  const g=$("diario"); g.innerHTML=""; $("secDia").hidden=!list.length;
+  const q=k=>list.filter(x=>x.estado===k).length;
+  $("resDia").innerHTML=`Agora: <b style="color:#e6edf3">${q("entrada")} com entrada</b>, ${q("recente")} recente(s), ${q("radar")} no radar, ${q("nao")} sem DIDI.`;
+  list.forEach(a=>{                                  // ja vem na ordem de diario_semanal.ordem()
+    const c=document.createElement("div"); c.className="gcard";
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagDidi(a)} ${tagsFig(a)}<span class="r">semanal: ${(a.setups||[]).join(" + ")} ${a.status_semanal==="ORDEM"?"com ordem":"formando"}</span></div>
+      <p class="sit">${situacao(a)}</p>
+      <div class="par"><div><h3>Setup do DIDI</h3><div></div>${legendaCores([["#e6edf3","MM3"],["#e3b341","MM8"],["#f778ba","MM20"],["#8aa0b8","Bollinger 8,2"]])}</div>
+      <div><h3>Médias de 9, 21 e 50 e figuras</h3><div></div>${legendaCores([["#b58af4","MME9"],["#d29922","MME21"],["#7c8cf0","MME50"],...(a.figuras||[]).map(f=>[corFigura(f),f.nome])])}</div></div>`;
+    g.appendChild(c); const p=c.querySelectorAll(".par>div"); desenhaDidi(p[0].children[1],a); desenhaFiguras(p[1].children[1],a);
   });
 }
 
@@ -288,15 +340,15 @@ function render(list, gerado){
 
 async function loadData(){
   const sel=$("mercado").value;
-  let ativos=[], gerado=null, merc=null;
+  let ativos=[], diario=[], gerado=null, merc=null;
   try{
     const r=await fetch("painel_semanal_rapf.json?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){const d=await r.json(); gerado=d.gerado_utc||d.gerado||null; merc=d.mercado||null; window.__funil=d.funil||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
+    if(r.ok){const d=await r.json(); gerado=d.gerado_utc||d.gerado||null; merc=d.mercado||null; window.__funil=d.funil||null; (d.ativos||[]).forEach(x=>ativos.push(x)); diario=d.diario||[];}
   }catch(e){}
   renderMercado(merc);
-  if(sel==="us") ativos=ativos.filter(a=>a.market!=="B3");
-  else if(sel==="b3") ativos=ativos.filter(a=>a.market==="B3");
-  render(ativos, gerado);
+  const doMerc=a=>sel==="us"?a.market!=="B3":sel==="b3"?a.market==="B3":true;
+  ativos=ativos.filter(doMerc);
+  render(ativos, gerado); renderDiario(diario.filter(doMerc));
   return ativos.length;
 }
 

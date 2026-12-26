@@ -37,7 +37,7 @@ ARQ = os.path.join(DIR, "filtro_tendencia.json")
 ANOS = "10y"
 LADOS = ("compra", "venda")
 _MEM = None
-VERSAO = 4              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
+VERSAO = 5              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
 
 
 def _hoje(): return datetime.date.today().isoformat()
@@ -136,6 +136,8 @@ def garante(tickers):
         if e["liq"] and e["compra"]["mensal_ok"] and e["mercado"] in ("EUA", "B3"):
             try:
                 import scanner_semanal_rapf; e["sem50"], e["semanal_rapf"] = scanner_semanal_rapf.avalia(d, e["mercado"])
+                if e["semanal_rapf"]:                         # so para quem deu gatilho: DIDI e figuras do diario
+                    import diario_semanal; e["diario"] = diario_semanal.avalia(d, e["mercado"])
             except Exception as ex: print(f"  [semanal] {t}: {ex}")
         m["estados"][t] = e
         if e["liq"] and (any(e[l]["liberado"] for l in LADOS) or e.get("semanal_rapf")):    # ficha para o botao "Analisar com Claude"
