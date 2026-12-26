@@ -133,7 +133,9 @@ US_INCLUIDOS_2026_12 = [
     "TXCP","UFPI","VC","VMRK","VNT","VVV","VYLR","WEX","WFRD","WHR",
     "WING","XRAY","YETI",
 ]
-US_INDICES = sorted(set(US_INDICES) | set(US_INCLUIDOS_2026_12))
+# Navios-tanque, incluidos em 26/12/2026 a pedido: ficam fora dos indices acima (varias sao estrangeiras).
+US_NAVIOS_TANQUE = ["ASC","DHT","FRO","INSW","NAT","STNG","TK","TNK","TRMD"]
+US_INDICES = sorted(set(US_INDICES) | set(US_INCLUIDOS_2026_12) | set(US_NAVIOS_TANQUE))
 
 B3_TODAS = [
     "ABCB4.SA","ABEV3.SA","AESB3.SA","AGRO3.SA","ALOS3.SA","ALUP11.SA","ANIM3.SA","ASAI3.SA","AURE3.SA","AZUL4.SA",
