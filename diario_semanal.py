@@ -9,6 +9,7 @@ Nao filtra ninguem: mostra o diario de cada um e ordena por quem tem ENTRADA PEL
 """
 import numpy as np, pandas as pd
 
+JANELA_HIST = 7                 # pregoes que o historico olha para tras (a rodada pode ser so no fim de semana)
 RECENTE = 3                     # entrada do DIDI de ate 3 pregoes atras ainda aparece em segundo
 N_GRAF, N_MAX = 110, 190        # pregoes no grafico; cresce ate N_MAX para caber a figura inteira
 NOMES = {"DUPLO_FUNDO": "W (duplo fundo)", "TRES_RIOS": "3 rios", "OCO_INVERTIDO": "OCO invertido",
@@ -41,11 +42,16 @@ def didi(d):
     i = n-1-(ha or 0); r = {"estado": st, "ha": ha, "cruz_ha": cruz(i),
          "ok": {"didi": bool(b["didi_recent"][-1] and b["didi_ok_hoje"][-1]), "adx": bool(b["adx_comprado"][-1] and b["adx_rising_today"][-1]),
                 "bb": bool(b["bb_trigger"][-1]), "candle": bool(b["candle_verde"][-1] or b["candle_vermelho_alta"][-1])}}
-    if ha is not None:
-        ent = float(c.iloc[i]); sup = _pivo(d["Low"].values.astype(float), i)
-        if sup is not None and sup < ent:
-            q = ent - sup; r["niveis"] = {"data": d.index[i].strftime("%Y-%m-%d"), "entrada": round(ent, 2), "stop": round(sup, 2),
-                                          "alvo2": round(ent+2*q, 2), "alvo3": round(ent+3*q, 2), "r_pct": round(q/ent*100, 1)}
+    low = d["Low"].values.astype(float)
+    def niveis(j):
+        ent = float(c.iloc[j]); sup = _pivo(low, j)
+        if sup is None or sup >= ent: return None
+        q = ent - sup
+        return {"data": d.index[j].strftime("%Y-%m-%d"), "entrada": round(ent, 2), "stop": round(sup, 2),
+                "alvo2": round(ent+2*q, 2), "alvo3": round(ent+3*q, 2), "r_pct": round(q/ent*100, 1)}
+    if ha is not None and niveis(i): r["niveis"] = niveis(i)
+    # todas as entradas dos ultimos pregoes, da mais velha para a mais nova: e daqui que sai o historico
+    r["_ent"] = [v for v in (niveis(j) for j in range(n-JANELA_HIST, n) if b["signal_win"][j]) if v]
     m = {k: bt.sma(c, k) for k in (3, 8, 20)}; sd = c.rolling(8).std()
     r["_s"] = {"m3": m[3], "m8": m[8], "m20": m[20], "bs": m[8]+2*sd, "bi": m[8]-2*sd, "dc": (m[3]/m[8]-1)*100, "dl": (m[20]/m[8]-1)*100,
                "adx": s["adx"], "dip": s["dip"], "dim": s["dim"]}
@@ -71,8 +77,9 @@ def figuras(d):
     return out
 
 
-def avalia(d, mercado):
-    """Tudo que o card do diario precisa. d = candles diarios com historico longo."""
+def avalia(d, mercado, gatilhos=()):
+    """Tudo que o card do diario precisa. d = candles diarios com historico longo.
+    gatilhos = sinais semanais ja FECHADOS ({data_sinal, setups}), o mais novo primeiro."""
     from scanner_semanal_rapf import ema
     d = d.dropna(subset=["Close"]); n = len(d); r = didi(d); S = r.pop("_s"); F = figuras(d)
     com = [p[0] for f in F for p in f.get("pts", []) + f.get("sup", [])]
@@ -87,6 +94,13 @@ def avalia(d, mercado):
                  **{k: serie(d[v]) for k, v in (("o", "Open"), ("h", "High"), ("l", "Low"), ("c", "Close"))},
                  **{f"e{k}": [rr(v) for v in ema(c, k)[ini:]] for k in (9, 21, 50)},
                  **{k: serie(v, 3 if k in ("dc", "dl") else 1 if k in ("adx", "dip", "dim") else 2) for k, v in S.items()}}
+    # vale pela regra: entrada do DIDI entre o ultimo pregao da semana do gatilho e o fim da semana seguinte
+    def dono(v):
+        for g in gatilhos:
+            fim = pd.Timestamp(g["data_sinal"]); ate = d.index[d.index <= fim]
+            if len(ate) and ate[-1] <= pd.Timestamp(v["data"]) <= fim + pd.Timedelta(days=7): return g
+    r["vale"] = bool(r.get("niveis") and dono(r["niveis"]))
+    r["entradas"] = [{**v, "gatilho": g["data_sinal"], "setups": g["setups"]} for v in r.pop("_ent") if (g := dono(v))]
     r["figuras"], r["preco"], r["candle"] = F, rr(c.iloc[-1]), d.index[-1].strftime("%Y-%m-%d")
     try:
         from registro_sinais import _mercado_fechado, _agora_brt

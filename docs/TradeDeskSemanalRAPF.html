@@ -83,6 +83,11 @@
   .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
   .par>div{min-width:0} .par h3{margin:0 0 6px;font-size:12px;font-weight:600;color:#9fb0c3}
   .sit{font-size:13px;line-height:1.5;color:#c3cfdb;margin:0 0 12px}
+  .hist{max-width:1200px;margin:0 auto;padding:0 24px 20px;overflow-x:auto}
+  .hist table{min-width:760px;margin-bottom:18px} .hist table.res{min-width:0;max-width:640px}
+  .hist thead th,.hist tbody td{position:static;text-align:right;padding:8px 8px;white-space:nowrap} .hist thead th:first-child,.hist tbody td:first-child,.hist .e{text-align:left}
+  .hist thead th{text-transform:none;letter-spacing:0;font-size:12px} .hist .tk a{font-size:13px}
+  .hist .ab{opacity:.65}
   .badge.didi{background:#58a6ff;color:#04182f}
   .badge.fig{border:1px solid currentColor;background:transparent}
   footer{padding:16px 24px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center}
@@ -181,16 +186,22 @@
 
 <div class="secao" id="secDia" hidden>
   <h2>Os mesmos ativos no diário</h2>
-  <p>Primeiro quem tem entrada pelo DIDI no último candle. Depois quem deu entrada nos últimos 3 pregões, quem está no radar (só falta o ADX) e os demais. Ninguém sai da lista. <span id="resDia"></span></p>
+  <p>A entrada do DIDI vale até o fim da semana seguinte ao gatilho semanal. Primeiro quem tem entrada pelo DIDI no último candle. Depois quem deu entrada nos últimos 3 pregões, quem está no radar (só falta o ADX) e os demais. Ninguém sai da lista. <span id="resDia"></span></p>
 </div>
 <div class="graficos dia" id="diario"></div>
+
+<div class="secao" id="secHist" hidden>
+  <h2>Histórico real das entradas do DIDI</h2>
+  <p>Entra na abertura seguinte ao sinal, com o stop 1 centavo abaixo do último fundo do diário e uma posição por ativo. Metade sai no 2:1, o stop do resto sobe para a entrada, e o resto é acompanhado por três saídas diferentes. O resultado que ainda está em aberto aparece mais apagado.</p>
+</div>
+<div class="hist" id="hist"></div>
 
 <footer>
   <b>Backtest</b> (225 ativos, nov/2020 a set/2026, 630 operações, já com slippage de 0,10% por lado): saindo tudo no 3:1, 41% de acerto e <b>+0,49R</b>; no 2:1, 46% e +0,33R. Tempo típico: 76 pregões, cerca de 3 meses e meio. Só 2022 perdeu (−0,11R).<br>
   <b>O gatilho não é o que faz ganhar:</b> comprar uma semana qualquer dos mesmos ativos, com o mesmo stop e os mesmos alvos, rendeu +0,54R. O ganho vem de segurar por mais tempo ativos em tendência de alta. O gatilho serve para organizar a entrada.<br>
   <b>Médias empilhadas:</b> +0,55R (512 operações), contra +0,25R das demais (118). A diferença pode ser acaso. Com a 21 abaixo da 50 houve só 11 casos.<br>
   <b>Risco:</b> o stop fica em média a 12% da entrada e são aceitos até 30%. Com o mesmo risco por operação, a posição é bem menor que no diário.<br>
-  <b>DIDI no diário:</b> comprar a entrada do DIDI diário que surge em até 10 pregões depois do gatilho semanal, com o stop dela, rendeu +0,42R no 3:1 (613 operações), contra +0,28R das outras entradas do DIDI com o mesmo mensal e a média de 50 semanal subindo. A diferença pode ser acaso. As figuras são só leitura: no backtest do DIDI elas não melhoraram o resultado.<br>
+  <b>DIDI no diário:</b> comprar a entrada do DIDI que surge na semana seguinte ao gatilho, com uma posição por ativo e metade no 2:1, rendeu de +0,35R a +0,38R, conforme a saída do resto (340 operações, 45% de acerto). As três saídas empatam. 2022 perdeu cerca de 0,3R por operação e 2025 ficou no zero. As figuras são só leitura: no backtest do DIDI elas não melhoraram o resultado.<br>
   <b>Atenção:</b> a cesta só tem empresas que existem hoje, e isso pesa mais em operações longas como estas. O mesmo gatilho sem o filtro do mensal rendeu +0,57R.<br>
   Os sinais ficam gravados em historico_semanal_rapf.csv. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
@@ -267,6 +278,7 @@ function situacao(a){
     if(falta.length) t.push(`${n?"No último candle falta":"Para o DIDI falta"}: ${falta.join(", ")}.`); }
   (a.figuras||[]).forEach(f=>{ const v=f.lado==="venda", N=f.nome[0].toUpperCase()+f.nome.slice(1), d=Math.abs(f.dist).toFixed(1);
     t.push(f.estado==="ROMPEU"?`${N}: já ${v?"perdeu":"rompeu"} ${fmt(f.nivel)}.`:`${N}: ${v?"confirma a queda abaixo de":"rompe acima de"} ${fmt(f.nivel)}, a ${d}% do preço.`); });
+  if(n&&!a.vale) t.push(a.status_semanal==="ORDEM"?"Essa entrada veio antes do gatilho semanal, então fica fora da regra.":"O gatilho semanal ainda não fechou: a regra só vale se a semana terminar assim.");
   if(!(a.figuras||[]).length) t.push("Nenhuma figura em formação.");
   if(a.aberto) t.push("O pregão ainda está aberto: pode mudar até o fechamento.");
   return t.join(" ");
@@ -277,12 +289,26 @@ function renderDiario(list){
   $("resDia").innerHTML=`Agora: <b style="color:#e6edf3">${q("entrada")} com entrada</b>, ${q("recente")} recente(s), ${q("radar")} no radar, ${q("nao")} sem DIDI.`;
   list.forEach(a=>{                                  // ja vem na ordem de diario_semanal.ordem()
     const c=document.createElement("div"); c.className="gcard";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagDidi(a)} ${tagsFig(a)}<span class="r">semanal: ${(a.setups||[]).join(" + ")} ${a.status_semanal==="ORDEM"?"com ordem":"formando"}</span></div>
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagDidi(a)} ${tagsFig(a)}<span class="r">semanal: ${(a.setups||[]).join(" + ")} ${{ORDEM:"com ordem",ANTERIOR:"da semana passada"}[a.status_semanal]||"formando"}</span></div>
       <p class="sit">${situacao(a)}</p>
       <div class="par"><div><h3>Setup do DIDI</h3><div></div>${legendaCores([["#e6edf3","MM3"],["#e3b341","MM8"],["#f778ba","MM20"],["#8aa0b8","Bollinger 8,2"]])}</div>
       <div><h3>Médias de 9, 21 e 50 e figuras</h3><div></div>${legendaCores([["#b58af4","MME9"],["#d29922","MME21"],["#7c8cf0","MME50"],...(a.figuras||[]).map(f=>[corFigura(f),f.nome])])}</div></div>`;
     g.appendChild(c); const p=c.querySelectorAll(".par>div"); desenhaDidi(p[0].children[1],a); desenhaFiguras(p[1].children[1],a);
   });
+}
+
+// ---- historico real (historico_semanal_didi.py) ----
+const SAIDAS=[["alvo3","3:1"],["mme21","Fechar abaixo da MME21"],["trix21","TRIX ou MME21"]];
+const sinal=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"R", dm=s=>s?s.split("-").reverse().slice(0,2).join("/"):"—";
+function renderHist(h,filtro){
+  const el=$("hist"); $("secHist").hidden=!h; el.innerHTML=""; if(!h) return;
+  const b=h.backtest, ops=h.ops.filter(filtro);
+  const res=`<table class="res"><thead><tr><th>Saída da segunda metade</th><th>Encerradas</th><th>Acerto</th><th>Ganho médio</th><th>Backtest (${b.n} operações)</th></tr></thead><tbody>${SAIDAS.map(([k,n])=>{const r=h.resumo[k]; return `<tr><td>${n}</td><td>${r.n}</td><td>${r.n?r.acerto+"%":"—"}</td><td class="${r.media>0?"up":r.media<0?"down":""}">${r.n?sinal(r.media):"—"}</td><td>${b[k][0]}%, ${sinal(b[k][1])}</td></tr>`;}).join("")}</tbody></table>`;
+  const cel=(x,k)=>x.r[k]==null?"<td>—</td>":`<td class="${x.r[k]>0?"up":"down"}${x.fechada[k]?"":" ab"}" title="${x.fechada[k]?"Encerrada em "+dm(x.fechada[k]):"Em aberto, pelo último fechamento"}">${sinal(x.r[k])}</td>`;
+  const st={"aguardando abertura":["agu","aguardando abertura"],aberta:["ativ","aberta"],parcial:["didi","2:1 feito"],encerrada:["cons","encerrada"],cancelada:["stp","abriu abaixo do stop"]};
+  const tab=ops.length?`<table><thead><tr><th>Ativo</th><th class="e">Situação</th><th>Sinal</th><th>Entrada</th><th>Stop</th><th>Alvo 2:1</th><th>Alvo 3:1</th><th>Risco</th>${["3:1","MME21","TRIX/MME21"].map(x=>`<th>Saída ${x}</th>`).join("")}</tr></thead><tbody>${ops.map(x=>{const s=st[x.situacao]||["agu",x.situacao||"—"]; return `<tr><td>${x.ticker.replace(".SA","")} <span class="mkt">${x.market}</span></td><td class="e"><span class="badge ${s[0]}">${s[1]}</span></td><td>${dm(x.data_sinal)}</td><td>${fmt(x.entrada)}</td><td>${fmt(x.stop)}</td><td>${fmt(x.alvo_2r)}</td><td>${fmt(x.alvo_3r)}</td><td>${x.r_pct==null?"—":x.r_pct.toFixed(1)+"%"}</td>${SAIDAS.map(k=>cel(x,k[0])).join("")}</tr>`;}).join("")}</tbody></table>`
+    :`<p class="sit">Ainda sem operações. A primeira entra quando um ativo com o gatilho semanal fechado der entrada pelo DIDI no diário.</p>`;
+  el.innerHTML=res+tab;
 }
 
 function linhaAtivo(a){
@@ -340,15 +366,15 @@ function render(list, gerado){
 
 async function loadData(){
   const sel=$("mercado").value;
-  let ativos=[], diario=[], gerado=null, merc=null;
+  let ativos=[], diario=[], hist=null, gerado=null, merc=null;
   try{
     const r=await fetch("painel_semanal_rapf.json?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){const d=await r.json(); gerado=d.gerado_utc||d.gerado||null; merc=d.mercado||null; window.__funil=d.funil||null; (d.ativos||[]).forEach(x=>ativos.push(x)); diario=d.diario||[];}
+    if(r.ok){const d=await r.json(); gerado=d.gerado_utc||d.gerado||null; merc=d.mercado||null; window.__funil=d.funil||null; (d.ativos||[]).forEach(x=>ativos.push(x)); diario=d.diario||[]; hist=d.historico||null;}
   }catch(e){}
   renderMercado(merc);
   const doMerc=a=>sel==="us"?a.market!=="B3":sel==="b3"?a.market==="B3":true;
   ativos=ativos.filter(doMerc);
-  render(ativos, gerado); renderDiario(diario.filter(doMerc));
+  render(ativos, gerado); renderDiario(diario.filter(doMerc)); renderHist(hist,doMerc);
   return ativos.length;
 }
 

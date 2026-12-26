@@ -106,6 +106,16 @@ def avalia(d, mercado, hoje=None):
     return bool(e[50][i] > e[50][i-1]), out
 
 
+def anterior(d, mercado, hoje=None):
+    """Gatilho da PENULTIMA semana fechada (dict ou None). A entrada do DIDI vale na semana seguinte ao gatilho;
+    sem isto, a que sai no ultimo pregao sumia da lista assim que a semana fechava."""
+    hoje = pd.Timestamp(hoje) if hoje is not None else pd.Timestamp(datetime.date.today())
+    w = semanal(d); n = len(w)
+    if n < MIN_SEM + 3 or (hoje - d.index[-1]).days > 7: return None
+    s = sinal_em(w, n-2 if _semana_fechada(w.index[-1], mercado, hoje) else n-3, medias(w))
+    return {k: s[k] for k in ("data_sinal", "setups")} if s else None
+
+
 def ordem(x):
     """Ordem de leitura; ninguem sai da lista. Medias empilhadas primeiro (a pedido; no backtest
     +0,55R x +0,25R, diferenca nao conclusiva), depois quem deu os dois setups, depois o menor risco."""
@@ -153,10 +163,20 @@ def main():
         if t in visto or not est[t].get("diario"): continue
         visto.add(t); dia.append({**est[t]["diario"], "ticker": t, "market": x["market"], "tv": sc.tv_url(t) + "&interval=D", "setor": x["setor"],
                                   "setups": x["setups"], "status_semanal": x["status"], "liberado": x["liberado"]})
+    # gatilho da semana passada cuja entrada do DIDI saiu dentro do prazo (tipico: no ultimo pregao da semana)
+    for t in ok:
+        if t in visto or not est[t].get("diario"): continue
+        st = (sc.setor_map().get(t.replace(".SA", "").upper(), {}) or {}).get("setor_pt", "")
+        dia.append({**est[t]["diario"], "ticker": t, "market": est[t]["mercado"], "tv": sc.tv_url(t) + "&interval=D", "setor": st,
+                    "setups": est[t]["semanal_ant"]["setups"], "status_semanal": "ANTERIOR", "liberado": est[t]["compra"]["liberado"]})
+    reg = list(dia)                                           # o historico tambem olha as que ja passaram de 3 pregoes
+    dia = [x for x in dia if x["status_semanal"] != "ANTERIOR" or x["vale"]]
     dia.sort(key=ds.ordem)
     print("  [diario dos mesmos ativos] " + (", ".join(f"{x['ticker'].replace('.SA','')} {x['estado']}" + "".join(f" | {f['nome']}" for f in x["figuras"]) for x in dia) or "nenhum"))
+    try: import historico_semanal_didi as hd; hist = hd.roda(reg)      # forward test das entradas do DIDI
+    except Exception as ex: print(f"  [historico semanal+didi] falhou: {ex}"); hist = None
     p = {"gerado": datetime.date.today().isoformat(), "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-         "funil": funil, "n": len(hits), "ativos": hits, "diario": dia}
+         "funil": funil, "n": len(hits), "ativos": hits, "diario": [{k: v for k, v in x.items() if k != "entradas"} for x in dia], "historico": hist}
     with open("painel_semanal_rapf.json", "w", encoding="utf-8") as f: f.write(json.dumps(sc.sem_nan(p), ensure_ascii=False))
     try: registrar(hits)
     except Exception as ex: print(f"  [registro semanal] falhou: {ex}")

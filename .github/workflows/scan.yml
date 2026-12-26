@@ -152,6 +152,7 @@ jobs:
           git add setores_map.json || true
           git add historico_rapf.csv || true
           git add historico_semanal_rapf.csv || true
+          git add historico_semanal_didi.csv || true
           # qualquer outro arquivo JA RASTREADO que a rodada tenha alterado
           # (scanner_us_tradedesk_USA.json, scanner_b3_tradedesk_BRL.json...).
           # Sem isto sobra mudanca nao commitada e o pull --rebase abaixo falha
