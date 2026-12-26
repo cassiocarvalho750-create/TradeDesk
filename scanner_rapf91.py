@@ -222,7 +222,14 @@ def main():
         feita = pd.Timestamp(datas[0].replace(" UTC", ""), tz="UTC").tz_convert(BR).tz_localize(None)
         velha = any(feita < _fechamento(t, d.index[-1]) <= agora for t, d in dados.items())
     for x in hora: print(f"  {x['ticker'].replace('.SA',''):<8}{x['estado']:<10}{'vale' if x['vale'] else '-':<6}{x['status_diario']:<10}{'+'.join(x['setups']):<10}" + ", ".join(f["nome"] for f in x["figuras"]))
-    p = {"gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "diario_utc": datas[0] if datas else None, "diario_velho": velha,
+    # mensal e semanal para o relatorio: do filtro de hoje ou, na atualizacao rapida, do painel ja publicado
+    rel = dict(_painel("painel_rapf91.json", True).get("graf_rel") or {})
+    if not a.rapido:
+        try:
+            import filtro_tendencia as ft
+            rel.update({t: e["graf_rel"] for t, e in ft._le()["estados"].items() if e.get("graf_rel")})
+        except Exception as ex: print(f"  [relatorio] {ex}")
+    p = {"graf_rel": {t: rel[t] for t in dict.fromkeys(x["ticker"] for x in lista + hora) if t in rel}, "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "diario_utc": datas[0] if datas else None, "diario_velho": velha,
          "funil_rapf": pr.get("funil"), "funil_91": p9.get("funil"), "n": len(lista), "sem_1h": sorted(t for t in {x["ticker"] for x in lista} if t not in {y["ticker"] for y in hora}),
          "ativos": lista, "hora": hora}
     with open("painel_rapf91.json", "w", encoding="utf-8") as f: f.write(json.dumps(sc.sem_nan(p), ensure_ascii=False))

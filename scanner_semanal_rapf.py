@@ -176,7 +176,8 @@ def main():
     try: import historico_semanal_didi as hd; hist = hd.roda(reg)      # forward test das entradas do DIDI
     except Exception as ex: print(f"  [historico semanal+didi] falhou: {ex}"); hist = None
     p = {"gerado": datetime.date.today().isoformat(), "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-         "funil": funil, "n": len(hits), "ativos": hits, "diario": [{k: v for k, v in x.items() if k != "entradas"} for x in dia], "historico": hist}
+         "funil": funil, "n": len(hits), "ativos": hits, "diario": [{k: v for k, v in x.items() if k != "entradas"} for x in dia], "historico": hist,
+         "graf_rel": {t: {k: est[t]["graf_rel"][k] for k in ("m", "w")} for t in dict.fromkeys(x["ticker"] for x in hits + dia) if est[t].get("graf_rel")}}
     with open("painel_semanal_rapf.json", "w", encoding="utf-8") as f: f.write(json.dumps(sc.sem_nan(p), ensure_ascii=False))
     try: registrar(hits)
     except Exception as ex: print(f"  [registro semanal] falhou: {ex}")

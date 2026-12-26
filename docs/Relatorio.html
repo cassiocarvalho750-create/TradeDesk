@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório da operação</title>
+<style>
+  :root{--ink:#1f2328;--sub:#57606a;--line:#d0d7de;--soft:#f6f8fa;--azul:#0969da;--up:#1a7f37;--down:#cf222e;--gold:#9a6700}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .folha{max-width:940px;margin:0 auto;padding:22px 24px 48px}
+  .barra{background:var(--soft);border-bottom:1px solid var(--line)}
+  .barra>div{max-width:940px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end}
+  .barra label{font-size:12px;color:var(--sub);display:grid;gap:3px}
+  .barra input,.barra select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:104px}
+  .barra select{width:auto}
+  .btn{font:inherit;font-size:14px;padding:7px 13px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--azul)} .btn.forte{background:var(--azul);border-color:var(--azul);color:#fff}
+  .btn:focus-visible,input:focus-visible,select:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--azul);outline-offset:1px}
+  .fim{margin-left:auto;display:flex;gap:8px}
+  h1{font-size:26px;margin:0;line-height:1.2} h1 small{font-size:14px;font-weight:400;color:var(--sub);margin-left:8px}
+  .linha{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
+  .data{font-size:13px;color:var(--sub)}
+  .resumo{font-size:17px;line-height:1.5;margin:12px 0 14px;max-width:68ch}
+  .aviso{border:1px solid #d4a72c;background:#fff8c5;border-radius:6px;padding:9px 13px;font-size:14px;margin:12px 0}
+  .plano{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 6px}
+  .plano div{padding:10px 13px;border-right:1px solid var(--line);margin-right:-1px}
+  .plano span{display:block;font-size:12px;color:var(--sub)} .plano b{font-size:19px;font-variant-numeric:tabular-nums} .plano i{display:block;font-style:normal;font-size:12px;color:var(--sub);line-height:1.35}
+  h2{font-size:18px;margin:26px 0 3px} h2 em{font-style:normal;font-weight:400;color:var(--sub);font-size:14px;margin-left:6px}
+  p{margin:4px 0 8px;max-width:78ch}
+  figure{margin:8px 0 0} figure svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+  svg text{font:12px "Segoe UI",system-ui,sans-serif;fill:#57606a}
+  .leg{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12px;color:var(--sub);margin-top:5px} .leg i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle}
+  .dupla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:4px 26px} .dupla>*{min-width:0}
+  ul{margin:6px 0 8px;padding-left:20px} li{margin:3px 0;max-width:78ch}
+  .regras{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:4px 26px}
+  .regras li{padding-left:24px;position:relative} .regras li::before{position:absolute;left:0;font-weight:700} .ok::before{content:"✓";color:var(--up)} .nao::before{content:"✗";color:var(--down)} .info::before{content:"•";color:var(--gold);left:5px}
+  .nota{min-height:74px;border:1px solid var(--line);border-radius:6px;padding:9px 12px;white-space:pre-wrap} .nota:empty::before{content:attr(data-dica);color:#6e7781}
+  .gloss{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:26px;padding-top:10px} .gloss b{color:var(--ink)} .gloss p{max-width:none;margin:3px 0}
+  @media(max-width:560px){.folha{padding:16px 16px 40px}.barra>div{padding:10px 16px}.fim{margin-left:0}}
+  @media print{@page{size:A4;margin:11mm 12mm}.barra{display:none}.folha{max-width:none;padding:0}body{font-size:12.5px;line-height:1.45}h1{font-size:21px}h2{font-size:15px;margin:9px 0 1px}.resumo{font-size:14px;margin:8px 0 9px}.plano b{font-size:15px}.plano div{padding:6px 9px}
+    *{outline:none!important}figure,.regras,.bloco{break-inside:avoid}h2{break-after:avoid}.dupla{grid-template-columns:1fr 1fr;gap:4px 16px}.plano{grid-template-columns:repeat(6,1fr)}.regras{grid-template-columns:1fr 1fr}.gloss{font-size:11px;margin-top:12px}.nota:empty{display:none}.nota{min-height:0}.semnota{display:none}}
+</style>
+</head>
+<body>
+<div class="barra" id="barra"><div>
+  <label>Entrada por<select id="modo"></select></label>
+  <label>Preço de compra<input id="ent" inputmode="decimal"></label>
+  <label>Stop<input id="stp" inputmode="decimal"></label>
+  <label>Capital<input id="cap" inputmode="decimal"></label>
+  <label>Risco %<input id="ris" inputmode="decimal" style="width:70px"></label>
+  <span class="fim"><button class="btn" id="baixa" title="Guarda uma cópia que não muda quando o scanner rodar de novo">Baixar cópia</button><button class="btn forte" id="pdf">Salvar em PDF</button></span>
+</div></div>
+<main class="folha" id="folha"><p>Carregando…</p></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), Q=new URLSearchParams(location.search), T=(Q.get("t")||"").toUpperCase(), ABA=Q.get("aba")==="diario"?"diario":"semanal";
+const C={up:"#1a7f37",dn:"#cf222e",e9:"#8250df",e21:"#bf8700",e50:"#4c5fd7",ent:"#0969da",res:"#6e7781",compra:"#0a7e8c",venda:"#d1246b"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nf=(v,d=2)=>v==null||!isFinite(v)?"—":Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const dm=(s,ano)=>{ if(!s) return "—"; const [d,h]=s.split(" "),p=d.split("-"); return p[2]+"/"+p[1]+(ano?"/"+p[0].slice(2):"")+(h?" às "+h:""); };
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"], ma=s=>MES[+s.slice(5,7)-1]+"/"+s.slice(2,4);
+const num=s=>{ s=String(s).trim(); if(s.includes(",")) s=s.replace(/\./g,"").replace(",","."); return parseFloat(s); };
+const lista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1];
+
+/* ---------- grafico: candles, medias, bandas, figuras, niveis e indicadores ---------- */
+function grafico(o){
+  const g=o.g, N=g.c.length, n=Math.min(o.n||N,N), z=N-n, cut=a=>(a||[]).slice(-n), W=o.W, HP=o.H, ind=o.ind||[], HI=o.HI||62, GAP=16;
+  const H=10+HP+ind.length*(HI+GAP)+22, niv=(o.niveis||[]).filter(x=>x.v!=null), L=4, R=niv.length||ind.length?Math.max(66,14+Math.max(0,...niv.map(x=>(x.t+" "+nf(x.v)).length))*7.3):54;
+  const h=cut(g.h), l=cut(g.l), op=cut(g.o), c=cut(g.c), d=cut(g.d), ys=[...h,...l,...(o.bandas||[]).flatMap(cut),...niv.map(x=>x.v)].filter(v=>v!=null);
+  let lo=Math.min(...ys), hi=Math.max(...ys); const q=(hi-lo)*.05||1; lo-=q; hi+=q;
+  const folga=niv.length?Math.max(3,Math.round(n*.05)):1, passo=(W-L-R)/(n+folga), X=i=>L+passo*(i+.5), xf=W-R, f=v=>v.toFixed(1), Yk=(y0,hh,a,b)=>v=>y0+hh*(1-(v-a)/(b-a)), Y=Yk(10,HP,lo,hi);
+  const lin=(s,F,cor,w)=>{ let p="",on=false; cut(s).forEach((v,i)=>{ if(v==null){on=false;return;} p+=(on?"L":"M")+f(X(i))+" "+f(F(v)); on=true; }); return `<path d="${p}" fill="none" stroke="${cor}" stroke-width="${w||1.6}" stroke-linejoin="round"/>`; };
+  let s=""; const dif=hi-lo, bruto=dif/4, mag=10**Math.floor(Math.log10(bruto)), ps=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=bruto);
+  if(!niv.length) for(let v=Math.ceil(lo/ps)*ps;v<hi;v+=ps) s+=`<path d="M${L} ${f(Y(v))}H${f(xf)}" stroke="#eaeef2"/><text x="${f(xf+6)}" y="${f(Y(v)+4)}">${nf(v,ps<1?2:0)}</text>`;
+  const im=o.marca?d.indexOf(o.marca):-1, xm=im>=0?X(im):null, E=niv.find(x=>x.k==="ent"), S=niv.find(x=>x.k==="stp"), A=niv.filter(x=>x.k==="alvo");
+  if(xm!=null) s+=`<rect x="${f(xm-Math.max(passo,5)/2)}" y="10" width="${f(Math.max(passo,5))}" height="${H-32}" fill="${C.ent}" opacity=".14"/>`;
+  if(E&&S){ const x0=xm!=null?xm:X(n-1), z2=(a,b,cor,op)=>`<rect x="${f(x0)}" y="${f(Math.min(Y(a),Y(b)))}" width="${f(xf-x0)}" height="${f(Math.abs(Y(a)-Y(b)))}" fill="${cor}" opacity="${op}"/>`; s+=z2(E.v,S.v,C.dn,.13); if(A.length) s+=z2(E.v,Math.max(...A.map(x=>x.v)),C.up,.11); }
+  if(o.bandas) s+=o.bandas.map(b=>lin(b,Y,"#8c959f",1)).join("");
+  const cw=Math.max(1.6,passo*.62);
+  for(let i=0;i<n;i++){ if(c[i]==null||op[i]==null) continue; const k=c[i]>=op[i]?C.up:C.dn, a=Y(op[i]), b=Y(c[i]); s+=`<path d="M${f(X(i))} ${f(Y(h[i]))}V${f(Y(l[i]))}" stroke="${k}"/><rect x="${f(X(i)-cw/2)}" y="${f(Math.min(a,b))}" width="${f(cw)}" height="${f(Math.max(1,Math.abs(a-b)))}" fill="${k}"/>`; }
+  (o.medias||[]).forEach(m=>s+=lin(m[0],Y,m[1],1.8));
+  const rot=[]; (o.figuras||[]).forEach(F=>{ const cor=F.tipo==="consolidacao"?"#57606a":C[F.lado], P=p=>f(X(p[0]-z))+" "+f(Y(p[1])), pts=F.pts||F.sup; if(pts[0][0]<z) return;
+    if(F.pts) s+=`<path d="M${F.pts.map(P).join("L")}" fill="none" stroke="${cor}" stroke-width="2"/>`+F.pts.map(p=>`<circle cx="${f(X(p[0]-z))}" cy="${f(Y(p[1]))}" r="3" fill="${cor}"/>`).join(""); else [F.sup,F.inf].forEach(r=>s+=`<path d="M${r.map(P).join("L")}" stroke="${cor}" stroke-width="2"/>`);
+    rot.push({x:X(pts[0][0]-z),t:Y(Math.max(...pts.map(p=>p[1])))-9,c:cor,n:F.nome}); });
+  const afasta=(P,M,lim)=>{ P.sort((a,b)=>a.t-b.t); for(let i=1;i<P.length;i++) if(P[i].t<P[i-1].t+M) P[i].t=P[i-1].t+M; const e=P.length?P[P.length-1].t-lim:0; if(e>0){P[P.length-1].t-=e; for(let i=P.length-2;i>=0;i--) if(P[i].t>P[i+1].t-M) P[i].t=P[i+1].t-M;} return P; };
+  afasta(rot,15,10+HP).forEach(r=>s+=`<text x="${f(Math.min(r.x,xf-r.n.length*7))}" y="${f(Math.max(20,r.t))}" style="fill:${r.c};font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px">${r.n}</text>`);
+  afasta(niv.map(x=>({...x,y:Y(x.v),t:Y(x.v)})),15,10+HP-2).forEach(p=>{ const x0=p.k==="res"?X(Math.max(0,p.i==null?0:p.i-z)):xm!=null?xm:X(n-1);
+    s+=`<path d="M${f(x0)} ${f(p.y)}H${f(xf)}L${f(xf+7)} ${f(p.t)}" fill="none" stroke="${p.c}" stroke-width="${p.k==="res"?1.1:1.7}" ${p.k==="ent"||p.k==="stp"?"":`stroke-dasharray="${p.k==="res"?"2 3":"6 3"}"`}/><text x="${f(xf+10)}" y="${f(p.t+4)}" style="fill:${p.c};font-weight:${p.k==="res"?400:700}">${p.t0||""}${esc(p.tt||"")}${p.k?p.rotulo:""} ${nf(p.v)}</text>`; });
+  ind.forEach((I,k)=>{ const y0=10+HP+GAP+k*(HI+GAP), v=I.s.flatMap(x=>cut(x[0])).concat(I.zero?[0]:[]).filter(x=>x!=null); let a=Math.min(...v), b=Math.max(...v); const e=(b-a)*.08||1, F=Yk(y0,HI,a-e,b+e);
+    s+=`<path d="M${L} ${y0-7}H${f(xf)}" stroke="#d8dee4"/>`; if(I.zero) s+=`<path d="M${L} ${f(F(0))}H${f(xf)}" stroke="${C.e21}" stroke-dasharray="3 3"/>`; I.s.forEach(x=>s+=lin(x[0],F,x[1],x[2]||1.4)); s+=`<text x="${f(xf+8)}" y="${y0+HI/2+4}">${I.nome}</text>`; });
+  const fd=o.mes?ma:x=>dm(x.split(" ")[0],o.ano); s+=`<text x="${L}" y="${H-6}">${fd(d[0])}</text><text x="${f(X(Math.floor(n/2)))}" y="${H-6}" text-anchor="middle">${fd(d[Math.floor(n/2)])}</text><text x="${f(X(n-1))}" y="${H-6}" text-anchor="middle">${fd(d[n-1])}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.nome)}">${s}</svg>`;
+}
+const leg=L=>`<div class="leg">${L.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
+const LM=u=>[[C.e9,`média de 9 ${u}`],[C.e21,`média de 21 ${u}`],[C.e50,`média de 50 ${u}`]];
+
+/* ---------- resistencias: topos anteriores acima da compra ---------- */
+function resistencias(series,ent){
+  const P=[]; series.forEach(({g,k,mes},s)=>{ if(!g) return; const n=g.h.length; for(let i=k;i<n-k;i++) if(g.h[i]>=Math.max(...g.h.slice(i-k,i+k+1))) P.push({v:g.h[i],d:g.d[i],mes,s,i}); const m=Math.max(...g.h), i=g.h.indexOf(m); P.push({v:m,d:g.d[i],mes,s,i}); });
+  const acima=P.filter(p=>p.v>ent*1.004).sort((a,b)=>a.v-b.v), out=[]; acima.forEach(p=>{ const u=out[out.length-1]; if(u&&p.v/u.v<1.015){ u.v=Math.max(u.v,p.v); u.x++; } else out.push({...p,x:1}); }); return out;
+}
+
+let P,S,D,R;           // painel, gatilho, entrada pelo DIDI, candles do mensal/semanal
+const chave="relatorio_"+ABA+"_"+T, mem={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+const moeda=()=>(S||D).market==="B3"?"R$":"US$";
+
+function monta(){
+  const didi=$("modo").value==="didi", n=didi?D.niveis:null, ent=num($("ent").value), stp=num($("stp").value), cap=num($("cap").value), ris=num($("ris").value), q=ent-stp, sem=ABA==="semanal", M=moeda();
+  const setups=lista((S||D).setups), $f=v=>M+" "+nf(v,v>=1000?0:2), TF=sem?"diário":"gráfico de 1 hora";
+  if(!(q>0)||!(cap>0)||!(ris>0)){ $("folha").innerHTML=`<p class="aviso">Confira os números na barra: o stop precisa ficar abaixo da compra, e o capital e o risco precisam ser maiores que zero.</p>`; return; }
+  const a2=ent+2*q, a3=ent+3*q, perda=cap*ris/100, qtd=Math.floor(perda/q), rp=q/ent*100;
+  // mensal: vale o ultimo mes fechado
+  const hoje=(P.gerado_utc||"").slice(0,7), mg=R&&R.m, im=mg?mg.c.length-(mg.d[mg.d.length-1].slice(0,7)===hoje?2:1):-1, ord=(g,i)=>g.e9[i]>g.e21[i]&&g.e21[i]>g.e50[i], sobe=(g,i)=>["e9","e21","e50"].filter(k=>g[k][i]>g[k][i-1]);
+  const mOrd=mg&&ord(mg,im), mSob=mg?sobe(mg,im).length===3:false, wg=R&&R.w, iw=wg?(sem&&S?Math.max(0,wg.d.indexOf(S.data_sinal)):wg.c.length-1):-1;
+  const res=resistencias([{g:D&&D.graf,k:3},{g:wg,k:3},{g:mg,k:2,mes:1}],ent), antes=res.filter(r=>r.v<a2*.997), dR=r=>r.mes?"topo de "+ma(r.d):"topo de "+dm(r.d.split(" ")[0],1);
+  const figs=(D&&D.figuras)||[], contra=figs.filter(f=>f.lado==="venda"), favor=figs.filter(f=>f.lado==="compra");
+  // regras
+  const reg=[]; const r=(c,t)=>reg.push([c,t]);
+  if(mg){ r(mOrd?"ok":"nao","Mensal: média de 9 acima da de 21, e a de 21 acima da de 50"); r(mSob?"ok":"nao","Mensal: as três médias subindo"); }
+  if(sem){ if(wg) r(wg.e50[iw]>wg.e50[iw-1]?"ok":"nao","Semanal: média de 50 subindo");
+    r(S&&S.status==="FORMANDO"?"nao":"ok",S&&S.status==="FORMANDO"?`Semanal: gatilho ${setups} ainda se formando, a semana não fechou`:`Semanal: gatilho ${setups} com a semana fechada`);
+    if(didi) r(D.vale?"ok":"nao",D.vale?"Diário: entrada do DIDI dentro do prazo":"Diário: entrada do DIDI fora do prazo do gatilho semanal"); else r("info","Entrada pela ordem do semanal, sem esperar o DIDI no diário"); r(rp<=(didi?20:30)?"ok":"nao",`Stop a ${nf(rp,1)}% da compra (limite de ${didi?20:30}%)`);
+  }else{ r("ok","Semanal: tendência de alta pelo filtro do scanner"); r(S&&S.status==="FORMANDO"?"nao":"ok",S&&S.status==="FORMANDO"?`Diário: gatilho ${setups} ainda se formando`:`Diário: gatilho ${setups} com o candle fechado`);
+    if(didi){ r(D.vale?"ok":"nao",D.vale?"1 hora: entrada do DIDI dentro do prazo":"1 hora: entrada do DIDI fora do prazo do gatilho diário"); r(rp>=2?"ok":"nao",`Stop a ${nf(rp,1)}% da compra (mínimo de 2%)`); } else r(rp<=15?"ok":"nao",`Stop a ${nf(rp,1)}% da compra (limite de 15%)`); }
+  r(antes.length?"info":"ok",antes.length?`Há resistência antes do primeiro alvo, em ${nf(antes[0].v)}`:"Nenhum topo anterior no caminho até o primeiro alvo");
+  if(contra.length) r("info",`Figura contra a compra: ${lista(contra.map(f=>f.nome))}`);
+  const fora=reg.filter(x=>x[0]==="nao");
+  // niveis do grafico principal
+  const g=D?D.graf:null, base=sem?(didi?null:null):null;
+  const nv=(comRes)=>[{k:"alvo",rotulo:"3:1",t:"3:1",v:a3,c:C.up},{k:"alvo",rotulo:"2:1",t:"2:1",v:a2,c:C.up},{k:"ent",rotulo:"Compra",t:"Compra",v:ent,c:C.ent},{k:"stp",rotulo:"Stop",t:"Stop",v:stp,c:C.dn},...(comRes?res.filter(x=>x.v<a3*1.02).slice(0,3).map(x=>({k:"res",rotulo:"topo",t:"topo",v:x.v,c:C.res,i:x.s===0?x.i:null})):[])];
+  const WF=Math.max(330,Math.min(892,$("folha").clientWidth-48)), WM=WF<840?WF:(WF-26)/2;
+  let h=`<div class="linha"><h1>${esc(T.replace(".SA",""))}<small>${esc([(S||D).setor,(S||D).market==="B3"?"B3":"bolsa dos EUA"].filter(Boolean).join(", "))}</small></h1><span class="data">Relatório da operação, dados de ${br(P.gerado_utc)}</span></div>`;
+  h+=`<p class="resumo">Compra a <b>${nf(ent)}</b> a favor de uma tendência de alta que corrigiu e voltou a subir. Se cair até <b>${nf(stp)}</b>, saio e perco cerca de ${$f(qtd?qtd*q:perda)}. Se subir até <b>${nf(a2)}</b>, vendo metade e o restante passa a não ter risco de perda, salvo abertura muito abaixo.</p>`;
+  if(fora.length) h+=`<div class="aviso"><b>Fora da regra:</b> ${fora.map(x=>x[1]).join("; ")}.</div>`;
+  if(!qtd) h+=`<div class="aviso">Com ${$f(perda)} de risco não dá para comprar nem 1 ação com este stop.</div>`;
+  else if(qtd===1) h+=`<div class="aviso">Com 1 ação não dá para vender metade no primeiro alvo: decida antes se sai de tudo nele ou se segue até a média de 21.</div>`;
+  h+=`<div class="plano"><div><span>Compra</span><b style="color:${C.ent}">${nf(ent)}</b></div><div><span>Stop</span><b style="color:${C.dn}">${nf(stp)}</b><i>${nf(rp,1)}% abaixo</i></div><div><span>Alvo 1 (2:1)</span><b style="color:${C.up}">${nf(a2)}</b><i>vender metade</i></div><div><span>Alvo 2 (3:1)</span><b style="color:${C.up}">${nf(a3)}</b><i>referência</i></div><div><span>Quantidade</span><b>${qtd.toLocaleString("pt-BR")}</b><i>${$f(qtd*ent)}, ${nf(qtd*ent/cap*100,0)}% do capital</i></div><div><span>Perda máxima</span><b>${$f(qtd*q)}</b><i>${nf(qtd*q/cap*100,2)}% do capital</i></div></div>`;
+  // 1 mensal e 2 semanal
+  h+=`<div class="dupla"><section class="bloco"><h2>1. Mensal<em>a tendência de fundo</em></h2>`;
+  h+=mg?`<p>${mOrd&&mSob?`O ativo está em alta há bastante tempo: as médias curtas estão acima das longas e as três sobem. Em ${ma(mg.d[im])}, valiam ${nf(mg.e9[im])}, ${nf(mg.e21[im])} e ${nf(mg.e50[im])}.`:`Atenção: no último mês fechado as médias ${mOrd?"estão em ordem, mas nem todas sobem":"não estão em ordem de alta"}.`}</p><figure>${grafico({nome:"Mensal com médias de 9, 21 e 50",g:mg,mes:1,W:WM,H:210,medias:[[mg.e9,C.e9],[mg.e21,C.e21],[mg.e50,C.e50]]})}${leg(LM("meses"))}</figure>`:`<p class="aviso">Sem os candles do mensal. Rode o scanner de novo e reabra o relatório.</p>`;
+  h+=`</section><section class="bloco"><h2>2. Semanal<em>${sem?"o sinal":"a tendência do momento"}</em></h2>`;
+  const cor=wg&&iw>3?(()=>{let k=1;while(iw-k>0&&wg.e9[iw-k]<=wg.e9[iw-k-1])k++;return k-1;})():0;
+  if(wg) h+=sem?`<p>O preço corrigiu e a média de 9 semanas caiu${cor>1?` por ${cor} semanas`:""}. ${S&&S.status==="FORMANDO"?"Nesta semana ela está virando":`Na semana encerrada em ${dm(S?S.data_sinal:wg.d[iw])} ela virou`} para cima: é o sinal ${setups}, que indica o possível fim da correção.</p>`:`<p>${ord(wg,wg.c.length-1)?"As médias também estão em ordem de alta. ":""}O filtro do scanner confirma topos e fundos subindo e respeito às médias.</p>`;
+  if(wg) h+=`<figure>${grafico({nome:"Semanal com médias de 9, 21 e 50",g:wg,W:WM,H:210,ano:1,marca:sem?wg.d[iw]:null,medias:[[wg.e9,C.e9],[wg.e21,C.e21],[wg.e50,C.e50]]})}${leg(LM("semanas").concat(sem?[["#9cc3f0","semana do sinal"]]:[]))}</figure>`;
+  h+=`</section></div>`;
+  // 3 diario
+  let k=3;
+  const dG=!sem&&(S&&S.graf||R&&R.d&&{...R.d,m9:R.d.e9,m20:R.d.e21,m50:R.d.e50}), dS=S?S.data_sinal:D&&D.data_diario;
+  if(dG){ const G=dG; h+=`<section class="bloco"><h2>${k++}. Diário<em>o sinal</em></h2><p>Depois de alguns dias de queda, a média de 9 dias virou para cima em ${dm(dS)}: é o sinal ${setups}. ${didi?"":"A ordem de compra fica 1 centavo acima da máxima desse dia e vale só para o pregão seguinte."}</p><figure>${grafico({nome:"Diário com o sinal",g:G,W:WF,H:didi?105:300,marca:dS,medias:[[G.m9,C.e9],[G.m20,C.e21],[G.m50,C.e50]],niveis:didi?[]:nv(1).map(x=>({...x,i:null}))})}${leg(LM("dias").concat([["#9cc3f0","dia do sinal"]]))}</figure></section>`; }
+  if(g&&(sem||didi)){
+    const m=n&&n.data;
+    if(didi) h+=`<section class="bloco"><h2>${k++}. ${sem?"Diário":"1 hora"}<em>o gatilho da entrada</em></h2><p>Em ${dm(m)}, o setup do DIDI deu a entrada: a média de 3 já estava acima da de 8, as bandas de Bollinger abriram (o preço ganhou velocidade) e o ADX mostrou força compradora crescendo.</p><figure>${grafico({nome:"Setup do DIDI",g,n:60,W:WF,H:sem?200:92,HI:sem?62:34,marca:m,bandas:[g.bs,g.bi],medias:[[g.m20,"#bf3989"],[g.m8,C.e21],[g.m3,C.e9]],ind:[{nome:"Didi Index",zero:1,s:[[g.dl,C.dn],[g.dc,C.up]]},{nome:"ADX",s:[[g.dim,C.dn,1.1],[g.dip,C.up,1.1],[g.adx,"#1f2328",1.9]]}]})}${leg([[C.e9,"média de 3"],[C.e21,"média de 8"],["#bf3989","média de 20"],["#8c959f","Bollinger"],["#9cc3f0","candle da entrada"]])}</figure></section>`;
+    h+=`<section class="bloco"><h2>${k++}. Plano da operação<em>no ${TF}</em></h2><p>${favor.length?`Figura a favor: ${lista(favor.map(f=>f.nome+(f.estado==="ROMPEU"?" (já rompeu)":` (rompe acima de ${nf(f.nivel)})`)))}. `:""}${res.length?`${antes.length?"Antes do primeiro alvo há ":"Acima do primeiro alvo está "}${lista((antes.length?antes.slice(0,3):res.slice(0,1)).map(x=>`${nf(x.v)} (${dR(x)})`))}, onde o preço já parou de subir.`:"Não há topo anterior acima da compra nos últimos anos: caminho livre."}</p><figure>${grafico({nome:"Compra, stop, alvos, figuras e resistências",g,W:WF,H:sem?330:290,marca:m||null,medias:[[g.e9,C.e9],[g.e21,C.e21],[g.e50,C.e50]],figuras:figs,niveis:nv(1)})}${leg(LM(sem?"dias":"horas").concat([[C.res,"topo anterior (resistência)"]]))}</figure></section>`;
+  }
+  h+=`<section class="bloco"><h2>Como eu saio</h2><ul><li><b>Se der errado:</b> vendo tudo em ${nf(stp)}. Não movo o stop para baixo.</li><li><b>No primeiro alvo (${nf(a2)}):</b> vendo metade e subo o stop do restante para ${nf(ent)}.</li><li><b>O restante:</b> vendo na abertura seguinte ao primeiro fechamento abaixo da média de 21 dias.</li></ul></section>`;
+  h+=`<section class="bloco"><h2>Checagem das regras</h2><ul class="regras">${reg.map(([c,t])=>`<li class="${c}">${t}</li>`).join("")}</ul><p>${sem?(didi?"No backtest desta regra (340 operações, 2020 a 2026), 45% deram lucro e o ganho médio foi de 0,38 vez o valor arriscado. Mais da metade perde, e em 2022 o resultado foi negativo.":"No backtest da ordem semanal (630 operações, 2020 a 2026), 46% chegaram ao primeiro alvo antes do stop, com ganho médio de 0,33 vez o valor arriscado saindo tudo nele."):(didi?"No backtest de 2024 a 2026, a entrada pelo 1 hora ficou perto de zero e não rendeu mais que a ordem normal do diário. Tratar como operação de teste.":"No backtest (2020 a 2026), a ordem do diário rendeu em média 0,11 vez o valor arriscado no primeiro alvo pelo RAPF e 0,07 pelo 9.1. Em 2025 e 2026 ficou perto de zero.")}</p></section>`;
+  const nota=mem.get(chave)||"";
+  h+=`<section class="bloco${nota?"":" semnota"}" id="secNota"><h2>Por que escolhi este ativo</h2><div class="nota" id="nota" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Por que escolhi este ativo" data-dica="Escreva aqui o que você viu no gráfico, a data do próximo balanço e o que faria você desistir.">${esc(nota)}</div></section>`;
+  h+=`<div class="gloss"><p><b>Média móvel:</b> preço médio recente. Curtas acima das longas, todas subindo, é tendência de alta. <b>RAPF e 9.1:</b> sinais de que uma correção dentro da alta pode ter acabado. <b>DIDI:</b> conjunto de três indicadores que mostra quando o movimento ganha força. <b>2:1:</b> ganhar o dobro do que se arrisca. <b>Resistência:</b> preço em que a alta já parou antes.</p><p>Estudo próprio, para registro da operação. Não é recomendação de investimento.</p></div>`;
+  $("folha").innerHTML=h;
+  $("nota").oninput=e=>{ const t=e.target.innerText.trim(); if(!t) e.target.textContent=""; mem.set(chave,t); $("secNota").classList.toggle("semnota",!t); };
+}
+const br=s=>{ const d=s&&new Date(s.replace(" UTC","Z").replace(" ","T")); return d&&!isNaN(d)?d.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—"; };
+function preenche(){ const x=$("modo").value==="didi"?D.niveis:{entrada:S.ent_graf,stop:S.stop}; $("ent").value=nf(x.entrada).replace(/\./g,""); $("stp").value=nf(x.stop).replace(/\./g,""); monta(); }
+
+(async()=>{
+  try{ const r=await fetch((ABA==="semanal"?"painel_semanal_rapf.json":"painel_rapf91.json")+"?t="+Date.now(),{cache:"no-store"}); P=await r.json(); }catch(e){ $("folha").innerHTML='<p class="aviso">Não consegui ler os dados do scanner. Recarregue a página.</p>'; return; }
+  const L=P.ativos||[], E=(ABA==="semanal"?P.diario:P.hora)||[], igual=x=>x.ticker.replace(".SA","")===T.replace(".SA","");
+  S=L.filter(igual).sort((a,b)=>(a.status!=="ORDEM")-(b.status!=="ORDEM"))[0]; D=E.find(igual); const nome=(S||D||{}).ticker; R=(P.graf_rel||{})[nome];
+  if(!S&&!D){ $("folha").innerHTML=`<p class="aviso">${esc(T)||"Este ativo"} não está na lista atual desta aba. O relatório usa a última rodada do scanner. Se você já tinha escolhido o ativo antes, use a cópia que baixou.</p>`; return; }
+  const op=[]; if(D&&D.niveis) op.push(["didi",ABA==="semanal"?"DIDI no diário":"DIDI no 1 hora"]); if(S) op.push(["ordem",ABA==="semanal"?"Ordem do semanal":"Ordem do diário"]);
+  if(!op.length){ $("folha").innerHTML='<p class="aviso">Este ativo não tem entrada definida na última rodada.</p>'; return; }
+  $("modo").innerHTML=op.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(""); $("modo").value=op[0][0]==="didi"&&D.vale?"didi":op[op.length-1][0];
+  $("cap").value=mem.get("rel_capital")||"10000"; $("ris").value=mem.get("rel_risco")||"0,5";
+  document.title=`Relatorio ${T.replace(".SA","")} ${(P.gerado_utc||"").slice(0,10)}`;
+  $("modo").onchange=preenche; ["ent","stp"].forEach(i=>$(i).onchange=monta); $("cap").onchange=()=>{mem.set("rel_capital",$("cap").value);monta();}; $("ris").onchange=()=>{mem.set("rel_risco",$("ris").value);monta();};
+  let w=0; new ResizeObserver(()=>{ const v=$("folha").clientWidth; if(Math.abs(v-w)>30&&!matchMedia("print").matches){ w=v; if(document.activeElement!==$("nota")) monta(); } }).observe($("folha")); w=$("folha").clientWidth;
+  preenche();
+})();
+$("pdf").onclick=()=>print();
+$("baixa").onclick=()=>{ const d=document.documentElement.cloneNode(true); d.querySelectorAll("script,#barra").forEach(e=>e.remove()); d.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable")); const v=d.querySelector(".semnota"); if(v) v.remove();
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>\n"+d.outerHTML],{type:"text/html"})); a.download=document.title.replace(/ /g,"_")+".html"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
+</script>
+</body>
+</html>

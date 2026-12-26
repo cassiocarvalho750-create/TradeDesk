@@ -62,6 +62,7 @@ O QUE O SCANNER MOSTROU: ${lido(tk,t)}`;
   }
   const est=document.createElement("style");
   est.textContent=`.bt-claude{font-family:inherit;font-size:11px;font-weight:600;line-height:1.2;letter-spacing:0;text-transform:none;margin-left:8px;padding:4px 9px;border-radius:6px;border:1px solid #d97757;background:rgba(217,119,87,.12);color:#f0a184;cursor:pointer;white-space:nowrap;vertical-align:middle}
+  .bt-rel{border-color:#58a6ff;background:rgba(88,166,255,.12);color:#9cc9ff;text-decoration:none}.bt-rel:hover{background:rgba(88,166,255,.26)!important;color:#cfe4ff!important}
   .bt-claude:hover{background:rgba(217,119,87,.26);color:#ffc4ad}.bt-claude:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}
   #avisoClaude{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(560px,92vw);background:#111823;color:#e6edf3;border:1px solid #d97757;border-radius:8px;padding:11px 16px;font-size:13px;line-height:1.45;display:none;z-index:99}#avisoClaude.on{display:block}`;
   document.head.append(est);
@@ -77,7 +78,10 @@ O QUE O SCANNER MOSTROU: ${lido(tk,t)}`;
         window.open("https://claude.ai/new?q="+encodeURIComponent(q),"_blank","noopener");
         aviso("Abri o Claude com o pedido pronto. Confira e aperte Enter. Se a caixa vier vazia, cole com Ctrl+V: o texto também foi copiado.");
       };
-      if(tk.tagName==="TD"||tk.closest("tr")) tk.append(b); else { const m=tk.nextElementSibling; (m&&m.classList.contains("mkt")?m:tk).after(b); }
+      if(tk.tagName==="TD"||tk.closest("tr")) tk.append(b); else { const m=tk.nextElementSibling; (m&&m.classList.contains("mkt")?m:tk).after(b);
+        // relatorio da operacao (Relatorio.html), so nas duas abas principais
+        const aba={TradeDeskSemanalRAPF:"semanal",TradeDeskRAPF:"diario"}[PAG];
+        if(aba){ const r=document.createElement("a"); r.className="bt-claude bt-rel"; r.textContent="Relatório"; r.target="_blank"; r.rel="noopener"; r.href="Relatorio.html?aba="+aba+"&t="+encodeURIComponent(tickerDe(tk)); r.title="Abre o relatório da operação: motivo da entrada, gráficos, stop e alvos, pronto para salvar em PDF"; b.after(r); } }
     });
   }
   let ag; const obs=new MutationObserver(()=>{ clearTimeout(ag); ag=setTimeout(poe,60); });
