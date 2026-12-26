@@ -88,6 +88,7 @@
   .hist thead th,.hist tbody td{position:static;text-align:right;padding:8px 8px;white-space:nowrap} .hist thead th:first-child,.hist tbody td:first-child,.hist .e{text-align:left}
   .hist thead th{text-transform:none;letter-spacing:0;font-size:12px} .hist .tk a{font-size:13px}
   .hist .ab{opacity:.65}
+  .gtit{margin:6px 0 -4px;font-size:14px;font-weight:600;color:#e6edf3} .gtit small{font-size:12.5px;font-weight:400;color:#9fb0c3;margin-left:6px}
   .badge.didi{background:#58a6ff;color:#04182f}
   .badge.fig{border:1px solid currentColor;background:transparent}
   footer{padding:16px 24px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center}
@@ -181,7 +182,7 @@
 
 <div class="secao" id="secDia" hidden>
   <h2>Os mesmos ativos no diário</h2>
-  <p>A entrada do DIDI vale até o fim da semana seguinte ao gatilho semanal. Primeiro quem tem entrada pelo DIDI no último candle. Depois quem deu entrada nos últimos 3 pregões, quem está no radar (só falta o ADX) e os demais. Ninguém sai da lista. <span id="resDia"></span></p>
+  <p>A entrada do DIDI vale até o fim da semana seguinte ao gatilho semanal. Primeiro quem tem a Bollinger abrindo hoje, com DIDI e ADX a favor. Depois quem já tinha Bollinger e DIDI abertos e o ADX entrou hoje. Por último, os demais. Em cada grupo, quem tem entrada completa vem antes. É uma ordem de leitura: no backtest o primeiro grupo não rendeu mais que os outros. <span id="resDia"></span></p>
 </div>
 <div class="graficos dia" id="diario"></div>
 
@@ -269,7 +270,7 @@ function situacao(a){
   const t=[], n=a.niveis;
   if(n){ t.push(`Entrada do DIDI em ${n.data.split("-").reverse().slice(0,2).join("/")}: compra a ${fmt(n.entrada)}, stop no último pivô em ${fmt(n.stop)} (risco ${n.r_pct.toFixed(1)}%), alvos ${fmt(n.alvo2)} (2:1) e ${fmt(n.alvo3)} (3:1).`);
     if(a.cruz_ha>5) t.push(`Cruzamento antigo, de ${pregoes(a.cruz_ha)} antes.`); }
-  if(a.estado!=="entrada"){ const falta=[["didi","MM3 acima da MM8 e subindo"],["bb","Bollinger abrindo"],["adx","ADX comprado e subindo"],["candle","candle de alta"]].filter(x=>!a.ok[x[0]]).map(x=>x[1]);
+  if(a.estado!=="entrada"){ const falta=[["didi",faltaDidi(a,"pregões")],["bb","Bollinger abrindo"],["adx","ADX comprado e subindo"],["candle","candle de alta"]].filter(x=>!a.ok[x[0]]).map(x=>x[1]);
     if(falta.length) t.push(`${n?"No último candle falta":"Para o DIDI falta"}: ${falta.join(", ")}.`); }
   (a.figuras||[]).forEach(f=>{ const v=f.lado==="venda", N=f.nome[0].toUpperCase()+f.nome.slice(1), d=Math.abs(f.dist).toFixed(1);
     t.push(f.estado==="ROMPEU"?`${N}: já ${v?"perdeu":"rompeu"} ${fmt(f.nivel)}.`:`${N}: ${v?"confirma a queda abaixo de":"rompe acima de"} ${fmt(f.nivel)}, a ${d}% do preço.`); });
@@ -278,11 +279,14 @@ function situacao(a){
   if(a.aberto) t.push("O pregão ainda está aberto: pode mudar até o fechamento.");
   return t.join(" ");
 }
+const GRUPOS={1:"Bollinger abrindo hoje, com DIDI e ADX a favor",2:"Bollinger e DIDI já abertos, ADX entrou hoje",3:"Os demais"};
 function renderDiario(list){
   const g=$("diario"); g.innerHTML=""; $("secDia").hidden=!list.length;
   const q=k=>list.filter(x=>x.estado===k).length;
   $("resDia").innerHTML=`Agora: <b style="color:#e6edf3">${q("entrada")} com entrada</b>, ${q("recente")} recente(s), ${q("radar")} no radar, ${q("nao")} sem DIDI.`;
+  let gr=null;
   list.forEach(a=>{                                  // ja vem na ordem de diario_semanal.ordem()
+    if(a.grupo&&a.grupo!==gr){ gr=a.grupo; const k=list.filter(x=>x.grupo===gr).length; g.insertAdjacentHTML("beforeend",`<h3 class="gtit">${GRUPOS[gr]}<small>${k} ativo${k>1?"s":""}</small></h3>`); }
     const c=document.createElement("div"); c.className="gcard";
     c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagDidi(a)} ${tagsFig(a)}<span class="r">semanal: ${(a.setups||[]).join(" + ")} ${{ORDEM:"com ordem",ANTERIOR:"da semana passada"}[a.status_semanal]||"formando"}</span></div>
       <p class="sit">${situacao(a)}</p>

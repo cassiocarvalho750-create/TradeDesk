@@ -131,7 +131,19 @@ def avalia(d, mercado, gatilhos=()):
     return r
 
 
+def grupo(x):
+    """Ordem pedida em 26/12/2026 (serve para o diario e para o 1h). DIDI cruzado para cima e ADX subindo e comprado, e:
+      1  a Bollinger comecou a abrir no ultimo candle
+      2  a Bollinger ja vinha abrindo e o ADX virou para cima no ultimo candle
+      3  todos os outros
+    E ordem de leitura. No backtest (teste_semanal_grupos.py) o 1 rendeu +0,24R, o 2 +0,37R e as entradas do 3 +0,48R:
+    diferencas que podem ser acaso, mas nada indica que o 1 seja melhor."""
+    q = x["desde"]; bb, adx = q["bb"], q["adx"]
+    if q["didi"]["lado"] != "cima" or bb["lado"] != "abrindo" or adx["lado"] != "subindo" or not x["ok"]["adx"]: return 3
+    return 1 if bb["ha"] == 0 else 2 if adx["ha"] == 0 else 3
+
+
 def ordem(x):
-    """Entrada do DIDI hoje, entrada recente, radar (so falta o ADX), depois quem tem mais condicoes prontas.
-    No empate vale a ordem do semanal (sort estavel)."""
-    return (GRUPO[x["estado"]], x["ha"] or 0, -sum(x["ok"].values()))
+    """Grupo; dentro dele, entrada do DIDI no ultimo candle, entrada recente, radar (so falta o ADX), depois quem tem mais
+    condicoes prontas. No empate vale a ordem do semanal (sort estavel)."""
+    return (grupo(x), GRUPO[x["estado"]], x["ha"] or 0, -sum(x["ok"].values()))

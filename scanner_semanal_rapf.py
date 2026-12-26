@@ -171,6 +171,7 @@ def main():
                     "setups": est[t]["semanal_ant"]["setups"], "status_semanal": "ANTERIOR", "liberado": est[t]["compra"]["liberado"]})
     reg = list(dia)                                           # o historico tambem olha as que ja passaram de 3 pregoes
     dia = [x for x in dia if x["status_semanal"] != "ANTERIOR" or x["vale"]]
+    for x in dia: x["grupo"] = ds.grupo(x)
     dia.sort(key=ds.ordem)
     print("  [diario dos mesmos ativos] " + (", ".join(f"{x['ticker'].replace('.SA','')} {x['estado']}" + "".join(f" | {f['nome']}" for f in x["figuras"]) for x in dia) or "nenhum"))
     try: import historico_semanal_didi as hd; hist = hd.roda(reg)      # forward test das entradas do DIDI

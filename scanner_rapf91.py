@@ -182,7 +182,9 @@ def ajusta_stop(n, stop_dia):
             "alvo2": round(ent + 2*q, 2), "alvo3": round(ent + 3*q, 2), "r_pct": round(rp, 1)}
 
 
-def ordem(x): return (GRUPO[x["estado"]], x["ha"] or 0, -sum(x["ok"].values()))
+def ordem(x):
+    import diario_semanal as ds
+    return (ds.grupo(x), GRUPO[x["estado"]], x["ha"] or 0, -sum(x["ok"].values()))
 
 
 def monta_hora(lista, ant, dados, agora):
@@ -200,6 +202,7 @@ def monta_hora(lista, ant, dados, agora):
         if r.get("niveis"): r["niveis"] = ajusta_stop(r["niveis"], a["stop"])
         hora.append({**r, "ticker": t, "market": mercado(t), "tv": sc.tv_url(t) + "&interval=60", "setups": a["setups"], "status_diario": a["status"],
                      "data_diario": a["data_sinal"], "entrada_diario": a["entrada"], "stop_diario": a["stop"], **{k: v for k, v in execucao(a, d, agora).items() if a["status"] != "FORMANDO"}})
+    for x in hora: x["grupo"] = ordem(x)[0]
     return sorted(hora, key=ordem)
 
 

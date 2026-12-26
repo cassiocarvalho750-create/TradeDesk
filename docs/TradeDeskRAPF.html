@@ -83,6 +83,7 @@
   .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
   .par>div{min-width:0} .par h3{margin:0 0 6px;min-height:24px;font-size:12px;font-weight:600;color:#9fb0c3}
   .sit{font-size:13px;line-height:1.5;color:#c3cfdb;margin:0 0 12px}
+  .gtit{margin:6px 0 -4px;font-size:14px;font-weight:600;color:#e6edf3} .gtit small{font-size:12.5px;font-weight:400;color:#9fb0c3;margin-left:6px}
   .badge.didi{background:#58a6ff;color:#04182f}
   .badge.fig{border:1px solid currentColor;background:transparent}
   .wrap .badge{display:inline-block;margin:1px 0}
@@ -180,7 +181,7 @@
 
 <div class="secao" id="secDia" hidden>
   <h2>Os mesmos ativos no gráfico de 1 hora</h2>
-  <p>Primeiro quem deu entrada pelo DIDI no último candle de 1h fechado. Depois quem está dando agora, com o candle ainda aberto, quem deu nos últimos 3 candles, quem está no radar (só falta o ADX) e os demais. A entrada vale até o fim do pregão seguinte ao gatilho do diário. Horários de Brasília. <span id="resDia"></span></p>
+  <p>Primeiro quem tem a Bollinger abrindo no último candle de 1h, com DIDI e ADX a favor. Depois quem já tinha Bollinger e DIDI abertos e o ADX entrou no último candle. Por último, os demais. Em cada grupo, quem tem entrada completa vem antes. A entrada vale até o fim do pregão seguinte ao gatilho do diário. Horários de Brasília. <span id="resDia"></span></p>
 </div>
 <div class="graficos dia" id="diario"></div>
 
@@ -267,7 +268,7 @@ function situacao(a){
     else if(n.r_pct<2) t.push("Stop a menos de 2%: no backtest, entradas assim perderam cerca de 0,4R por operação.");
     if(a.cruz_ha>5) t.push(`Cruzamento antigo, de ${candles(a.cruz_ha)} antes.`);
     if(!a.vale) t.push(a.status_diario==="FORMANDO"?"O gatilho do diário ainda não fechou.":"Essa entrada está fora do prazo do gatilho diário."); }
-  if(a.estado!=="entrada"&&a.estado!=="formando"){ const falta=[["didi","MM3 acima da MM8 e subindo"],["bb","Bollinger abrindo"],["adx","ADX comprado e subindo"],["candle","candle de alta"]].filter(x=>!a.ok[x[0]]).map(x=>x[1]);
+  if(a.estado!=="entrada"&&a.estado!=="formando"){ const falta=[["didi",faltaDidi(a,"candles")],["bb","Bollinger abrindo"],["adx","ADX comprado e subindo"],["candle","candle de alta"]].filter(x=>!a.ok[x[0]]).map(x=>x[1]);
     if(falta.length) t.push(`${n?"No último candle falta":"Para o DIDI falta"}: ${falta.join(", ")}.`); }
   (a.figuras||[]).forEach(f=>{ const v=f.lado==="venda", N=f.nome[0].toUpperCase()+f.nome.slice(1), d=Math.abs(f.dist).toFixed(1);
     t.push(f.estado==="ROMPEU"?`${N}: já ${v?"perdeu":"rompeu"} ${fmt(f.nivel)}.`:`${N}: ${v?"confirma a queda abaixo de":"rompe acima de"} ${fmt(f.nivel)}, a ${d}% do preço.`); });
@@ -276,11 +277,14 @@ function situacao(a){
   return t.join(" ");
 }
 const DIARIO={ORDEM:"com ordem",FORMANDO:"formando",ANTERIOR:"de antes"};
+const GRUPOS={1:"Bollinger abrindo no último candle, com DIDI e ADX a favor",2:"Bollinger e DIDI já abertos, ADX entrou no último candle",3:"Os demais"};
 function render1h(list){
   const g=$("diario"); g.innerHTML=""; $("secDia").hidden=!list.length;
   const q=k=>list.filter(x=>x.estado===k).length;
   $("resDia").innerHTML=`Agora: <b style="color:#e6edf3">${q("entrada")} com entrada</b>, ${q("formando")} dando entrada, ${q("recente")} recente(s), ${q("radar")} no radar, ${q("nao")} sem DIDI.`;
+  let gr=null;
   list.forEach(a=>{ a.tempo="1 hora";                 // ja vem na ordem de scanner_rapf91.ordem()
+    if(a.grupo&&a.grupo!==gr){ gr=a.grupo; const k=list.filter(x=>x.grupo===gr).length; g.insertAdjacentHTML("beforeend",`<h3 class="gtit">${GRUPOS[gr]}<small>${k} ativo${k>1?"s":""}</small></h3>`); }
     const c=document.createElement("div"); c.className="gcard";
     c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagDidi(a)} ${tagsFig(a)}<span class="r">diário: ${(a.setups||[]).join(" + ")} ${a.status_diario==="ANTERIOR"?"de "+a.data_diario.split("-").reverse().slice(0,2).join("/"):DIARIO[a.status_diario]}</span></div>
       <p class="sit">${situacao(a)}</p>

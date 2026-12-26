@@ -70,6 +70,8 @@
   const obs=new ResizeObserver(es=>es.forEach(e=>{const el=e.target,w=Math.round(e.contentRect.width); if(w>0&&w!==el._w){el._w=w; el.innerHTML=el._f(el._a,w);}}));
   const liga=fn=>(el,a)=>{ if(!a.graf||!a.graf.c||!a.graf.c.length) return; el.classList.add("gd"); el._a=a; el._f=fn; obs.observe(el); };
   window.desenhaDidi=liga(svgDidi); window.desenhaFiguras=liga((a,w)=>svgFig(a,w,w<460?290:444));
+  // o que falta no DIDI para a entrada: cruzar, cruzar de novo (o cruzamento passou de 10 candles) ou voltar a subir
+  window.faltaDidi=(a,un)=>{ const D=(a.desde||{}).didi; return !D||D.lado!=="cima"?"MM3 acima da MM8 e subindo":D.ha>10?`um cruzamento novo da MM3 com a MM8 (o atual já tem ${D.ha} ${un})`:"MM3 voltar a subir"; };
   // DIDI, Bollinger e ADX: ha quantos candles cada um esta como esta. Verde = cumpre a condicao da entrada agora.
   // diario: "hoje" / "ha 3 pregoes"; 1 hora: "no ultimo candle" / "ha 3 candles"
   window.tagsDesde=(a,hora)=>{ const d=a.desde, ok=a.ok||{}; if(!d) return "";
