@@ -27,8 +27,8 @@ def _pivo(l, i, k=3):
     return None
 
 
-def didi(d):
-    """Situacao do DIDI no ultimo candle + series para desenhar."""
+def didi(d, fmt="%Y-%m-%d"):
+    """Situacao do DIDI no ultimo candle + series para desenhar. Serve para qualquer tempo grafico."""
     import bt_engine as bt
     d = d.tail(600); c = d["Close"]; n = len(d)
     s = bt.compute_signals_windowed(d, didi_window=10, adx_window=3, vermelho_alta=True)
@@ -47,7 +47,7 @@ def didi(d):
         ent = float(c.iloc[j]); sup = _pivo(low, j)
         if sup is None or sup >= ent: return None
         q = ent - sup
-        return {"data": d.index[j].strftime("%Y-%m-%d"), "entrada": round(ent, 2), "stop": round(sup, 2),
+        return {"data": d.index[j].strftime(fmt), "entrada": round(ent, 2), "stop": round(sup, 2),
                 "alvo2": round(ent+2*q, 2), "alvo3": round(ent+3*q, 2), "r_pct": round(q/ent*100, 1)}
     if ha is not None and niveis(i): r["niveis"] = niveis(i)
     # todas as entradas dos ultimos pregoes, da mais velha para a mais nova: e daqui que sai o historico
@@ -58,11 +58,12 @@ def didi(d):
     return r
 
 
-def figuras(d):
-    """Figuras vivas no ultimo candle. Pontos em indice absoluto de d."""
-    import figuras_reversao as fr, scanner_consolidacao as co
+def figuras(d, esc=1.0, co=None):
+    """Figuras vivas no ultimo candle. Pontos em indice absoluto de d. esc < 1 = tolerancias menores (intradiario)."""
+    import figuras_reversao as fr
+    if co is None: import scanner_consolidacao as co
     n = len(d); h, l, c = (d[k].values.astype(float) for k in ("High", "Low", "Close")); z = max(0, n-260); out = []
-    for lado, f in fr.ativas_hoje(h[z:], l[z:], c[z:]).items():
+    for lado, f in fr.ativas_hoje(h[z:], l[z:], c[z:], esc=esc).items():
         if not f: continue
         p = [q+z for q in f["piv"]]; topo0 = lado == "venda"          # venda comeca num topo, compra num fundo
         out.append({"nome": NOMES[f["tipo"]], "lado": lado, "estado": f["estado"], "ha": f.get("ha"), "tipo": "reversao",
@@ -77,23 +78,27 @@ def figuras(d):
     return out
 
 
-def avalia(d, mercado, gatilhos=()):
-    """Tudo que o card do diario precisa. d = candles diarios com historico longo.
-    gatilhos = sinais semanais ja FECHADOS ({data_sinal, setups}), o mais novo primeiro."""
+def monta(d, S, F, fmt="%Y-%m-%d"):
+    """Series para os dois graficos (setup do DIDI; medias de 9, 21 e 50 com figuras). Ajusta F para o inicio do grafico."""
     from scanner_semanal_rapf import ema
-    d = d.dropna(subset=["Close"]); n = len(d); r = didi(d); S = r.pop("_s"); F = figuras(d)
-    com = [p[0] for f in F for p in f.get("pts", []) + f.get("sup", [])]
-    ini = max(0, n-N_MAX, min([n-N_GRAF] + [k-4 for k in com]))
+    n = len(d); com = [p[0] for f in F for p in f.get("pts", []) + f.get("sup", [])]
+    ini = max(0, n-N_MAX, min([n-N_GRAF] + [k-4 for k in com])); c = d["Close"]
     rr = lambda v, k=2: None if not np.isfinite(v) else round(float(v), k)
     for f in F:
         for k in ("pts", "sup", "inf"):
             if k in f: f[k] = [[p-ini, v] for p, v in f[k]]
     serie = lambda s, k=2: [rr(v, k) for v in s.reindex(d.index[ini:]).values.astype(float)]
-    c = d["Close"]
-    r["graf"] = {"d": [x.strftime("%Y-%m-%d") for x in d.index[ini:]],
-                 **{k: serie(d[v]) for k, v in (("o", "Open"), ("h", "High"), ("l", "Low"), ("c", "Close"))},
-                 **{f"e{k}": [rr(v) for v in ema(c, k)[ini:]] for k in (9, 21, 50)},
-                 **{k: serie(v, 3 if k in ("dc", "dl") else 1 if k in ("adx", "dip", "dim") else 2) for k, v in S.items()}}
+    return {"d": [x.strftime(fmt) for x in d.index[ini:]],
+            **{k: serie(d[v]) for k, v in (("o", "Open"), ("h", "High"), ("l", "Low"), ("c", "Close"))},
+            **{f"e{k}": [rr(v) for v in ema(c, k)[ini:]] for k in (9, 21, 50)},
+            **{k: serie(v, 3 if k in ("dc", "dl") else 1 if k in ("adx", "dip", "dim") else 2) for k, v in S.items()}}
+
+
+def avalia(d, mercado, gatilhos=()):
+    """Tudo que o card do diario precisa. d = candles diarios com historico longo.
+    gatilhos = sinais semanais ja FECHADOS ({data_sinal, setups}), o mais novo primeiro."""
+    d = d.dropna(subset=["Close"]); r = didi(d); S = r.pop("_s"); F = figuras(d); r["graf"] = monta(d, S, F); c = d["Close"]
+    rr = lambda v, k=2: None if not np.isfinite(v) else round(float(v), k)
     # vale pela regra: entrada do DIDI entre o ultimo pregao da semana do gatilho e o fim da semana seguinte
     def dono(v):
         for g in gatilhos:

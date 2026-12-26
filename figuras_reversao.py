@@ -41,9 +41,11 @@ def pivos(h, l, k=3):
 def _perto(a, b, tol): return abs(a-b)/max(a, b, 1e-9) <= tol
 
 
-def _achadas(h, l, k=3):
+def _achadas(h, l, k=3, esc=1.0):
     """Todas as figuras formadas pelos pivos: {'tipo','lado','pescoco','ini','fim','piv'}.
-    'fim' = quando o ultimo pivo confirmou; 'piv' = barras dos pivos, para desenhar."""
+    'fim' = quando o ultimo pivo confirmou; 'piv' = barras dos pivos, para desenhar.
+    esc = escala das tolerancias: 1 no diario; no grafico de 1h o preco anda bem menos por candle."""
+    TOL, TOL_OMBRO, CABECA = (globals()[x]*esc for x in ("TOL", "TOL_OMBRO", "CABECA"))
     seq = pivos(h, l, k)
     achadas = []
     for a in range(len(seq)-2):
@@ -83,18 +85,18 @@ def _achadas(h, l, k=3):
     return achadas
 
 
-def ativas_hoje(h, l, c, k=3, recente=3):
+def ativas_hoje(h, l, c, k=3, recente=3, esc=1.0):
     """Para o ULTIMO candle: a melhor figura de compra e a melhor de venda (dict ou None), com as que
     romperam ha no maximo `recente` pregoes. Figura de 5 pivos (tres rios, OCO) ganha da de 3, que
     muitas vezes e so um pedaco dela; depois ganha a mais recente."""
     n = len(c); out = {"compra": None, "venda": None}
-    for f in _achadas(h, l, k):
+    for f in _achadas(h, l, k, esc):
         if n-1-f["fim"] >= MAXBARS or f["fim"] >= n: continue
         sg = 1 if f["lado"] == "compra" else -1; r = None
         for i in range(f["fim"], n):
-            if sg*(c[i]-f["pescoco"]*(1+sg*0.001)) > 0:
+            if sg*(c[i]-f["pescoco"]*(1+sg*0.001*esc)) > 0:
                 r = dict(f, estado="ROMPEU", ha=n-1-i) if n-1-i <= recente else None; break
-            if (l[i] < l[f["ini"]:f["fim"]].min()*0.99) if sg > 0 else (h[i] > h[f["ini"]:f["fim"]].max()*1.01): r = None; break
+            if (l[i] < l[f["ini"]:f["fim"]].min()*(1-0.01*esc)) if sg > 0 else (h[i] > h[f["ini"]:f["fim"]].max()*(1+0.01*esc)): r = None; break
             r = dict(f, estado="FORMANDO", dist=sg*(f["pescoco"]/c[i]-1)*100)
         if r is None: continue
         v = out[f["lado"]]

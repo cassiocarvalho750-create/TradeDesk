@@ -8,7 +8,7 @@ on:
         required: false
         default: "ambos"
         type: choice
-        options: ["ambos", "us", "b3", "etf", "forex", "insidebar", "qulla", "pullback", "91", "rapf", "semanal_rapf", "compressao", "consolidacao", "confluencia"]
+        options: ["ambos", "us", "b3", "etf", "forex", "insidebar", "qulla", "pullback", "rapf91", "rapf91_1h", "91", "rapf", "semanal_rapf", "compressao", "consolidacao", "confluencia"]
       quick:
         description: "Teste rápido (~40 ativos)"
         required: false
@@ -62,7 +62,8 @@ jobs:
           echo "Mercado=$MERCADO Quick=$QUICK Timeframe=$TF"
           # FILTRO DE TENDENCIA (mensal + semanal): gera a lista de ativos que os setups
           # do diario podem analisar. Vem antes de todos os scanners.
-          if [ "$TF" = "1d" ]; then
+          # (a atualizacao rapida do 1h usa a lista ja publicada e pula o filtro)
+          if [ "$TF" = "1d" ] && [ "$MERCADO" != "rapf91_1h" ]; then
             if [ "$QUICK" = "true" ]; then python filtro_tendencia.py --quick || echo "filtro falhou (cada scanner tenta de novo)"
             else python filtro_tendencia.py || echo "filtro falhou (cada scanner tenta de novo)"; fi
           fi
@@ -94,12 +95,17 @@ jobs:
           if [ "$TF" = "1d" ] && { [ "$MERCADO" = "pullback" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_pullback.py || echo "scanner_pullback falhou (seguindo)"
           fi
-          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "91" ] || [ "$MERCADO" = "ambos" ]; }; then
+          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "91" ] || [ "$MERCADO" = "rapf91" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_91.py || echo "scanner_91 falhou (seguindo)"
           fi
-          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "rapf" ] || [ "$MERCADO" = "ambos" ]; }; then
+          if [ "$TF" = "1d" ] && { [ "$MERCADO" = "rapf" ] || [ "$MERCADO" = "rapf91" ] || [ "$MERCADO" = "ambos" ]; }; then
             python scanner_rapf.py || echo "scanner_rapf falhou (seguindo)"
           fi
+          # RAPF + 9.1 numa lista so, com o DIDI no grafico de 1 hora (le os paineis dos dois scanners acima)
+          case "$MERCADO" in
+            rapf91_1h) python scanner_rapf91.py --rapido || echo "scanner_rapf91 falhou (seguindo)" ;;
+            rapf91|91|rapf|ambos) if [ "$TF" = "1d" ]; then python scanner_rapf91.py || echo "scanner_rapf91 falhou (seguindo)"; fi ;;
+          esac
           # RAPF e 9.1 no SEMANAL: os sinais ja sairam do filtro, aqui so monta a lista
           if [ "$TF" = "1d" ] && { [ "$MERCADO" = "semanal_rapf" ] || [ "$MERCADO" = "ambos" ]; }; then
             if [ "$QUICK" = "true" ]; then python scanner_semanal_rapf.py --quick || echo "scanner_semanal_rapf falhou (seguindo)"
@@ -127,7 +133,7 @@ jobs:
         run: |
           mkdir -p docs
           date -u +"%Y-%m-%dT%H:%M:%SZ" > docs/ultimo_scan.txt
-          for f in painel_humor.json painel_filtro.json painel_qulla.json painel_us.json painel_b3.json painel_us_2h.json painel_b3_2h.json painel_etf.json painel_etf_2h.json painel_us_1wk.json painel_b3_1wk.json painel_us_4h.json painel_b3_4h.json painel_forex.json painel_forex_venda.json painel_insidebar.json painel_pullback.json painel_91.json painel_rapf.json painel_semanal_rapf.json painel_compressao.json painel_consolidacao.json painel_consolidacao_venda.json painel_confluencia.json painel_confluencia_venda.json painel_setores_forca.json painel_us_radar.json painel_b3_radar.json painel_us_venda.json painel_b3_venda.json painel_us_radar_venda.json painel_b3_radar_venda.json \
+          for f in painel_humor.json painel_filtro.json painel_qulla.json painel_us.json painel_b3.json painel_us_2h.json painel_b3_2h.json painel_etf.json painel_etf_2h.json painel_us_1wk.json painel_b3_1wk.json painel_us_4h.json painel_b3_4h.json painel_forex.json painel_forex_venda.json painel_insidebar.json painel_pullback.json painel_91.json painel_rapf.json painel_rapf91.json painel_semanal_rapf.json painel_compressao.json painel_consolidacao.json painel_consolidacao_venda.json painel_confluencia.json painel_confluencia_venda.json painel_setores_forca.json painel_us_radar.json painel_b3_radar.json painel_us_venda.json painel_b3_venda.json painel_us_radar_venda.json painel_b3_radar_venda.json \
                    scanner_us.json scanner_b3.json \
                    scanner_us_tradedesk_USA.json scanner_b3_tradedesk_BRL.json \
                    scanner_us.html scanner_b3.html \

@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""
+============================================================================
+RAPF + 9.1 DIARIO NUMA LISTA SO, COM A ENTRADA DO DIDI NO GRAFICO DE 1 HORA
+============================================================================
+  1) DIARIO  junta painel_rapf.json e painel_91.json (mesmo ativo e mesmo candle = uma linha, com os dois setups)
+  2) 1 HORA  para esses ativos: DIDI (mesmas regras da aba do DIDI), medias de 9, 21 e 50 e figuras.
+             Ninguem sai da lista: quem tem entrada pelo DIDI vem primeiro.
+  PRAZO      a entrada do DIDI no 1h vale do ultimo candle de 1h do dia do gatilho ate o fim do pregao seguinte
+             (o mesmo desenho da aba semanal: um candle do tempo maior). AINDA NAO MEDIDO em backtest.
+
+  python scanner_rapf91.py            usa os paineis que a rodada acabou de gerar
+  python scanner_rapf91.py --rapido   so atualiza o 1h: usa a lista do diario ja publicada em docs/
+Horarios em Brasilia. Gera painel_rapf91.json.
+"""
+import argparse, csv, datetime, importlib.util, json, os
+import numpy as np, pandas as pd
+
+DIR = os.path.dirname(os.path.abspath(__file__))
+BR = "America/Sao_Paulo"
+FMT = "%Y-%m-%d %H:%M"
+PREGAO = {"EUA": ("America/New_York", "09:30", "16:00"), "B3": (BR, "10:00", "18:00")}
+ATRASO = {"EUA": 0, "B3": 15}          # minutos: o Yahoo entrega a B3 com atraso
+ESC = 0.4                              # um candle de 1h anda ~0,4 do que anda um diario: tolerancias das figuras
+MIN_CANDLES = 120
+GRUPO = {"entrada": 0, "formando": 1, "recente": 2, "radar": 3, "nao": 4}
+
+
+def mercado(tk): return "B3" if tk.endswith(".SA") else "EUA"
+
+
+# ---------------------------------------------------------------- lista do diario
+def junta(rapf, n91):
+    """Uma linha por (ativo, candle do sinal). Entrada e stop sao os mesmos nos dois setups."""
+    import scanner_rapf
+    M = {}
+    for nome, L in (("RAPF", rapf), ("9.1", n91)):
+        for a in L or []:
+            k = (a["ticker"], a["data_sinal"])
+            if k in M: M[k]["setups"].append(nome); M[k].update({q: v for q, v in a.items() if q not in M[k]})
+            else: M[k] = {**a, "setups": [nome]}
+    for a in M.values():
+        g = a.get("graf")
+        if a.get("respirando") is None and g:                                # o painel do 9.1 nao traz: mesma conta do RAPF
+            i = g["i"]; k = range(max(1, i-13), i+1)
+            at = float(np.mean([max(g["h"][j]-g["l"][j], abs(g["h"][j]-g["c"][j-1]), abs(g["l"][j]-g["c"][j-1])) for j in k])) if i > 1 else 0
+            a["respirando"] = bool(at > 0 and (g["m9"][i]-g["m50"][i])/at > -0.25)
+    return sorted(M.values(), key=scanner_rapf.ordem)
+
+
+def _painel(nome, rapido):
+    for p in ([] if rapido else [nome]) + [os.path.join("docs", nome)]:
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f: return json.load(f)
+    return {}
+
+
+def anteriores(ja, dias=6):
+    """Gatilhos dos ultimos dias que ja sairam da lista: a entrada do DIDI pode ter saido no pregao seguinte a eles."""
+    corte = (datetime.date.today() - datetime.timedelta(days=dias)).isoformat(); M = {}
+    for nome, arq in (("RAPF", "historico_rapf.csv"), ("9.1", "historico_91.csv")):
+        if not os.path.exists(arq): continue
+        with open(arq, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                k = (r["ticker"], r["data_sinal"])
+                if r["data_sinal"] < corte or k in ja: continue
+                if k in M: M[k]["setups"].append(nome)
+                else: M[k] = {"ticker": r["ticker"], "data_sinal": r["data_sinal"], "setups": [nome], "status": "ANTERIOR",
+                              "entrada": float(r["entrada"]), "stop": float(r["stop"])}
+    return sorted(M.values(), key=lambda x: x["data_sinal"], reverse=True)
+
+
+# ---------------------------------------------------------------- candles de 1 hora
+def prepara(h, tk):
+    """Barras de 1h do Yahoo -> so horario de pregao, indice em Brasilia sem fuso. Coluna 'Fim' = hora em que o candle fecha."""
+    if h is None or len(h) == 0: return None
+    h = h.copy(); h.columns = [str(c).capitalize() for c in h.columns]
+    h = h.dropna(subset=["Open", "High", "Low", "Close"])
+    if len(h) == 0: return None
+    fuso, ab, fe = PREGAO[mercado(tk)]
+    ix = (h.index if h.index.tz is not None else h.index.tz_localize("UTC")).tz_convert(fuso)
+    h.index = ix; h = h[(ix.strftime("%H:%M") >= ab) & (ix.strftime("%H:%M") < fe)]
+    if len(h) == 0: return None
+    H, M = map(int, fe.split(":")); fecha = h.index.normalize() + pd.Timedelta(hours=H, minutes=M)
+    h["Fim"] = [min(x + pd.Timedelta(hours=1), y).tz_convert(BR).tz_localize(None) for x, y in zip(h.index, fecha)]
+    h.index = h.index.tz_convert(BR).tz_localize(None)
+    return h[~h.index.duplicated(keep="last")].sort_index()
+
+
+def baixa(tickers, period="6mo", chunk=60):
+    import yfinance as yf
+    out = {}
+    for k in range(0, len(tickers), chunk):
+        part = tickers[k:k+chunk]; print(f"  1h: baixando {k+1}-{k+len(part)}/{len(tickers)}")
+        for _ in range(3):
+            try: df = yf.download(part, period=period, interval="1h", auto_adjust=True, group_by="ticker", threads=True, progress=False)
+            except Exception as ex: print(f"  [1h] {ex}"); df = None
+            if df is not None and not df.empty: break
+        if df is None or df.empty: continue
+        if not isinstance(df.columns, pd.MultiIndex): out[part[0]] = df
+        else:
+            tem = set(df.columns.get_level_values(0)); out.update({t: df[t] for t in part if t in tem})
+    return {t: q for t, q in ((t, prepara(d, t)) for t, d in out.items()) if q is not None}
+
+
+# ---------------------------------------------------------------- leitura do 1h
+_CO = None
+def _consolidacao():
+    """Copia do detector de consolidacao com as medidas em % reduzidas para o grafico de 1h."""
+    global _CO
+    if _CO is None:
+        s = importlib.util.spec_from_file_location("consolidacao_1h", os.path.join(DIR, "scanner_consolidacao.py"))
+        _CO = importlib.util.module_from_spec(s); s.loader.exec_module(_CO)
+        for k in ("INCL_MIN", "ALT_MAX", "ALT_MIN", "PLANO", "MASTRO_MIN", "MASTRO_MIN_OUTRAS"): setattr(_CO, k, getattr(_CO, k)*ESC)
+        for k in ("TOL_EMA20", "TOL_EMA50"): setattr(_CO, k, 1 + (getattr(_CO, k)-1)*ESC)
+    return _CO
+
+
+def fim_do_prazo(d, dia):
+    """(inicio, fim) do prazo do gatilho diario 'dia'. fim = None enquanto o pregao seguinte nao apareceu nos dados."""
+    dias = d.index.normalize(); g = pd.Timestamp(dia); no = d.index[dias == g]; dep = sorted(set(dias[dias > g]))
+    if len(no) == 0: return None
+    return no[-1], (d.index[dias == dep[0]][-1] if dep else None)
+
+
+def execucao(a, d, agora):
+    """O que aconteceu com a ordem do DIARIO (compra stop) no pregao seguinte ao sinal, pelas barras de 1h."""
+    dias = d.index.normalize(); dep = sorted(set(dias[dias > pd.Timestamp(a["data_sinal"])]))
+    if not dep: return {"ordem_dia": "próximo pregão", "execucao": "aguardando", "stop_tocado": False}
+    p = d[dias == dep[0]]; acabou = len(dep) > 1 or _pregao_encerrado(a["ticker"], dep[0], agora)
+    ex = "abriu acima" if p["Open"].iloc[0] > a["entrada"] else "ativada" if p["High"].max() >= a["entrada"] else "aguardando"
+    k = 0 if ex == "abriu acima" else int(np.argmax(p["High"].values >= a["entrada"])) if ex == "ativada" else len(p)
+    st = bool(ex != "aguardando" and p["Low"].values[k:].min() <= a["stop"])
+    return {"ordem_dia": ("de " + dep[0].strftime("%d/%m")) if acabou else "hoje", "execucao": "venceu" if acabou and ex == "aguardando" else ex, "stop_tocado": st}
+
+
+def _fechamento(tk, dia):
+    """Hora de Brasilia em que o pregao 'dia' termina."""
+    fuso, _, fe = PREGAO[mercado(tk)]
+    return pd.Timestamp(f"{pd.Timestamp(dia).date()} {fe}", tz=fuso).tz_convert(BR).tz_localize(None)
+
+
+def _pregao_encerrado(tk, dia, agora): return agora >= _fechamento(tk, dia)
+
+
+def le_1h(tk, d, gatilhos, agora):
+    """DIDI, medias e figuras do 1h. gatilhos = linhas do diario com candle FECHADO, a mais nova primeiro."""
+    import diario_semanal as ds
+    ab = d["Fim"].values[-1] + np.timedelta64(ATRASO[mercado(tk)], "m") > np.datetime64(agora)      # o ultimo candle ainda esta aberto?
+    F = d.drop(columns="Fim"); C = F.iloc[:-1] if ab else F
+    if len(C) < MIN_CANDLES: return None
+    r = ds.didi(C, FMT); S = r.pop("_s"); ent = r.pop("_ent")
+    if ab:
+        x = ds.didi(F, FMT); S = x.pop("_s"); x.pop("_ent")
+        if x["estado"] == "entrada" and r["estado"] != "entrada": x["estado"] = "formando"; r = x      # o candle aberto ja cumpre tudo
+    F = F.tail(900); fg = ds.figuras(F, esc=ESC, co=_consolidacao())
+    r["graf"] = ds.monta(F, S, fg, FMT)
+    prazos = [(g, fim_do_prazo(d, g["data_sinal"])) for g in gatilhos]
+    def dono(v):
+        t = pd.Timestamp(v["data"])
+        for g, p in prazos:
+            if p and p[0] <= t and (p[1] is None or t <= p[1]): return g
+    g = dono(r["niveis"]) if r.get("niveis") else None
+    r.update(figuras=fg, preco=round(float(F["Close"].iloc[-1]), 2), candle=F.index[-1].strftime(FMT), aberto=bool(ab), vale=bool(g),
+             gatilho=g["data_sinal"] if g else None, setups_gatilho=g["setups"] if g else [])
+    return r
+
+
+def ordem(x): return (GRUPO[x["estado"]], x["ha"] or 0, -sum(x["ok"].values()))
+
+
+def monta_hora(lista, ant, dados, agora):
+    import scanner as sc
+    hora, visto = [], set()
+    for a in lista + ant:
+        t = a["ticker"]; d = dados.get(t)
+        if t in visto or d is None: continue
+        meus = [x for x in lista + ant if x["ticker"] == t]
+        try: r = le_1h(t, d, [x for x in meus if x["status"] in ("ORDEM", "ANTERIOR")], agora)
+        except Exception as ex: print(f"  [1h] {t}: {ex}"); continue
+        if r is None: continue
+        visto.add(t)
+        if a["status"] == "ANTERIOR" and not r["vale"]: continue              # gatilho velho sem entrada do DIDI no prazo
+        hora.append({**r, "ticker": t, "market": mercado(t), "tv": sc.tv_url(t) + "&interval=60", "setups": a["setups"], "status_diario": a["status"],
+                     "data_diario": a["data_sinal"], "entrada_diario": a["entrada"], "stop_diario": a["stop"], **{k: v for k, v in execucao(a, d, agora).items() if a["status"] != "FORMANDO"}})
+    return sorted(hora, key=ordem)
+
+
+def main():
+    import scanner as sc
+    ap = argparse.ArgumentParser(); ap.add_argument("--rapido", action="store_true"); a = ap.parse_args()
+    pr, p9 = _painel("painel_rapf.json", a.rapido), _painel("painel_91.json", a.rapido)
+    lista = junta(pr.get("ativos"), p9.get("ativos")); ant = anteriores({(x["ticker"], x["data_sinal"]) for x in lista})
+    agora = pd.Timestamp.now(tz=BR).tz_localize(None)
+    tks = list(dict.fromkeys(x["ticker"] for x in lista + ant)); print(f"RAPF + 9.1 | {len(lista)} no diario, {len(ant)} gatilhos anteriores")
+    dados = baixa(tks) if tks else {}
+    hora = monta_hora(lista, ant, dados, agora)
+    for x in lista:                                                            # a ordem do diario acompanha o dia
+        d = dados.get(x["ticker"])
+        if d is not None and x["status"] == "ORDEM": x.update(execucao(x, d, agora))
+    datas = sorted(p["gerado_utc"] for p in (pr, p9) if p.get("gerado_utc"))
+    # a lista do diario ficou velha? = algum pregao terminou depois que ela foi feita
+    velha = False
+    if datas and dados:
+        feita = pd.Timestamp(datas[0].replace(" UTC", ""), tz="UTC").tz_convert(BR).tz_localize(None)
+        velha = any(feita < _fechamento(t, d.index[-1]) <= agora for t, d in dados.items())
+    for x in hora: print(f"  {x['ticker'].replace('.SA',''):<8}{x['estado']:<10}{'vale' if x['vale'] else '-':<6}{x['status_diario']:<10}{'+'.join(x['setups']):<10}" + ", ".join(f["nome"] for f in x["figuras"]))
+    p = {"gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "diario_utc": datas[0] if datas else None, "diario_velho": velha,
+         "funil_rapf": pr.get("funil"), "funil_91": p9.get("funil"), "n": len(lista), "sem_1h": sorted(t for t in {x["ticker"] for x in lista} if t not in {y["ticker"] for y in hora}),
+         "ativos": lista, "hora": hora}
+    with open("painel_rapf91.json", "w", encoding="utf-8") as f: f.write(json.dumps(sc.sem_nan(p), ensure_ascii=False))
+    print(f"  painel_rapf91.json: {len(lista)} no diario, {sum(x['estado'] in ('entrada','formando') for x in hora)} com entrada do DIDI no 1h")
+
+
+if __name__ == "__main__":
+    main()

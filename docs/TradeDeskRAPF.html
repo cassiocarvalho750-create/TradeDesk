@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TradeDesk · RAPF</title>
+<title>TradeDesk · RAPF + 9.1</title>
 <style>
   :root{
     --bg:#0a0e14; --panel:#111823; --panel-2:#0d141d; --line:#1e2a38;
@@ -35,9 +35,9 @@
   .wrap table{min-width:860px}
   table{width:100%;border-collapse:collapse;font-size:13px}
   thead th{position:sticky;top:0;background:var(--panel-2);color:var(--muted);text-align:right;padding:10px;border-bottom:2px solid var(--line);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.04em}
-  thead th:first-child,thead th:nth-child(2),thead th:nth-child(3){text-align:left}
+  thead th:first-child,thead th:nth-child(2),thead th:nth-child(3),thead th:nth-child(4),thead th:nth-child(5){text-align:left}
   tbody td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
-  tbody td:first-child,tbody td:nth-child(2),tbody td:nth-child(3){text-align:left}
+  tbody td:first-child,tbody td:nth-child(2),tbody td:nth-child(3),tbody td:nth-child(4),tbody td:nth-child(5){text-align:left}
   tbody tr:hover{background:var(--panel)}
   .tk a{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
   .tk a:hover{color:var(--accent)}
@@ -76,6 +76,17 @@
   .gcard{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px;min-width:0}
   .gcard .cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
   .gcard .cab .r{margin-left:auto;font-size:12px;color:#9fb0c3}
+  .secao{max-width:1200px;margin:0 auto;padding:10px 24px 14px}
+  .secao h2{margin:0 0 4px;font-size:16px;font-weight:700}
+  .secao p{margin:0;font-size:13px;line-height:1.55;color:#9fb0c3;max-width:80ch}
+  .graficos.dia{grid-template-columns:minmax(0,1fr)}
+  .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+  .par>div{min-width:0} .par h3{margin:0 0 6px;font-size:12px;font-weight:600;color:#9fb0c3}
+  .sit{font-size:13px;line-height:1.5;color:#c3cfdb;margin:0 0 12px}
+  .badge.didi{background:#58a6ff;color:#04182f}
+  .badge.fig{border:1px solid currentColor;background:transparent}
+  .wrap .badge{display:inline-block;margin:1px 0}
+  .velho{max-width:1200px;margin:12px auto 0;padding:10px 24px;font-size:13px;line-height:1.5;color:var(--gold)}
   footer{padding:16px 24px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center}
   .badge,td.mono,thead th{white-space:nowrap} .wrap thead th,.wrap tbody td{padding-left:6px;padding-right:6px}
 </style>
@@ -84,8 +95,8 @@
 
 <header>
   <div class="toprow">
-    <h1>TradeDesk · RAPF</h1>
-    <span class="sub">Correção no diário dentro da tendência de alta do mensal e do semanal</span>
+    <h1>TradeDesk · RAPF + 9.1</h1>
+    <span class="sub">Gatilho no diário e, abaixo, a entrada do DIDI no gráfico de 1 hora</span>
     <span class="spacer"></span>
     <div class="controls">
       <select id="mercado" title="Mercado">
@@ -93,10 +104,10 @@
         <option value="us">EUA</option>
         <option value="b3">B3</option>
       </select>
-      <button class="btn primary" id="runBtn">Rodar scanner agora</button>
+      <button class="btn primary" id="runBtn" title="Refaz tudo: filtro, diário e 1 hora">Rodar scanner agora</button>
+      <button class="btn" id="run1h" title="Usa a lista do diário já publicada e atualiza só o gráfico de 1 hora">Atualizar só o 1h</button>
       <button class="btn ghost" id="reloadBtn" title="Recarregar dados já publicados">Recarregar</button>
       <a href="TradeDesk.html" class="btn ghost" style="text-decoration:none">← Ações (Agulhada)</a>
-      <a href="TradeDesk91.html" class="btn ghost" style="text-decoration:none">9.1 estrito →</a>
       <a href="TradeDeskSemanalRAPF.html" class="btn ghost" style="text-decoration:none">Semanal RAPF + 9.1 →</a>
       <a href="TradeDeskPullback.html" class="btn ghost" style="text-decoration:none">Retorno à média →</a>
       <a href="TradeDeskConfluencia.html" class="btn ghost" style="text-decoration:none">⭐ Confluência</a>
@@ -155,31 +166,34 @@
 <!-- [/humor_sp500_web] -->
 
 <div class="mkts" id="mkts"></div>
-<div class="regras"><b>Filtro:</b> mensal com 9 &gt; 21 &gt; 50 apontadas para cima e semanal qualificado, com a 9 acima da 21 e a 21 acima da 50. <b>Diário:</b> o preço cai e as médias de 9 e 21 estão apontadas para baixo, a de 9 há pelo menos 2 pregões. A de 50 pode estar subindo ou caindo. <b>Gatilho:</b> o candle que vira a média de 9 para cima. <b>Entrada:</b> compra stop 1 centavo acima da máxima desse candle, depois de fechado. <b>Stop:</b> 1 centavo abaixo do último suporte. <b>Objetivos:</b> 2:1 e 3:1.</div>
+<div class="velho" id="velho" hidden></div>
+<div class="regras"><b>Filtro:</b> mensal com 9 &gt; 21 &gt; 50 apontadas para cima e semanal qualificado. <b>RAPF:</b> semanal com as médias empilhadas; no diário a 9 e a 21 caíam, a 9 há 2 pregões ou mais, e a 9 vira para cima. <b>9.1:</b> fechamento acima da média de 200, recuo até a de 20 ou 50 nos últimos 10 pregões, e a 9 vira para cima depois de 3 candles de queda. <b>Entrada pelo diário:</b> compra stop 1 centavo acima da máxima do candle do gatilho, só no pregão seguinte. <b>Stop:</b> 1 centavo abaixo do último suporte. <b>Alvos:</b> 2:1 e 3:1.</div>
 <div class="meta" id="meta">Carregando dados publicados…</div>
 
 <div class="wrap">
   <table>
     <thead><tr>
-      <th>Ativo</th><th>Merc</th><th>Status</th><th title="Há quanto tempo foi o topo mais alto dos últimos 10 anos. Os mais antigos aparecem primeiro.">Topo</th><th title="Força da tendência longa, de 0 a 100. Desempata dentro de cada faixa do topo.">Força</th>
+      <th>Ativo</th><th>Merc</th><th title="O mesmo candle pode dar os dois setups: é uma operação só">Setup</th><th>Status</th><th title="Entrada pelo DIDI no gráfico de 1 hora">DIDI 1h</th><th title="Há quanto tempo foi o topo mais alto dos últimos 10 anos. Os mais antigos aparecem primeiro.">Topo</th><th title="Força da tendência longa, de 0 a 100. Desempata dentro de cada faixa do topo.">Força</th>
       <th>Preço</th><th title="Compra stop 1 centavo acima da máxima do candle do gatilho. Se o ativo abriu acima dela, é o preço de abertura.">Entrada</th><th>Stop</th><th>2:1</th><th>3:1</th>
-      <th>Risco</th><th title="Médias que caíam na véspera e viraram para cima no candle do sinal">Viraram</th><th title="Direção da média de 50 no candle do sinal">MM50</th><th>Sinal</th>
+      <th>Risco</th><th>Sinal</th>
     </tr></thead>
     <tbody id="tbody"><tr><td colspan="14" class="empty">Carregando…</td></tr></tbody>
   </table>
 </div>
 <div class="graficos" id="graficos"></div>
 
+<div class="secao" id="secDia" hidden>
+  <h2>Os mesmos ativos no gráfico de 1 hora</h2>
+  <p>Primeiro quem deu entrada pelo DIDI no último candle de 1h fechado. Depois quem está dando agora, com o candle ainda aberto, quem deu nos últimos 3 candles, quem está no radar (só falta o ADX) e os demais. A entrada vale até o fim do pregão seguinte ao gatilho do diário. Horários de Brasília. <span id="resDia"></span></p>
+</div>
+<div class="graficos dia" id="diario"></div>
+
 <footer>
-  <b>Backtest</b> (225 ativos, nov/2020 a set/2026, 1.963 operações, já com slippage de 0,10% por lado): saindo tudo no 2:1, 38% de acerto e <b>+0,11R</b>; tudo no 3:1, 29% e <b>+0,20R</b>; metade em cada, +0,16R. Tempo típico na operação: 14 a 17 pregões. Em 2022 o setup perdeu, e em 2025 e 2026 ficou perto de zero.<br>
-  <b>Média de 50:</b> com ela caindo na véspera, +0,14R no 2:1 e +0,24R no 3:1; com ela subindo, +0,06R e +0,14R. A diferença pode ser acaso.<br>
-  <b>Queda da média de 9:</b> quando ela caiu só 1 pregão antes de virar, o ganho foi quase nulo (+0,01R no 2:1). Por isso são exigidos 2.<br>
-  <b>Stop:</b> em medição anterior, sem slippage, no último suporte rendeu mais que na mínima do candle do gatilho (+0,06R no 2:1 e +0,09R no 3:1). <b>Gatilho:</b> esperar as três médias virarem deu praticamente o mesmo (+0,18R e +0,26R), com menos sinais.<br>
-  <b>Ordem dos cards:</b> primeiro quem fez o topo de 10 anos há mais tempo. Dentro de cada faixa, vem antes quem está respirando (não embolado e com a média de 9 sem afundar abaixo da de 50), menos na faixa de até 1 mês, onde isso não ajudou. Depois, a Força. <b>Topo:</b> há até 1 mês, +0,01R (663 sinais); de 1 a 3 meses, +0,15R (832); há mais de 3 meses, +0,40R (468). Foi a única de 70 medidas que resistiu ao teste. A cesta só tem empresas que existem hoje, o que favorece quem caiu e voltou. <b>Força (0 a 100):</b> só desempata; a vantagem medida é fraca e pode ser acaso.<br>
-  <b>Corpo do candle do sinal:</b> com 0,4 ATR ou mais, +0,22R no 3:1; menor, +0,16R. A diferença pode ser acaso: use só como desempate.<br>
-  <b>Embolado (0 a 100):</b> mede se o diário andou de lado cruzando as médias nos últimos 40 pregões. Com 80 ou mais, o ativo vai para o fim do seu grupo. No backtest, os embolados renderam o mesmo que os outros (+0,16R). Por isso ele não é barrado.<br>
-  <b>Atenção:</b> o mesmo setup nos ativos barrados pelo filtro mensal + semanal rendeu igual ou um pouco mais. E a cesta do teste só tem empresas que existem hoje, o que melhora qualquer resultado de compra.<br>
-  Os sinais ficam gravados em historico_rapf.csv para acompanhamento. Sinais técnicos para análise própria. Não é recomendação de investimento.
+  <b>DIDI no 1 hora: ainda sem backtest.</b> A cesta só tinha dados diários. As regras são as da aba do DIDI, e o prazo segue o desenho da aba semanal. Nesse tempo gráfico o stop fica mais perto, e o custo de cada operação pesa mais no resultado.<br>
+  <b>Entrada pelo diário</b> (225 ativos, nov/2020 a set/2026, com slippage de 0,10% por lado): <b>RAPF</b> +0,20R no 3:1 e +0,11R no 2:1 (1.963 operações); <b>9.1</b> +0,15R e +0,07R (1.988). 8 em cada 10 sinais do 9.1 também são RAPF, com a mesma entrada e o mesmo stop. Em 2022 os dois perderam, e em 2025 e 2026 ficaram perto de zero.<br>
+  <b>Ordem do diário:</b> topo de 10 anos mais antigo primeiro; dentro da faixa, quem está respirando; depois a Força. No RAPF, topo há mais de 3 meses rendeu +0,40R (468 sinais); de 1 a 3 meses, +0,15R (832); até 1 mês, +0,01R (663). Embolado vai para o fim do grupo, mas não é barrado.<br>
+  <b>Atenção:</b> a cesta só tem empresas que existem hoje, o que melhora qualquer resultado de compra. As figuras são detecção automática, só para leitura.<br>
+  Os sinais do diário ficam em historico_rapf.csv e historico_91.csv. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
 
 <dialog id="cfg">
@@ -196,6 +210,7 @@
 </dialog>
 
 <script src="grafico_trade.js"></script>
+<script src="grafico_diario.js"></script>
 <script>
 "use strict";
 const LS_REPO="td_repo", LS_TOK="td_token";
@@ -209,10 +224,10 @@ function statusAtivo(a){
   let st;
   if(a.status==="ORDEM"){
     st=`<span class="badge ordem" title="Candle do sinal já fechou">ordem ${a.ordem_dia||""}</span>`;
-    if(a.ordem_dia==="hoje"){
+    if(a.ordem_dia&&a.ordem_dia!=="próximo pregão"){
       const ex=a.execucao==="ativada"?`<span class="badge ativ">ativada</span>`
               :a.execucao==="abriu acima"?`<span class="badge gap" title="Abriu acima do gatilho: entrada na abertura">abriu acima</span>`
-              :`<span class="badge agu">aguardando</span>`;
+              :a.execucao==="venceu"?`<span class="badge agu" title="O preço não chegou à entrada no pregão da ordem">venceu</span>`:`<span class="badge agu">aguardando</span>`;
       st+=" "+ex+(a.stop_tocado?` <span class="badge stp">tocou o stop</span>`:"");
     }
   }else{
@@ -221,6 +236,11 @@ function statusAtivo(a){
   return st;
 }
 
+const tagSetup=a=>{const x=a.setups||["RAPF"]; return `<span class="badge ${x.includes("RAPF")?"ativ":"form"}" title="${x.length>1?"O mesmo candle deu os dois setups: é uma operação só":""}">${x.join(" + ")}</span>`;};
+// "2026-12-26 13:18 UTC" -> "26/12, 10:18" em Brasilia
+const br=s=>{const d=s&&new Date(s.replace(" UTC","Z").replace(" ","T")); return d&&!isNaN(d)?d.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):s;};
+const lado=a=>(a.setups||["RAPF"]).includes("RAPF")?"rapf":"91";
+let H1=new Map();      // ticker -> leitura do 1h
 const tres=a=>a.viraram===3?`<span class="badge ativ" title="As médias de 9, 21 e 50 viraram para cima no mesmo candle">as 3 viraram</span>`:"";
 
 // um card com o grafico de cada linha da tabela, na mesma ordem
@@ -229,8 +249,47 @@ function renderGraficos(list){
   list.filter(a=>a.graf).forEach(a=>{
     const c=document.createElement("div"); c.className="gcard";
     const gap=a.execucao==="abriu acima"?" · entrada na abertura":"";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${statusAtivo(a)}${tres(a)}${tagTopo(a,"rapf")}${tagForca(a)}${tagCorpo(a,"rapf")}${tagEmbolado(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaMedias("MME9","MME21","MME50",true)}`;
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagSetup(a)} ${statusAtivo(a)}${tres(a)}${tagTopo(a,lado(a))}${tagForca(a)}${tagCorpo(a,lado(a)==="rapf"?"rapf":undefined)}${tagEmbolado(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaMedias("MME9","MME21","MME50",true)}`;
     g.appendChild(c); desenhaTrade(c.children[1],a);
+  });
+}
+
+// ---- os mesmos ativos no 1 HORA: entrada do DIDI, medias 9/21/50 e figuras (scanner_rapf91.py) ----
+const candles=n=>n===1?"1 candle":n+" candles", hm=s=>{const [d,h]=s.split(" "),p=d.split("-"); return p[2]+"/"+p[1]+" às "+h;};
+function tagDidi(a){
+  if(a.estado==="entrada") return `<span class="badge didi" title="As condições do DIDI se completaram no último candle de 1h fechado">entrada no 1h</span>`;
+  if(a.estado==="formando") return `<span class="badge form" title="O candle de 1h ainda está aberto e já cumpre tudo. Só vale se fechar assim.">dando entrada agora</span>`;
+  if(a.estado==="recente") return `<span class="badge ativ" title="A entrada do DIDI foi há ${candles(a.ha)} de 1h">DIDI há ${candles(a.ha)}</span>`;
+  if(a.estado==="radar") return `<span class="badge form" title="Cruzamento e Bollinger prontos; falta o ADX confirmar">radar do DIDI</span>`;
+  return `<span class="badge agu">sem DIDI</span>`;
+}
+const tagsFig=a=>(a.figuras||[]).map(f=>`<span class="badge fig" style="color:${corFigura(f)}" title="${f.lado==="venda"?"Figura de topo: alerta contra a compra":"Figura a favor da compra"}. Detecção automática, confira no gráfico.">${f.nome} ${f.estado==="ROMPEU"?(f.ha?"rompeu há "+candles(f.ha):"rompeu"):"formando"}</span>`).join(" ");
+function situacao(a){
+  const t=[], n=a.niveis;
+  if(n){ t.push(`${a.estado==="formando"?"Se o candle fechar assim, entrada":"Entrada"} do DIDI no candle de ${hm(n.data)}: compra a ${fmt(n.entrada)}, stop no último fundo em ${fmt(n.stop)} (risco ${n.r_pct.toFixed(1)}%), alvos ${fmt(n.alvo2)} (2:1) e ${fmt(n.alvo3)} (3:1).`);
+    if(n.r_pct<1) t.push("Stop muito perto: o custo da operação come boa parte do ganho.");
+    if(a.cruz_ha>5) t.push(`Cruzamento antigo, de ${candles(a.cruz_ha)} antes.`);
+    if(!a.vale) t.push(a.status_diario==="FORMANDO"?"O gatilho do diário ainda não fechou.":"Essa entrada está fora do prazo do gatilho diário."); }
+  if(a.estado!=="entrada"&&a.estado!=="formando"){ const falta=[["didi","MM3 acima da MM8 e subindo"],["bb","Bollinger abrindo"],["adx","ADX comprado e subindo"],["candle","candle de alta"]].filter(x=>!a.ok[x[0]]).map(x=>x[1]);
+    if(falta.length) t.push(`${n?"No último candle falta":"Para o DIDI falta"}: ${falta.join(", ")}.`); }
+  (a.figuras||[]).forEach(f=>{ const v=f.lado==="venda", N=f.nome[0].toUpperCase()+f.nome.slice(1), d=Math.abs(f.dist).toFixed(1);
+    t.push(f.estado==="ROMPEU"?`${N}: já ${v?"perdeu":"rompeu"} ${fmt(f.nivel)}.`:`${N}: ${v?"confirma a queda abaixo de":"rompe acima de"} ${fmt(f.nivel)}, a ${d}% do preço.`); });
+  if(!(a.figuras||[]).length) t.push("Nenhuma figura em formação.");
+  if(a.status_diario!=="FORMANDO") t.push(`No diário: compra em ${fmt(a.entrada_diario)}, stop em ${fmt(a.stop_diario)}${a.stop_tocado?", stop já tocado":a.execucao==="ativada"||a.execucao==="abriu acima"?", já ativada":a.execucao==="venceu"?", venceu sem ativar":""}.`);
+  return t.join(" ");
+}
+const DIARIO={ORDEM:"com ordem",FORMANDO:"formando",ANTERIOR:"de antes"};
+function render1h(list){
+  const g=$("diario"); g.innerHTML=""; $("secDia").hidden=!list.length;
+  const q=k=>list.filter(x=>x.estado===k).length;
+  $("resDia").innerHTML=`Agora: <b style="color:#e6edf3">${q("entrada")} com entrada</b>, ${q("formando")} dando entrada, ${q("recente")} recente(s), ${q("radar")} no radar, ${q("nao")} sem DIDI.`;
+  list.forEach(a=>{ a.tempo="1 hora";                 // ja vem na ordem de scanner_rapf91.ordem()
+    const c=document.createElement("div"); c.className="gcard";
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagDidi(a)} ${tagsFig(a)}<span class="r">diário: ${(a.setups||[]).join(" + ")} ${a.status_diario==="ANTERIOR"?"de "+a.data_diario.split("-").reverse().slice(0,2).join("/"):DIARIO[a.status_diario]}</span></div>
+      <p class="sit">${situacao(a)}</p>
+      <div class="par"><div><h3>Setup do DIDI, 1 hora</h3><div></div>${legendaCores([["#e6edf3","MM3"],["#e3b341","MM8"],["#f778ba","MM20"],["#8aa0b8","Bollinger 8,2"]])}</div>
+      <div><h3>Médias de 9, 21 e 50 e figuras, 1 hora</h3><div></div>${legendaCores([["#b58af4","MME9"],["#d29922","MME21"],["#7c8cf0","MME50"],...(a.figuras||[]).map(f=>[corFigura(f),f.nome])])}</div></div>`;
+    g.appendChild(c); const p=c.querySelectorAll(".par>div"); desenhaDidi(p[0].children[1],a); desenhaFiguras(p[1].children[1],a);
   });
 }
 
@@ -243,8 +302,10 @@ function linhaAtivo(a){
   return `<tr class="${off?'off':''}">
     <td class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||'').replace('.SA','')} ↗</a>${fraco}${offTag}${tagEmbolado(a)}</td>
     <td><span class="mkt">${mkt}</span></td>
+    <td>${tagSetup(a)}</td>
     <td>${st}</td>
-    <td>${tagTopo(a,"rapf",true)}</td>
+    <td>${H1.has(a.ticker)?tagDidi(H1.get(a.ticker)):"—"}</td>
+    <td>${tagTopo(a,lado(a),true)}</td>
     <td>${tagForca(a,true)}</td>
     <td class="mono">${fmt(a.preco)}</td>
     <td class="mono">${fmt(a.ent_graf)}</td>
@@ -252,8 +313,6 @@ function linhaAtivo(a){
     <td class="mono up">${fmt(a.alvo2_graf)}</td>
     <td class="mono up">${fmt(a.alvo3_graf)}</td>
     <td class="mono">${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%</td>
-    <td>${(a.quais||[9]).length===1?"só a 9":(a.quais||[]).join(", ").replace(/, (\d+)$/," e $1")}</td>
-    <td>${a.ma50||"—"}</td>
     <td class="mono">${(a.data_sinal||"").split("-").reverse().slice(0,2).join("/")}</td>
   </tr>`;
 }
@@ -273,49 +332,51 @@ function render(list, gerado){
   const tb=$("tbody");
   if(!list.length){
     $("graficos").innerHTML="";
-    if(!gerado){ $("meta").textContent="O RAPF ainda não rodou."; tb.innerHTML=`<tr><td colspan="14" class="empty">Sem dados ainda. Rode o scanner para a aba aparecer preenchida.</td></tr>`; return; }
+    if(!gerado){ $("meta").textContent="Esta aba ainda não rodou."; tb.innerHTML=`<tr><td colspan="14" class="empty">Sem dados ainda. Rode o scanner para a aba aparecer preenchida.</td></tr>`; return; }
     const f=window.__funil||{};
-    $("meta").innerHTML=`Nenhum sinal do RAPF · dados de <b>${gerado||'—'}</b>`
+    $("meta").innerHTML=`Nenhum sinal do RAPF nem do 9.1 · dados de <b>${gerado||'—'}</b>`
       + (f.liquidos?` · funil: ${f.liquidos} líquidos com o semanal em ordem → <b>${f.medias_caindo||0}</b> com as médias de 9 e 21 caindo no diário → <b>${f.mme9_caindo_2d||0}</b> com a 9 caindo há 2 pregões ou mais → <b>${f.mme9_virou||0}</b> com a 9 virando para cima → <b>${f.risco_na_faixa||0}</b> com risco entre 0,5% e 15%`:"");
-    tb.innerHTML=`<tr><td colspan="14" class="empty">Nenhum ativo deu o gatilho do RAPF hoje.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
+    tb.innerHTML=`<tr><td colspan="14" class="empty">Nenhum ativo deu o gatilho do RAPF ou do 9.1 hoje.<br>O funil acima mostra em que etapa a lista zerou.</td></tr>`;
     return;
   }
   // ordens antes de "formando"; depois porRapf (filtro.js); depois o menor risco
   list.sort((a,b)=>((a.status==="ORDEM"?0:1)-(b.status==="ORDEM"?0:1))||porRapf(a,b)||(a.r_pct-b.r_pct));
   const nOrd=list.filter(x=>x.status==="ORDEM").length;
   const nForm=list.filter(x=>x.status==="FORMANDO").length;
-  $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns)</b> · ${nForm} formando · dados de <b>${gerado||'—'}</b>`;
+  $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns)</b> · ${nForm} formando · diário de <b>${gerado||'—'}</b>${window.__hora?` · 1 hora de <b>${window.__hora}</b>`:""} · <a href="#secDia" style="color:#79b8ff">ver o DIDI no 1 hora ↓</a>`;
   tb.innerHTML=list.map(linhaAtivo).join("");
   renderGraficos(list);
 }
 
 async function loadData(){
   const sel=$("mercado").value;
-  let ativos=[], gerado=null, merc=null;
+  let ativos=[], hora=[], gerado=null, merc=null, velho=false;
   try{
-    const r=await fetch("painel_rapf.json?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){const d=await r.json(); gerado=d.gerado_utc||d.gerado||null; merc=d.mercado||null; window.__funil=d.funil||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
+    const r=await fetch("painel_rapf91.json?t="+Date.now(),{cache:"no-store"});
+    if(r.ok){const d=await r.json(); gerado=br(d.diario_utc)||null; window.__hora=br(d.gerado_utc); window.__funil=d.funil_rapf||null; velho=!!d.diario_velho; hora=d.hora||[]; (d.ativos||[]).forEach(x=>ativos.push(x));}
   }catch(e){}
   renderMercado(merc);
-  if(sel==="us") ativos=ativos.filter(a=>a.market!=="B3");
-  else if(sel==="b3") ativos=ativos.filter(a=>a.market==="B3");
-  render(ativos, gerado);
+  const doMerc=a=>sel==="us"?a.market!=="B3":sel==="b3"?a.market==="B3":true;
+  ativos=ativos.filter(doMerc); hora=hora.filter(doMerc); H1=new Map(hora.map(x=>[x.ticker,x]));
+  $("velho").hidden=!velho; $("velho").textContent="A lista do diário foi feita antes do último fechamento. Use \u201cRodar scanner agora\u201d para pegar os gatilhos novos.";
+  render(ativos, gerado); render1h(hora);
   return ativos.length;
 }
 
 function cfg(){return {repo:localStorage.getItem(LS_REPO)||"", token:localStorage.getItem(LS_TOK)||""};}
-async function ghDispatch(){
+const trava=v=>{$("runBtn").disabled=v; $("run1h").disabled=v;};
+async function ghDispatch(modo){
   const {repo,token}=cfg();
   if(!repo||!token){ openCfg(); setStatus("Configure repositório e token primeiro.","err"); return; }
-  setStatus("Disparando scan na nuvem…","run"); $("runBtn").disabled=true;
+  setStatus("Disparando scan na nuvem…","run"); trava(true);
   try{
     const url=`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
     const res=await fetch(url,{method:"POST",headers:{
       "Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"},
-      body:JSON.stringify({ref:"main",inputs:{mercado:"rapf",quick:false}})});
+      body:JSON.stringify({ref:"main",inputs:{mercado:modo,quick:false}})});
     if(res.status===204){ setStatus("Scan disparado. Rodando na nuvem — isso leva alguns minutos.","run"); pollRun(repo,token); }
-    else{ const t=await res.text(); setStatus("Falha ao disparar ("+res.status+"). Verifique repo/token/branch.","err"); console.error(t); $("runBtn").disabled=false; }
-  }catch(e){ setStatus("Erro de rede ao disparar: "+e.message,"err"); $("runBtn").disabled=false; }
+    else{ const t=await res.text(); setStatus("Falha ao disparar ("+res.status+"). Verifique repo/token/branch.","err"); console.error(t); trava(false); }
+  }catch(e){ setStatus("Erro de rede ao disparar: "+e.message,"err"); trava(false); }
 }
 async function pollRun(repo,token){
   const headers={"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};
@@ -327,13 +388,13 @@ async function pollRun(repo,token){
       const d=await r.json(); const run=(d.workflow_runs||[])[0];
       if(run){
         if(run.status==="completed"){
-          clearInterval(timer); $("runBtn").disabled=false;
+          clearInterval(timer); trava(false);
           if(run.conclusion==="success"){ setStatus("Scan concluído. Atualizando painel…","ok"); setTimeout(loadData,4000); }
           else setStatus("Scan terminou com status: "+run.conclusion,"err");
         }else setStatus("Rodando na nuvem… ("+run.status+", "+tries+")","run");
       }
     }catch(e){}
-    if(tries>60){ clearInterval(timer); $("runBtn").disabled=false; setStatus("Tempo excedido acompanhando o scan. Use Recarregar em alguns minutos.","err"); }
+    if(tries>60){ clearInterval(timer); trava(false); setStatus("Tempo excedido acompanhando o scan. Use Recarregar em alguns minutos.","err"); }
   },10000);
 }
 
@@ -341,7 +402,7 @@ function openCfg(){const c=cfg();$("repo").value=c.repo;$("token").value=c.token
 $("cfgBtn").onclick=openCfg;
 $("cfgCancel").onclick=()=>$("cfg").close();
 $("cfgSave").onclick=()=>{localStorage.setItem(LS_REPO,$("repo").value.trim());localStorage.setItem(LS_TOK,$("token").value.trim());$("cfg").close();setStatus("Configuração salva.","ok");};
-$("runBtn").onclick=ghDispatch;
+$("runBtn").onclick=()=>ghDispatch("rapf91"); $("run1h").onclick=()=>ghDispatch("rapf91_1h");
 $("reloadBtn").onclick=()=>{setStatus("Recarregando…","run");loadData().then(n=>setStatus(n?"Atualizado.":"Sem dados publicados ainda.","ok"));};
 $("mercado").onchange=loadData;
 

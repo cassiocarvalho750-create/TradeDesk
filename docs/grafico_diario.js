@@ -9,7 +9,7 @@
   .gd text.fg{font-weight:700;paint-order:stroke;stroke:#111823;stroke-width:4px;stroke-linejoin:round}`;
   document.head.appendChild(est);
   const UP="#3fb950", DN="#f0603a", f=v=>v.toFixed(1), n2=v=>Number(v).toFixed(2);
-  const dt=s=>{const p=s.split("-"); return p[2]+"/"+p[1];};
+  const dt=s=>{const [d,h]=s.split(" "), p=d.split("-"); return p[2]+"/"+p[1]+(h?" "+h:"");};
   const corta=(g,k)=>{const o={}; for(const x in g) o[x]=g[x].slice(-k); return o;};
   function linha(m,X,Y,c,w,extra){ let d="",on=false; (m||[]).forEach((v,i)=>{ if(v==null){on=false;return;} d+=(on?"L":"M")+f(X(i))+" "+f(Y(v)); on=true; }); return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w||1.3}" ${extra||""}/>`; }
   function velas(g,X,Y,passo){ let s=""; const cw=Math.max(1.6,passo*.62);
@@ -43,7 +43,7 @@
     painel(0,"Didi Index",[[g.dl,DN,1.6,"MM20"],[g.dc,UP,1.6,"MM3"]],Z=>`<path d="M${L} ${f(Z(0))}H${f(xf)}" stroke="#e3b341" stroke-dasharray="3 3"/>`);
     painel(1,"ADX 8",[[g.dim,DN,1.2,"DI−"],[g.dip,UP,1.2,"DI+"],[g.adx,"#e6edf3",1.9,"ADX"]]);
     s+=`<text x="${L}" y="${H-5}">${dt(g.d[0])}</text><text x="${f(X(n-1))}" y="${H-5}" text-anchor="middle">${dt(g.d[n-1])}</text>`;
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diário de ${a.ticker} com as médias de 3, 8 e 20, Bollinger, Didi Index e ADX">${s}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${a.tempo||"Diário"} de ${a.ticker} com as médias de 3, 8 e 20, Bollinger, Didi Index e ADX">${s}</svg>`;
   }
 
   const CF={compra:"#39c5cf",venda:"#ff7b9c",cons:"#e6edf3"};
@@ -63,7 +63,7 @@
     afasta(rot,16,H-B-2).forEach(r=>{ const w=r.n.length*7; s+=`<text class="fg" x="${f(Math.max(L,Math.min(r.x,xf-w)))}" y="${f(Math.max(T,r.t))}" style="fill:${r.c}">${r.n}</text>`; });
     afasta(F.map(x=>({v:x.nivel,c:corFigura(x),t:Y(x.nivel)})).concat([{v:g.c[n-1],c:"#e6edf3",t:Y(g.c[n-1]),p:1}]),15,H-B).forEach(r=>{ s+=`<text class="${r.p?"nv":""}" x="${f(xf+6)}" y="${f(r.t+4)}" ${r.p?"":`style="fill:${r.c}"`}>${n2(r.v)}</text>`; });
     s+=`<text x="${L}" y="${H-5}">${dt(g.d[0])}</text><text x="${f(X(n-1))}" y="${H-5}" text-anchor="middle">${dt(g.d[n-1])}</text>`;
-    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diário de ${a.ticker} com as médias de 9, 21 e 50${F.length?" e as figuras: "+F.map(x=>x.nome).join(", "):""}">${s}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${a.tempo||"Diário"} de ${a.ticker} com as médias de 9, 21 e 50${F.length?" e as figuras: "+F.map(x=>x.nome).join(", "):""}">${s}</svg>`;
   }
   const obs=new ResizeObserver(es=>es.forEach(e=>{const el=e.target,w=Math.round(e.contentRect.width); if(w>0&&w!==el._w){el._w=w; el.innerHTML=el._f(el._a,w);}}));
   const liga=fn=>(el,a)=>{ if(!a.graf||!a.graf.c||!a.graf.c.length) return; el.classList.add("gd"); el._a=a; el._f=fn; obs.observe(el); };
