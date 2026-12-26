@@ -22,13 +22,20 @@
   function afasta(P,M,lim){ P.sort((a,b)=>a.t-b.t); for(let i=1;i<P.length;i++) if(P[i].t<P[i-1].t+M) P[i].t=P[i-1].t+M;
     const s=P.length?P[P.length-1].t-lim:0; if(s>0){P[P.length-1].t-=s; for(let i=P.length-2;i>=0;i--) if(P[i].t>P[i+1].t-M) P[i].t=P[i+1].t-M;} return P; }
 
+  // numeros de cada painel, escritos como na aba do DIDI: "BB 8,2 · abriu +33%", "DIDI há 3d", "23,2 · +1,6 pts · virou há 0d"
+  const br=(v,k)=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(k).replace(".",","), pc=v=>br(Math.round(v)||0,0)+"%", pt=v=>br(v,1)+" pts";
+  function numeros(a){ const F=a.forca||{}, d=a.desde, ha=n=>a.tempo?`há ${n} ${n===1?"candle":"candles"}`:`há ${n}d`;
+    return {bb:F.bb==null?"BB 8,2":`BB 8,2 · ${F.bb<0?"fechou":"abriu"} ${pc(F.bb)}`,
+      didi:d?`DIDI ${d.didi.lado==="cima"?"":"para baixo "}${ha(d.didi.ha)}`:"",
+      adx:(F.adx==null?"":F.adx.toFixed(1).replace(".",",")+(F.pts==null?"":` · ${pt(F.pts)}`))+(d?`${F.adx==null?"":" · "}${d.adx.lado==="subindo"?"virou":"caindo"} ${ha(d.adx.ha)}`:"")}; }
+
   function svgDidi(a,W){
-    const g=corta(a.graf,W<460?42:60), n=g.c.length, nv=a.niveis, L=4, T=10, HP=230, HI=74, GAP=22, H=T+HP+2*(HI+GAP)+22;
+    const g=corta(a.graf,W<460?42:60), n=g.c.length, nv=a.niveis, L=4, T=30, HP=230, HI=74, GAP=36, num=numeros(a), H=T+HP+2*(HI+GAP)+22;
     // so entrada e stop: com os alvos na escala, as medias e as bandas ficavam espremidas (os alvos vao no texto)
     const niv=nv?[{k:"Entrada",v:nv.entrada,c:"#58a6ff"},{k:"Stop",v:nv.stop,c:DN}]:[];
     const R=nv?11+Math.max(...niv.map(x=>n2(x.v).length))*7.2+58:88;
     const passo=(W-L-R)/(n+(nv?4:1)), X=i=>L+passo*(i+.5), xf=W-R;
-    const eixo=(y0,h,lo,hi)=>v=>y0+h*(1-(v-lo)/(hi-lo));
+    const eixo=(y0,h,lo,hi)=>v=>y0+h*(1-(v-lo)/(hi-lo)), titulo=(y,n,v)=>`<text x="${L}" y="${y}">${n}</text><text class="nv" x="${W-2}" y="${y}" text-anchor="end">${v}</text>`;
     let [lo,hi]=faixaY([g.h,g.l,g.bs,g.bi,niv.map(x=>x.v)],.03), Y=eixo(T,HP,lo,hi), s="";
     const is=nv?g.d.indexOf(nv.data):-1;
     if(is>=0){ const x=X(is); s+=`<rect x="${f(x-passo/2)}" y="${T}" width="${f(passo)}" height="${H-T-22}" fill="#58a6ff" opacity=".14"/>`;
@@ -38,12 +45,13 @@
     s+=`<path d="${ar}Z" fill="#8aa0b8" opacity=".09"/>`+linha(g.bs,X,Y,"#8aa0b8",1,'opacity=".75"')+linha(g.bi,X,Y,"#8aa0b8",1,'opacity=".75"');
     s+=velas(g,X,Y,passo)+linha(g.m20,X,Y,"#f778ba",1.5)+linha(g.m8,X,Y,"#e3b341",1.5)+linha(g.m3,X,Y,"#e6edf3",1.5);
     if(is>=0) afasta(niv.map(x=>({...x,y:Y(x.v),t:Y(x.v)})),17,T+HP-4).forEach(p=>{ s+=`<path d="M${f(X(is))} ${f(p.y)}H${f(xf)}L${f(xf+8)} ${f(p.t)}" fill="none" stroke="${p.c}" stroke-width="1.4"/><text class="nv" x="${f(xf+11)}" y="${f(p.t+4)}">${p.k}<tspan dx="6">${n2(p.v)}</tspan></text>`; });
+    s+=titulo(14,"Candles + médias + BB",num.bb);
     // paineis dos indicadores
-    const painel=(k,nome,ser,extra)=>{ const y0=T+HP+GAP+k*(HI+GAP); let [p,q]=faixaY(ser.map(x=>x[0]).concat(k===0?[[0]]:[]),.06); const Z=eixo(y0,HI,p,q);
-      s+=`<path d="M${L} ${y0-6}H${f(xf)}" stroke="#1e2a38"/><text x="${L}" y="${y0+4}">${nome}</text>`+(extra?extra(Z):"")+ser.map(x=>linha(x[0],X,Z,x[1],x[2])).join("");
+    const painel=(k,nome,val,ser,extra)=>{ const y0=T+HP+GAP+k*(HI+GAP); let [p,q]=faixaY(ser.map(x=>x[0]).concat(k===0?[[0]]:[]),.06); const Z=eixo(y0,HI,p,q);
+      s+=`<path d="M${L} ${y0-GAP+9}H${W-2}" stroke="#1e2a38"/>`+titulo(y0-10,nome,val)+(extra?extra(Z):"")+ser.map(x=>linha(x[0],X,Z,x[1],x[2])).join("");
       afasta(ser.map(x=>({v:x[0][n-1],c:x[1],r:x[3],y:0})).filter(x=>x.v!=null).map(x=>({...x,t:Z(x.v)})),14,y0+HI).forEach(x=>{ s+=`<circle cx="${f(xf+4)}" cy="${f(x.t)}" r="3" fill="${x.c}"/><text x="${f(xf+11)}" y="${f(x.t+4)}">${x.r} ${k===0?n2(x.v):Number(x.v).toFixed(0)}</text>`; }); };
-    painel(0,"Didi Index",[[g.dl,DN,1.6,"MM20"],[g.dc,UP,1.6,"MM3"]],Z=>`<path d="M${L} ${f(Z(0))}H${f(xf)}" stroke="#e3b341" stroke-dasharray="3 3"/>`);
-    painel(1,"ADX 8",[[g.dim,DN,1.2,"DI−"],[g.dip,UP,1.2,"DI+"],[g.adx,"#e6edf3",1.9,"ADX"]]);
+    painel(0,"Didi Index",num.didi,[[g.dl,DN,1.6,"MM20"],[g.dc,UP,1.6,"MM3"]],Z=>`<path d="M${L} ${f(Z(0))}H${f(xf)}" stroke="#e3b341" stroke-dasharray="3 3"/>`);
+    painel(1,"ADX / DI",num.adx,[[g.dim,DN,1.2,"DI−"],[g.dip,UP,1.2,"DI+"],[g.adx,"#e6edf3",1.9,"ADX"]]);
     s+=`<text x="${L}" y="${H-5}">${dt(g.d[0])}</text><text x="${f(X(n-1))}" y="${H-5}" text-anchor="middle">${dt(g.d[n-1])}</text>`;
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${a.tempo||"Diário"} de ${a.ticker} com as médias de 3, 8 e 20, Bollinger, Didi Index e ADX">${s}</svg>`;
   }
@@ -77,17 +85,14 @@
   window.tagsDesde=(a,hora)=>{ const d=a.desde, ok=a.ok||{}; if(!d) return "";
     const q=n=>n===0?(hora?"no último candle":"hoje"):`há ${n} ${hora?(n===1?"candle":"candles"):(n===1?"pregão":"pregões")}`;
     const t=(c,x,dica)=>`<span class="dsd ${c}" title="${dica}">${x}</span>`, D=d.didi, B=d.bb, X=d.adx;
-    // mesmos numeros da aba do DIDI: abertura da Bollinger em % e nivel/pontos do ADX, no ultimo candle contra o anterior
-    const F=a.forca||{}, E=a.forca_ent, br=(v,k)=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(k).replace(".",","), pc=v=>br(Math.round(v)||0,0)+"%", pt=v=>br(v,1)+" pts";
-    const ja=n=>n===0?"":(hora?" no último":" hoje"), un=hora?"no último candle, contra o anterior":"no último pregão, contra o anterior";
-    const vb=F.bb==null?"":` · ${pc(F.bb)}${ja(B.ha)}`, va=F.pts==null?"":` · ${pt(F.pts)}${ja(X.ha)} · nível ${F.adx.toFixed(1).replace(".",",")}`;
+    const F=a.forca||{}, E=a.forca_ent, un=hora?"no último candle, contra o anterior":"no último pregão, contra o anterior";
     const db=F.bb==null?"":` A distância entre as bandas variou ${pc(F.bb)} ${un}.${E&&E.bb!=null?` No candle da entrada: ${pc(E.bb)}.`:""}`;
     const da=F.pts==null?"":` O ADX andou ${pt(F.pts)} ${un}.${E&&E.pts!=null?` No candle da entrada: ${pt(E.pts)}.`:""}`;
     return `<span class="dsds">`
       +(D.lado==="cima"?t(ok.didi?"v":"m",`DIDI ${q(D.ha)}`,`A média de 3 cruzou a de 8 para cima ${q(D.ha)}. ${ok.didi?"Vale para a entrada.":D.ha>10?"Cruzamento velho: passou de 10 candles.":"Mas a média de 3 está perdendo força."}`)
         :t("c",`DIDI para baixo ${q(D.ha)}`,`A média de 3 cruzou a de 8 para baixo ${q(D.ha)}.`))
-      +(B.lado==="abrindo"?t("v",`BB abriu ${q(B.ha)}${vb}`,`As bandas de Bollinger começaram a abrir ${q(B.ha)} e seguem abrindo.${db}`):t("c",`BB fechando ${q(B.ha)}${vb}`,`As bandas de Bollinger começaram a fechar ${q(B.ha)}.${db}`))
-      +(X.lado==="subindo"?t(ok.adx?"v":"m",`ADX subiu ${q(X.ha)}${va}`,`O ADX virou para cima ${q(X.ha)} e segue subindo. ${ok.adx?"Comprado: vale para a entrada.":X.di?"Mas ainda está abaixo da força vendedora.":"Mas quem manda é a força vendedora (DI− acima do DI+)."}${da}`):t("c",`ADX caindo ${q(X.ha)}${va}`,`O ADX virou para baixo ${q(X.ha)}.${da}`))
+      +(B.lado==="abrindo"?t("v",`BB abriu ${q(B.ha)}`,`As bandas de Bollinger começaram a abrir ${q(B.ha)} e seguem abrindo.${db}`):t("c",`BB fechando ${q(B.ha)}`,`As bandas de Bollinger começaram a fechar ${q(B.ha)}.${db}`))
+      +(X.lado==="subindo"?t(ok.adx?"v":"m",`ADX subiu ${q(X.ha)}`,`O ADX virou para cima ${q(X.ha)} e segue subindo. ${ok.adx?"Comprado: vale para a entrada.":X.di?"Mas ainda está abaixo da força vendedora.":"Mas quem manda é a força vendedora (DI− acima do DI+)."}${da}`):t("c",`ADX caindo ${q(X.ha)}`,`O ADX virou para baixo ${q(X.ha)}.${da}`))
       +`</span>`; };
   window.legendaCores=l=>`<div class="gt-leg">${l.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 })();
