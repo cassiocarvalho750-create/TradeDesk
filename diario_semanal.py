@@ -27,6 +27,22 @@ def _pivo(l, i, k=3):
     return None
 
 
+def desde(s, largura):
+    """Ha quantos candles, contando do ultimo (0 = nele mesmo), cada parte do DIDI esta como esta:
+      didi  cima: a MM3 cruzou a MM8 para cima ha X | baixo: cruzou para baixo ha X
+      bb    abrindo: a banda comecou a abrir ha X    | fechando: comecou a fechar ha X
+      adx   subindo: virou para cima ha X            | caindo: virou para baixo ha X   (di = DI+ acima do DI-)"""
+    def corrida(v):                                    # candles seguidos iguais ao ultimo, menos 1
+        k = 0
+        while k+1 < len(v) and v[-2-k] == v[-1]: k += 1
+        return k
+    x, w, a = s["didi3"].values, np.asarray(largura, float), s["adx"].values
+    cima, abre, sobe = (x > 0)[1:], (w[1:] > w[:-1]), (a[1:] > a[:-1])
+    return {"didi": {"lado": "cima" if cima[-1] else "baixo", "ha": corrida(cima)},
+            "bb": {"lado": "abrindo" if abre[-1] else "fechando", "ha": corrida(abre)},
+            "adx": {"lado": "subindo" if sobe[-1] else "caindo", "ha": corrida(sobe), "di": bool(s["dip"].values[-1] > s["dim"].values[-1])}}
+
+
 def didi(d, fmt="%Y-%m-%d"):
     """Situacao do DIDI no ultimo candle + series para desenhar. Serve para qualquer tempo grafico."""
     import bt_engine as bt
@@ -42,6 +58,7 @@ def didi(d, fmt="%Y-%m-%d"):
     i = n-1-(ha or 0); r = {"estado": st, "ha": ha, "cruz_ha": cruz(i),
          "ok": {"didi": bool(b["didi_recent"][-1] and b["didi_ok_hoje"][-1]), "adx": bool(b["adx_comprado"][-1] and b["adx_rising_today"][-1]),
                 "bb": bool(b["bb_trigger"][-1]), "candle": bool(b["candle_verde"][-1] or b["candle_vermelho_alta"][-1])}}
+    r["desde"] = desde(s, bt.bollinger_width(c).values)
     low = d["Low"].values.astype(float)
     def niveis(j):
         ent = float(c.iloc[j]); sup = _pivo(low, j)

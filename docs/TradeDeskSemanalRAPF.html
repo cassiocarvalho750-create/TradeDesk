@@ -81,7 +81,7 @@
   .secao p{margin:0;font-size:13px;line-height:1.55;color:#9fb0c3;max-width:80ch}
   .graficos.dia{grid-template-columns:minmax(0,1fr)}
   .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
-  .par>div{min-width:0} .par h3{margin:0 0 6px;font-size:12px;font-weight:600;color:#9fb0c3}
+  .par>div{min-width:0} .par h3{margin:0 0 6px;min-height:24px;font-size:12px;font-weight:600;color:#9fb0c3}
   .sit{font-size:13px;line-height:1.5;color:#c3cfdb;margin:0 0 12px}
   .hist{max-width:1200px;margin:0 auto;padding:0 24px 20px;overflow-x:auto}
   .hist table{min-width:760px;margin-bottom:18px} .hist table.res{min-width:0;max-width:640px}
@@ -260,7 +260,7 @@ function renderGraficos(list){
 const pregoes=n=>n===1?"1 pregão":n+" pregões";
 function tagDidi(a){
   if(a.estado==="entrada") return `<span class="badge didi" title="As três condições do DIDI se completaram no último candle">entrada pelo DIDI</span>`;
-  if(a.estado==="recente") return `<span class="badge ativ" title="A entrada do DIDI foi há ${pregoes(a.ha)}">DIDI há ${pregoes(a.ha)}</span>`;
+  if(a.estado==="recente") return `<span class="badge ativ" title="A entrada do DIDI foi há ${pregoes(a.ha)}">entrada há ${pregoes(a.ha)}</span>`;
   if(a.estado==="radar") return `<span class="badge form" title="Cruzamento e Bollinger prontos; falta o ADX confirmar">radar do DIDI</span>`;
   return `<span class="badge agu">sem entrada do DIDI</span>`;
 }
@@ -286,7 +286,7 @@ function renderDiario(list){
     const c=document.createElement("div"); c.className="gcard";
     c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagDidi(a)} ${tagsFig(a)}<span class="r">semanal: ${(a.setups||[]).join(" + ")} ${{ORDEM:"com ordem",ANTERIOR:"da semana passada"}[a.status_semanal]||"formando"}</span></div>
       <p class="sit">${situacao(a)}</p>
-      <div class="par"><div><h3>Setup do DIDI</h3><div></div>${legendaCores([["#e6edf3","MM3"],["#e3b341","MM8"],["#f778ba","MM20"],["#8aa0b8","Bollinger 8,2"]])}</div>
+      <div class="par"><div><h3>Setup do DIDI${tagsDesde(a)}</h3><div></div>${legendaCores([["#e6edf3","MM3"],["#e3b341","MM8"],["#f778ba","MM20"],["#8aa0b8","Bollinger 8,2"]])}</div>
       <div><h3>Médias de 9, 21 e 50 e figuras</h3><div></div>${legendaCores([["#b58af4","MME9"],["#d29922","MME21"],["#7c8cf0","MME50"],...(a.figuras||[]).map(f=>[corFigura(f),f.nome])])}</div></div>`;
     g.appendChild(c); const p=c.querySelectorAll(".par>div"); desenhaDidi(p[0].children[1],a); desenhaFiguras(p[1].children[1],a);
   });

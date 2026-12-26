@@ -6,6 +6,8 @@
   const est=document.createElement("style");
   est.textContent=`.gd{width:100%;min-width:0}.gd svg{display:block;width:100%;height:auto}
   .gd text{font:12px "Segoe UI",system-ui,sans-serif;fill:#9fb0c3}.gd text.nv{fill:#e6edf3;font-weight:600}
+  .dsds{display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:10px;vertical-align:middle}.dsd{font-size:11.5px;font-weight:600;line-height:1.3;padding:2px 8px;border-radius:5px;border:1px solid;white-space:nowrap}
+  .dsd.v{color:#56d364;border-color:rgba(63,185,80,.5);background:rgba(63,185,80,.12)}.dsd.m{color:#e3b341;border-color:rgba(227,179,65,.45);background:rgba(227,179,65,.1)}.dsd.c{color:#9fb0c3;border-color:#2b3a4b}
   .gd text.fg{font-weight:700;paint-order:stroke;stroke:#111823;stroke-width:4px;stroke-linejoin:round}`;
   document.head.appendChild(est);
   const UP="#3fb950", DN="#f0603a", f=v=>v.toFixed(1), n2=v=>Number(v).toFixed(2);
@@ -68,5 +70,16 @@
   const obs=new ResizeObserver(es=>es.forEach(e=>{const el=e.target,w=Math.round(e.contentRect.width); if(w>0&&w!==el._w){el._w=w; el.innerHTML=el._f(el._a,w);}}));
   const liga=fn=>(el,a)=>{ if(!a.graf||!a.graf.c||!a.graf.c.length) return; el.classList.add("gd"); el._a=a; el._f=fn; obs.observe(el); };
   window.desenhaDidi=liga(svgDidi); window.desenhaFiguras=liga((a,w)=>svgFig(a,w,w<460?290:444));
+  // DIDI, Bollinger e ADX: ha quantos candles cada um esta como esta. Verde = cumpre a condicao da entrada agora.
+  // diario: "hoje" / "ha 3 pregoes"; 1 hora: "no ultimo candle" / "ha 3 candles"
+  window.tagsDesde=(a,hora)=>{ const d=a.desde, ok=a.ok||{}; if(!d) return "";
+    const q=n=>n===0?(hora?"no último candle":"hoje"):`há ${n} ${hora?(n===1?"candle":"candles"):(n===1?"pregão":"pregões")}`;
+    const t=(c,x,dica)=>`<span class="dsd ${c}" title="${dica}">${x}</span>`, D=d.didi, B=d.bb, X=d.adx;
+    return `<span class="dsds">`
+      +(D.lado==="cima"?t(ok.didi?"v":"m",`DIDI ${q(D.ha)}`,`A média de 3 cruzou a de 8 para cima ${q(D.ha)}. ${ok.didi?"Vale para a entrada.":D.ha>10?"Cruzamento velho: passou de 10 candles.":"Mas a média de 3 está perdendo força."}`)
+        :t("c",`DIDI para baixo ${q(D.ha)}`,`A média de 3 cruzou a de 8 para baixo ${q(D.ha)}.`))
+      +(B.lado==="abrindo"?t("v",`BB abriu ${q(B.ha)}`,`As bandas de Bollinger começaram a abrir ${q(B.ha)} e seguem abrindo.`):t("c",`BB fechando ${q(B.ha)}`,`As bandas de Bollinger começaram a fechar ${q(B.ha)}.`))
+      +(X.lado==="subindo"?t(ok.adx?"v":"m",`ADX subiu ${q(X.ha)}`,`O ADX virou para cima ${q(X.ha)} e segue subindo. ${ok.adx?"Comprado: vale para a entrada.":X.di?"Mas ainda está abaixo da força vendedora.":"Mas quem manda é a força vendedora (DI− acima do DI+)."}`):t("c",`ADX caindo ${q(X.ha)}`,`O ADX virou para baixo ${q(X.ha)}.`))
+      +`</span>`; };
   window.legendaCores=l=>`<div class="gt-leg">${l.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 })();
