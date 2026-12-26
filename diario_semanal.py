@@ -43,6 +43,16 @@ def desde(s, largura):
             "adx": {"lado": "subindo" if sobe[-1] else "caindo", "ha": corrida(sobe), "di": bool(s["dip"].values[-1] > s["dim"].values[-1])}}
 
 
+def forca(c, adx, i):
+    """Os numeros da aba do DIDI, no candle i contra o anterior:
+      bb   quanto a largura relativa da Bollinger 8,2 (banda de cima - de baixo) / media cresceu, em %
+      adx  nivel do ADX 8 | pts  quantos pontos ele andou"""
+    w = (4*c.rolling(8).std()/c.rolling(8).mean()).values; a = adx.values.astype(float)
+    ok = lambda *v: all(np.isfinite(x) for x in v)
+    return {"bb": round(float(w[i]/w[i-1]-1)*100, 1) if ok(w[i], w[i-1]) and w[i-1] > 0 else None,
+            "adx": round(float(a[i]), 1) if ok(a[i]) else None, "pts": round(float(a[i]-a[i-1]), 1) if ok(a[i], a[i-1]) else None}
+
+
 def didi(d, fmt="%Y-%m-%d"):
     """Situacao do DIDI no ultimo candle + series para desenhar. Serve para qualquer tempo grafico."""
     import bt_engine as bt
@@ -59,6 +69,8 @@ def didi(d, fmt="%Y-%m-%d"):
          "ok": {"didi": bool(b["didi_recent"][-1] and b["didi_ok_hoje"][-1]), "adx": bool(b["adx_comprado"][-1] and b["adx_rising_today"][-1]),
                 "bb": bool(b["bb_trigger"][-1]), "candle": bool(b["candle_verde"][-1] or b["candle_vermelho_alta"][-1])}}
     r["desde"] = desde(s, bt.bollinger_width(c).values)
+    r["forca"] = forca(c, s["adx"], n-1)
+    if ha: r["forca_ent"] = forca(c, s["adx"], i)       # entrada de candles atras: a forca que tinha naquele candle
     low = d["Low"].values.astype(float)
     def niveis(j):
         ent = float(c.iloc[j]); sup = _pivo(low, j)
