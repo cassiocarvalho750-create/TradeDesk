@@ -1,20 +1,21 @@
 data_sinal,ticker,market,data_gatilho,setups,fechamento,stop,figuras,registrado_em,situacao,data_entrada,entrada,alvo_2r,alvo_3r,r_pct,data_2r,r_alvo3,fechada_alvo3,dias_alvo3,r_mme21,fechada_mme21,dias_mme21,r_trix21,fechada_trix21,dias_trix21,atualizado
-2026-12-24,PAA,EUA,2026-12-25,RAPF+9.1,24.63,22.72,3 rios formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,EOG,EUA,2026-12-25,RAPF+9.1,147.72,133.79,,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,NSC,EUA,2026-12-25,RAPF,332.45,308.14,3 rios formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,ESS,EUA,2026-12-25,RAPF,282.1,267.99,3 rios rompeu; 3 montanhas formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,GRMN,EUA,2026-12-25,RAPF,285.71,266.99,3 rios formando; 3 montanhas formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,ESNT,EUA,2026-12-25,RAPF,65.43,61.11,3 rios formando; OCO formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,CNH,EUA,2026-12-25,RAPF,12.12,11.17,OCO invertido formando; OCO formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,RVMD,EUA,2026-12-25,RAPF,184.72,174.28,OCO invertido formando; M (duplo topo) formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,ET,EUA,2026-12-25,RAPF+9.1,19.63,18.2,3 rios formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-23,LEVE3.SA,B3,2026-12-25,RAPF+9.1,32.06,30.79,3 rios formando; OCO formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,TRNO,EUA,2026-12-25,RAPF,65.46,61.37,W (duplo fundo) formando; 3 montanhas formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,EGP,EUA,2026-12-25,RAPF,203.19,192.33,3 rios rompeu; 3 montanhas formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,STAG,EUA,2026-12-25,RAPF,37.91,35.68,3 rios formando; 3 montanhas formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,OSK,EUA,2026-12-25,RAPF,140.71,127.19,W (duplo fundo) formando; OCO formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,TPR,EUA,2026-12-25,RAPF,129.87,115.16,W (duplo fundo) formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-24,DTE,EUA,2026-12-25,RAPF,137.79,130.05,3 rios formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 13:49 UTC
-2026-12-18,NTAP,EUA,2026-12-18,RAPF+9.1,198.07,163.79,,2026-12-26 13:18 UTC,aberta,2026-12-21,199.68,271.46,307.35,18.0,,0.17,,3,0.17,,3,0.17,,3,2026-12-26 13:49 UTC
-2026-12-21,SNOW,EUA,2026-12-18,RAPF+9.1,296.92,262.35,OCO invertido formando; 3 montanhas formando,2026-12-26 13:18 UTC,aberta,2026-12-22,293.5,355.8,386.95,10.6,,0.14,,2,0.14,,2,0.14,,2,2026-12-26 13:49 UTC
-2026-12-18,SSNC,EUA,2026-12-18,RAPF+9.1,82.27,73.02,,2026-12-26 13:18 UTC,aberta,2026-12-21,82.49,101.43,110.9,11.5,,-0.05,,3,-0.05,,3,-0.05,,3,2026-12-26 13:49 UTC
+2026-12-24,PAA,EUA,2026-12-25,RAPF+9.1,24.63,22.72,3 rios formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,EOG,EUA,2026-12-25,RAPF+9.1,147.72,133.79,,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,NSC,EUA,2026-12-25,RAPF,332.45,308.14,3 rios formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,ESS,EUA,2026-12-25,RAPF,282.1,267.99,3 rios rompeu; 3 montanhas formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,GRMN,EUA,2026-12-25,RAPF,285.71,266.99,3 rios formando; 3 montanhas formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,ESNT,EUA,2026-12-25,RAPF,65.43,61.11,3 rios formando; OCO formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,CNH,EUA,2026-12-25,RAPF,12.12,11.17,OCO invertido formando; OCO formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,RVMD,EUA,2026-12-25,RAPF,184.72,174.28,OCO invertido formando; M (duplo topo) formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,ET,EUA,2026-12-25,RAPF+9.1,19.63,18.2,3 rios formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-23,LEVE3.SA,B3,2026-12-25,RAPF+9.1,32.06,30.79,3 rios formando; OCO formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,TRNO,EUA,2026-12-25,RAPF,65.46,61.37,W (duplo fundo) formando; 3 montanhas formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,EGP,EUA,2026-12-25,RAPF,203.19,192.33,3 rios rompeu; 3 montanhas formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,STAG,EUA,2026-12-25,RAPF,37.91,35.68,3 rios formando; 3 montanhas formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,OSK,EUA,2026-12-25,RAPF,140.71,127.19,W (duplo fundo) formando; OCO formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,TPR,EUA,2026-12-25,RAPF,129.87,115.16,W (duplo fundo) formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-24,DTE,EUA,2026-12-25,RAPF,137.79,130.05,3 rios formando,2026-12-26 13:18 UTC,aguardando abertura,,,,,,,,,,,,,,,,2026-12-26 14:36 UTC
+2026-12-18,NTAP,EUA,2026-12-18,RAPF+9.1,198.07,163.79,,2026-12-26 13:18 UTC,aberta,2026-12-21,199.68,271.46,307.35,18.0,,0.17,,3,0.17,,3,0.17,,3,2026-12-26 14:36 UTC
+2026-12-21,SNOW,EUA,2026-12-18,RAPF+9.1,296.92,262.35,OCO invertido formando; 3 montanhas formando,2026-12-26 13:18 UTC,aberta,2026-12-22,293.5,355.8,386.95,10.6,,0.14,,2,0.14,,2,0.14,,2,2026-12-26 14:36 UTC
+2026-12-18,SSNC,EUA,2026-12-18,RAPF+9.1,82.27,73.02,,2026-12-26 13:18 UTC,aberta,2026-12-21,82.49,101.43,110.9,11.5,,-0.05,,3,-0.05,,3,-0.05,,3,2026-12-26 14:36 UTC
+2026-12-22,ASC,EUA,2026-12-18,9.1,19.9,16.4,OCO invertido formando; OCO formando,2026-12-26 14:36 UTC,aberta,2026-12-23,19.74,26.42,29.76,16.9,,0.06,,1,0.06,,1,0.06,,1,2026-12-26 14:36 UTC
