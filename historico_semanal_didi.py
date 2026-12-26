@@ -10,6 +10,8 @@ Regra combinada em dez/2026:
             alvo3   no 3:1
             mme21   abertura seguinte ao fechamento abaixo da MME21
             trix21  abertura seguinte ao TRIX diario (9,4) vendido OU fechamento abaixo da MME21
+TIPO      regra (acima) | antecipada: DIDI com a semana ainda ABERTA e o candle semanal ja dando o gatilho. Contada a parte, com
+          as mesmas saidas e uma posicao por ativo dentro do tipo; 'semana' diz se a sexta confirmou (sim | nao)
 Resultado em R, com slippage de 0,10% por lado. Se stop e alvo caem no mesmo candle, conta o stop.
 """
 import csv, datetime, os
@@ -20,7 +22,7 @@ ARQ = os.path.join(DIR, "historico_semanal_didi.csv")
 SAIDAS = ("alvo3", "mme21", "trix21")
 SLIP = 0.001
 R_MIN, R_MAX = 0.005, 0.20
-FIXOS = ["data_sinal", "ticker", "market", "data_gatilho", "setups", "fechamento", "maxima", "stop", "figuras", "registrado_em"]
+FIXOS = ["data_sinal", "ticker", "market", "data_gatilho", "setups", "fechamento", "maxima", "stop", "figuras", "registrado_em", "tipo", "semana"]
 FIM = ("cancelada", "encerrada", "nao disparou")
 CALC = ["situacao", "data_entrada", "entrada", "alvo_2r", "alvo_3r", "r_pct", "data_2r"] + [f"{k}_{s}" for s in SAIDAS for k in ("r", "fechada", "dias")] + ["atualizado"]
 
@@ -61,6 +63,8 @@ def simula(o, h, l, c, sai, i, st):
 
 # backtest da MESMA regra (teste_maxima.py: 268 operacoes, nov/2020 a set/2026): acerto % e ganho medio em R
 BACKTEST = {"n": 268, "alvo3": [46, 0.41], "mme21": [46, 0.36], "trix21": [46, 0.35]}
+# teste_semana_formando.py, semana ainda em formacao, 1 posicao por ativo
+BACKTEST_ANT = {"n": 240, "alvo3": [41, 0.24], "mme21": [41, 0.24], "trix21": [41, 0.19]}
 
 
 def _le():
@@ -68,6 +72,7 @@ def _le():
     with open(ARQ, encoding="utf-8") as f: L = list(csv.DictReader(f))
     for x in L:                                              # linha da regra antiga (compra na abertura): recalcula com a ordem na maxima
         if not x.get("maxima"): x["situacao"] = ""
+        x["tipo"] = x.get("tipo") or "regra"
     return L
 
 
@@ -80,19 +85,34 @@ def _ativa(x): return x.get("situacao") not in ("cancelada", "nao disparou") and
 
 
 def registra(L, dia):
-    """Acrescenta as entradas novas. So semana de gatilho FECHADA, candle diario FECHADO e uma posicao por ativo."""
+    """Acrescenta as entradas novas. So candle diario FECHADO e uma posicao por ativo em cada tipo."""
     novos = 0; agora = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     for x in dia:
-        for n in x.get("entradas") or []:   # da mais velha para a mais nova
+        ant = x.get("entrada_ant")
+        for n, tipo in [(v, "regra") for v in x.get("entradas") or []] + ([(ant, "antecipada")] if ant else []):   # da mais velha para a mais nova
             if x.get("aberto") and n["data"] == x["candle"]: continue            # pregao ainda aberto: espera o fechamento
             st = n["stop"]; r = (n["entrada"]-st)/n["entrada"]
             if not R_MIN <= r <= R_MAX: continue
-            meus = [y for y in L if y["ticker"] == x["ticker"]]
+            todas = [y for y in L if y["ticker"] == x["ticker"]]; meus = [y for y in todas if y["tipo"] == tipo]
             if any(y["data_sinal"] == n["data"] or _ativa(y) or (y.get("fechada_mme21") or "") > n["data"] for y in meus): continue
+            igual = next((y for y in todas if y["data_sinal"] == n["data"]), None)
+            if igual:                        # semana que acabou antes da sexta (feriado): o que parecia antecipado era a regra
+                if tipo == "regra": igual.update(tipo="regra", semana="", data_gatilho=n["gatilho"], setups="+".join(n["setups"])); novos += 1
+                continue
             L.append({"data_sinal": n["data"], "ticker": x["ticker"], "market": x["market"], "data_gatilho": n["gatilho"], "setups": "+".join(n["setups"]),
-                      "fechamento": n["fech"], "maxima": n["max"], "stop": st, "figuras": "; ".join(f"{f['nome']} {f['estado'].lower()}" for f in x.get("figuras") or []), "registrado_em": agora})
+                      "fechamento": n["fech"], "maxima": n["max"], "stop": st, "figuras": "; ".join(f"{f['nome']} {f['estado'].lower()}" for f in x.get("figuras") or []), "registrado_em": agora, "tipo": tipo, "semana": ""})
             novos += 1
     return novos
+
+
+def confirma(L, semanas, hoje=None):
+    """Nas antecipadas, marca se a semana fechou com o gatilho. semanas = {ticker: [sextas com gatilho fechado]}, so as duas ultimas semanas."""
+    from scanner_semanal_rapf import _semana_fechada
+    hoje = pd.Timestamp(hoje) if hoje is not None else pd.Timestamp(datetime.date.today())
+    for x in L:
+        if x["tipo"] != "antecipada" or x.get("semana") or x["ticker"] not in semanas: continue
+        sexta = pd.Timestamp(x["data_gatilho"])
+        if _semana_fechada(sexta, x["market"], hoje) and (hoje - sexta).days <= 13: x["semana"] = "sim" if x["data_gatilho"] in semanas[x["ticker"]] else "nao"
 
 
 def calcula(x, d):
@@ -142,22 +162,26 @@ def atualiza(L, dados=None, cache=None):
 
 def para_pagina(L):
     num = lambda v: None if v in (None, "") else float(v)
-    ops = [{**{k: x.get(k) or "" for k in ("data_sinal", "ticker", "market", "data_gatilho", "setups", "figuras", "situacao", "data_entrada", "data_2r")},
+    ops = [{**{k: x.get(k) or "" for k in ("data_sinal", "ticker", "market", "data_gatilho", "setups", "figuras", "situacao", "data_entrada", "data_2r", "tipo", "semana")},
             **{k: num(x.get(k)) for k in ("fechamento", "maxima", "stop", "entrada", "alvo_2r", "alvo_3r", "r_pct")},
             "r": {s: num(x.get(f"r_{s}")) for s in SAIDAS}, "fechada": {s: x.get(f"fechada_{s}") or "" for s in SAIDAS}} for x in L]
     ops.sort(key=lambda x: (x["situacao"] in FIM, [-int(p) for p in x["data_sinal"].split("-")]))
-    res = {}
-    for s in SAIDAS:
+    def resumo(ops):
+      res = {}
+      for s in SAIDAS:
         v = [o["r"][s] for o in ops if o["fechada"][s] and o["r"][s] is not None]
         res[s] = {"n": len(v), "acerto": round(100*sum(z > 0 for z in v)/len(v)) if v else None, "media": round(sum(v)/len(v), 2) if v else None, "soma": round(sum(v), 1)}
-    return {"ops": ops, "resumo": res, "backtest": BACKTEST}
+      return res
+    regra, ant = ([o for o in ops if o["tipo"] == t] for t in ("regra", "antecipada"))
+    return {"ops": regra, "resumo": resumo(regra), "backtest": BACKTEST, "ops_ant": ant, "resumo_ant": resumo(ant), "backtest_ant": BACKTEST_ANT}
 
 
-def roda(dia, dados=None):
+def roda(dia, dados=None, semanas=None):
     L = _le(); cache = {}; atualiza(L, dados, cache); n = 0
     for _ in range(12):                         # uma ordem nova por ativo a cada volta: se ela nao disparou, a proxima entrada do DIDI vale
         k = registra(L, dia)
         if not k: break
         n += k; atualiza(L, dados, cache)
+    if semanas: confirma(L, semanas)
     _grava(L); print(f"  [historico semanal+didi] +{n} entradas, {sum(_pendente(x) for x in L)} em andamento, {len(L)} no total")
     return para_pagina(L)

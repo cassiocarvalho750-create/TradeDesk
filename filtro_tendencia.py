@@ -37,7 +37,7 @@ ARQ = os.path.join(DIR, "filtro_tendencia.json")
 ANOS = "10y"
 LADOS = ("compra", "venda")
 _MEM = None
-VERSAO = 11              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
+VERSAO = 12              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
 
 
 def _hoje(): return datetime.date.today().isoformat()

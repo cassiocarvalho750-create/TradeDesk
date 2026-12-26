@@ -138,6 +138,22 @@ def monta(d, S, F, fmt="%Y-%m-%d"):
             **{k: serie(v, 3 if k in ("dc", "dl") else 1 if k in ("adx", "dip", "dim") else 2) for k, v in S.items()}}
 
 
+def antecipou(d, data, mercado, gatilhos=(), hoje=None):
+    """A entrada do DIDI de 'data' saiu com a semana ainda ABERTA e o candle semanal, montado ate aquele fechamento, ja dava RAPF/9.1?
+    Devolve None ou {setups, sexta, semana: aberta | sim | nao} (sim/nao = a semana fechou com ou sem o gatilho).
+    BACKTEST teste_semana_formando.py: 341 compras, +0,28R, contra +0,38R com a semana fechada. 89% das semanas confirmaram
+    (+0,38R); nas outras, -0,59R."""
+    import scanner_semanal_rapf as W
+    hoje = pd.Timestamp(hoje) if hoje is not None else pd.Timestamp.today().normalize()
+    t = pd.Timestamp(data); k = int(d.index.get_loc(t)); sexta = (t + pd.Timedelta(days=(4-t.weekday()) % 7)).normalize()
+    fechada = W._semana_fechada(sexta, mercado, hoje)
+    if fechada and (k == len(d)-1 or d.index[k+1] > sexta): return None                  # ultimo pregao da semana: e o caso da regra
+    w = W.semanal(d.iloc[:k+1]); s = W.sinal_em(w, len(w)-1, W.medias(w))
+    if s is None: return None
+    lab = sexta.strftime("%Y-%m-%d")
+    return {"setups": s["setups"], "sexta": lab, "semana": "aberta" if not fechada else "sim" if any(g["data_sinal"] == lab for g in gatilhos) else "nao"}
+
+
 def avalia(d, mercado, gatilhos=()):
     """Tudo que o card do diario precisa. d = candles diarios com historico longo.
     gatilhos = sinais semanais ja FECHADOS ({data_sinal, setups}), o mais novo primeiro."""
@@ -155,6 +171,9 @@ def avalia(d, mercado, gatilhos=()):
         from registro_sinais import _mercado_fechado, _agora_brt
         r["aberto"] = bool(r["candle"] == _agora_brt().strftime("%Y-%m-%d") and not _mercado_fechado(mercado))
     except Exception: r["aberto"] = False
+    r["antecipada"] = antecipou(d, r["niveis"]["data"], mercado, gatilhos) if r.get("niveis") and not r["vale"] else None
+    # para o historico, so a do ultimo candle: olhar para tras so acharia as semanas que confirmaram
+    r["entrada_ant"] = {**r["niveis"], "gatilho": r["antecipada"]["sexta"], "setups": r["antecipada"]["setups"]} if r["antecipada"] and r["niveis"]["data"] == r["candle"] else None
     if r.get("niveis"): r["niveis"] = executa(r["niveis"], d, r["aberto"])
     return r
 

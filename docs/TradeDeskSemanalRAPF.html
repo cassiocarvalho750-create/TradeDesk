@@ -87,7 +87,7 @@
   .hist table{min-width:760px;margin-bottom:18px} .hist table.res{min-width:0;max-width:640px}
   .hist thead th,.hist tbody td{position:static;text-align:right;padding:8px 8px;white-space:nowrap} .hist thead th:first-child,.hist tbody td:first-child,.hist .e{text-align:left}
   .hist thead th{text-transform:none;letter-spacing:0;font-size:12px} .hist .tk a{font-size:13px}
-  .hist .ab{opacity:.65}
+  .hist .ab{opacity:.65} .hist .gtit{margin:22px 0 6px} .hist .sit{margin-bottom:12px}
   .gtit{margin:6px 0 -4px;font-size:14px;font-weight:600;color:#e6edf3} .gtit small{font-size:12.5px;font-weight:400;color:#9fb0c3;margin-left:6px}
   .badge.didi{background:#58a6ff;color:#04182f}
   .badge.fig{border:1px solid currentColor;background:transparent}
@@ -198,6 +198,7 @@
   <b>Médias empilhadas:</b> +0,55R (512 operações), contra +0,25R das demais (118). A diferença pode ser acaso. Com a 21 abaixo da 50 houve só 11 casos.<br>
   <b>Risco:</b> o stop fica em média a 12% da entrada e são aceitos até 30%. Com o mesmo risco por operação, a posição é bem menor que no diário.<br>
   <b>DIDI no diário:</b> comprar 1 centavo acima da máxima do candle do DIDI, só no pregão seguinte, com uma posição por ativo e metade no 2:1, rendeu de +0,35R a +0,41R, conforme a saída do resto (268 operações, 46% de acerto). As três saídas empatam. Comprar direto na abertura deu o mesmo por operação, +0,35R a +0,38R (336): a ordem dispara em 2 de cada 3 sinais. 2022 perdeu cerca de 0,4R por operação e 2025 ficou no zero. As figuras são só leitura: no backtest do DIDI elas não melhoraram o resultado.<br>
+  <b>Entrada antecipada</b> (semana ainda aberta): +0,28R em 341 compras, contra +0,38R com a semana fechada (472), contando todos os sinais. 89% das semanas confirmaram (+0,38R); as outras perderam 0,59R em média. Vender quando a semana não confirma ou manter o stop deu no mesmo.<br>
   <b>Atenção:</b> a cesta só tem empresas que existem hoje, e isso pesa mais em operações longas como estas. O mesmo gatilho sem o filtro do mensal rendeu +0,57R.<br>
   Os sinais ficam gravados em historico_semanal_rapf.csv. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
@@ -259,6 +260,16 @@ function renderGraficos(list){
 
 // ---- os mesmos ativos no DIARIO: entrada do DIDI, medias 9/21/50 e figuras ----
 const pregoes=n=>n===1?"1 pregão":n+" pregões";
+// DIDI com a semana ainda aberta (diario_semanal.antecipou). Chance de a semana confirmar, pelo dia do sinal: teste_semana_formando.py, 341 compras
+const CONF={1:["segunda",81],2:["terça",84],3:["quarta",86],4:["quinta",97]};
+const diaSem=s=>{const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d).getDay();};
+function tagAntecipada(a){
+  const q=a.antecipada; if(!q||!a.niveis) return "";
+  const c=CONF[diaSem(a.niveis.data)];
+  return q.semana==="sim"?`<span class="badge ativ" title="O DIDI saiu com a semana aberta e a semana fechou com o gatilho">antecipada, semana confirmou</span>`
+    :q.semana==="nao"?`<span class="badge stp" title="O DIDI saiu com a semana aberta e a semana fechou sem o gatilho">antecipada, semana não confirmou</span>`
+    :`<span class="badge gap" title="Os dois gatilhos apareceram com a semana ainda em formação. Fora da regra principal.">antecipada${c?`, ${c[1]}% confirmam`:""}</span>`;
+}
 function tagDidi(a){
   if(a.estado==="entrada") return `<span class="badge didi" title="As três condições do DIDI se completaram no último candle">entrada pelo DIDI</span>`;
   if(a.estado==="recente") return `<span class="badge ativ" title="A entrada do DIDI foi há ${pregoes(a.ha)}">entrada há ${pregoes(a.ha)}</span>`;
@@ -274,7 +285,10 @@ function situacao(a){
     if(falta.length) t.push(`${n?"No último candle falta":"Para o DIDI falta"}: ${falta.join(", ")}.`); }
   (a.figuras||[]).forEach(f=>{ const v=f.lado==="venda", N=f.nome[0].toUpperCase()+f.nome.slice(1), d=Math.abs(f.dist).toFixed(1);
     t.push(f.estado==="ROMPEU"?`${N}: já ${v?"perdeu":"rompeu"} ${fmt(f.nivel)}.`:`${N}: ${v?"confirma a queda abaixo de":"rompe acima de"} ${fmt(f.nivel)}, a ${d}% do preço.`); });
-  if(n&&!a.vale) t.push(a.status_semanal==="ORDEM"?"Essa entrada veio antes do gatilho semanal, então fica fora da regra.":"O gatilho semanal ainda não fechou: a regra só vale se a semana terminar assim.");
+  if(n&&a.antecipada){ const q=a.antecipada, c=CONF[diaSem(n.data)];
+    t.push(q.semana==="aberta"?`Entrada antecipada: a semana ainda não fechou.${c?` No backtest, com o DIDI na ${c[0]}, ${c[1]}% das semanas confirmaram o gatilho.`:""} Quando não confirmou, a perda média foi de 0,59R.`
+      :q.semana==="sim"?"Entrada antecipada: saiu com a semana aberta, e a semana depois confirmou o gatilho.":"Entrada antecipada: saiu com a semana aberta, e a semana fechou sem o gatilho."); }
+  else if(n&&!a.vale) t.push(a.status_semanal==="ORDEM"?"Essa entrada veio antes do gatilho semanal, então fica fora da regra.":"O gatilho semanal ainda não fechou: a regra só vale se a semana terminar assim.");
   if(!(a.figuras||[]).length) t.push("Nenhuma figura em formação.");
   if(a.aberto) t.push("O pregão ainda está aberto: pode mudar até o fechamento.");
   return t.join(" ");
@@ -288,7 +302,7 @@ function renderDiario(list){
   list.forEach(a=>{                                  // ja vem na ordem de diario_semanal.ordem()
     if(a.grupo&&a.grupo!==gr){ gr=a.grupo; const k=list.filter(x=>x.grupo===gr).length; g.insertAdjacentHTML("beforeend",`<h3 class="gtit">${GRUPOS[gr]}<small>${k} ativo${k>1?"s":""}</small></h3>`); }
     const c=document.createElement("div"); c.className="gcard";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagDidi(a)} ${tagsFig(a)}<span class="r">semanal: ${(a.setups||[]).join(" + ")} ${{ORDEM:"com ordem",ANTERIOR:"da semana passada"}[a.status_semanal]||"formando"}</span></div>
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagDidi(a)} ${tagAntecipada(a)} ${tagsFig(a)}<span class="r">semanal: ${(a.setups||[]).join(" + ")} ${{ORDEM:"com ordem",ANTERIOR:"da semana passada"}[a.status_semanal]||"formando"}</span></div>
       <p class="sit">${situacao(a)}</p>
       <div class="par"><div><h3>Setup do DIDI${tagsDesde(a)}</h3><div></div>${legendaCores([["#e6edf3","MM3"],["#e3b341","MM8"],["#f778ba","MM20"],["#8aa0b8","Bollinger 8,2"]])}</div>
       <div><h3>Médias de 9, 21 e 50 e figuras</h3><div></div>${legendaCores([["#b58af4","MME9"],["#d29922","MME21"],["#7c8cf0","MME50"],...(a.figuras||[]).map(f=>[corFigura(f),f.nome])])}</div></div>`;
@@ -301,13 +315,17 @@ const SAIDAS=[["alvo3","3:1"],["mme21","Fechar abaixo da MME21"],["trix21","TRIX
 const sinal=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"R", dm=s=>s?s.split("-").reverse().slice(0,2).join("/"):"—";
 function renderHist(h,filtro){
   const el=$("hist"); $("secHist").hidden=!h; el.innerHTML=""; if(!h) return;
-  const b=h.backtest, ops=h.ops.filter(filtro);
-  const res=`<table class="res"><thead><tr><th>Saída da segunda metade</th><th>Encerradas</th><th>Acerto</th><th>Ganho médio</th><th>Backtest (${b.n} operações)</th></tr></thead><tbody>${SAIDAS.map(([k,n])=>{const r=h.resumo[k]; return `<tr><td>${n}</td><td>${r.n}</td><td>${r.n?r.acerto+"%":"—"}</td><td class="${r.media>0?"up":r.media<0?"down":""}">${r.n?sinal(r.media):"—"}</td><td>${b[k][0]}%, ${sinal(b[k][1])}</td></tr>`;}).join("")}</tbody></table>`;
+  el.innerHTML=tabHist(h.ops.filter(filtro),h.resumo,h.backtest,"Ainda sem operações. A primeira entra quando um ativo com o gatilho semanal fechado der entrada pelo DIDI no diário.")
+    +(h.ops_ant?`<h3 class="gtit">Entradas antecipadas<small>semana ainda em formação</small></h3><p class="sit">O DIDI deu entrada no diário enquanto o candle semanal, ainda aberto, já mostrava RAPF ou 9.1. Fica separado da regra. A coluna Semana diz se a sexta-feira confirmou o gatilho. Só entram as que a rodada do próprio dia registrou.</p>`
+      +tabHist(h.ops_ant.filter(filtro),h.resumo_ant,h.backtest_ant,"Nenhuma entrada antecipada registrada ainda.",1):"");
+}
+function tabHist(ops,resumo,b,vazio,ant){
+  const res=`<table class="res"><thead><tr><th>Saída da segunda metade</th><th>Encerradas</th><th>Acerto</th><th>Ganho médio</th><th>Backtest (${b.n} operações)</th></tr></thead><tbody>${SAIDAS.map(([k,n])=>{const r=resumo[k]; return `<tr><td>${n}</td><td>${r.n}</td><td>${r.n?r.acerto+"%":"—"}</td><td class="${r.media>0?"up":r.media<0?"down":""}">${r.n?sinal(r.media):"—"}</td><td>${b[k][0]}%, ${sinal(b[k][1])}</td></tr>`;}).join("")}</tbody></table>`;
   const cel=(x,k)=>x.r[k]==null?"<td>—</td>":`<td class="${x.r[k]>0?"up":"down"}${x.fechada[k]?"":" ab"}" title="${x.fechada[k]?"Encerrada em "+dm(x.fechada[k]):"Em aberto, pelo último fechamento"}">${sinal(x.r[k])}</td>`;
   const st={"aguardando":["agu","ordem no próximo pregão"],"nao disparou":["cons","não disparou"],aberta:["ativ","aberta"],parcial:["didi","2:1 feito"],encerrada:["cons","encerrada"],cancelada:["stp","abriu abaixo do stop"]};
-  const tab=ops.length?`<table><thead><tr><th>Ativo</th><th class="e">Situação</th><th>Sinal</th><th title="1 centavo acima da máxima do candle do DIDI">Ordem em</th><th title="Preço da compra. Se abriu acima da ordem, é o da abertura.">Entrada</th><th>Stop</th><th>Alvo 2:1</th><th>Alvo 3:1</th><th>Risco</th>${["3:1","MME21","TRIX/MME21"].map(x=>`<th>Saída ${x}</th>`).join("")}</tr></thead><tbody>${ops.map(x=>{const s=st[x.situacao]||["agu",x.situacao||"—"]; return `<tr><td>${x.ticker.replace(".SA","")} <span class="mkt">${x.market}</span></td><td class="e"><span class="badge ${s[0]}">${s[1]}</span></td><td>${dm(x.data_sinal)}</td><td>${x.maxima==null?"—":fmt(x.maxima+.01)}</td><td>${x.entrada==null?"—":fmt(x.entrada)}</td><td>${fmt(x.stop)}</td><td>${x.alvo_2r==null?"—":fmt(x.alvo_2r)}</td><td>${x.alvo_3r==null?"—":fmt(x.alvo_3r)}</td><td>${x.r_pct==null?"—":x.r_pct.toFixed(1)+"%"}</td>${SAIDAS.map(k=>cel(x,k[0])).join("")}</tr>`;}).join("")}</tbody></table>`
-    :`<p class="sit">Ainda sem operações. A primeira entra quando um ativo com o gatilho semanal fechado der entrada pelo DIDI no diário.</p>`;
-  el.innerHTML=res+tab;
+  const tab=ops.length?`<table><thead><tr><th>Ativo</th><th class="e">Situação</th><th>Sinal</th>${ant?"<th>Semana</th>":""}<th title="1 centavo acima da máxima do candle do DIDI">Ordem em</th><th title="Preço da compra. Se abriu acima da ordem, é o da abertura.">Entrada</th><th>Stop</th><th>Alvo 2:1</th><th>Alvo 3:1</th><th>Risco</th>${["3:1","MME21","TRIX/MME21"].map(x=>`<th>Saída ${x}</th>`).join("")}</tr></thead><tbody>${ops.map(x=>{const s=st[x.situacao]||["agu",x.situacao||"—"]; return `<tr><td>${x.ticker.replace(".SA","")} <span class="mkt">${x.market}</span></td><td class="e"><span class="badge ${s[0]}">${s[1]}</span></td><td>${dm(x.data_sinal)}</td>${ant?`<td class="${x.semana==="sim"?"up":x.semana==="nao"?"down":""}">${{sim:"confirmou",nao:"não confirmou"}[x.semana]||"aberta"}</td>`:""}<td>${x.maxima==null?"—":fmt(x.maxima+.01)}</td><td>${x.entrada==null?"—":fmt(x.entrada)}</td><td>${fmt(x.stop)}</td><td>${x.alvo_2r==null?"—":fmt(x.alvo_2r)}</td><td>${x.alvo_3r==null?"—":fmt(x.alvo_3r)}</td><td>${x.r_pct==null?"—":x.r_pct.toFixed(1)+"%"}</td>${SAIDAS.map(k=>cel(x,k[0])).join("")}</tr>`;}).join("")}</tbody></table>`
+    :`<p class="sit">${vazio}</p>`;
+  return res+tab;
 }
 
 function linhaAtivo(a){

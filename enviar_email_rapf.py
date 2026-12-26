@@ -111,6 +111,10 @@ def monta(agora=None):
         H.append(tabela(["Ativo", "Setor", "Setup", "Compra", "Stop", "2:1", "3:1", "Risco"], [[link(x), html.escape(x.get("setor") or "—"), " + ".join(x["setups"])] + ([n2(x["niveis"][k]) for k in ("entrada", "stop", "alvo2", "alvo3")] + [f"{x['niveis']['r_pct']:.1f}%"]) for x in novas]))
     else: H.append(P("Nenhuma entrada nova hoje."))
     if ainda: H.append(P("Ordens dos últimos dias que dispararam, com o stop ainda não tocado: " + ", ".join(f"{link(x)} (em {dm(x['niveis']['exec_data'])}, a {n2(x['niveis']['entrada'])}, stop {n2(x['niveis']['stop'])})" for x in ainda) + "."))
+    ante = [x for x in dia if x["estado"] == "entrada" and not x.get("aberto") and x.get("niveis") and (x.get("antecipada") or {}).get("semana") == "aberta" and x["niveis"]["r_pct"] <= R_MAX]
+    if ante:
+        conf = {0: 81, 1: 84, 2: 86, 3: 97}; d0 = datetime.date.fromisoformat(ante[0]["niveis"]["data"]).weekday()
+        H.append(P("<b>Antecipadas, fora da regra:</b> os dois gatilhos apareceram com a semana ainda aberta" + (f"; no backtest, {conf[d0]}% das semanas confirmaram com o sinal neste dia" if d0 in conf else "") + ". " + ", ".join(f"{link(x)} (ordem {n2(x['niveis']['entrada'])}, stop {n2(x['niveis']['stop'])})" for x in ante) + "."))
     for i, x in enumerate(novas[:MAX_GRAF]):
         try: imgs[f"g{i}"] = grafico(x)
         except Exception as ex: print(f"  [email] grafico {x['ticker']}: {ex}"); continue

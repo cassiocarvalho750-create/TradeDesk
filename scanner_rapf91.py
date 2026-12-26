@@ -203,6 +203,8 @@ def monta_hora(lista, ant, dados, agora):
         visto.add(t)
         if a["status"] == "ANTERIOR" and not r["vale"]: continue              # gatilho velho sem entrada do DIDI no prazo
         if r.get("niveis"): r["niveis"] = ds.executa(ajusta_stop(r["niveis"], a["stop"]), d, r["aberto"])
+        # DIDI num candle de 1h fechado, com o candle do DIARIO ainda em formacao e ja dando o gatilho (teste_dia_formando.py)
+        r["antecipada"] = bool(r.get("niveis") and not r["vale"] and r["estado"] != "formando" and a["status"] == "FORMANDO" and r["niveis"]["data"][:10] == a["data_sinal"])
         hora.append({**r, "ticker": t, "market": mercado(t), "tv": sc.tv_url(t) + "&interval=60", "setups": a["setups"], "status_diario": a["status"],
                      "data_diario": a["data_sinal"], "entrada_diario": a["entrada"], "stop_diario": a["stop"], **{k: v for k, v in execucao(a, d, agora).items() if a["status"] != "FORMANDO"}})
     for x in hora: x["grupo"] = ordem(x)[0]
