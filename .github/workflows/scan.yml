@@ -20,10 +20,15 @@ on:
         default: "1d"
         type: choice
         options: ["1d", "2h", "4h", "1wk"]
-  # RODADA AUTOMATICA DESLIGADA em 26/12/2026, a pedido: o scanner so roda quando mandado.
-  # Para religar (dias uteis, 15h de Brasilia), tire o # das duas linhas abaixo.
-  # schedule:
-  #   - cron: "0 18 * * 1-5"
+      email:
+        description: "Mandar o e-mail do Semanal e do Diário no fim"
+        required: false
+        default: false
+        type: boolean
+  # Uma rodada por dia util, 19h de Brasilia (22h UTC), depois do fechamento: so as abas Semanal e
+  # Diario do RAPF + 9.1 ("principal"). No fim ela manda o e-mail (enviar_email_rapf.py).
+  schedule:
+    - cron: "0 22 * * 1-5"
 
 permissions:
   contents: write
@@ -189,6 +194,18 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
+      # por ultimo e sem derrubar a publicacao do site se o envio falhar
+      - name: Enviar e-mail do Semanal e do Diario
+        if: ${{ github.event_name == 'schedule' || inputs.email }}
+        continue-on-error: true
+        env:
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_APP_PASS: ${{ secrets.EMAIL_APP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          pip install -q matplotlib
+          python enviar_email_rapf.py
 
   deploy:
     needs: scan
