@@ -27,6 +27,21 @@ def _pivo(l, i, k=3):
     return None
 
 
+def executa(n, d, aberto=False):
+    """O que aconteceu com a ordem do DIDI (compra stop 1 centavo acima da maxima do candle do sinal, valida SO no candle seguinte).
+    d = candles com o ultimo podendo estar aberto. ordem: aguardando | ativada | venceu | cancelada (abriu abaixo do stop).
+    Se abriu acima da ordem, a compra sai na abertura e os alvos sao refeitos a partir dela."""
+    i = int(d.index.get_loc(pd.Timestamp(n["data"]))) + 1
+    if i >= len(d): return {**n, "ordem": "aguardando"}
+    o, h = float(d["Open"].iloc[i]), float(d["High"].iloc[i]); fmt = "%Y-%m-%d %H:%M" if " " in n["data"] else "%Y-%m-%d"
+    if o <= n["stop"]: return {**n, "ordem": "cancelada"}
+    if h < n["entrada"]: return {**n, "ordem": "aguardando" if aberto and i == len(d)-1 else "venceu"}
+    r = {**n, "ordem": "ativada", "exec_data": d.index[i].strftime(fmt), "stop_tocado": bool((d["Low"].iloc[i:] <= n["stop"]).any())}
+    if o > n["entrada"]:
+        q = o - n["stop"]; r.update(gap=True, entrada=round(o, 2), alvo2=round(o+2*q, 2), alvo3=round(o+3*q, 2), r_pct=round(q/o*100, 1))
+    return r
+
+
 def desde(s, largura):
     """Ha quantos candles, contando do ultimo (0 = nele mesmo), cada parte do DIDI esta como esta:
       didi  cima: a MM3 cruzou a MM8 para cima ha X | baixo: cruzou para baixo ha X
@@ -71,12 +86,12 @@ def didi(d, fmt="%Y-%m-%d"):
     r["desde"] = desde(s, bt.bollinger_width(c).values)
     r["forca"] = forca(c, s["adx"], n-1)
     if ha: r["forca_ent"] = forca(c, s["adx"], i)       # entrada de candles atras: a forca que tinha naquele candle
-    low = d["Low"].values.astype(float)
-    def niveis(j):
-        ent = float(c.iloc[j]); sup = _pivo(low, j)
-        if sup is None or sup >= ent: return None
-        q = ent - sup
-        return {"data": d.index[j].strftime(fmt), "entrada": round(ent, 2), "stop": round(sup, 2),
+    low, high = d["Low"].values.astype(float), d["High"].values.astype(float)
+    def niveis(j):               # compra stop 1 centavo acima da maxima do candle do DIDI; stop 1 centavo abaixo do ultimo fundo
+        ent = round(float(high[j]) + 0.01, 2); sup = _pivo(low, j)
+        if sup is None or sup >= float(c.iloc[j]): return None
+        sup = round(sup - 0.01, 2); q = ent - sup
+        return {"data": d.index[j].strftime(fmt), "entrada": ent, "stop": sup, "fech": round(float(c.iloc[j]), 2), "max": round(float(high[j]), 2),
                 "alvo2": round(ent+2*q, 2), "alvo3": round(ent+3*q, 2), "r_pct": round(q/ent*100, 1)}
     if ha is not None and niveis(i): r["niveis"] = niveis(i)
     # todas as entradas dos ultimos pregoes, da mais velha para a mais nova: e daqui que sai o historico
@@ -140,6 +155,7 @@ def avalia(d, mercado, gatilhos=()):
         from registro_sinais import _mercado_fechado, _agora_brt
         r["aberto"] = bool(r["candle"] == _agora_brt().strftime("%Y-%m-%d") and not _mercado_fechado(mercado))
     except Exception: r["aberto"] = False
+    if r.get("niveis"): r["niveis"] = executa(r["niveis"], d, r["aberto"])
     return r
 
 

@@ -2,8 +2,9 @@
 """
 HISTORICO REAL (forward test) das entradas do DIDI no diario, nos ativos com gatilho no semanal.
 Regra combinada em dez/2026:
-  ENTRA   gatilho semanal com a semana FECHADA + entrada do DIDI no diario (candle fechado), na abertura seguinte;
-          uma posicao por ativo
+  ENTRA   gatilho semanal com a semana FECHADA + entrada do DIDI no diario (candle fechado); compra stop 1 centavo
+          acima da maxima do candle do DIDI, valida so no pregao seguinte (se abrir acima, compra na abertura);
+          uma posicao por ativo. Ate 26/12/2026 era na abertura seguinte: +0,38R em 336 operacoes, contra +0,36R em 268
   STOP    1 centavo abaixo do ultimo fundo (pivo 3x3) do diario
   SAIDA   metade no 2:1; ai o stop do resto sobe para a entrada, e o resto sai de TRES jeitos, lado a lado:
             alvo3   no 3:1
@@ -19,7 +20,8 @@ ARQ = os.path.join(DIR, "historico_semanal_didi.csv")
 SAIDAS = ("alvo3", "mme21", "trix21")
 SLIP = 0.001
 R_MIN, R_MAX = 0.005, 0.20
-FIXOS = ["data_sinal", "ticker", "market", "data_gatilho", "setups", "fechamento", "stop", "figuras", "registrado_em"]
+FIXOS = ["data_sinal", "ticker", "market", "data_gatilho", "setups", "fechamento", "maxima", "stop", "figuras", "registrado_em"]
+FIM = ("cancelada", "encerrada", "nao disparou")
 CALC = ["situacao", "data_entrada", "entrada", "alvo_2r", "alvo_3r", "r_pct", "data_2r"] + [f"{k}_{s}" for s in SAIDAS for k in ("r", "fechada", "dias")] + ["atualizado"]
 
 
@@ -57,13 +59,16 @@ def simula(o, h, l, c, sai, i, st):
     return out
 
 
-# backtest da MESMA regra (teste_semanal_didi5.py: 340 operacoes, nov/2020 a set/2026): acerto % e ganho medio em R
-BACKTEST = {"n": 340, "alvo3": [45, 0.37], "mme21": [45, 0.38], "trix21": [45, 0.35]}
+# backtest da MESMA regra (teste_maxima.py: 268 operacoes, nov/2020 a set/2026): acerto % e ganho medio em R
+BACKTEST = {"n": 268, "alvo3": [46, 0.41], "mme21": [46, 0.36], "trix21": [46, 0.35]}
 
 
 def _le():
     if not os.path.exists(ARQ): return []
-    with open(ARQ, encoding="utf-8") as f: return list(csv.DictReader(f))
+    with open(ARQ, encoding="utf-8") as f: L = list(csv.DictReader(f))
+    for x in L:                                              # linha da regra antiga (compra na abertura): recalcula com a ordem na maxima
+        if not x.get("maxima"): x["situacao"] = ""
+    return L
 
 
 def _grava(L):
@@ -71,7 +76,7 @@ def _grava(L):
         w = csv.DictWriter(f, fieldnames=FIXOS + CALC, extrasaction="ignore", restval=""); w.writeheader(); w.writerows(L)
 
 
-def _ativa(x): return x.get("situacao") != "cancelada" and not x.get("fechada_mme21")
+def _ativa(x): return x.get("situacao") not in ("cancelada", "nao disparou") and not x.get("fechada_mme21")
 
 
 def registra(L, dia):
@@ -80,12 +85,12 @@ def registra(L, dia):
     for x in dia:
         for n in x.get("entradas") or []:   # da mais velha para a mais nova
             if x.get("aberto") and n["data"] == x["candle"]: continue            # pregao ainda aberto: espera o fechamento
-            st = round(n["stop"] - 0.01, 2); r = (n["entrada"]-st)/n["entrada"]
+            st = n["stop"]; r = (n["entrada"]-st)/n["entrada"]
             if not R_MIN <= r <= R_MAX: continue
             meus = [y for y in L if y["ticker"] == x["ticker"]]
             if any(y["data_sinal"] == n["data"] or _ativa(y) or (y.get("fechada_mme21") or "") > n["data"] for y in meus): continue
             L.append({"data_sinal": n["data"], "ticker": x["ticker"], "market": x["market"], "data_gatilho": n["gatilho"], "setups": "+".join(n["setups"]),
-                      "fechamento": n["entrada"], "stop": st, "figuras": "; ".join(f"{f['nome']} {f['estado'].lower()}" for f in x.get("figuras") or []), "registrado_em": agora})
+                      "fechamento": n["fech"], "maxima": n["max"], "stop": st, "figuras": "; ".join(f"{f['nome']} {f['estado'].lower()}" for f in x.get("figuras") or []), "registrado_em": agora})
             novos += 1
     return novos
 
@@ -97,10 +102,13 @@ def calcula(x, d):
     k = int(d.index.get_loc(ds)); o, h, l, c = (d[q].values.astype(float) for q in ("Open", "High", "Low", "Close"))
     fator = c[k]/float(x["fechamento"]); st = float(x["stop"])*fator; i = k+1
     esc = fator if abs(fator-1) <= 0.2 else 1.0                              # diferenca grande = desdobramento: mostra o preco de hoje
-    dt = lambda j: d.index[j].strftime("%Y-%m-%d")
-    if i >= len(d): x["situacao"] = "aguardando abertura"; return
-    if o[i] <= st: x.update(situacao="cancelada", data_entrada=dt(i), entrada=round(o[i]/esc, 2)); return
-    e = o[i]; q = e-st; z = simula(o, h, l, c, sinais_saida(d["Close"]), i, st)
+    dt = lambda j: d.index[j].strftime("%Y-%m-%d"); x.update({q: "" for q in CALC if q != "atualizado"})
+    if not x.get("maxima"): x["maxima"] = round(h[k]/esc, 2)
+    ordem = h[k] + 0.01                                                      # compra stop, so no pregao seguinte
+    if i >= len(d): x["situacao"] = "aguardando"; return
+    if o[i] <= st: x.update(situacao="cancelada", data_entrada=dt(i)); return
+    if h[i] < ordem: x["situacao"] = "nao disparou"; return
+    e = max(ordem, o[i]); o = o.copy(); o[i] = e; q = e-st; z = simula(o, h, l, c, sinais_saida(d["Close"]), i, st)
     x.update(data_entrada=dt(i), entrada=round(e/esc, 2), alvo_2r=round((e+2*q)/esc, 2), alvo_3r=round((e+3*q)/esc, 2), r_pct=round(q/e*100, 1),
              data_2r=dt(z["x2"]) if z["x2"] is not None else "")
     for s in SAIDAS:
@@ -109,15 +117,17 @@ def calcula(x, d):
     x["situacao"] = "encerrada" if not ab else "parcial" if z["x2"] is not None else "aberta"
 
 
-def _pendente(x): return x.get("situacao") not in ("cancelada", "encerrada")
+def _pendente(x): return x.get("situacao") not in FIM
 
 
-def atualiza(L, dados=None):
+def atualiza(L, dados=None, cache=None):
     """Baixa os candles dos ativos com operacao em andamento e recalcula. Se um ativo nao baixar, fica o que ja estava."""
     pend = [x for x in L if _pendente(x)]
     if not pend: return
     if dados is None:
-        import scanner as sc; dados = sc.fetch_batch(sorted({x["ticker"] for x in pend}), timeframe="1d")
+        import scanner as sc; cache = {} if cache is None else cache; falta = sorted({x["ticker"] for x in pend} - set(cache))
+        if falta: cache.update({t: None for t in falta}); cache.update(sc.fetch_batch(falta, timeframe="1d"))
+        dados = cache
     try: from registro_sinais import _mercado_fechado, _agora_brt; hoje = _agora_brt().strftime("%Y-%m-%d")
     except Exception: _mercado_fechado, hoje = (lambda m: True), ""
     agora = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -133,9 +143,9 @@ def atualiza(L, dados=None):
 def para_pagina(L):
     num = lambda v: None if v in (None, "") else float(v)
     ops = [{**{k: x.get(k) or "" for k in ("data_sinal", "ticker", "market", "data_gatilho", "setups", "figuras", "situacao", "data_entrada", "data_2r")},
-            **{k: num(x.get(k)) for k in ("fechamento", "stop", "entrada", "alvo_2r", "alvo_3r", "r_pct")},
+            **{k: num(x.get(k)) for k in ("fechamento", "maxima", "stop", "entrada", "alvo_2r", "alvo_3r", "r_pct")},
             "r": {s: num(x.get(f"r_{s}")) for s in SAIDAS}, "fechada": {s: x.get(f"fechada_{s}") or "" for s in SAIDAS}} for x in L]
-    ops.sort(key=lambda x: (x["situacao"] in ("encerrada", "cancelada"), [-int(p) for p in x["data_sinal"].split("-")]))
+    ops.sort(key=lambda x: (x["situacao"] in FIM, [-int(p) for p in x["data_sinal"].split("-")]))
     res = {}
     for s in SAIDAS:
         v = [o["r"][s] for o in ops if o["fechada"][s] and o["r"][s] is not None]
@@ -144,7 +154,10 @@ def para_pagina(L):
 
 
 def roda(dia, dados=None):
-    L = _le(); atualiza(L, dados); n = registra(L, dia)
-    if n: atualiza(L, dados)                    # entrada de dias atras ja sai calculada
+    L = _le(); cache = {}; atualiza(L, dados, cache); n = 0
+    for _ in range(12):                         # uma ordem nova por ativo a cada volta: se ela nao disparou, a proxima entrada do DIDI vale
+        k = registra(L, dia)
+        if not k: break
+        n += k; atualiza(L, dados, cache)
     _grava(L); print(f"  [historico semanal+didi] +{n} entradas, {sum(_pendente(x) for x in L)} em andamento, {len(L)} no total")
     return para_pagina(L)

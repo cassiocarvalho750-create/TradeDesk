@@ -10,6 +10,9 @@ RAPF + 9.1 DIARIO NUMA LISTA SO, COM A ENTRADA DO DIDI NO GRAFICO DE 1 HORA
              (o mesmo desenho da aba semanal: um candle do tempo maior).
   BACKTEST   teste_1h.py, fev/2024 a dez/2026, 658 entradas: -0,05R no 3:1, contra +0,04R da entrada normal do diario
              nos mesmos gatilhos. Stop < 2%: -0,4R. O 1h serve de leitura, nao de motivo para entrar.
+  COMPRA     compra stop 1 centavo acima da maxima do candle de 1h do DIDI, valida so no candle seguinte (desde 26/12/2026).
+             teste_1h_maxima.py, com o stop abaixo: 483 operacoes, +0,08R no 2:1 e +0,15R no 3:1, contra +0,06R e +0,05R
+             comprando na abertura seguinte (663). Diferenca nao conclusiva.
   STOP       ultimo fundo do 1h; se ele fica a menos de 2% da entrada, passa para o stop do diario e os alvos sao
              refeitos (teste_1h_stops.py, 129 casos no RAPF: 2:1 de -0,30R para +0,10R; com 2% ou mais, tanto faz)
 
@@ -188,7 +191,7 @@ def ordem(x):
 
 
 def monta_hora(lista, ant, dados, agora):
-    import scanner as sc
+    import scanner as sc, diario_semanal as ds
     hora, visto = [], set()
     for a in lista + ant:
         t = a["ticker"]; d = dados.get(t)
@@ -199,7 +202,7 @@ def monta_hora(lista, ant, dados, agora):
         if r is None: continue
         visto.add(t)
         if a["status"] == "ANTERIOR" and not r["vale"]: continue              # gatilho velho sem entrada do DIDI no prazo
-        if r.get("niveis"): r["niveis"] = ajusta_stop(r["niveis"], a["stop"])
+        if r.get("niveis"): r["niveis"] = ds.executa(ajusta_stop(r["niveis"], a["stop"]), d, r["aberto"])
         hora.append({**r, "ticker": t, "market": mercado(t), "tv": sc.tv_url(t) + "&interval=60", "setups": a["setups"], "status_diario": a["status"],
                      "data_diario": a["data_sinal"], "entrada_diario": a["entrada"], "stop_diario": a["stop"], **{k: v for k, v in execucao(a, d, agora).items() if a["status"] != "FORMANDO"}})
     for x in hora: x["grupo"] = ordem(x)[0]

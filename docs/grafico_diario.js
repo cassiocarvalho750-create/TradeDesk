@@ -94,5 +94,9 @@
       +(B.lado==="abrindo"?t("v",`BB abriu ${q(B.ha)}`,`As bandas de Bollinger começaram a abrir ${q(B.ha)} e seguem abrindo.${db}`):t("c",`BB fechando ${q(B.ha)}`,`As bandas de Bollinger começaram a fechar ${q(B.ha)}.${db}`))
       +(X.lado==="subindo"?t(ok.adx?"v":"m",`ADX subiu ${q(X.ha)}`,`O ADX virou para cima ${q(X.ha)} e segue subindo. ${ok.adx?"Comprado: vale para a entrada.":X.di?"Mas ainda está abaixo da força vendedora.":"Mas quem manda é a força vendedora (DI− acima do DI+)."}${da}`):t("c",`ADX caindo ${q(X.ha)}`,`O ADX virou para baixo ${q(X.ha)}.${da}`))
       +`</span>`; };
+  // situacao da ordem do DIDI: compra stop 1 centavo acima da maxima do candle do sinal, valida so no candle seguinte (diario_semanal.executa)
+  window.ordemDidi=(n,hora)=>{ if(!n||!n.ordem) return ""; const q=n.exec_data?dt(n.exec_data):"";
+    return n.ordem==="ativada"?`A ordem ${n.gap?"abriu já acima e comprou":"disparou"} ${hora?"no candle de ":"em "}${q}, a ${n2(n.entrada)}${n.stop_tocado?", e o stop já foi tocado":""}.`
+      :n.ordem==="venceu"?"A ordem venceu sem disparar: espere um novo DIDI dentro do prazo.":n.ordem==="cancelada"?"O preço abriu abaixo do stop: ordem cancelada.":`A ordem vale só ${hora?"no próximo candle de 1 hora":"no próximo pregão"}.`; };
   window.legendaCores=l=>`<div class="gt-leg">${l.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 })();

@@ -98,7 +98,7 @@ def monta(agora=None):
     dia = S.get("diario") or []; candle = max([x["candle"] for x in dia] or [""])
     cabe = lambda x: x["vale"] and x.get("niveis") and x["niveis"]["r_pct"] <= R_MAX
     novas = [x for x in dia if x["estado"] == "entrada" and cabe(x) and not x.get("aberto")]
-    ainda = [x for x in dia if x["estado"] == "recente" and cabe(x)]
+    ainda = [x for x in dia if x["estado"] == "recente" and cabe(x) and x["niveis"].get("ordem") == "ativada" and not x["niveis"].get("stop_tocado")]
     H = [f'<html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div style="{FONTE};max-width:900px;margin:auto;color:#1f2328;line-height:1.5">', f'<h1 style="font-size:20px;margin:12px 0 2px">TradeDesk, {dm(hoje)}</h1>']
     aviso = lambda t: f'<p style="background:#fff8c5;border:1px solid #d4a72c;border-radius:6px;padding:9px 12px;font-size:13px;margin:10px 0">{t}</p>'
     if velho: H.append(aviso(f"<b>Atenção:</b> a rodada de hoje não atualizou: {' e '.join(velho)}. Os dados abaixo podem ser antigos."))
@@ -107,10 +107,10 @@ def monta(agora=None):
     # 1) semanal + DIDI no diario
     H.append(T2("Semanal RAPF + 9.1: entradas do DIDI no diário")); imgs = {}
     if novas:
-        H.append(P(f"<b>{len(novas)} ativo(s) com entrada para a próxima abertura.</b> Metade sai no 2:1; o stop do resto sobe para a entrada." + (f" Com 0,5% em cada, seriam {len(novas)*.5:.1f}% de risco: o limite é 6%, contando o que já está aberto.".replace(".", ",", 1) if len(novas) > 6 else "")))
+        H.append(P(f"<b>{len(novas)} ativo(s) com ordem para o próximo pregão.</b> Compra stop 1 centavo acima da máxima do candle do DIDI; se não disparar no dia, cancele. Metade sai no 2:1; o stop do resto sobe para a entrada." + (f" Com 0,5% em cada, seriam {len(novas)*.5:.1f}% de risco: o limite é 6%, contando o que já está aberto.".replace(".", ",", 1) if len(novas) > 6 else "")))
         H.append(tabela(["Ativo", "Setor", "Setup", "Compra", "Stop", "2:1", "3:1", "Risco"], [[link(x), html.escape(x.get("setor") or "—"), " + ".join(x["setups"])] + ([n2(x["niveis"][k]) for k in ("entrada", "stop", "alvo2", "alvo3")] + [f"{x['niveis']['r_pct']:.1f}%"]) for x in novas]))
     else: H.append(P("Nenhuma entrada nova hoje."))
-    if ainda: H.append(P("Ainda no prazo, se o preço não tocou o stop: " + ", ".join(f"{link(x)} (há {x['ha']} pregão(ões), compra {n2(x['niveis']['entrada'])}, stop {n2(x['niveis']['stop'])})" for x in ainda) + "."))
+    if ainda: H.append(P("Ordens dos últimos dias que dispararam, com o stop ainda não tocado: " + ", ".join(f"{link(x)} (em {dm(x['niveis']['exec_data'])}, a {n2(x['niveis']['entrada'])}, stop {n2(x['niveis']['stop'])})" for x in ainda) + "."))
     for i, x in enumerate(novas[:MAX_GRAF]):
         try: imgs[f"g{i}"] = grafico(x)
         except Exception as ex: print(f"  [email] grafico {x['ticker']}: {ex}"); continue
@@ -135,7 +135,7 @@ def monta(agora=None):
     M = {x["ticker"]: x for x in D.get("hora") or []}; L = D.get("ativos") or []; ordn = [a for a in L if a["status"] == "ORDEM"]; form = [a for a in L if a["status"] != "ORDEM"]
     H.append(T2(f"Diário RAPF + 9.1: {len(ordn)} ordem(ns)"))
     if ordn:
-        H.append(P("Compra stop só no próximo pregão. O DIDI no 1h é leitura: no backtest ele não melhorou a entrada."))
+        H.append(P("Compra stop só no próximo pregão. Pelo DIDI no 1h, a compra fica 1 centavo acima da máxima do candle de 1h, só no candle seguinte; no backtest, a vantagem sobre a ordem do diário não ficou comprovada."))
         H.append(tabela(["Ativo", "Setup", "Entrada", "Stop", "2:1", "3:1", "Risco", "DIDI no 1h"], [[link(a), " + ".join(a["setups"]), n2(a["ent_graf"]), n2(a["stop"]), n2(a["alvo2_graf"]), n2(a["alvo3_graf"]), f"{(a['ent_graf']-a['stop'])/a['ent_graf']*100:.1f}%", didi(M.get(a["ticker"]), H1)] for a in ordn]))
     else: H.append(P("Nenhum gatilho hoje."))
     if form: H.append(P("Formando: " + ", ".join(link(a) for a in form) + "."))

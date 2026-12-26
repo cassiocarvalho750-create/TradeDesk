@@ -182,13 +182,13 @@
 
 <div class="secao" id="secDia" hidden>
   <h2>Os mesmos ativos no diário</h2>
-  <p>A entrada do DIDI vale até o fim da semana seguinte ao gatilho semanal. Primeiro quem tem a Bollinger abrindo hoje, com DIDI e ADX a favor. Depois quem já tinha Bollinger e DIDI abertos e o ADX entrou hoje. Por último, os demais. Em cada grupo, quem tem entrada completa vem antes. É uma ordem de leitura: no backtest o primeiro grupo não rendeu mais que os outros. <span id="resDia"></span></p>
+  <p><b>Compra:</b> 1 centavo acima da máxima do candle em que o DIDI deu a entrada, só no pregão seguinte. Se não disparar, a ordem é cancelada e vale o próximo DIDI, até o fim da semana seguinte ao gatilho semanal. <b>Stop:</b> 1 centavo abaixo do último fundo do diário. Primeiro quem tem a Bollinger abrindo hoje, com DIDI e ADX a favor. Depois quem já tinha Bollinger e DIDI abertos e o ADX entrou hoje. Por último, os demais. Em cada grupo, quem tem entrada completa vem antes. É uma ordem de leitura: no backtest o primeiro grupo não rendeu mais que os outros. <span id="resDia"></span></p>
 </div>
 <div class="graficos dia" id="diario"></div>
 
 <div class="secao" id="secHist" hidden>
   <h2>Histórico real das entradas do DIDI</h2>
-  <p>Entra na abertura seguinte ao sinal, com o stop 1 centavo abaixo do último fundo do diário e uma posição por ativo. Metade sai no 2:1, o stop do resto sobe para a entrada, e o resto é acompanhado por três saídas diferentes. O resultado que ainda está em aberto aparece mais apagado.</p>
+  <p>É uma simulação da regra com preços reais, não as operações que você fez. As de antes de 26/12/2026 foram calculadas depois do fato. Compra 1 centavo acima da máxima do candle do DIDI, só no pregão seguinte, com o stop 1 centavo abaixo do último fundo do diário e uma posição por ativo. Metade sai no 2:1, o stop do resto sobe para a entrada, e o resto é acompanhado por três saídas diferentes. O resultado que ainda está em aberto aparece mais apagado.</p>
 </div>
 <div class="hist" id="hist"></div>
 
@@ -197,7 +197,7 @@
   <b>O gatilho não é o que faz ganhar:</b> comprar uma semana qualquer dos mesmos ativos, com o mesmo stop e os mesmos alvos, rendeu +0,54R. O ganho vem de segurar por mais tempo ativos em tendência de alta. O gatilho serve para organizar a entrada.<br>
   <b>Médias empilhadas:</b> +0,55R (512 operações), contra +0,25R das demais (118). A diferença pode ser acaso. Com a 21 abaixo da 50 houve só 11 casos.<br>
   <b>Risco:</b> o stop fica em média a 12% da entrada e são aceitos até 30%. Com o mesmo risco por operação, a posição é bem menor que no diário.<br>
-  <b>DIDI no diário:</b> comprar a entrada do DIDI que surge na semana seguinte ao gatilho, com uma posição por ativo e metade no 2:1, rendeu de +0,35R a +0,38R, conforme a saída do resto (340 operações, 45% de acerto). As três saídas empatam. 2022 perdeu cerca de 0,3R por operação e 2025 ficou no zero. As figuras são só leitura: no backtest do DIDI elas não melhoraram o resultado.<br>
+  <b>DIDI no diário:</b> comprar 1 centavo acima da máxima do candle do DIDI, só no pregão seguinte, com uma posição por ativo e metade no 2:1, rendeu de +0,35R a +0,41R, conforme a saída do resto (268 operações, 46% de acerto). As três saídas empatam. Comprar direto na abertura deu o mesmo por operação, +0,35R a +0,38R (336): a ordem dispara em 2 de cada 3 sinais. 2022 perdeu cerca de 0,4R por operação e 2025 ficou no zero. As figuras são só leitura: no backtest do DIDI elas não melhoraram o resultado.<br>
   <b>Atenção:</b> a cesta só tem empresas que existem hoje, e isso pesa mais em operações longas como estas. O mesmo gatilho sem o filtro do mensal rendeu +0,57R.<br>
   Os sinais ficam gravados em historico_semanal_rapf.csv. Sinais técnicos para análise própria. Não é recomendação de investimento.
 </footer>
@@ -268,7 +268,7 @@ function tagDidi(a){
 const tagsFig=a=>(a.figuras||[]).map(f=>`<span class="badge fig" style="color:${corFigura(f)}" title="${f.lado==="venda"?"Figura de topo: alerta contra a compra":"Figura a favor da compra"}. Detecção automática, confira no gráfico.">${f.nome} ${f.estado==="ROMPEU"?(f.ha?"rompeu há "+pregoes(f.ha):"rompeu"):"formando"}</span>`).join(" ");
 function situacao(a){
   const t=[], n=a.niveis;
-  if(n){ t.push(`Entrada do DIDI em ${n.data.split("-").reverse().slice(0,2).join("/")}: compra a ${fmt(n.entrada)}, stop no último pivô em ${fmt(n.stop)} (risco ${n.r_pct.toFixed(1)}%), alvos ${fmt(n.alvo2)} (2:1) e ${fmt(n.alvo3)} (3:1).`);
+  if(n){ t.push(`Entrada do DIDI em ${n.data.split("-").reverse().slice(0,2).join("/")}: compra stop em ${fmt(n.entrada)}${n.gap?" (preço da abertura)":", 1 centavo acima da máxima do candle"}, stop abaixo do último fundo em ${fmt(n.stop)} (risco ${n.r_pct.toFixed(1)}%), alvos ${fmt(n.alvo2)} (2:1) e ${fmt(n.alvo3)} (3:1).`); t.push(ordemDidi(n));
     if(a.cruz_ha>5) t.push(`Cruzamento antigo, de ${pregoes(a.cruz_ha)} antes.`); }
   if(a.estado!=="entrada"){ const falta=[["didi",faltaDidi(a,"pregões")],["bb","Bollinger abrindo"],["adx","ADX comprado e subindo"],["candle","candle de alta"]].filter(x=>!a.ok[x[0]]).map(x=>x[1]);
     if(falta.length) t.push(`${n?"No último candle falta":"Para o DIDI falta"}: ${falta.join(", ")}.`); }
@@ -304,8 +304,8 @@ function renderHist(h,filtro){
   const b=h.backtest, ops=h.ops.filter(filtro);
   const res=`<table class="res"><thead><tr><th>Saída da segunda metade</th><th>Encerradas</th><th>Acerto</th><th>Ganho médio</th><th>Backtest (${b.n} operações)</th></tr></thead><tbody>${SAIDAS.map(([k,n])=>{const r=h.resumo[k]; return `<tr><td>${n}</td><td>${r.n}</td><td>${r.n?r.acerto+"%":"—"}</td><td class="${r.media>0?"up":r.media<0?"down":""}">${r.n?sinal(r.media):"—"}</td><td>${b[k][0]}%, ${sinal(b[k][1])}</td></tr>`;}).join("")}</tbody></table>`;
   const cel=(x,k)=>x.r[k]==null?"<td>—</td>":`<td class="${x.r[k]>0?"up":"down"}${x.fechada[k]?"":" ab"}" title="${x.fechada[k]?"Encerrada em "+dm(x.fechada[k]):"Em aberto, pelo último fechamento"}">${sinal(x.r[k])}</td>`;
-  const st={"aguardando abertura":["agu","aguardando abertura"],aberta:["ativ","aberta"],parcial:["didi","2:1 feito"],encerrada:["cons","encerrada"],cancelada:["stp","abriu abaixo do stop"]};
-  const tab=ops.length?`<table><thead><tr><th>Ativo</th><th class="e">Situação</th><th>Sinal</th><th>Entrada</th><th>Stop</th><th>Alvo 2:1</th><th>Alvo 3:1</th><th>Risco</th>${["3:1","MME21","TRIX/MME21"].map(x=>`<th>Saída ${x}</th>`).join("")}</tr></thead><tbody>${ops.map(x=>{const s=st[x.situacao]||["agu",x.situacao||"—"]; return `<tr><td>${x.ticker.replace(".SA","")} <span class="mkt">${x.market}</span></td><td class="e"><span class="badge ${s[0]}">${s[1]}</span></td><td>${dm(x.data_sinal)}</td><td>${fmt(x.entrada)}</td><td>${fmt(x.stop)}</td><td>${fmt(x.alvo_2r)}</td><td>${fmt(x.alvo_3r)}</td><td>${x.r_pct==null?"—":x.r_pct.toFixed(1)+"%"}</td>${SAIDAS.map(k=>cel(x,k[0])).join("")}</tr>`;}).join("")}</tbody></table>`
+  const st={"aguardando":["agu","ordem no próximo pregão"],"nao disparou":["cons","não disparou"],aberta:["ativ","aberta"],parcial:["didi","2:1 feito"],encerrada:["cons","encerrada"],cancelada:["stp","abriu abaixo do stop"]};
+  const tab=ops.length?`<table><thead><tr><th>Ativo</th><th class="e">Situação</th><th>Sinal</th><th title="1 centavo acima da máxima do candle do DIDI">Ordem em</th><th title="Preço da compra. Se abriu acima da ordem, é o da abertura.">Entrada</th><th>Stop</th><th>Alvo 2:1</th><th>Alvo 3:1</th><th>Risco</th>${["3:1","MME21","TRIX/MME21"].map(x=>`<th>Saída ${x}</th>`).join("")}</tr></thead><tbody>${ops.map(x=>{const s=st[x.situacao]||["agu",x.situacao||"—"]; return `<tr><td>${x.ticker.replace(".SA","")} <span class="mkt">${x.market}</span></td><td class="e"><span class="badge ${s[0]}">${s[1]}</span></td><td>${dm(x.data_sinal)}</td><td>${x.maxima==null?"—":fmt(x.maxima+.01)}</td><td>${x.entrada==null?"—":fmt(x.entrada)}</td><td>${fmt(x.stop)}</td><td>${x.alvo_2r==null?"—":fmt(x.alvo_2r)}</td><td>${x.alvo_3r==null?"—":fmt(x.alvo_3r)}</td><td>${x.r_pct==null?"—":x.r_pct.toFixed(1)+"%"}</td>${SAIDAS.map(k=>cel(x,k[0])).join("")}</tr>`;}).join("")}</tbody></table>`
     :`<p class="sit">Ainda sem operações. A primeira entra quando um ativo com o gatilho semanal fechado der entrada pelo DIDI no diário.</p>`;
   el.innerHTML=res+tab;
 }
