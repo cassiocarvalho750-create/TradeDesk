@@ -97,6 +97,6 @@
   // situacao da ordem do DIDI: compra stop 1 centavo acima da maxima do candle do sinal, valida so no candle seguinte (diario_semanal.executa)
   window.ordemDidi=(n,hora)=>{ if(!n||!n.ordem) return ""; const q=n.exec_data?dt(n.exec_data):"";
     return n.ordem==="ativada"?`A ordem ${n.gap?"abriu já acima e comprou":"disparou"} ${hora?"no candle de ":"em "}${q}, a ${n2(n.entrada)}${n.stop_tocado?", e o stop já foi tocado":""}.`
-      :n.ordem==="venceu"?"A ordem venceu sem disparar: espere um novo DIDI dentro do prazo.":n.ordem==="cancelada"?"O preço abriu abaixo do stop: ordem cancelada.":`A ordem vale só ${hora?"no próximo candle de 1 hora":"no próximo pregão"}.`; };
+      :n.ordem==="venceu"?"A ordem venceu sem disparar: espere um novo DIDI dentro do prazo.":n.ordem==="cancelada"?"O preço abriu abaixo do stop: ordem cancelada.":`A ordem vale só ${hora?"no próximo candle de "+(hora===true?"1 hora":hora):"no próximo pregão"}.`; };
   window.legendaCores=l=>`<div class="gt-leg">${l.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 })();

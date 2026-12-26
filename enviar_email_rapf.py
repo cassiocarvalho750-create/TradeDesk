@@ -77,7 +77,7 @@ def grafico(a):
 
 # ---------------------------------------------------------------- texto
 DIDI = {"entrada": "entrada", "recente": "há {} pregão|pregões", "radar": "radar", "nao": "—"}
-H1 = {"entrada": "entrada no 1h", "formando": "dando entrada", "recente": "há {} candle|candles", "radar": "radar", "nao": "—"}
+H1 = {"entrada": "entrada", "formando": "dando entrada", "recente": "há {} candle|candles", "radar": "radar", "nao": "—"}
 
 
 def didi(x, T):
@@ -139,8 +139,8 @@ def monta(agora=None):
     M = {x["ticker"]: x for x in D.get("hora") or []}; L = D.get("ativos") or []; ordn = [a for a in L if a["status"] == "ORDEM"]; form = [a for a in L if a["status"] != "ORDEM"]
     H.append(T2(f"Diário RAPF + 9.1: {len(ordn)} ordem(ns)"))
     if ordn:
-        H.append(P("Compra stop só no próximo pregão. Pelo DIDI no 1h, a compra fica 1 centavo acima da máxima do candle de 1h, só no candle seguinte; no backtest, a vantagem sobre a ordem do diário não ficou comprovada."))
-        H.append(tabela(["Ativo", "Setup", "Entrada", "Stop", "2:1", "3:1", "Risco", "DIDI no 1h"], [[link(a), " + ".join(a["setups"]), n2(a["ent_graf"]), n2(a["stop"]), n2(a["alvo2_graf"]), n2(a["alvo3_graf"]), f"{(a['ent_graf']-a['stop'])/a['ent_graf']*100:.1f}%", didi(M.get(a["ticker"]), H1)] for a in ordn]))
+        H.append(P("Compra stop só no próximo pregão. Pelo DIDI no 1h ou no 4h, a compra fica 1 centavo acima da máxima do candle do DIDI, só no candle seguinte; no backtest, a vantagem sobre a ordem do diário não ficou comprovada."))
+        H.append(tabela(["Ativo", "Setup", "Entrada", "Stop", "2:1", "3:1", "Risco", "DIDI no 1h", "DIDI no 4h"], [[link(a), " + ".join(a["setups"]), n2(a["ent_graf"]), n2(a["stop"]), n2(a["alvo2_graf"]), n2(a["alvo3_graf"]), f"{(a['ent_graf']-a['stop'])/a['ent_graf']*100:.1f}%", didi(M.get(a["ticker"]), H1), didi((M.get(a["ticker"]) or {}).get("h4"), H1)] for a in ordn]))
     else: H.append(P("Nenhum gatilho hoje."))
     if form: H.append(P("Formando: " + ", ".join(link(a) for a in form) + "."))
     H.append(f'<p style="margin:24px 0 6px"><a href="{SITE}TradeDeskSemanalRAPF.html" style="color:#0969da">Abrir o Semanal</a> &nbsp; <a href="{SITE}TradeDeskRAPF.html" style="color:#0969da">Abrir o Diário</a></p><p style="font-size:12px;color:#57606a">Sinais técnicos para análise própria. Não é recomendação de investimento.</p></div></body></html>')

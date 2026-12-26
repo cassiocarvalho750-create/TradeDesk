@@ -68,7 +68,7 @@ def forca(c, adx, i):
             "adx": round(float(a[i]), 1) if ok(a[i]) else None, "pts": round(float(a[i]-a[i-1]), 1) if ok(a[i], a[i-1]) else None}
 
 
-def didi(d, fmt="%Y-%m-%d"):
+def didi(d, fmt="%Y-%m-%d", janela=JANELA_HIST):
     """Situacao do DIDI no ultimo candle + series para desenhar. Serve para qualquer tempo grafico."""
     import bt_engine as bt
     d = d.tail(600); c = d["Close"]; n = len(d)
@@ -95,7 +95,7 @@ def didi(d, fmt="%Y-%m-%d"):
                 "alvo2": round(ent+2*q, 2), "alvo3": round(ent+3*q, 2), "r_pct": round(q/ent*100, 1)}
     if ha is not None and niveis(i): r["niveis"] = niveis(i)
     # todas as entradas dos ultimos pregoes, da mais velha para a mais nova: e daqui que sai o historico
-    r["_ent"] = [v for v in (niveis(j) for j in range(n-JANELA_HIST, n) if b["signal_win"][j]) if v]
+    r["_ent"] = [v for v in (niveis(j) for j in range(max(0, n-janela), n) if b["signal_win"][j]) if v]
     m = {k: bt.sma(c, k) for k in (3, 8, 20)}; sd = c.rolling(8).std()
     r["_s"] = {"m3": m[3], "m8": m[8], "m20": m[20], "bs": m[8]+2*sd, "bi": m[8]-2*sd, "dc": (m[3]/m[8]-1)*100, "dl": (m[20]/m[8]-1)*100,
                "adx": s["adx"], "dip": s["dip"], "dim": s["dim"]}

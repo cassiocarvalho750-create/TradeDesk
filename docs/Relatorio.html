@@ -40,7 +40,7 @@
   .gloss{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:26px;padding-top:10px} .gloss b{color:var(--ink)} .gloss p{max-width:none;margin:3px 0}
   @media(max-width:560px){.folha{padding:16px 16px 40px}.barra>div{padding:10px 16px}.fim{margin-left:0}}
   @media print{@page{size:A4;margin:11mm 12mm}.barra{display:none}.folha{max-width:none;padding:0}body{font-size:12.5px;line-height:1.45}h1{font-size:21px}h2{font-size:15px;margin:9px 0 1px}.resumo{font-size:14px;margin:8px 0 9px}.plano b{font-size:15px}.plano div{padding:6px 9px}
-    *{outline:none!important}figure,.regras,.bloco{break-inside:avoid}h2{break-after:avoid}.dupla{grid-template-columns:1fr 1fr;gap:4px 16px}.plano{grid-template-columns:repeat(6,1fr)}.regras{grid-template-columns:1fr 1fr}.gloss{font-size:11px;margin-top:12px}.nota:empty{display:none}.nota{min-height:0}.semnota{display:none}h3{font-size:12.5px;margin:2px 0 0}.l1h{font-size:12px}.l1h .regras{grid-template-columns:1fr}.l1h li{margin:1px 0}}
+    *{outline:none!important}figure,.regras,.bloco{break-inside:avoid}h2{break-after:avoid}.dupla{grid-template-columns:1fr 1fr;gap:4px 16px}.plano{grid-template-columns:repeat(6,1fr)}.regras{grid-template-columns:1fr 1fr;gap:0 18px}.regras li{margin:1px 0}.gloss{font-size:11px;margin-top:7px;padding-top:5px}.nota:empty{display:none}.nota{min-height:0}.semnota{display:none}h3{font-size:12.5px;margin:2px 0 0}.l1h{font-size:12px}.l1h .regras{grid-template-columns:1fr}.l1h li{margin:1px 0}}
 </style>
 </head>
 <body>
@@ -107,19 +107,21 @@ function ordemDidi(n,hora){
   const q=n.exec_data?dm(n.exec_data):"";
   return n.ordem==="ativada"?`A ordem ${n.gap?"abriu já acima e comprou":"disparou"} ${hora?"no candle de ":"em "}${q}, a ${nf(n.entrada)}${n.stop_tocado?", e o stop já foi tocado":""}.`
     :n.ordem==="venceu"?"Ela venceu sem disparar: espere um novo DIDI dentro do prazo.":n.ordem==="cancelada"?"O preço abriu abaixo do stop, então ela foi cancelada."
-    :`Ela vale só ${hora?"no próximo candle de 1 hora":"no próximo pregão"}; se não disparar, é cancelada.`;
+    :`Ela vale só ${hora?"no próximo candle de "+hora:"no próximo pregão"}; se não disparar, é cancelada.`;
 }
 
-/* ---------- leitura do 1 hora (aba Diario): DIDI pronto ou o que falta, e as figuras ---------- */
-function leitura1h(){
-  if(!D) return `<p class="aviso">O gráfico de 1 hora deste ativo não veio na última rodada.</p>`;
+/* ---------- leitura do 1 hora e do 4 horas (aba Diario): DIDI pronto ou o que falta, e as figuras ---------- */
+const fonte=tp=>D0&&(tp==="4 horas"?(D0.h4?{...D0,niveis:null,forca_ent:null,...D0.h4,h4:null}:null):D0);
+function leitura(tp,curta){      // curta = so o texto, para o tempo que nao e o da entrada
+  const D=fonte(tp);
+  if(!D) return `<p class="aviso">O gráfico de ${tp} deste ativo não veio na última rodada.</p>`;
   const q=D.desde||{}, ok=D.ok||{}, F=D.forca||{}, n=D.niveis, ca=k=>k===0?"no último candle":`há ${k} candle${k>1?"s":""}`, sn=(v,d)=>(v>0?"+":v<0?"−":"")+nf(Math.abs(v),d);
   const falta=[ok.didi?"":!q.didi||q.didi.lado!=="cima"?"a média de 3 cruzar a de 8 para cima":q.didi.ha>10?"um cruzamento novo da média de 3 com a de 8":"a média de 3 voltar a subir",ok.bb?"":"a Bollinger abrir",ok.adx?"":"o ADX subir com os compradores no comando",ok.candle?"":"um candle de alta"].filter(Boolean);
   let s;
-  if(D.estado==="formando") s=`<b>O DIDI está dando entrada no candle de 1 hora que ainda está aberto.</b> Só vale se o candle fechar assim.`;
-  else if(n&&D.vale) s=`<b>O DIDI deu entrada no 1 hora em ${dm(n.data)}, dentro do prazo.</b> O preço ganhou direção, velocidade e força ao mesmo tempo. A ordem de compra fica em ${nf(n.gap?n.max+.01:n.entrada)}, 1 centavo acima da máxima desse candle, com stop em ${nf(n.stop)}. ${ordemDidi(n,true)}`;
-  else if(n) s=`<b>O DIDI deu entrada no 1 hora em ${dm(n.data)}, mas fora do prazo.</b> ${S&&S.status==="FORMANDO"?"O gatilho do diário ainda não fechou.":n.data.slice(0,10)<=(D.data_diario||"")?"Ela saiu antes de o gatilho do diário fechar.":"O prazo terminava no fim do pregão seguinte ao gatilho."}`;
-  else s=`<b>O 1 hora ainda não deu entrada pelo DIDI.</b>`;
+  if(D.estado==="formando") s=`<b>O DIDI está dando entrada no candle de ${tp} que ainda está aberto.</b> Só vale se o candle fechar assim.`;
+  else if(n&&D.vale) s=`<b>O DIDI deu entrada no ${tp} em ${dm(n.data)}, dentro do prazo.</b> O preço ganhou direção, velocidade e força ao mesmo tempo. A ordem de compra fica em ${nf(n.gap?n.max+.01:n.entrada)}, 1 centavo acima da máxima desse candle, com stop em ${nf(n.stop)}. ${ordemDidi(n,tp)}`;
+  else if(n) s=`<b>O DIDI deu entrada no ${tp} em ${dm(n.data)}, mas fora do prazo.</b> ${S&&S.status==="FORMANDO"?"O gatilho do diário ainda não fechou.":n.data.slice(0,10)<=(D.data_diario||"")?"Ela saiu antes de o gatilho do diário fechar.":"O prazo terminava no fim do pregão seguinte ao gatilho."}`;
+  else s=`<b>O ${tp} ainda não deu entrada pelo DIDI.</b>`;
   if(D.estado!=="entrada"&&D.estado!=="formando"&&falta.length) s+=` ${n?"No último candle falta":"Falta"} ${lista(falta)}.`;
   const li=(c,x)=>`<li class="${c}">${x}</li>`, I=[];
   if(q.didi) I.push(li(ok.didi?"ok":"nao",`DIDI: média de 3 ${q.didi.lado==="cima"?"acima":"abaixo"} da de 8, cruzou ${ca(q.didi.ha)}`));
@@ -127,16 +129,18 @@ function leitura1h(){
   if(q.adx) I.push(li(ok.adx?"ok":"nao",`ADX${F.adx==null?"":` em ${nf(F.adx,1)}`}: ${q.adx.lado==="subindo"?"virou para cima":"virou para baixo"} ${ca(q.adx.ha)}${F.pts==null?"":` (${sn(F.pts,1)} pts no último)`}, ${q.adx.di?"compradores":"vendedores"} no comando`));
   I.push(li(ok.candle?"ok":"nao",ok.candle?"Último candle é de alta":"Último candle não é de alta"));
   const G=(D.figuras||[]).map(f=>{ const v=f.lado==="venda", r=f.estado==="ROMPEU"; return li(v?(r?"nao":"info"):(r?"ok":"info"),`<b>${esc(f.nome)}</b>, ${v?"contra":"a favor da"} ${v?"a compra":"compra"}: ${r?`já ${v?"perdeu":"rompeu"} ${nf(f.nivel)}`:`em formação, confirma ${v?"abaixo":"acima"} de ${nf(f.nivel)}, a ${nf(Math.abs(f.dist),1)}% do preço`}`); });
-  return `<p>${s}</p><div class="dupla l1h"><div><h3>DIDI no candle de ${dm(D.candle)}</h3><ul class="regras">${I.join("")}</ul></div><div><h3>Figuras no 1 hora</h3>${G.length?`<ul class="regras">${G.join("")}</ul>`:"<p>Nenhuma figura em formação.</p>"}</div></div>`;
+  if(curta){ const g=(D.figuras||[]).map(f=>`${esc(f.nome)}, ${f.lado==="venda"?"contra a compra":"a favor da compra"}, ${f.estado==="ROMPEU"?`já ${f.lado==="venda"?"perdeu":"rompeu"}`:`confirma ${f.lado==="venda"?"abaixo":"acima"} de`} ${nf(f.nivel)}`); return `<p>${s} ${g.length?`Figuras: ${g.join("; ")}.`:"Nenhuma figura em formação."}</p>`; }
+  return `<p>${s}</p><div class="dupla l1h"><div><h3>DIDI no candle de ${dm(D.candle)}</h3><ul class="regras">${I.join("")}</ul></div><div><h3>Figuras no ${tp}</h3>${G.length?`<ul class="regras">${G.join("")}</ul>`:"<p>Nenhuma figura em formação.</p>"}</div></div>`;
 }
 
-let P,S,D,R;           // painel, gatilho, entrada pelo DIDI, candles do mensal/semanal
+let P,S,D,D0,R;        // D0 = leitura do 1 hora como veio; D = o tempo escolhido em "Entrada por" | painel, gatilho, entrada pelo DIDI, candles do mensal/semanal
 const chave="relatorio_"+ABA+"_"+T, mem={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
 const moeda=()=>(S||D).market==="B3"?"R$":"US$";
 
 function monta(){
-  const didi=$("modo").value==="didi", n=didi?D.niveis:null, ent=num($("ent").value), stp=num($("stp").value), cap=num($("cap").value), ris=num($("ris").value), q=ent-stp, sem=ABA==="semanal", M=moeda();
-  const setups=lista((S||D).setups), $f=v=>M+" "+nf(v,v>=1000?0:2), TF=sem?"diário":"gráfico de 1 hora";
+  const modo=$("modo").value, didi=modo!=="ordem", TP=modo==="didi4"?"4 horas":"1 hora"; if(ABA==="diario") D=fonte(TP);
+  const n=didi?D.niveis:null, ent=num($("ent").value), stp=num($("stp").value), cap=num($("cap").value), ris=num($("ris").value), q=ent-stp, sem=ABA==="semanal", M=moeda();
+  const setups=lista((S||D).setups), $f=v=>M+" "+nf(v,v>=1000?0:2), TF=sem?"diário":"gráfico de "+TP;
   if(!(q>0)||!(cap>0)||!(ris>0)){ $("folha").innerHTML=`<p class="aviso">Confira os números na barra: o stop precisa ficar abaixo da compra, e o capital e o risco precisam ser maiores que zero.</p>`; return; }
   const a2=ent+2*q, a3=ent+3*q, perda=cap*ris/100, qtd=Math.floor(perda/q), rp=q/ent*100;
   // mensal: vale o ultimo mes fechado
@@ -151,9 +155,9 @@ function monta(){
     r(S&&S.status==="FORMANDO"?"nao":"ok",S&&S.status==="FORMANDO"?`Semanal: gatilho ${setups} ainda se formando, a semana não fechou`:`Semanal: gatilho ${setups} com a semana fechada`);
     if(didi) r(D.vale?"ok":"nao",D.vale?"Diário: entrada do DIDI dentro do prazo":D.antecipada?({aberta:"Diário: entrada antecipada, a semana ainda não fechou",sim:"Diário: entrada antecipada, mas a semana depois confirmou",nao:"Diário: entrada antecipada, e a semana não confirmou"})[D.antecipada.semana]:"Diário: entrada do DIDI fora do prazo do gatilho semanal"); else r("info","Entrada pela ordem do semanal, sem esperar o DIDI no diário"); r(rp<=(didi?20:30)?"ok":"nao",`Stop a ${nf(rp,1)}% da compra (limite de ${didi?20:30}%)`);
   }else{ r("ok","Semanal: tendência de alta pelo filtro do scanner"); r(S&&S.status==="FORMANDO"?"nao":"ok",S&&S.status==="FORMANDO"?`Diário: gatilho ${setups} ainda se formando`:`Diário: gatilho ${setups} com o candle fechado`);
-    if(didi){ r(D.vale?"ok":"nao",D.vale?"1 hora: entrada do DIDI dentro do prazo":D.antecipada?"1 hora: entrada antecipada, o candle do diário ainda não fechou":"1 hora: entrada do DIDI fora do prazo do gatilho diário"); r(rp>=2?"ok":"nao",`Stop a ${nf(rp,1)}% da compra (mínimo de 2%)`); } else { r(rp<=15?"ok":"nao",`Stop a ${nf(rp,1)}% da compra (limite de 15%)`); if(D) r("info",D.niveis&&D.vale&&D.estado!=="formando"?"1 hora: o DIDI também deu entrada dentro do prazo":D.estado==="formando"?"1 hora: o DIDI está se formando no candle aberto":D.niveis?"1 hora: o DIDI deu entrada fora do prazo":"1 hora: sem entrada pelo DIDI"); } }
+    if(didi){ r(D.vale?"ok":"nao",TP+(D.vale?": entrada do DIDI dentro do prazo":D.antecipada?": entrada antecipada, o candle do diário ainda não fechou":": entrada do DIDI fora do prazo do gatilho diário")); r(rp>=2?"ok":"nao",`Stop a ${nf(rp,1)}% da compra (mínimo de 2%)`); } else { r(rp<=15?"ok":"nao",`Stop a ${nf(rp,1)}% da compra (limite de 15%)`); ["1 hora","4 horas"].forEach(t=>{ const y=fonte(t); if(y) r("info",t+(y.niveis&&y.vale&&y.estado!=="formando"?": o DIDI também deu entrada dentro do prazo":y.estado==="formando"?": o DIDI está se formando no candle aberto":y.niveis?": o DIDI deu entrada fora do prazo":": sem entrada pelo DIDI")); }); } }
   r(antes.length?"info":"ok",antes.length?`Há resistência antes do primeiro alvo, em ${nf(antes[0].v)}`:"Nenhum topo anterior no caminho até o primeiro alvo");
-  if(contra.length) r("info",`Figura contra a compra${sem?"":" no 1 hora"}: ${lista(contra.map(f=>f.nome))}`);
+  if(contra.length) r("info",`Figura contra a compra${sem?"":" no "+TP}: ${lista(contra.map(f=>f.nome))}`);
   const od=didi?n.ordem:S&&S.execucao, espera=!od||od==="aguardando"||od==="—";
   if(didi){ if(od==="venceu"||od==="cancelada") r("nao",od==="venceu"?"Ordem do DIDI vencida: não disparou no candle seguinte":"Ordem do DIDI cancelada: o preço abriu abaixo do stop"); else if(od==="ativada") r(n.stop_tocado?"nao":"info",n.stop_tocado?"A ordem disparou, mas o stop já foi tocado":`Ordem do DIDI já disparou em ${dm(n.exec_data)}`); }
   const fora=reg.filter(x=>x[0]==="nao");
@@ -182,15 +186,17 @@ function monta(){
   const m=n&&n.data, gDidi=mk=>`<figure>${grafico({nome:"Setup do DIDI",g,n:60,W:WF,H:sem?185:92,HI:sem?56:34,marca:mk,bandas:[g.bs,g.bi],medias:[[g.m20,"#bf3989"],[g.m8,C.e21],[g.m3,C.e9]],ind:[{nome:"Didi Index",zero:1,s:[[g.dl,C.dn],[g.dc,C.up]]},{nome:"ADX",s:[[g.dim,C.dn,1.1],[g.dip,C.up,1.1],[g.adx,"#1f2328",1.9]]}]})}${leg([[C.e9,"média de 3"],[C.e21,"média de 8"],["#bf3989","média de 20"],["#8c959f","Bollinger"]].concat(mk?[["#9cc3f0","candle da entrada"]]:[]))}</figure>`;
   if(!sem&&!didi){           // ordem do diario: o 1 hora entra como leitura, com o DIDI e as figuras
     const mk=D&&D.niveis?D.niveis.data:null;
-    h+=`<section class="bloco"><h2>${k++}. 1 hora<em>o que o gráfico menor mostra</em></h2>${leitura1h()}${g?gDidi(mk)+`<figure>${grafico({nome:"1 hora com médias de 9, 21 e 50 e figuras",g,W:WF,H:170,marca:mk,medias:[[g.e9,C.e9],[g.e21,C.e21],[g.e50,C.e50]],figuras:figs})}${leg(LM("horas"))}</figure>`:""}</section>`;
+    h+=`<section class="bloco"><h2>${k++}. 1 hora<em>o que o gráfico menor mostra</em></h2>${leitura("1 hora")}${g?gDidi(mk)+`<figure>${grafico({nome:"1 hora com médias de 9, 21 e 50 e figuras",g,W:WF,H:125,marca:mk,medias:[[g.e9,C.e9],[g.e21,C.e21],[g.e50,C.e50]],figuras:figs})}${leg(LM("horas"))}</figure>`:""}</section>`;
+    if(D0&&D0.h4) h+=`<section class="bloco"><h2>${k++}. 4 horas<em>o tempo intermediário</em></h2>${leitura("4 horas",true)}</section>`;
   }
   if(g&&(sem||didi)){
-    if(didi&&!sem) h+=`<section><div class="bloco"><h2>${k++}. 1 hora<em>o gatilho da entrada</em></h2>${leitura1h()}</div>${gDidi(m)}</section>`;
+    if(didi&&!sem) h+=`<section><div class="bloco"><h2>${k++}. ${TP}<em>o gatilho da entrada</em></h2>${leitura(TP)}</div>${gDidi(m)}</section>`;
     else if(didi) h+=`<section class="bloco"><h2>${k++}. Diário<em>o gatilho da entrada</em></h2><p>Em ${dm(m)}, o setup do DIDI deu a entrada: a média de 3 já estava acima da de 8, as bandas de Bollinger abriram (o preço ganhou velocidade) e o ADX mostrou força compradora crescendo. A ordem de compra fica em ${nf(n.gap?n.max+.01:n.entrada)}, 1 centavo acima da máxima desse dia. ${ordemDidi(n)}</p>${gDidi(m)}</section>`;
-    h+=`<section class="bloco"><h2>${k++}. Plano da operação<em>no ${TF}</em></h2><p>${favor.length?`Figura a favor: ${lista(favor.map(f=>f.nome+(f.estado==="ROMPEU"?" (já rompeu)":` (rompe acima de ${nf(f.nivel)})`)))}. `:""}${res.length?`${antes.length?"Antes do primeiro alvo há ":"Acima do primeiro alvo está "}${lista((antes.length?antes.slice(0,3):res.slice(0,1)).map(x=>`${nf(x.v)} (${dR(x)})`))}, onde o preço já parou de subir.`:"Não há topo anterior acima da compra nos últimos anos: caminho livre."}</p><figure>${grafico({nome:"Compra, stop, alvos, figuras e resistências",g,W:WF,H:sem?285:290,marca:m||null,medias:[[g.e9,C.e9],[g.e21,C.e21],[g.e50,C.e50]],figuras:figs,niveis:nv(1)})}${leg(LM(sem?"dias":"horas").concat([[C.res,"topo anterior (resistência)"]]))}</figure></section>`;
+    h+=`<section class="bloco"><h2>${k++}. Plano da operação<em>no ${TF}</em></h2><p>${favor.length?`Figura a favor: ${lista(favor.map(f=>f.nome+(f.estado==="ROMPEU"?" (já rompeu)":` (rompe acima de ${nf(f.nivel)})`)))}. `:""}${res.length?`${antes.length?"Antes do primeiro alvo há ":"Acima do primeiro alvo está "}${lista((antes.length?antes.slice(0,3):res.slice(0,1)).map(x=>`${nf(x.v)} (${dR(x)})`))}, onde o preço já parou de subir.`:"Não há topo anterior acima da compra nos últimos anos: caminho livre."}</p><figure>${grafico({nome:"Compra, stop, alvos, figuras e resistências",g,W:WF,H:sem?285:215,marca:m||null,medias:[[g.e9,C.e9],[g.e21,C.e21],[g.e50,C.e50]],figuras:figs,niveis:nv(1)})}${leg(LM(sem?"dias":TP==="4 horas"?"candles de 4h":"horas").concat([[C.res,"topo anterior (resistência)"]]))}</figure></section>`;
   }
+  if(!sem&&didi){ const ou=TP==="1 hora"?"4 horas":"1 hora"; if(fonte(ou)) h+=`<section class="bloco"><h2>${k++}. ${ou}<em>o outro tempo, para comparar</em></h2>${leitura(ou,true)}</section>`; }
   h+=`<section class="bloco"><h2>Como eu saio</h2><ul><li><b>Se der errado:</b> vendo tudo em ${nf(stp)}. Não movo o stop para baixo.</li><li><b>No primeiro alvo (${nf(a2)}):</b> vendo metade e subo o stop do restante para ${nf(ent)}.</li><li><b>O restante:</b> vendo na abertura seguinte ao primeiro fechamento abaixo da média de 21 dias.</li></ul></section>`;
-  h+=`<section class="bloco"><h2>Checagem das regras</h2><ul class="regras">${reg.map(([c,t])=>`<li class="${c}">${t}</li>`).join("")}</ul><p>${sem?(didi?"No backtest desta regra (268 operações, 2020 a 2026), 46% deram lucro e o ganho médio foi de 0,36 vez o valor arriscado. Mais da metade perde, e em 2022 o resultado foi negativo.":"No backtest da ordem semanal (630 operações, 2020 a 2026), 46% chegaram ao primeiro alvo antes do stop, com ganho médio de 0,33 vez o valor arriscado saindo tudo nele."):(didi?"No backtest de 2024 a 2026 (483 operações), esta entrada rendeu em média 0,08 vez o valor arriscado no primeiro alvo e 0,15 no segundo, sem segurança de que seja diferente de zero. Tratar como operação de teste.":"No backtest (2020 a 2026), a ordem do diário rendeu em média 0,11 vez o valor arriscado no primeiro alvo pelo RAPF e 0,07 pelo 9.1. Em 2025 e 2026 ficou perto de zero.")}</p></section>`;
+  h+=`<section class="bloco"><h2>Checagem das regras</h2><ul class="regras">${reg.map(([c,t])=>`<li class="${c}">${t}</li>`).join("")}</ul><p>${sem?(didi?"No backtest desta regra (268 operações, 2020 a 2026), 46% deram lucro e o ganho médio foi de 0,36 vez o valor arriscado. Mais da metade perde, e em 2022 o resultado foi negativo.":"No backtest da ordem semanal (630 operações, 2020 a 2026), 46% chegaram ao primeiro alvo antes do stop, com ganho médio de 0,33 vez o valor arriscado saindo tudo nele."):(didi?"No backtest de 2024 a 2026 ("+(TP==="4 horas"?"364":"483")+" operações), esta entrada rendeu em média "+(TP==="4 horas"?"0,15":"0,08")+" vez o valor arriscado no primeiro alvo e "+(TP==="4 horas"?"0,22":"0,15")+" no segundo, sem segurança de que seja diferente de zero. Tratar como operação de teste.":"No backtest (2020 a 2026), a ordem do diário rendeu em média 0,11 vez o valor arriscado no primeiro alvo pelo RAPF e 0,07 pelo 9.1. Em 2025 e 2026 ficou perto de zero.")}</p></section>`;
   const nota=mem.get(chave)||"";
   h+=`<section class="bloco${nota?"":" semnota"}" id="secNota"><h2>Por que escolhi este ativo</h2><div class="nota" id="nota" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Por que escolhi este ativo" data-dica="Escreva aqui o que você viu no gráfico, a data do próximo balanço e o que faria você desistir.">${esc(nota)}</div></section>`;
   h+=`<div class="gloss"><p><b>Média móvel:</b> preço médio recente. Curtas acima das longas, todas subindo, é tendência de alta. <b>RAPF e 9.1:</b> sinais de que uma correção dentro da alta pode ter acabado. <b>DIDI:</b> conjunto de três indicadores que mostra quando o movimento ganha força. <b>2:1:</b> ganhar o dobro do que se arrisca. <b>Resistência:</b> preço em que a alta já parou antes.</p><p>Estudo próprio, para registro da operação. Não é recomendação de investimento.</p></div>`;
@@ -198,16 +204,17 @@ function monta(){
   $("nota").oninput=e=>{ const t=e.target.innerText.trim(); if(!t) e.target.textContent=""; mem.set(chave,t); $("secNota").classList.toggle("semnota",!t); };
 }
 const br=s=>{ const d=s&&new Date(s.replace(" UTC","Z").replace(" ","T")); return d&&!isNaN(d)?d.toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—"; };
-function preenche(){ const x=$("modo").value==="didi"?D.niveis:{entrada:S.ent_graf,stop:S.stop}; $("ent").value=nf(x.entrada).replace(/\./g,""); $("stp").value=nf(x.stop).replace(/\./g,""); monta(); }
+function preenche(){ const v=$("modo").value, x=v==="didi4"?D0.h4.niveis:v==="didi"?D0.niveis:{entrada:S.ent_graf,stop:S.stop}; $("ent").value=nf(x.entrada).replace(/\./g,""); $("stp").value=nf(x.stop).replace(/\./g,""); monta(); }
 
 (async()=>{
   try{ const r=await fetch((ABA==="semanal"?"painel_semanal_rapf.json":"painel_rapf91.json")+"?t="+Date.now(),{cache:"no-store"}); P=await r.json(); }catch(e){ $("folha").innerHTML='<p class="aviso">Não consegui ler os dados do scanner. Recarregue a página.</p>'; return; }
   const L=P.ativos||[], E=(ABA==="semanal"?P.diario:P.hora)||[], igual=x=>x.ticker.replace(".SA","")===T.replace(".SA","");
-  S=L.filter(igual).sort((a,b)=>(a.status!=="ORDEM")-(b.status!=="ORDEM"))[0]; D=E.find(igual); const nome=(S||D||{}).ticker; R=(P.graf_rel||{})[nome];
+  S=L.filter(igual).sort((a,b)=>(a.status!=="ORDEM")-(b.status!=="ORDEM"))[0]; D=D0=E.find(igual); const nome=(S||D||{}).ticker; R=(P.graf_rel||{})[nome];
   if(!S&&!D){ $("folha").innerHTML=`<p class="aviso">${esc(T)||"Este ativo"} não está na lista atual desta aba. O relatório usa a última rodada do scanner. Se você já tinha escolhido o ativo antes, use a cópia que baixou.</p>`; return; }
-  const op=[]; if(D&&D.niveis) op.push(["didi",ABA==="semanal"?"DIDI no diário":"DIDI no 1 hora"]); if(S) op.push(["ordem",ABA==="semanal"?"Ordem do semanal":"Ordem do diário"]);
+  const op=[]; if(D&&D.niveis) op.push(["didi",ABA==="semanal"?"DIDI no diário":"DIDI no 1 hora"]); if(ABA==="diario"&&D&&D.h4&&D.h4.niveis) op.push(["didi4","DIDI no 4 horas"]); if(S) op.push(["ordem",ABA==="semanal"?"Ordem do semanal":"Ordem do diário"]);
   if(!op.length){ $("folha").innerHTML='<p class="aviso">Este ativo não tem entrada definida na última rodada.</p>'; return; }
-  $("modo").innerHTML=op.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(""); $("modo").value=op[0][0]==="didi"&&D.vale&&D.niveis.ordem!=="venceu"&&D.niveis.ordem!=="cancelada"?"didi":op[op.length-1][0];
+  $("modo").innerHTML=op.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(""); const serve=y=>y&&y.vale&&y.niveis&&y.niveis.ordem!=="venceu"&&y.niveis.ordem!=="cancelada";
+  $("modo").value=serve(D)?"didi":ABA==="diario"&&serve(D&&D.h4)?"didi4":op[op.length-1][0];
   $("cap").value=mem.get("rel_capital")||"10000"; $("ris").value=mem.get("rel_risco")||"0,5";
   document.title=`Relatorio ${T.replace(".SA","")} ${(P.gerado_utc||"").slice(0,10)}`;
   $("modo").onchange=preenche; ["ent","stp"].forEach(i=>$(i).onchange=monta); $("cap").onchange=()=>{mem.set("rel_capital",$("cap").value);monta();}; $("ris").onchange=()=>{mem.set("rel_risco",$("ris").value);monta();};

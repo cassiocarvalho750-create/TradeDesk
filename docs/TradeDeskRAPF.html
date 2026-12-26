@@ -82,6 +82,13 @@
   .graficos.dia{grid-template-columns:minmax(0,1fr)}
   .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
   .par>div{min-width:0} .par h3{margin:0 0 6px;min-height:24px;font-size:12px;font-weight:600;color:#9fb0c3}
+  .lado{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px 26px} .lado>div{min-width:0}
+  .lado h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px;font-size:14px;font-weight:600;color:#e6edf3} .lado h4{margin:14px 0 6px;font-size:12px;font-weight:600;color:#9fb0c3} .lado .dsds{margin:0 0 8px}
+  .hist{max-width:1200px;margin:0 auto;padding:0 24px 20px;overflow-x:auto}
+  .hist table{min-width:760px;margin-bottom:18px} .hist table.res{min-width:0;max-width:640px}
+  .hist thead th,.hist tbody td{position:static;text-align:right;padding:8px 8px;white-space:nowrap} .hist thead th:first-child,.hist tbody td:first-child,.hist .e{text-align:left}
+  .hist thead th{text-transform:none;letter-spacing:0;font-size:12px} .hist .tk a{font-size:13px}
+  .hist .ab{opacity:.65} .hist .gtit{margin:22px 0 6px} .hist .sit{margin-bottom:12px}
   .sit{font-size:13px;line-height:1.5;color:#c3cfdb;margin:0 0 12px}
   .gtit{margin:6px 0 -4px;font-size:14px;font-weight:600;color:#e6edf3} .gtit small{font-size:12.5px;font-weight:400;color:#9fb0c3;margin-left:6px}
   .badge.didi{background:#58a6ff;color:#04182f}
@@ -97,7 +104,7 @@
 <header>
   <div class="toprow">
     <h1>TradeDesk · RAPF + 9.1</h1>
-    <span class="sub">Gatilho no diário e, abaixo, a entrada do DIDI no gráfico de 1 hora</span>
+    <span class="sub">Gatilho no diário e, abaixo, a entrada do DIDI nos gráficos de 1 e de 4 horas</span>
     <span class="spacer"></span>
     <div class="controls">
       <select id="mercado" title="Mercado">
@@ -106,7 +113,7 @@
         <option value="b3">B3</option>
       </select>
       <button class="btn primary" id="runBtn" title="Atualiza o semanal, o diário e o 1 hora de uma vez">Rodar scanner agora</button>
-      <button class="btn" id="run1h" title="Usa a lista do diário já publicada e atualiza só o gráfico de 1 hora">Atualizar só o 1h</button>
+      <button class="btn" id="run1h" title="Usa a lista do diário já publicada e atualiza só o gráfico de 1 hora">Atualizar só 1h e 4h</button>
       <button class="btn ghost" id="reloadBtn" title="Recarregar dados já publicados">Recarregar</button>
       <a href="TradeDeskSemanalRAPF.html" class="btn" style="text-decoration:none">Semanal RAPF + 9.1</a>
       <a href="OutrosScanners.html" class="btn ghost" style="text-decoration:none">Outros scanners</a>
@@ -170,7 +177,7 @@
 <div class="wrap">
   <table>
     <thead><tr>
-      <th>Ativo</th><th>Merc</th><th title="O mesmo candle pode dar os dois setups: é uma operação só">Setup</th><th>Status</th><th title="Entrada pelo DIDI no gráfico de 1 hora">DIDI 1h</th><th title="Há quanto tempo foi o topo mais alto dos últimos 10 anos. Os mais antigos aparecem primeiro.">Topo</th><th title="Força da tendência longa, de 0 a 100. Desempata dentro de cada faixa do topo.">Força</th>
+      <th>Ativo</th><th>Merc</th><th title="O mesmo candle pode dar os dois setups: é uma operação só">Setup</th><th>Status</th><th title="Entrada pelo DIDI no gráfico de 1 hora (em cima) e de 4 horas (embaixo)">DIDI 1h / 4h</th><th title="Há quanto tempo foi o topo mais alto dos últimos 10 anos. Os mais antigos aparecem primeiro.">Topo</th><th title="Força da tendência longa, de 0 a 100. Desempata dentro de cada faixa do topo.">Força</th>
       <th>Preço</th><th title="Compra stop 1 centavo acima da máxima do candle do gatilho. Se o ativo abriu acima dela, é o preço de abertura.">Entrada</th><th>Stop</th><th>2:1</th><th>3:1</th>
       <th>Risco</th><th>Sinal</th>
     </tr></thead>
@@ -180,13 +187,20 @@
 <div class="graficos" id="graficos"></div>
 
 <div class="secao" id="secDia" hidden>
-  <h2>Os mesmos ativos no gráfico de 1 hora</h2>
-  <p><b>Compra:</b> 1 centavo acima da máxima do candle de 1h em que o DIDI deu a entrada, só no candle seguinte. Se não disparar, a ordem é cancelada e vale o próximo DIDI dentro do prazo. Primeiro quem tem a Bollinger abrindo no último candle de 1h, com DIDI e ADX a favor. Depois quem já tinha Bollinger e DIDI abertos e o ADX entrou no último candle. Por último, os demais. Em cada grupo, quem tem entrada completa vem antes. A entrada vale até o fim do pregão seguinte ao gatilho do diário. Horários de Brasília. <span id="resDia"></span></p>
+  <h2>Os mesmos ativos no gráfico de 1 hora e de 4 horas</h2>
+  <p><b>Compra:</b> 1 centavo acima da máxima do candle em que o DIDI deu a entrada, só no candle seguinte do mesmo tempo. O candle de 4 horas é contado da abertura: nas ações americanas são dois por dia, um de 4 horas e outro de 2h30. Se não disparar, a ordem é cancelada e vale o próximo DIDI dentro do prazo. A ordem usa o melhor dos dois tempos. Primeiro quem tem a Bollinger abrindo no último candle, com DIDI e ADX a favor. Depois quem já tinha Bollinger e DIDI abertos e o ADX entrou no último candle. Por último, os demais. Em cada grupo, quem tem entrada completa vem antes. A entrada vale até o fim do pregão seguinte ao gatilho do diário. Horários de Brasília. <span id="resDia"></span></p>
 </div>
 <div class="graficos dia" id="diario"></div>
 
+<div class="secao" id="secHist" hidden>
+  <h2>Histórico simulado: DIDI no 1 hora e no 4 horas</h2>
+  <p>É uma simulação da regra com preços reais, não as operações que você fez. Serve para comparar os dois tempos nos mesmos gatilhos do diário. Compra 1 centavo acima da máxima do candle do DIDI, só no candle seguinte, uma vez por gatilho em cada tempo. As duas saídas são acompanhadas lado a lado: vender tudo no 2:1 ou tudo no 3:1.</p>
+</div>
+<div class="hist" id="hist"></div>
+
 <footer>
   <b>DIDI no 1 hora</b> (160 ativos, fev/2024 a dez/2026, com slippage de 0,10% por lado): comprando 1 centavo acima da máxima do candle do DIDI, +0,15R no 3:1 e +0,08R no 2:1 (483 operações). Comprando na abertura seguinte, +0,05R e +0,06R (663). Nos mesmos gatilhos, a ordem normal do diário deu +0,04R nos dois alvos (594). <b>Nenhum desses resultados se afasta de zero com segurança</b>, então ainda não dá para dizer que o 1 hora melhora a operação. <b>Stop a menos de 2% da entrada perdeu cerca de 0,4R por operação</b>; com 2% ou mais, +0,05R. Por isso, quando o fundo do 1h está a menos de 2%, o card usa o stop do diário e refaz os alvos: nos 129 casos do RAPF, isso levou o 2:1 de −0,30R para +0,10R. Use o 1 hora como leitura, não como motivo para entrar.<br>
+  <b>DIDI no 4 horas</b> (mesmos ativos e gatilhos): +0,22R no 3:1 e +0,15R no 2:1 (364 operações). A vantagem sobre o 1 hora pode ser acaso: com os candles montados com uma hora de diferença, caiu para +0,12R e +0,06R. No 2 e no 3 horas o resultado ficou perto de zero.<br>
   <b>Entrada pelo diário</b> (225 ativos, nov/2020 a set/2026, com slippage de 0,10% por lado): <b>RAPF</b> +0,20R no 3:1 e +0,11R no 2:1 (1.963 operações); <b>9.1</b> +0,15R e +0,07R (1.988). 8 em cada 10 sinais do 9.1 também são RAPF, com a mesma entrada e o mesmo stop. Em 2022 os dois perderam, e em 2025 e 2026 ficaram perto de zero.<br>
   <b>Ordem do diário:</b> topo de 10 anos mais antigo primeiro; dentro da faixa, quem está respirando; depois a Força. No RAPF, topo há mais de 3 meses rendeu +0,40R (468 sinais); de 1 a 3 meses, +0,15R (832); até 1 mês, +0,01R (663). Embolado vai para o fim do grupo, mas não é barrado.<br>
   <b>Atenção:</b> a cesta só tem empresas que existem hoje, o que melhora qualquer resultado de compra. As figuras são detecção automática, só para leitura.<br>
@@ -253,45 +267,62 @@ function renderGraficos(list){
 
 // ---- os mesmos ativos no 1 HORA: entrada do DIDI, medias 9/21/50 e figuras (scanner_rapf91.py) ----
 const candles=n=>n===1?"1 candle":n+" candles", hm=s=>{const [d,h]=s.split(" "),p=d.split("-"); return p[2]+"/"+p[1]+" às "+h;};
-function tagDidi(a){
-  if(a.estado==="entrada") return `<span class="badge didi" title="As condições do DIDI se completaram no último candle de 1h fechado">entrada no 1h</span>`;
-  if(a.estado==="formando") return `<span class="badge form" title="O candle de 1h ainda está aberto e já cumpre tudo. Só vale se fechar assim.">dando entrada agora</span>`;
-  if(a.estado==="recente") return `<span class="badge ativ" title="A entrada do DIDI foi há ${candles(a.ha)} de 1h">entrada há ${candles(a.ha)}</span>`;
+function tagDidi(a,t="1h"){
+  if(a.estado==="entrada") return `<span class="badge didi" title="As condições do DIDI se completaram no último candle de ${t} fechado">entrada no ${t}</span>`;
+  if(a.estado==="formando") return `<span class="badge form" title="O candle de ${t} ainda está aberto e já cumpre tudo. Só vale se fechar assim.">dando entrada no ${t}</span>`;
+  if(a.estado==="recente") return `<span class="badge ativ" title="A entrada do DIDI foi há ${candles(a.ha)} de ${t}">entrada há ${candles(a.ha)}</span>`;
   if(a.estado==="radar") return `<span class="badge form" title="Cruzamento e Bollinger prontos; falta o ADX confirmar">radar do DIDI</span>`;
   return `<span class="badge agu">sem DIDI</span>`;
 }
 const tagsFig=a=>(a.figuras||[]).map(f=>`<span class="badge fig" style="color:${corFigura(f)}" title="${f.lado==="venda"?"Figura de topo: alerta contra a compra":"Figura a favor da compra"}. Detecção automática, confira no gráfico.">${f.nome} ${f.estado==="ROMPEU"?(f.ha?"rompeu há "+candles(f.ha):"rompeu"):"formando"}</span>`).join(" ");
 function situacao(a){
-  const t=[], n=a.niveis;
-  if(n){ t.push(`${a.estado==="formando"?"Se o candle fechar assim, entrada":"Entrada"} do DIDI no candle de ${hm(n.data)}: compra stop em ${fmt(n.entrada)}${n.gap?" (preço da abertura)":", 1 centavo acima da máxima do candle"}, ${n.stop_de==="diario"?`stop no fundo do diário em ${fmt(n.stop)}`:`stop no último fundo do 1h em ${fmt(n.stop)}`} (risco ${n.r_pct.toFixed(1)}%), alvos ${fmt(n.alvo2)} (2:1) e ${fmt(n.alvo3)} (3:1).`); if(a.estado!=="formando") t.push(ordemDidi(n,true));
-    if(n.stop_de==="diario") t.push(`O fundo do 1h, em ${fmt(n.stop_1h)}, ficava a só ${n.r_pct_1h.toFixed(1)}% da entrada.`);
-    else if(n.r_pct<2) t.push("Stop a menos de 2%: no backtest, entradas assim perderam cerca de 0,4R por operação.");
+  const t=[], n=a.niveis, h4=a.tempo==="4 horas", T=h4?"4h":"1h";
+  if(n){ t.push(`${a.estado==="formando"?"Se o candle fechar assim, entrada":"Entrada"} do DIDI no candle de ${hm(n.data)}: compra stop em ${fmt(n.entrada)}${n.gap?" (preço da abertura)":", 1 centavo acima da máxima do candle"}, ${n.stop_de==="diario"?`stop no fundo do diário em ${fmt(n.stop)}`:`stop no último fundo do ${T} em ${fmt(n.stop)}`} (risco ${n.r_pct.toFixed(1)}%), alvos ${fmt(n.alvo2)} (2:1) e ${fmt(n.alvo3)} (3:1).`); if(a.estado!=="formando") t.push(ordemDidi(n,a.tempo||true));
+    if(n.stop_de==="diario") t.push(`O fundo do ${T}, em ${fmt(n.stop_1h)}, ficava a só ${n.r_pct_1h.toFixed(1)}% da entrada.`);
+    else if(n.r_pct<2&&!h4) t.push("Stop a menos de 2%: no backtest, entradas assim perderam cerca de 0,4R por operação.");
     if(a.cruz_ha>5) t.push(`Cruzamento antigo, de ${candles(a.cruz_ha)} antes.`);
-    if(a.antecipada) t.push("Entrada antecipada: o candle do diário ainda não fechou. No backtest, 86% dos dias confirmaram o gatilho, e o resultado foi parecido com o do dia fechado: +0,05R no 3:1, contra +0,12R, os dois sem segurança de serem diferentes de zero.");
+    if(a.antecipada&&h4) t.push("Entrada antecipada: o candle do diário ainda não fechou. No 4 horas esse caso não foi medido.");
+    else if(a.antecipada) t.push("Entrada antecipada: o candle do diário ainda não fechou. No backtest, 86% dos dias confirmaram o gatilho, e o resultado foi parecido com o do dia fechado: +0,05R no 3:1, contra +0,12R, os dois sem segurança de serem diferentes de zero.");
     else if(!a.vale) t.push(a.status_diario==="FORMANDO"?"O gatilho do diário ainda não fechou.":"Essa entrada está fora do prazo do gatilho diário."); }
   if(a.estado!=="entrada"&&a.estado!=="formando"){ const falta=[["didi",faltaDidi(a,"candles")],["bb","Bollinger abrindo"],["adx","ADX comprado e subindo"],["candle","candle de alta"]].filter(x=>!a.ok[x[0]]).map(x=>x[1]);
     if(falta.length) t.push(`${n?"No último candle falta":"Para o DIDI falta"}: ${falta.join(", ")}.`); }
   (a.figuras||[]).forEach(f=>{ const v=f.lado==="venda", N=f.nome[0].toUpperCase()+f.nome.slice(1), d=Math.abs(f.dist).toFixed(1);
     t.push(f.estado==="ROMPEU"?`${N}: já ${v?"perdeu":"rompeu"} ${fmt(f.nivel)}.`:`${N}: ${v?"confirma a queda abaixo de":"rompe acima de"} ${fmt(f.nivel)}, a ${d}% do preço.`); });
   if(!(a.figuras||[]).length) t.push("Nenhuma figura em formação.");
-  if(a.status_diario!=="FORMANDO") t.push(`No diário: compra em ${fmt(a.entrada_diario)}, stop em ${fmt(a.stop_diario)}${a.stop_tocado?", stop já tocado":a.execucao==="ativada"||a.execucao==="abriu acima"?", já ativada":a.execucao==="venceu"?", venceu sem ativar":""}.`);
   return t.join(" ");
 }
+// ---- historico simulado do 1h e do 4h (historico_intradia.py) ----
+const sinalR=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(2)+"R";
+function renderHist(h,filtro){
+  const el=$("hist"); $("secHist").hidden=!h; el.innerHTML=""; if(!h) return;
+  const N={"1h":"1 hora","4h":"4 horas"}, B=h.backtest, cor=v=>v>0?"up":v<0?"down":"", ops=h.ops.filter(filtro);
+  const c=(r)=>`<td>${r.n}</td><td>${r.n?r.acerto+"%":"—"}</td><td class="${cor(r.media)}">${r.n?sinalR(r.media):"—"}</td>`;
+  const res=`<table class="res"><thead><tr><th>DIDI no</th><th>Saída</th><th>Encerradas</th><th>Acerto</th><th>Ganho médio</th><th>Backtest</th></tr></thead><tbody>${["1h","4h"].map(t=>[["alvo2","2:1"],["alvo3","3:1"]].map(([s,n])=>`<tr><td>${N[t]}</td><td>${n}</td>${c(h.resumo[t][s])}<td>${B[t][s][0]}%, ${sinalR(B[t][s][1])} (${B[t].n})</td></tr>`).join("")).join("")}</tbody></table>`;
+  const st={aguardando:["agu","ordem no próximo candle"],"nao disparou":["cons","não disparou"],aberta:["ativ","aberta"],parcial:["didi","2:1 feito"],encerrada:["cons","encerrada"],cancelada:["stp","abriu abaixo do stop"]};
+  const cel=(x,s)=>x.r[s]==null?"<td>—</td>":`<td class="${cor(x.r[s])}${x.fechada[s]?"":" ab"}" title="${x.fechada[s]?"Encerrada em "+hm(x.fechada[s]):"Em aberto, pelo último candle"}">${sinalR(x.r[s])}</td>`, p=v=>v==null?"—":fmt(v);
+  el.innerHTML=res+(ops.length?`<table><thead><tr><th>Ativo</th><th class="e">DIDI no</th><th class="e">Situação</th><th>Sinal</th><th title="1 centavo acima da máxima do candle do DIDI">Ordem em</th><th title="Preço da compra. Se abriu acima da ordem, é o da abertura.">Entrada</th><th>Stop</th><th>Alvo 2:1</th><th>Alvo 3:1</th><th>Risco</th><th>Saída 2:1</th><th>Saída 3:1</th></tr></thead><tbody>${ops.map(x=>{const s=st[x.situacao]||["agu",x.situacao||"—"]; return `<tr><td>${x.ticker.replace(".SA","")} <span class="mkt">${x.market}</span></td><td class="e">${N[x.tempo]}</td><td class="e"><span class="badge ${s[0]}">${s[1]}</span></td><td>${hm(x.data_sinal)}</td><td>${x.maxima==null?"—":fmt(x.maxima+.01)}</td><td>${p(x.entrada)}</td><td>${p(x.stop)}</td><td>${p(x.alvo_2r)}</td><td>${p(x.alvo_3r)}</td><td>${x.r_pct==null?"—":x.r_pct.toFixed(1)+"%"}</td>${cel(x,"alvo2")}${cel(x,"alvo3")}</tr>`;}).join("")}</tbody></table>${h.total>h.ops.length?`<p class="sit">A página mostra as que estão em andamento e as últimas 60 terminadas. As ${h.total} estão em historico_intradia.csv.</p>`:""}`
+    :`<p class="sit">Ainda sem entradas registradas.</p>`);
+}
 const DIARIO={ORDEM:"com ordem",FORMANDO:"formando",ANTERIOR:"de antes"};
-const GRUPOS={1:"Bollinger abrindo no último candle, com DIDI e ADX a favor",2:"Bollinger e DIDI já abertos, ADX entrou no último candle",3:"Os demais"};
+const GRUPOS={1:"Bollinger abrindo no último candle de 1 ou de 4 horas, com DIDI e ADX a favor",2:"Bollinger e DIDI já abertos, ADX entrou no último candle de 1 ou de 4 horas",3:"Os demais"};
 function render1h(list){
   const g=$("diario"); g.innerHTML=""; $("secDia").hidden=!list.length;
   const q=k=>list.filter(x=>x.estado===k).length;
-  $("resDia").innerHTML=`Agora: <b style="color:#e6edf3">${q("entrada")} com entrada</b>, ${q("formando")} dando entrada, ${q("recente")} recente(s), ${q("radar")} no radar, ${q("nao")} sem DIDI.`;
+  const q4=k=>list.filter(x=>(x.h4||{}).estado===k).length, linha=f=>`${f("entrada")} com entrada</b>, ${f("formando")} dando entrada, ${f("recente")} recente(s), ${f("radar")} no radar`;
+  $("resDia").innerHTML=`Agora no 1 hora: <b style="color:#e6edf3">${linha(q)}.`+(list.some(x=>x.h4)?` No 4 horas: <b style="color:#e6edf3">${linha(q4)}.`:"");
   let gr=null;
   list.forEach(a=>{ a.tempo="1 hora";                 // ja vem na ordem de scanner_rapf91.ordem()
     if(a.grupo&&a.grupo!==gr){ gr=a.grupo; const k=list.filter(x=>x.grupo===gr).length; g.insertAdjacentHTML("beforeend",`<h3 class="gtit">${GRUPOS[gr]}<small>${k} ativo${k>1?"s":""}</small></h3>`); }
     const c=document.createElement("div"); c.className="gcard";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagDidi(a)} ${a.antecipada?`<span class="badge gap" title="Os dois gatilhos apareceram com o candle do diário ainda em formação. Fora da regra principal.">antecipada, 86% confirmam</span>`:""} ${tagsFig(a)}<span class="r">diário: ${(a.setups||[]).join(" + ")} ${a.status_diario==="ANTERIOR"?"de "+a.data_diario.split("-").reverse().slice(0,2).join("/"):DIARIO[a.status_diario]}</span></div>
-      <p class="sit">${situacao(a)}</p>
-      <div class="par"><div><h3>Setup do DIDI, 1 hora${tagsDesde(a,true)}</h3><div></div>${legendaCores([["#e6edf3","MM3"],["#e3b341","MM8"],["#f778ba","MM20"],["#8aa0b8","Bollinger 8,2"]])}</div>
-      <div><h3>Médias de 9, 21 e 50 e figuras, 1 hora</h3><div></div>${legendaCores([["#b58af4","MME9"],["#d29922","MME21"],["#7c8cf0","MME50"],...(a.figuras||[]).map(f=>[corFigura(f),f.nome])])}</div></div>`;
-    g.appendChild(c); const p=c.querySelectorAll(".par>div"); desenhaDidi(p[0].children[1],a); desenhaFiguras(p[1].children[1],a);
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span><span class="r">diário: ${(a.setups||[]).join(" + ")} ${a.status_diario==="ANTERIOR"?"de "+a.data_diario.split("-").reverse().slice(0,2).join("/"):DIARIO[a.status_diario]}</span></div>
+      ${a.status_diario!=="FORMANDO"?`<p class="sit">No diário: compra em ${fmt(a.entrada_diario)}, stop em ${fmt(a.stop_diario)}${a.stop_tocado?", stop já tocado":a.execucao==="ativada"||a.execucao==="abriu acima"?", já ativada":a.execucao==="venceu"?", venceu sem ativar":""}.</p>`:""}
+      <div class="lado"></div>`;
+    g.appendChild(c); const lado=c.querySelector(".lado");
+    [["1 hora","1h",a],["4 horas","4h",a.h4&&{...a,niveis:null,forca_ent:null,...a.h4,h4:null}]].forEach(([nome,tp,y])=>{ if(!y) return; y.tempo=nome;
+      const d=document.createElement("div"), ant=y.antecipada?`<span class="badge gap" title="Os dois gatilhos apareceram com o candle do diário ainda em formação. Fora da regra principal.">antecipada${tp==="1h"?", 86% confirmam":""}</span>`:"";
+      d.innerHTML=`<h3>${nome} ${tagDidi(y,tp)} ${ant} ${tagsFig(y)}</h3>${tagsDesde(y,true)}<p class="sit">${situacao(y)}</p><div></div>${legendaCores([["#e6edf3","MM3"],["#e3b341","MM8"],["#f778ba","MM20"],["#8aa0b8","Bollinger 8,2"]])}
+        <h4>Médias de 9, 21 e 50 e figuras, ${nome}</h4><div></div>${legendaCores([["#b58af4","MME9"],["#d29922","MME21"],["#7c8cf0","MME50"],...(y.figuras||[]).map(f=>[corFigura(f),f.nome])])}`;
+      lado.appendChild(d); const v=[...d.children].filter(e=>e.tagName==="DIV"&&!e.className); desenhaDidi(v[0],y); desenhaFiguras(v[1],y); });
   });
 }
 
@@ -306,7 +337,7 @@ function linhaAtivo(a){
     <td><span class="mkt">${mkt}</span></td>
     <td>${tagSetup(a)}</td>
     <td>${st}</td>
-    <td>${H1.has(a.ticker)?tagDidi(H1.get(a.ticker)):"—"}</td>
+    <td>${H1.has(a.ticker)?[["1h",H1.get(a.ticker)],["4h",H1.get(a.ticker).h4]].filter(x=>x[1]).map(([t,x])=>`<div style="margin:2px 0;white-space:nowrap"><span class="mkt" style="margin:0 3px 0 0">${t}</span>${tagDidi(x,t)}</div>`).join(""):"—"}</td>
     <td>${tagTopo(a,lado(a),true)}</td>
     <td>${tagForca(a,true)}</td>
     <td class="mono">${fmt(a.preco)}</td>
@@ -345,23 +376,23 @@ function render(list, gerado){
   list.sort((a,b)=>((a.status==="ORDEM"?0:1)-(b.status==="ORDEM"?0:1))||porRapf(a,b)||(a.r_pct-b.r_pct));
   const nOrd=list.filter(x=>x.status==="ORDEM").length;
   const nForm=list.filter(x=>x.status==="FORMANDO").length;
-  $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns)</b> · ${nForm} formando · diário de <b>${gerado||'—'}</b>${window.__hora?` · 1 hora de <b>${window.__hora}</b>`:""} · <a href="#secDia" style="color:#79b8ff">ver o DIDI no 1 hora ↓</a>`;
+  $("meta").innerHTML=`<b>${list.length}</b> linha(s) · <b style="color:#b58af4">${nOrd} ordem(ns)</b> · ${nForm} formando · diário de <b>${gerado||'—'}</b>${window.__hora?` · 1h e 4h de <b>${window.__hora}</b>`:""} · <a href="#secDia" style="color:#79b8ff">ver o DIDI no 1 hora e no 4 horas ↓</a>`;
   tb.innerHTML=list.map(linhaAtivo).join("");
   renderGraficos(list);
 }
 
 async function loadData(){
   const sel=$("mercado").value;
-  let ativos=[], hora=[], gerado=null, merc=null, velho=false;
+  let ativos=[], hora=[], hist=null, gerado=null, merc=null, velho=false;
   try{
     const r=await fetch("painel_rapf91.json?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){const d=await r.json(); gerado=br(d.diario_utc)||null; window.__hora=br(d.gerado_utc); window.__funil=d.funil_rapf||null; velho=!!d.diario_velho; hora=d.hora||[]; (d.ativos||[]).forEach(x=>ativos.push(x));}
+    if(r.ok){const d=await r.json(); gerado=br(d.diario_utc)||null; window.__hora=br(d.gerado_utc); window.__funil=d.funil_rapf||null; velho=!!d.diario_velho; hora=d.hora||[]; hist=d.historico||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
   }catch(e){}
   renderMercado(merc);
   const doMerc=a=>sel==="us"?a.market!=="B3":sel==="b3"?a.market==="B3":true;
   ativos=ativos.filter(doMerc); hora=hora.filter(doMerc); H1=new Map(hora.map(x=>[x.ticker,x]));
   $("velho").hidden=!velho; $("velho").textContent="A lista do diário foi feita antes do último fechamento. Use \u201cRodar scanner agora\u201d para pegar os gatilhos novos.";
-  render(ativos, gerado); render1h(hora);
+  render(ativos, gerado); render1h(hora); renderHist(hist,doMerc);
   return ativos.length;
 }
 

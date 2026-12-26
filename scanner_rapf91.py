@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
 ============================================================================
-RAPF + 9.1 DIARIO NUMA LISTA SO, COM A ENTRADA DO DIDI NO GRAFICO DE 1 HORA
+RAPF + 9.1 DIARIO NUMA LISTA SO, COM A ENTRADA DO DIDI NOS GRAFICOS DE 1 HORA E DE 4 HORAS
 ============================================================================
   1) DIARIO  junta painel_rapf.json e painel_91.json (mesmo ativo e mesmo candle = uma linha, com os dois setups)
   2) 1 HORA  para esses ativos: DIDI (mesmas regras da aba do DIDI), medias de 9, 21 e 50 e figuras.
              Ninguem sai da lista: quem tem entrada pelo DIDI vem primeiro.
+  4 HORAS    os mesmos calculos com o candle de 4h montado do 1h a partir da abertura (EUA: 4h + 2h30). Fica em x["h4"].
+             teste_tempos.py: 364 operacoes, +0,15R no 2:1 e +0,22R no 3:1; com os candles deslocados de uma hora, +0,06R e
+             +0,12R. Vantagem ainda nao comprovada: os dois tempos seguem num historico simulado (historico_intradia.py).
   PRAZO      a entrada do DIDI no 1h vale do ultimo candle de 1h do dia do gatilho ate o fim do pregao seguinte
              (o mesmo desenho da aba semanal: um candle do tempo maior).
   BACKTEST   teste_1h.py, fev/2024 a dez/2026, 658 entradas: -0,05R no 3:1, contra +0,04R da entrada normal do diario
@@ -28,6 +31,7 @@ BR = "America/Sao_Paulo"
 FMT = "%Y-%m-%d %H:%M"
 PREGAO = {"EUA": ("America/New_York", "09:30", "16:00"), "B3": (BR, "10:00", "18:00")}
 ATRASO = {"EUA": 0, "B3": 15}          # minutos: o Yahoo entrega a B3 com atraso
+ESC4 = 0.7                             # idem para o candle de 4h
 ESC = 0.4                              # um candle de 1h anda ~0,4 do que anda um diario: tolerancias das figuras
 MIN_CANDLES = 120
 STOP_MIN = 2.0                         # % da entrada: abaixo disso o stop do 1h da lugar ao do diario
@@ -113,16 +117,28 @@ def baixa(tickers, period="6mo", chunk=60):
 
 
 # ---------------------------------------------------------------- leitura do 1h
-_CO = None
-def _consolidacao():
-    """Copia do detector de consolidacao com as medidas em % reduzidas para o grafico de 1h."""
-    global _CO
-    if _CO is None:
-        s = importlib.util.spec_from_file_location("consolidacao_1h", os.path.join(DIR, "scanner_consolidacao.py"))
-        _CO = importlib.util.module_from_spec(s); s.loader.exec_module(_CO)
-        for k in ("INCL_MIN", "ALT_MAX", "ALT_MIN", "PLANO", "MASTRO_MIN", "MASTRO_MIN_OUTRAS"): setattr(_CO, k, getattr(_CO, k)*ESC)
-        for k in ("TOL_EMA20", "TOL_EMA50"): setattr(_CO, k, 1 + (getattr(_CO, k)-1)*ESC)
-    return _CO
+_CO = {}
+def _consolidacao(esc=ESC):
+    """Copia do detector de consolidacao com as medidas em % reduzidas para o grafico de 1h (ou de 4h)."""
+    if esc not in _CO:
+        s = importlib.util.spec_from_file_location(f"consolidacao_{int(esc*10)}", os.path.join(DIR, "scanner_consolidacao.py"))
+        m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+        for k in ("INCL_MIN", "ALT_MAX", "ALT_MIN", "PLANO", "MASTRO_MIN", "MASTRO_MIN_OUTRAS"): setattr(m, k, getattr(m, k)*esc)
+        for k in ("TOL_EMA20", "TOL_EMA50"): setattr(m, k, 1 + (getattr(m, k)-1)*esc)
+        _CO[esc] = m
+    return _CO[esc]
+
+
+def agrupa(d, tk, horas=4):
+    """Candles de 1h -> candles de 'horas', contadas da abertura do pregao. Fim = hora em que o candle grande fecha.
+    Colunas k0 e k1: primeira e ultima barra de 1h de cada um."""
+    fuso, ab, fe = PREGAO[mercado(tk)]; H = lambda s: pd.Timedelta(hours=int(s[:2]), minutes=int(s[3:]))
+    loc = d.index.tz_localize(BR).tz_convert(fuso); dia = loc.normalize().tz_localize(None); n = ((loc.tz_localize(None) - dia - H(ab)) // pd.Timedelta(hours=horas)).astype(int)
+    ini = dia + H(ab) + pd.to_timedelta(n*horas, unit="h"); fim = pd.DatetimeIndex([min(a + pd.Timedelta(hours=horas), b + H(fe)) for a, b in zip(ini, dia)])
+    br = lambda x: x.tz_localize(fuso).tz_convert(BR).tz_localize(None)
+    q = d.assign(_i=br(ini), Fim=br(fim), k0=range(len(d)), k1=range(len(d)))
+    r = q.groupby("_i").agg(Open=("Open", "first"), High=("High", "max"), Low=("Low", "min"), Close=("Close", "last"), Volume=("Volume", "sum"), Fim=("Fim", "last"), k0=("k0", "first"), k1=("k1", "last"))
+    r.index.name = None; return r
 
 
 def fim_do_prazo(d, dia):
@@ -152,17 +168,17 @@ def _fechamento(tk, dia):
 def _pregao_encerrado(tk, dia, agora): return agora >= _fechamento(tk, dia)
 
 
-def le_1h(tk, d, gatilhos, agora):
-    """DIDI, medias e figuras do 1h. gatilhos = linhas do diario com candle FECHADO, a mais nova primeiro."""
+def le_1h(tk, d, gatilhos, agora, esc=ESC, janela=24):
+    """DIDI, medias e figuras do 1h (ou do 4h, com d vindo de agrupa). janela = candles que o historico olha para tras. gatilhos = linhas do diario com candle FECHADO, a mais nova primeiro."""
     import diario_semanal as ds
     ab = d["Fim"].values[-1] + np.timedelta64(ATRASO[mercado(tk)], "m") > np.datetime64(agora)      # o ultimo candle ainda esta aberto?
     F = d.drop(columns="Fim"); C = F.iloc[:-1] if ab else F
     if len(C) < MIN_CANDLES: return None
-    r = ds.didi(C, FMT); S = r.pop("_s"); ent = r.pop("_ent")
+    r = ds.didi(C, FMT, janela); S = r.pop("_s"); ent = r.pop("_ent")
     if ab:
         x = ds.didi(F, FMT); S = x.pop("_s"); x.pop("_ent")
         if x["estado"] == "entrada" and r["estado"] != "entrada": x["estado"] = "formando"; r = x      # o candle aberto ja cumpre tudo
-    F = F.tail(900); fg = ds.figuras(F, esc=ESC, co=_consolidacao())
+    F = F.tail(900); fg = ds.figuras(F, esc=esc, co=_consolidacao(esc))
     r["graf"] = ds.monta(F, S, fg, FMT)
     prazos = [(g, fim_do_prazo(d, g["data_sinal"])) for g in gatilhos]
     def dono(v):
@@ -171,13 +187,14 @@ def le_1h(tk, d, gatilhos, agora):
             if p and p[0] <= t and (p[1] is None or t <= p[1]): return g
     g = dono(r["niveis"]) if r.get("niveis") else None
     r.update(figuras=fg, preco=round(float(F["Close"].iloc[-1]), 2), candle=F.index[-1].strftime(FMT), aberto=bool(ab), vale=bool(g),
-             gatilho=g["data_sinal"] if g else None, setups_gatilho=g["setups"] if g else [])
+             gatilho=g["data_sinal"] if g else None, setups_gatilho=g["setups"] if g else [],
+             entradas=[{**v, "gatilho": q["data_sinal"], "setups": q["setups"], "stop_dia": q["stop"]} for v in ent if (q := dono(v))])      # so candle fechado
     return r
 
 
-def ajusta_stop(n, stop_dia):
-    """Stop do 1h perto demais (< STOP_MIN) -> stop do diario, com os alvos recalculados. Guarda o do 1h em stop_1h."""
-    n = {**n, "stop_de": "1h"}; ent = n["entrada"]
+def ajusta_stop(n, stop_dia, tempo="1h"):
+    """Stop do 1h (ou do 4h) perto demais (< STOP_MIN) -> stop do diario, com os alvos recalculados. Guarda o do 1h em stop_1h."""
+    n = {**n, "stop_de": tempo}; ent = n["entrada"]
     if n["r_pct"] >= STOP_MIN or not stop_dia or stop_dia >= n["stop"]: return n
     q = ent - stop_dia; rp = q/ent*100
     if rp > RISCO_MAX: return n
@@ -186,11 +203,13 @@ def ajusta_stop(n, stop_dia):
 
 
 def ordem(x):
+    """O melhor dos dois tempos: grupo, estado do DIDI, ha quantos candles, condicoes prontas."""
     import diario_semanal as ds
-    return (ds.grupo(x), GRUPO[x["estado"]], x["ha"] or 0, -sum(x["ok"].values()))
+    k = lambda y: (ds.grupo(y), GRUPO[y["estado"]], y["ha"] or 0, -sum(y["ok"].values()))
+    return min(k(y) for y in (x, x.get("h4")) if y)
 
 
-def monta_hora(lista, ant, dados, agora):
+def monta_hora(lista, ant, dados, agora, ents=None):
     import scanner as sc, diario_semanal as ds
     hora, visto = [], set()
     for a in lista + ant:
@@ -201,10 +220,17 @@ def monta_hora(lista, ant, dados, agora):
         except Exception as ex: print(f"  [1h] {t}: {ex}"); continue
         if r is None: continue
         visto.add(t)
-        if a["status"] == "ANTERIOR" and not r["vale"]: continue              # gatilho velho sem entrada do DIDI no prazo
+        try: d4 = agrupa(d, t); h4 = le_1h(t, d4, [x for x in meus if x["status"] in ("ORDEM", "ANTERIOR")], agora, esc=ESC4, janela=12)
+        except Exception as ex: print(f"  [4h] {t}: {ex}"); h4 = None
+        if ents is not None: ents.append({"ticker": t, "market": mercado(t), "1h": r["entradas"], "4h": h4["entradas"] if h4 else []})
+        r.pop("entradas")
+        if h4: h4.pop("entradas"); h4["tempo"] = "4h"; r["h4"] = h4
+        if a["status"] == "ANTERIOR" and not (r["vale"] or h4 and h4["vale"]): continue              # gatilho velho sem entrada do DIDI no prazo
         if r.get("niveis"): r["niveis"] = ds.executa(ajusta_stop(r["niveis"], a["stop"]), d, r["aberto"])
+        if h4 and h4.get("niveis"): h4["niveis"] = ds.executa(ajusta_stop(h4["niveis"], a["stop"], "4h"), d4, h4["aberto"])
         # DIDI num candle de 1h fechado, com o candle do DIARIO ainda em formacao e ja dando o gatilho (teste_dia_formando.py)
-        r["antecipada"] = bool(r.get("niveis") and not r["vale"] and r["estado"] != "formando" and a["status"] == "FORMANDO" and r["niveis"]["data"][:10] == a["data_sinal"])
+        for y in (r, h4):
+            if y: y["antecipada"] = bool(y.get("niveis") and not y["vale"] and y["estado"] != "formando" and a["status"] == "FORMANDO" and y["niveis"]["data"][:10] == a["data_sinal"])
         hora.append({**r, "ticker": t, "market": mercado(t), "tv": sc.tv_url(t) + "&interval=60", "setups": a["setups"], "status_diario": a["status"],
                      "data_diario": a["data_sinal"], "entrada_diario": a["entrada"], "stop_diario": a["stop"], **{k: v for k, v in execucao(a, d, agora).items() if a["status"] != "FORMANDO"}})
     for x in hora: x["grupo"] = ordem(x)[0]
@@ -219,7 +245,9 @@ def main():
     agora = pd.Timestamp.now(tz=BR).tz_localize(None)
     tks = list(dict.fromkeys(x["ticker"] for x in lista + ant)); print(f"RAPF + 9.1 | {len(lista)} no diario, {len(ant)} gatilhos anteriores")
     dados = baixa(tks) if tks else {}
-    hora = monta_hora(lista, ant, dados, agora)
+    ents = []; hora = monta_hora(lista, ant, dados, agora, ents)
+    try: import historico_intradia as hi; hist = hi.roda(ents, dados, agora)          # simulacao das entradas nos dois tempos
+    except Exception as ex: print(f"  [historico intradia] falhou: {ex}"); hist = None
     for x in lista:                                                            # a ordem do diario acompanha o dia
         d = dados.get(x["ticker"])
         if d is not None and x["status"] == "ORDEM": x.update(execucao(x, d, agora))
@@ -239,9 +267,9 @@ def main():
         except Exception as ex: print(f"  [relatorio] {ex}")
     p = {"graf_rel": {t: rel[t] for t in dict.fromkeys(x["ticker"] for x in lista + hora) if t in rel}, "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "diario_utc": datas[0] if datas else None, "diario_velho": velha,
          "funil_rapf": pr.get("funil"), "funil_91": p9.get("funil"), "n": len(lista), "sem_1h": sorted(t for t in {x["ticker"] for x in lista} if t not in {y["ticker"] for y in hora}),
-         "ativos": lista, "hora": hora}
+         "ativos": lista, "hora": hora, "historico": hist}
     with open("painel_rapf91.json", "w", encoding="utf-8") as f: f.write(json.dumps(sc.sem_nan(p), ensure_ascii=False))
-    print(f"  painel_rapf91.json: {len(lista)} no diario, {sum(x['estado'] in ('entrada','formando') for x in hora)} com entrada do DIDI no 1h")
+    print(f"  painel_rapf91.json: {len(lista)} no diario, {sum(x['estado'] in ('entrada','formando') for x in hora)} com entrada do DIDI no 1h, {sum((x.get('h4') or {}).get('estado') in ('entrada','formando') for x in hora)} no 4h")
 
 
 if __name__ == "__main__":
