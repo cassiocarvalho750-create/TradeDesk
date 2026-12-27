@@ -30,8 +30,10 @@
   p{margin:4px 0 8px;max-width:78ch}
   figure{margin:8px 0 0} figure svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
   svg text{font:12px "Segoe UI",system-ui,sans-serif;fill:#57606a}
-  .leg{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12px;color:var(--sub);margin-top:5px} .leg i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle}
+  .leg{display:flex;flex-wrap:wrap;gap:2px 11px;font-size:12px;color:var(--sub);margin-top:5px} .leg i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle}
   .dupla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:4px 26px} .dupla>*{min-width:0}
+  .par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));column-gap:26px} .par>section{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;min-width:0} .par p{margin-bottom:0} .par>section>*{min-width:0}
+  .lado .l1h{grid-template-columns:1fr}
   ul{margin:6px 0 8px;padding-left:20px} li{margin:3px 0;max-width:78ch}
   .regras{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:4px 26px}
   .regras li{padding-left:24px;position:relative} .regras li::before{position:absolute;left:0;font-weight:700} .ok::before{content:"✓";color:var(--up)} .nao::before{content:"✗";color:var(--down)} .info::before{content:"•";color:var(--gold);left:5px}
@@ -40,7 +42,7 @@
   .gloss{font-size:13px;color:var(--sub);border-top:1px solid var(--line);margin-top:26px;padding-top:10px} .gloss b{color:var(--ink)} .gloss p{max-width:none;margin:3px 0}
   @media(max-width:560px){.folha{padding:16px 16px 40px}.barra>div{padding:10px 16px}.fim{margin-left:0}}
   @media print{@page{size:A4;margin:11mm 12mm}.barra{display:none}.folha{max-width:none;padding:0}body{font-size:12.5px;line-height:1.45}h1{font-size:21px}h2{font-size:15px;margin:9px 0 1px}.resumo{font-size:14px;margin:8px 0 9px}.plano b{font-size:15px}.plano div{padding:6px 9px}
-    *{outline:none!important}figure,.regras,.bloco{break-inside:avoid}h2{break-after:avoid}.dupla{grid-template-columns:1fr 1fr;gap:4px 16px}.plano{grid-template-columns:repeat(6,1fr)}.regras{grid-template-columns:1fr 1fr;gap:0 18px}.regras li{margin:1px 0}.gloss{font-size:11px;margin-top:7px;padding-top:5px}.nota:empty{display:none}.nota{min-height:0}.semnota{display:none}h3{font-size:12.5px;margin:2px 0 0}.l1h{font-size:12px}.l1h .regras{grid-template-columns:1fr}.l1h li{margin:1px 0}}
+    *{outline:none!important}figure,.regras,.bloco,.par,.lado{break-inside:avoid}.par{grid-template-columns:1fr 1fr;column-gap:16px}h2{break-after:avoid}.dupla{grid-template-columns:1fr 1fr;gap:4px 16px}.plano{grid-template-columns:repeat(6,1fr)}.regras{grid-template-columns:1fr 1fr;gap:0 18px}.regras li{margin:1px 0}.gloss{font-size:11px;margin-top:7px;padding-top:5px}.nota:empty{display:none}.nota{min-height:0}.semnota{display:none}h3{font-size:12.5px;margin:2px 0 0}.l1h{font-size:12px}.l1h .regras{grid-template-columns:1fr}.l1h li{margin:1px 0}}
 </style>
 </head>
 <body>
@@ -67,7 +69,7 @@ const lista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" e "+a[a.length-1
 /* ---------- grafico: candles, medias, bandas, figuras, niveis e indicadores ---------- */
 function grafico(o){
   const g=o.g, N=g.c.length, n=Math.min(o.n||N,N), z=N-n, cut=a=>(a||[]).slice(-n), W=o.W, HP=o.H, ind=o.ind||[], HI=o.HI||62, GAP=16;
-  const H=10+HP+ind.length*(HI+GAP)+22, niv=(o.niveis||[]).filter(x=>x.v!=null), L=4, R=niv.length||ind.length?Math.max(66,14+Math.max(0,...niv.map(x=>(x.t+" "+nf(x.v)).length))*7.3):54;
+  const H=10+HP+ind.length*(HI+GAP)+22, niv=(o.niveis||[]).filter(x=>x.v!=null), L=4, R=niv.length||ind.length?Math.max(74,14+Math.max(0,...niv.map(x=>(x.t+" "+nf(x.v)).length))*7.3):54;
   const h=cut(g.h), l=cut(g.l), op=cut(g.o), c=cut(g.c), d=cut(g.d), ys=[...h,...l,...(o.bandas||[]).flatMap(cut),...niv.map(x=>x.v)].filter(v=>v!=null);
   let lo=Math.min(...ys), hi=Math.max(...ys); const q=(hi-lo)*.05||1; lo-=q; hi+=q;
   const folga=niv.length?Math.max(3,Math.round(n*.05)):1, passo=(W-L-R)/(n+folga), X=i=>L+passo*(i+.5), xf=W-R, f=v=>v.toFixed(1), Yk=(y0,hh,a,b)=>v=>y0+hh*(1-(v-a)/(b-a)), Y=Yk(10,HP,lo,hi);
@@ -93,8 +95,8 @@ function grafico(o){
   const fd=o.mes?ma:x=>dm(x.split(" ")[0],o.ano); s+=`<text x="${L}" y="${H-6}">${fd(d[0])}</text><text x="${f(X(Math.floor(n/2)))}" y="${H-6}" text-anchor="middle">${fd(d[Math.floor(n/2)])}</text><text x="${f(X(n-1))}" y="${H-6}" text-anchor="middle">${fd(d[n-1])}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.nome)}">${s}</svg>`;
 }
-const leg=L=>`<div class="leg">${L.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
-const LM=u=>[[C.e9,`média de 9 ${u}`],[C.e21,`média de 21 ${u}`],[C.e50,`média de 50 ${u}`]];
+const leg=L=>`<div class="leg">${L.map(([c,t])=>c?`<span><i style="background:${c}"></i>${t}</span>`:`<span>${t}</span>`).join("")}</div>`;
+const LM=u=>[[null,"Médias de"],[C.e9,"9"],[C.e21,"21"],[C.e50,`50 ${u}`]];
 
 /* ---------- resistencias: topos anteriores acima da compra ---------- */
 function resistencias(series,ent){
@@ -164,7 +166,7 @@ function monta(){
   // niveis do grafico principal
   const g=D?D.graf:null, base=sem?(didi?null:null):null;
   const nv=(comRes)=>[{k:"alvo",rotulo:"3:1",t:"3:1",v:a3,c:C.up},{k:"alvo",rotulo:"2:1",t:"2:1",v:a2,c:C.up},{k:"ent",rotulo:"Compra",t:"Compra",v:ent,c:C.ent},{k:"stp",rotulo:"Stop",t:"Stop",v:stp,c:C.dn},...(comRes?res.filter(x=>x.v<a3*1.02).slice(0,3).map(x=>({k:"res",rotulo:"topo",t:"topo",v:x.v,c:C.res,i:x.s===0?x.i:null})):[])];
-  const WF=Math.max(330,Math.min(892,$("folha").clientWidth-48)), WM=WF<840?WF:(WF-26)/2;
+  const WF=Math.max(330,Math.min(892,$("folha").clientWidth-48)), WM=WF<840?WF:(WF-26)/2, av=(fora.length?1:0)+(qtd<2?1:0), HF=(sem?190:225)-20*av, HG=275-35*av, HI=68, HP=HG+2*(HI+16);   // av: avisos no topo, que tomam espaco da folha; HF: mensal, semanal e diario; HG+2*HI: DIDI; HP: plano, com a mesma altura do DIDI
   let h=`<div class="linha"><h1>${esc(T.replace(".SA",""))}<small>${esc([(S||D).setor,(S||D).market==="B3"?"B3":"bolsa dos EUA"].filter(Boolean).join(", "))}</small></h1><span class="data">Relatório da operação, dados de ${br(P.gerado_utc)}</span></div>`;
   h+=`<p class="resumo">${espera?"Compro se o preço subir até":"Compra a"} <b>${nf(ent)}</b>${espera?",":""} a favor de uma tendência de alta que corrigiu e voltou a subir. Se cair até <b>${nf(stp)}</b>, saio e perco cerca de ${$f(qtd?qtd*q:perda)}. Se subir até <b>${nf(a2)}</b>, vendo metade e o restante passa a não ter risco de perda, salvo abertura muito abaixo.</p>`;
   if(fora.length) h+=`<div class="aviso"><b>Fora da regra:</b> ${fora.map(x=>x[1]).join("; ")}.</div>`;
@@ -172,29 +174,30 @@ function monta(){
   else if(qtd===1) h+=`<div class="aviso">Com 1 ação não dá para vender metade no primeiro alvo: decida antes se sai de tudo nele ou se segue até a média de 21.</div>`;
   h+=`<div class="plano"><div><span>Compra</span><b style="color:${C.ent}">${nf(ent)}</b></div><div><span>Stop</span><b style="color:${C.dn}">${nf(stp)}</b><i>${nf(rp,1)}% abaixo</i></div><div><span>Alvo 1 (2:1)</span><b style="color:${C.up}">${nf(a2)}</b><i>vender metade</i></div><div><span>Alvo 2 (3:1)</span><b style="color:${C.up}">${nf(a3)}</b><i>referência</i></div><div><span>Quantidade</span><b>${qtd.toLocaleString("pt-BR")}</b><i>${$f(qtd*ent)}, ${nf(qtd*ent/cap*100,0)}% do capital</i></div><div><span>Perda máxima</span><b>${$f(qtd*q)}</b><i>${nf(qtd*q/cap*100,2)}% do capital</i></div></div>`;
   // 1 mensal e 2 semanal
-  h+=`<div class="dupla"><section class="bloco"><h2>1. Mensal<em>a tendência de fundo</em></h2>`;
-  h+=mg?`<p>${mOrd&&mSob?`O ativo está em alta há bastante tempo: as médias curtas estão acima das longas e as três sobem. Em ${ma(mg.d[im])}, valiam ${nf(mg.e9[im])}, ${nf(mg.e21[im])} e ${nf(mg.e50[im])}.`:`Atenção: no último mês fechado as médias ${mOrd?"estão em ordem, mas nem todas sobem":"não estão em ordem de alta"}.`}</p><figure>${grafico({nome:"Mensal com médias de 9, 21 e 50",g:mg,mes:1,W:WM,H:210,medias:[[mg.e9,C.e9],[mg.e21,C.e21],[mg.e50,C.e50]]})}${leg(LM("meses"))}</figure>`:`<p class="aviso">Sem os candles do mensal. Rode o scanner de novo e reabra o relatório.</p>`;
-  h+=`</section><section class="bloco"><h2>2. Semanal<em>${sem?"o sinal":"a tendência do momento"}</em></h2>`;
+  h+=`<div class="par"><section><h2>1. Mensal<em>a tendência de fundo</em></h2>`;
+  h+=mg?`<p>${mOrd&&mSob?`O ativo está em alta há bastante tempo: as médias curtas estão acima das longas e as três sobem. Em ${ma(mg.d[im])}, valiam ${nf(mg.e9[im])}, ${nf(mg.e21[im])} e ${nf(mg.e50[im])}.`:`Atenção: no último mês fechado as médias ${mOrd?"estão em ordem, mas nem todas sobem":"não estão em ordem de alta"}.`}</p><figure>${grafico({nome:"Mensal com médias de 9, 21 e 50",g:mg,mes:1,W:WM,H:HF,medias:[[mg.e9,C.e9],[mg.e21,C.e21],[mg.e50,C.e50]]})}</figure>${leg(LM("meses"))}`:`<p class="aviso">Sem os candles do mensal. Rode o scanner de novo e reabra o relatório.</p>`;
+  h+=`</section><section><h2>2. Semanal<em>${sem?"o sinal":"a tendência do momento"}</em></h2>`;
   const cor=wg&&iw>3?(()=>{let k=1;while(iw-k>0&&wg.e9[iw-k]<=wg.e9[iw-k-1])k++;return k-1;})():0;
   if(wg) h+=sem?`<p>O preço corrigiu e a média de 9 semanas caiu${cor>1?` por ${cor} semanas`:""}. ${S&&S.status==="FORMANDO"?"Nesta semana ela está virando":`Na semana encerrada em ${dm(S?S.data_sinal:wg.d[iw])} ela virou`} para cima: é o sinal ${setups}, que indica o possível fim da correção.</p>`:`<p>${ord(wg,wg.c.length-1)?"As médias também estão em ordem de alta. ":""}O filtro do scanner confirma topos e fundos subindo e respeito às médias.</p>`;
-  if(wg) h+=`<figure>${grafico({nome:"Semanal com médias de 9, 21 e 50",g:wg,W:WM,H:210,ano:1,marca:sem?wg.d[iw]:null,medias:[[wg.e9,C.e9],[wg.e21,C.e21],[wg.e50,C.e50]]})}${leg(LM("semanas").concat(sem?[["#9cc3f0","semana do sinal"]]:[]))}</figure>`;
+  if(wg) h+=`<figure>${grafico({nome:"Semanal com médias de 9, 21 e 50",g:wg,W:WM,H:HF,ano:1,marca:sem?wg.d[iw]:null,medias:[[wg.e9,C.e9],[wg.e21,C.e21],[wg.e50,C.e50]]})}</figure>${leg(LM("semanas").concat(sem?[["#9cc3f0","semana do sinal"]]:[]))}`;
   h+=`</section></div>`;
   // 3 diario
   let k=3;
   const dG=!sem&&(S&&S.graf||R&&R.d&&{...R.d,m9:R.d.e9,m20:R.d.e21,m50:R.d.e50}), dS=S?S.data_sinal:D&&D.data_diario;
-  if(dG){ const G=dG; h+=`<section class="bloco"><h2>${k++}. Diário<em>o sinal</em></h2><p>Depois de alguns dias de queda, a média de 9 dias virou para cima em ${dm(dS)}: é o sinal ${setups}. ${didi?"":"A ordem de compra fica 1 centavo acima da máxima desse dia e vale só para o pregão seguinte."}</p><figure>${grafico({nome:"Diário com o sinal",g:G,W:WF,H:didi?105:300,marca:dS,medias:[[G.m9,C.e9],[G.m20,C.e21],[G.m50,C.e50]],niveis:didi?[]:nv(1).map(x=>({...x,i:null}))})}${leg(LM("dias").concat([["#9cc3f0","dia do sinal"]]))}</figure></section>`; }
-  const m=n&&n.data, gDidi=mk=>`<figure>${grafico({nome:"Setup do DIDI",g,n:60,W:WF,H:sem?185:92,HI:sem?56:34,marca:mk,bandas:[g.bs,g.bi],medias:[[g.m20,"#bf3989"],[g.m8,C.e21],[g.m3,C.e9]],ind:[{nome:"Didi Index",zero:1,s:[[g.dl,C.dn],[g.dc,C.up]]},{nome:"ADX",s:[[g.dim,C.dn,1.1],[g.dip,C.up,1.1],[g.adx,"#1f2328",1.9]]}]})}${leg([[C.e9,"média de 3"],[C.e21,"média de 8"],["#bf3989","média de 20"],["#8c959f","Bollinger"]].concat(mk?[["#9cc3f0","candle da entrada"]]:[]))}</figure>`;
-  if(!sem&&!didi){           // ordem do diario: o 1 hora entra como leitura, com o DIDI e as figuras
-    const mk=D&&D.niveis?D.niveis.data:null;
-    h+=`<section class="bloco"><h2>${k++}. 1 hora<em>o que o gráfico menor mostra</em></h2>${leitura("1 hora")}${g?gDidi(mk)+`<figure>${grafico({nome:"1 hora com médias de 9, 21 e 50 e figuras",g,W:WF,H:125,marca:mk,medias:[[g.e9,C.e9],[g.e21,C.e21],[g.e50,C.e50]],figuras:figs})}${leg(LM("horas"))}</figure>`:""}</section>`;
-    if(D0&&D0.h4) h+=`<section class="bloco"><h2>${k++}. 4 horas<em>o tempo intermediário</em></h2>${leitura("4 horas",true)}</section>`;
-  }
-  if(g&&(sem||didi)){
-    if(didi&&!sem) h+=`<section><div class="bloco"><h2>${k++}. ${TP}<em>o gatilho da entrada</em></h2>${leitura(TP)}</div>${gDidi(m)}</section>`;
-    else if(didi) h+=`<section class="bloco"><h2>${k++}. Diário<em>o gatilho da entrada</em></h2><p>Em ${dm(m)}, o setup do DIDI deu a entrada: a média de 3 já estava acima da de 8, as bandas de Bollinger abriram (o preço ganhou velocidade) e o ADX mostrou força compradora crescendo. A ordem de compra fica em ${nf(n.gap?n.max+.01:n.entrada)}, 1 centavo acima da máxima desse dia. ${ordemDidi(n)}</p>${gDidi(m)}</section>`;
-    h+=`<section class="bloco"><h2>${k++}. Plano da operação<em>no ${TF}</em></h2><p>${favor.length?`Figura a favor: ${lista(favor.map(f=>f.nome+(f.estado==="ROMPEU"?" (já rompeu)":` (rompe acima de ${nf(f.nivel)})`)))}. `:""}${res.length?`${antes.length?"Antes do primeiro alvo há ":"Acima do primeiro alvo está "}${lista((antes.length?antes.slice(0,3):res.slice(0,1)).map(x=>`${nf(x.v)} (${dR(x)})`))}, onde o preço já parou de subir.`:"Não há topo anterior acima da compra nos últimos anos: caminho livre."}</p><figure>${grafico({nome:"Compra, stop, alvos, figuras e resistências",g,W:WF,H:sem?285:215,marca:m||null,medias:[[g.e9,C.e9],[g.e21,C.e21],[g.e50,C.e50]],figuras:figs,niveis:nv(1)})}${leg(LM(sem?"dias":TP==="4 horas"?"candles de 4h":"horas").concat([[C.res,"topo anterior (resistência)"]]))}</figure></section>`;
-  }
-  if(!sem&&didi){ const ou=TP==="1 hora"?"4 horas":"1 hora"; if(fonte(ou)) h+=`<section class="bloco"><h2>${k++}. ${ou}<em>o outro tempo, para comparar</em></h2>${leitura(ou,true)}</section>`; }
+  const nF=()=>{ const N=g.c.length, a=figs.map(f=>(f.pts||f.sup)[0][0]).filter(x=>x>=0); return Math.min(N,Math.max(75,N-Math.min(N,...a)+4)); };   // candles do plano: o bastante para caber as figuras
+  const secD=()=>{ const G=dG; return `<section><h2>${k++}. Diário<em>o sinal</em></h2><p>Depois de alguns dias de queda, a média de 9 dias virou para cima em ${dm(dS)}: é o sinal ${setups}. ${didi?"":"A ordem de compra fica 1 centavo acima da máxima desse dia e vale só para o pregão seguinte."}</p><figure>${grafico({nome:"Diário com o sinal",g:G,W:WM,H:didi?HF:HG,marca:dS,medias:[[G.m9,C.e9],[G.m20,C.e21],[G.m50,C.e50]],niveis:didi?[]:nv(1).map(x=>({...x,i:null}))})}</figure>${leg(LM("dias").concat([["#9cc3f0","dia do sinal"]]))}</section>`; };
+  const m=n&&n.data, un=sem?"dias":TP==="4 horas"?"candles de 4h":"horas";
+  const gDidi=(mk,W=WM,n=55,H=HG,h=HI)=>`<figure>${grafico({nome:"Setup do DIDI",g,n,W,H,HI:h,marca:mk,bandas:[g.bs,g.bi],medias:[[g.m20,"#bf3989"],[g.m8,C.e21],[g.m3,C.e9]],ind:[{nome:"Didi Index",zero:1,s:[[g.dl,C.dn],[g.dc,C.up]]},{nome:"ADX",s:[[g.dim,C.dn,1.1],[g.dip,C.up,1.1],[g.adx,"#1f2328",1.9]]}]})}</figure>${leg([[null,"Médias de"],[C.e9,"3"],[C.e21,"8"],["#bf3989","20"],["#8c959f","Bollinger"]].concat(mk?[["#9cc3f0","candle da entrada"]]:[]))}`;
+  const gPlano=(niveis,mk,W,H)=>`<figure>${grafico({nome:niveis.length?"Compra, stop, alvos, figuras e resistências":"Médias de 9, 21 e 50 e figuras",g,n:nF(),W,H,marca:mk||null,medias:[[g.e9,C.e9],[g.e21,C.e21],[g.e50,C.e50]],figuras:figs,niveis})}</figure>${leg(LM(un).concat(niveis.some(x=>x.k==="res")?[[C.res,"topo anterior"]]:[]))}`;
+  const tPlano=()=>`<p>${favor.length?`Figura a favor: ${lista(favor.map(f=>f.nome+(f.estado==="ROMPEU"?" (já rompeu)":` (rompe acima de ${nf(f.nivel)})`)))}. `:""}${res.length?`${antes.length?"Antes do primeiro alvo há ":"Acima do primeiro alvo está "}${lista((antes.length?antes.slice(0,3):res.slice(0,1)).map(x=>`${nf(x.v)} (${dR(x)})`))}, onde o preço já parou de subir.`:"Não há topo anterior acima da compra nos últimos anos: caminho livre."}</p>`;
+  if(!sem){                  // diario ao lado da leitura do tempo menor; embaixo, os dois graficos dele lado a lado
+    const tp=didi?TP:"1 hora", mk=didi?m:D&&D.niveis?D.niveis.data:null;
+    h+=`<div class="dupla lado">${dG?secD():""}<section><h2>${k++}. ${tp}<em>${didi?"o gatilho da entrada":"o que o gráfico menor mostra"}</em></h2>${leitura(tp)}</section></div>`;
+    if(g) h+=`<div class="par"><section><h2>${didi?`${k++}. DIDI no ${tp}`:`DIDI no ${tp}`}</h2><p>A média de 3 acima da de 8 dá a direção. A Bollinger abrindo mostra velocidade. O ADX subindo mostra força.</p>${gDidi(mk)}</section><section><h2>${didi?`${k++}. Plano da operação<em>no ${TF}</em>`:`Médias e figuras no ${tp}`}</h2>${didi?tPlano():`<p>${figs.length?"As figuras aparecem desenhadas sobre os candles.":"Nenhuma figura em formação."}</p>`}${gPlano(didi?nv(1):[],mk,WM,HP)}</section></div>`;
+    const ou=didi&&TP==="4 horas"?"1 hora":"4 horas"; if(fonte(ou)) h+=`<section class="bloco"><h2>${k++}. ${ou}<em>${didi?"o outro tempo, para comparar":"o tempo intermediário"}</em></h2>${leitura(ou,true)}</section>`;
+  }else if(g&&didi){
+    const gr=WF>=840; h+=`<section class="bloco"><h2>${k++}. Diário<em>o gatilho da entrada</em></h2><p>Em ${dm(m)}, o setup do DIDI deu a entrada: a média de 3 já estava acima da de 8, as bandas de Bollinger abriram (o preço ganhou velocidade) e o ADX mostrou força compradora crescendo. A ordem de compra fica em ${nf(n.gap?n.max+.01:n.entrada)}, 1 centavo acima da máxima desse dia. ${ordemDidi(n)}</p>${gr?gDidi(m,WF,85,235-30*av,60):gDidi(m)}</section><section class="bloco"><h2>${k++}. Plano da operação<em>no diário</em></h2>${tPlano()}${gPlano(nv(1),m,WF,gr?400:300)}</section>`;
+  }else if(g) h+=`<section class="bloco"><h2>${k++}. Plano da operação<em>no diário</em></h2>${tPlano()}${gPlano(nv(1),null,WF,WF<840?300:400)}</section>`;
   h+=`<section class="bloco"><h2>Como eu saio</h2><ul><li><b>Se der errado:</b> vendo tudo em ${nf(stp)}. Não movo o stop para baixo.</li><li><b>No primeiro alvo (${nf(a2)}):</b> vendo metade e subo o stop do restante para ${nf(ent)}.</li><li><b>O restante:</b> vendo na abertura seguinte ao primeiro fechamento abaixo da média de 21 dias.</li></ul></section>`;
   h+=`<section class="bloco"><h2>Checagem das regras</h2><ul class="regras">${reg.map(([c,t])=>`<li class="${c}">${t}</li>`).join("")}</ul><p>${sem?(didi?"No backtest desta regra (268 operações, 2020 a 2026), 46% deram lucro e o ganho médio foi de 0,36 vez o valor arriscado. Mais da metade perde, e em 2022 o resultado foi negativo.":"No backtest da ordem semanal (630 operações, 2020 a 2026), 46% chegaram ao primeiro alvo antes do stop, com ganho médio de 0,33 vez o valor arriscado saindo tudo nele."):(didi?"No backtest de 2024 a 2026 ("+(TP==="4 horas"?"364":"483")+" operações), esta entrada rendeu em média "+(TP==="4 horas"?"0,15":"0,08")+" vez o valor arriscado no primeiro alvo e "+(TP==="4 horas"?"0,22":"0,15")+" no segundo, sem segurança de que seja diferente de zero. Tratar como operação de teste.":"No backtest (2020 a 2026), a ordem do diário rendeu em média 0,11 vez o valor arriscado no primeiro alvo pelo RAPF e 0,07 pelo 9.1. Em 2025 e 2026 ficou perto de zero.")}</p></section>`;
   const nota=mem.get(chave)||"";
