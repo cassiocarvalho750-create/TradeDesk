@@ -1,0 +1,47 @@
+name: publicar
+
+# Publica o site (pasta docs/) sempre que uma pagina muda no GitHub, SEM rodar o scanner.
+# Os dados do scanner ja estao guardados em docs/, entao o site sai com a ultima rodada.
+# As gravacoes do proprio scanner nao disparam esta rotina: ele publica sozinho no fim da rodada.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".github/workflows/publicar.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# mesma fila do scan.yml: se houver uma rodada em andamento, espera ela terminar
+concurrency:
+  group: scan-pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empacotar docs/
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
