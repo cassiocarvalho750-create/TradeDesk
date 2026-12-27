@@ -19,7 +19,7 @@
              "rapf|compra":["+0,157R","+0,192R"],"9.1|compra":["+0,150R","+0,242R"],"retorno|compra":["+0,218R","+0,328R"]};
   fetch("painel_filtro.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(p=>{
     if(!p){ aviso("Filtro de tendência ainda não rodou. Os cards abaixo são da rodada anterior, sem filtro."); return; }
-    const semRapf=setup==="semanal_rapf";      // aba do semanal: so o filtro do mensal
+    const semRapf=setup==="semanal_rapf"||setup==="mensal_rapf";      // aba do semanal: so o filtro do mensal
     if(!semRapf&&!(setup in p.ligado)){ aviso("Este setup é novo e ainda não passou pelo filtro de tendência. Rode o scanner."); return; }
     if(!semRapf&&!p.ligado[setup]){ aviso("Filtro de tendência desligado neste setup: todos os ativos são analisados."); return; }
     const quando=new Date(p.gerado_utc).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
@@ -28,6 +28,7 @@
     const cand=["EUA","B3"].filter(k=>D[k]).map(k=>`${k} ${dm(D[k].candle)}`).join(", ");
     const ruim=Object.keys(D).filter(k=>(D[k].faltando||[]).length);
     const alerta=ruim.length?`<div class="ft av" style="margin-bottom:8px"><b>Dados incompletos.</b> O Yahoo não entregou o pregão de ${ruim.map(k=>D[k].faltando.map(dm).join(", ")+" ("+k+")").join(" e ")}. Os sinais desses ativos podem estar errados: não opere por esta rodada e rode de novo mais tarde.</div>`:"";
+    if(setup==="mensal_rapf"){ cx.innerHTML=alerta||""; return; }                    // aba do mensal: sem filtro, so o aviso de dados
     if(semRapf){ cx.innerHTML=alerta+`<div class="ft" style="padding:10px 14px"><b>Filtro do mensal</b>: ${p.n_mensal.compra} de ${p.n_analisados} ativos com as médias 9 &gt; 21 &gt; 50 apontadas para cima · ${quando}${cand?` · candles: ${cand}`:""}. O filtro de tendência do semanal não é usado nesta aba.</div>`; return; }
     cx.innerHTML=alerta+lados.map(l=>{
       const L=p.lista[l], sinal=l==="compra"?">":"<", dir=l==="compra"?"cima":"baixo", tf=l==="compra"?"subindo":"caindo";

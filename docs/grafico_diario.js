@@ -83,7 +83,7 @@
   // DIDI, Bollinger e ADX: ha quantos candles cada um esta como esta. Verde = cumpre a condicao da entrada agora.
   // diario: "hoje" / "ha 3 pregoes"; 1 hora: "no ultimo candle" / "ha 3 candles"
   window.tagsDesde=(a,hora)=>{ const d=a.desde, ok=a.ok||{}; if(!d) return "";
-    const q=n=>n===0?(hora?"no último candle":"hoje"):`há ${n} ${hora?(n===1?"candle":"candles"):(n===1?"pregão":"pregões")}`;
+    const sm=hora==="semana", q=n=>sm?(n===0?"na última semana":`há ${n} ${n===1?"semana":"semanas"}`):n===0?(hora?"no último candle":"hoje"):`há ${n} ${hora?(n===1?"candle":"candles"):(n===1?"pregão":"pregões")}`;
     const t=(c,x,dica)=>`<span class="dsd ${c}" title="${dica}">${x}</span>`, D=d.didi, B=d.bb, X=d.adx;
     const F=a.forca||{}, E=a.forca_ent, un=hora?"no último candle, contra o anterior":"no último pregão, contra o anterior";
     const db=F.bb==null?"":` A distância entre as bandas variou ${pc(F.bb)} ${un}.${E&&E.bb!=null?` No candle da entrada: ${pc(E.bb)}.`:""}`;
@@ -96,7 +96,7 @@
       +`</span>`; };
   // situacao da ordem do DIDI: compra stop 1 centavo acima da maxima do candle do sinal, valida so no candle seguinte (diario_semanal.executa)
   window.ordemDidi=(n,hora)=>{ if(!n||!n.ordem) return ""; const q=n.exec_data?dt(n.exec_data):"";
-    return n.ordem==="ativada"?`A ordem ${n.gap?"abriu já acima e comprou":"disparou"} ${hora?"no candle de ":"em "}${q}, a ${n2(n.entrada)}${n.stop_tocado?", e o stop já foi tocado":""}.`
-      :n.ordem==="venceu"?"A ordem venceu sem disparar: espere um novo DIDI dentro do prazo.":n.ordem==="cancelada"?"O preço abriu abaixo do stop: ordem cancelada.":`A ordem vale só ${hora?"no próximo candle de "+(hora===true?"1 hora":hora):"no próximo pregão"}.`; };
+    return n.ordem==="ativada"?`A ordem ${n.gap?"abriu já acima e comprou":"disparou"} ${hora==="semana"?"na semana de ":hora?"no candle de ":"em "}${q}, a ${n2(n.entrada)}${n.stop_tocado?", e o stop já foi tocado":""}.`
+      :n.ordem==="venceu"?"A ordem venceu sem disparar: espere um novo DIDI dentro do prazo.":n.ordem==="cancelada"?"O preço abriu abaixo do stop: ordem cancelada.":`A ordem vale só ${hora==="semana"?"na semana seguinte ao candle do DIDI":hora?"no próximo candle de "+(hora===true?"1 hora":hora):"no próximo pregão"}.`; };
   window.legendaCores=l=>`<div class="gt-leg">${l.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 })();

@@ -11,7 +11,7 @@
   const n2=v=>Number(v).toFixed(2), dm=s=>s.split("-").reverse().slice(0,2).join("/");
   let seq=0;
   function svg(a,W){
-    const g=a.graf, n=g.c.length, longo=new Date(g.d[n-1])-new Date(g.d[0])>2e10, dt=x=>dm(x)+(longo?"/"+x.slice(2,4):""), estreito=W<460, H=estreito?270:310, T=12, B=24, L=4, R=11+Math.max(...[a.alvo3_graf,a.ent_graf].map(v=>n2(v).length))*7.2+58;
+    const g=a.graf, n=g.c.length, longo=new Date(g.d[n-1])-new Date(g.d[0])>2e10, MS=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"], dt=x=>g.mes?MS[+x.slice(5,7)-1]+"/"+x.slice(2,4):dm(x)+(longo?"/"+x.slice(2,4):""), estreito=W<460, H=estreito?270:310, T=12, B=24, L=4, R=11+Math.max(...[a.alvo3_graf,a.ent_graf].map(v=>n2(v).length))*7.2+58;
     const niv=[{k:"3:1",v:a.alvo3_graf,c:"#3fb950"},{k:"2:1",v:a.alvo2_graf,c:"#3fb950"},
                {k:"Entrada",v:a.ent_graf,c:"#58a6ff"},{k:"Stop",v:a.stop,c:"#f0603a"}];
     const ys=[...g.h,...g.l,...niv.map(x=>x.v)].filter(v=>v!=null);

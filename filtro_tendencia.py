@@ -37,7 +37,7 @@ ARQ = os.path.join(DIR, "filtro_tendencia.json")
 ANOS = "10y"
 LADOS = ("compra", "venda")
 _MEM = None
-VERSAO = 12              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
+VERSAO = 13              # muda quando o estado ganha campo novo: o arquivo do dia e recalculado
 
 
 def _hoje(): return datetime.date.today().isoformat()
@@ -142,11 +142,15 @@ def garante(tickers):
                     if ant: e["semanal_ant"] = ant
                     if not e["semanal_rapf"] and not e["diario"]["entradas"]: del e["diario"]     # gatilho velho sem entrada do DIDI no prazo
             except Exception as ex: print(f"  [semanal] {t}: {ex}")
-        if e["liq"] and (e["compra"]["liberado"] or e.get("diario")):        # mensal e semanal para o relatorio da operacao
+        # RAPF e 9.1 no MENSAL, com a entrada do DIDI no semanal: nao depende do filtro
+        if e["liq"] and e["mercado"] in ("EUA", "B3"):
+            try: import scanner_mensal_rapf; e.update(scanner_mensal_rapf.calcula(d, e["mercado"]))
+            except Exception as ex: print(f"  [mensal] {t}: {ex}")
+        if e["liq"] and (e["compra"]["liberado"] or e.get("diario") or e.get("didi_semanal")):        # mensal e semanal para o relatorio da operacao
             try: import graf_relatorio; e["graf_rel"] = graf_relatorio.series(d)
             except Exception as ex: print(f"  [relatorio] {t}: {ex}")
         m["estados"][t] = e
-        if e["liq"] and (any(e[l]["liberado"] for l in LADOS) or e.get("diario")):    # ficha para o botao "Analisar com Claude"
+        if e["liq"] and (any(e[l]["liberado"] for l in LADOS) or e.get("diario") or e.get("didi_semanal")):    # ficha para o botao "Analisar com Claude"
             try:
                 import ficha_ativo; ficha_ativo.grava(t, d, e, e["mercado"])
             except Exception as ex: print(f"  [ficha] {t}: {ex}")

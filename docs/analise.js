@@ -21,6 +21,7 @@
     TradeDeskConfluenciaVenda:["Confluência (venda)","Figura de baixa somada ao DIDI de venda.","as vendas perderam no backtest"],
     TradeDeskCompressao:["Compressão do DIDI (observação)","As três médias do DIDI estão juntas, prestes a cruzar. É lista de observação, não sinal de entrada.","não medido"],
     TradeDeskSemanalRAPF:["RAPF ou 9.1 no gráfico SEMANAL (compra)","Mensal com as médias 9, 21 e 50 em ordem e subindo; no semanal, a média de 50 subindo e o candle semanal que vira a média de 9 para cima depois de uma correção. Compra 1 centavo acima da máxima desse candle semanal, na semana seguinte; stop abaixo do último suporte do semanal; alvos 2:1 e 3:1. Depois do gatilho semanal, posso entrar no diário pelo DIDI, comprando 1 centavo acima da máxima do candle do DIDI, só no pregão seguinte: Bollinger (8,2) abrindo, ADX (8) comprado e a média de 3 já acima da de 8 (a de 20 não precisa ter cruzado), com stop abaixo do último fundo do diário.","46% de acerto e +0,33R no 2:1; 41% e +0,49R no 3:1, com cerca de 3 a 4 meses por operação. Comprar uma semana qualquer dos mesmos ativos rendeu parecido, então o gatilho não mostrou vantagem própria"],
+    TradeDeskMensalRAPF:["RAPF ou 9.1 no gráfico MENSAL, com entrada pelo DIDI no SEMANAL (compra)","No mensal, a média de 50 subindo e o candle do mês que vira a média de 9 para cima depois de uma correção. Depois que o mês fecha com esse gatilho, entro no semanal pelo DIDI, até o fim do mês seguinte: Bollinger (8,2) abrindo, ADX (8) comprado e a média de 3 já acima da de 8 (a de 20 não precisa ter cruzado). Compra 1 centavo acima da máxima do candle semanal do DIDI, só na semana seguinte; stop 1 centavo abaixo do último fundo do semanal, com risco de até 30%; metade no 2:1 e o resto no 3:1 ou na perda da média de 21 do semanal.","57% de acerto e de +0,68R a +0,80R, conforme a saída do resto, em só 113 operações de 2021 a 2026, com cerca de 9 meses por operação. O mesmo DIDI no semanal sem o gatilho mensal rendeu +0,50R, então a vantagem do gatilho mensal não está comprovada"],
     TradeDeskForex:["DIDI em moedas e commodities","Mesmo setup do DIDI, aplicado a pares de moedas e commodities.","não medido"]};
   S.TradeDeskConfluenciaQulla=S.TradeDeskConfluencia;
   const setup=S[PAG]||["(setup da página "+PAG+")","",""];
@@ -46,7 +47,7 @@
 
 2) NOTÍCIAS: pesquise na web os fatos relevantes e recentes, com data e fonte: último resultado e projeções da empresa, data do próximo balanço, oferta de compra ou fusão em andamento, processos ou decisões de reguladores, venda ou compra por diretores, mudança em índice, situação do setor. Diga se algum fato explica o movimento do gráfico. Se houver oferta de compra, compare o preço dela com meus alvos.
 
-3) GRÁFICO: analise nesta ordem. Mensal: tendência, posição em relação ao topo histórico, se está esticado. Semanal: topos e fundos, médias, se a correção é saudável ou virou consolidação. ${PAG==="TradeDeskSemanalRAPF"?"O gatilho desta operação está no SEMANAL: avalie nele a qualidade do gatilho e use o diário só como apoio. Diário:":"Diário: qualidade do gatilho,"} suporte do stop, resistências até os alvos, volume, embolado ou respirando.
+3) GRÁFICO: analise nesta ordem. Mensal: tendência, posição em relação ao topo histórico, se está esticado. Semanal: topos e fundos, médias, se a correção é saudável ou virou consolidação. ${PAG==="TradeDeskMensalRAPF"?"O gatilho desta operação está no MENSAL e a entrada é pelo SEMANAL: avalie neles a qualidade do gatilho e da entrada, e use o diário só como apoio. Diário:":PAG==="TradeDeskSemanalRAPF"?"O gatilho desta operação está no SEMANAL: avalie nele a qualidade do gatilho e use o diário só como apoio. Diário:":"Diário: qualidade do gatilho,"} suporte do stop, resistências até os alvos, volume, embolado ou respirando.
 
 4) CONCLUSÃO: o que está a favor, o que está contra, o que invalidaria a operação e se os alvos cabem antes da próxima resistência e do próximo balanço. Termine com uma leitura clara: favorável, neutra ou desfavorável, e o grau de confiança. Seja crítico: não force um lado e diga o que não deu para verificar.
 
@@ -79,8 +80,8 @@ O QUE O SCANNER MOSTROU: ${lido(tk,t)}`;
         aviso("Abri o Claude com o pedido pronto. Confira e aperte Enter. Se a caixa vier vazia, cole com Ctrl+V: o texto também foi copiado.");
       };
       if(tk.tagName==="TD"||tk.closest("tr")) tk.append(b); else { const m=tk.nextElementSibling; (m&&m.classList.contains("mkt")?m:tk).after(b);
-        // relatorio da operacao (Relatorio.html), so nas duas abas principais
-        const aba={TradeDeskSemanalRAPF:"semanal",TradeDeskRAPF:"diario"}[PAG];
+        // relatorio da operacao (Relatorio.html), so nas tres abas principais
+        const aba={TradeDeskMensalRAPF:"mensal",TradeDeskSemanalRAPF:"semanal",TradeDeskRAPF:"diario"}[PAG];
         if(aba){ const r=document.createElement("a"); r.className="bt-claude bt-rel"; r.textContent="Relatório"; r.target="_blank"; r.rel="noopener"; r.href="Relatorio.html?aba="+aba+"&t="+encodeURIComponent(tickerDe(tk)); r.title="Abre o relatório da operação: motivo da entrada, gráficos, stop e alvos, pronto para salvar em PDF"; b.after(r); } }
     });
   }

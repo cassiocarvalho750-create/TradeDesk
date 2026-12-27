@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-E-MAIL DIARIO do Semanal RAPF + 9.1 e do Diario RAPF + 9.1.
+E-MAIL DIARIO do Mensal, do Semanal e do Diario RAPF + 9.1.
 Le os paineis que a rodada acabou de publicar em docs/ e envia um e-mail so. Quem chama e o scan.yml, no fim da rodada.
 Credenciais: Secrets EMAIL_FROM, EMAIL_APP_PASS e EMAIL_TO (as mesmas do e-mail antigo).
 
@@ -77,6 +77,7 @@ def grafico(a):
 
 # ---------------------------------------------------------------- texto
 DIDI = {"entrada": "entrada", "recente": "há {} pregão|pregões", "radar": "radar", "nao": "—"}
+W1 = {"entrada": "entrada", "formando": "dando entrada", "recente": "há {} semana|semanas", "radar": "radar", "nao": "sem entrada"}
 H1 = {"entrada": "entrada", "formando": "dando entrada", "recente": "há {} candle|candles", "radar": "radar", "nao": "—"}
 
 
@@ -89,9 +90,9 @@ def didi(x, T):
 
 def monta(agora=None):
     agora = agora or datetime.datetime.now(datetime.timezone.utc)
-    S, D = _le("painel_semanal_rapf.json"), _le("painel_rapf91.json"); hoje = (agora - datetime.timedelta(hours=3)).strftime("%Y-%m-%d")
+    S, D, N = _le("painel_semanal_rapf.json"), _le("painel_rapf91.json"), _le("painel_mensal_rapf.json"); hoje = (agora - datetime.timedelta(hours=3)).strftime("%Y-%m-%d")
     velho = []
-    for nome, p in (("Semanal", S), ("Diário", D)):
+    for nome, p in (("Mensal", N), ("Semanal", S), ("Diário", D)):
         try: idade = (agora - datetime.datetime.strptime(p["gerado_utc"], "%Y-%m-%d %H:%M UTC").replace(tzinfo=datetime.timezone.utc)).total_seconds()/3600
         except Exception: idade = 999
         if idade > 3: velho.append(nome)
@@ -143,9 +144,19 @@ def monta(agora=None):
         H.append(tabela(["Ativo", "Setup", "Entrada", "Stop", "2:1", "3:1", "Risco", "DIDI no 1h", "DIDI no 4h"], [[link(a), " + ".join(a["setups"]), n2(a["ent_graf"]), n2(a["stop"]), n2(a["alvo2_graf"]), n2(a["alvo3_graf"]), f"{(a['ent_graf']-a['stop'])/a['ent_graf']*100:.1f}%", didi(M.get(a["ticker"]), H1), didi((M.get(a["ticker"]) or {}).get("h4"), H1)] for a in ordn]))
     else: H.append(P("Nenhum gatilho hoje."))
     if form: H.append(P("Formando: " + ", ".join(link(a) for a in form) + "."))
-    H.append(f'<p style="margin:24px 0 6px"><a href="{SITE}TradeDeskSemanalRAPF.html" style="color:#0969da">Abrir o Semanal</a> &nbsp; <a href="{SITE}TradeDeskRAPF.html" style="color:#0969da">Abrir o Diário</a></p><p style="font-size:12px;color:#57606a">Sinais técnicos para análise própria. Não é recomendação de investimento.</p></div></body></html>')
+    # 5) mensal, com a entrada do DIDI no semanal: a ordem vale a semana inteira, entao ela se repete ate disparar ou vencer
+    M = {x["ticker"]: x for x in N.get("semanal") or []}; L = N.get("ativos") or []; ordn = [a for a in L if a["status"] == "ORDEM"]; form = [a for a in L if a["status"] != "ORDEM"]
+    ms = [x for x in M.values() if x["vale"] and x["estado"] != "formando" and (x.get("niveis") or {}).get("ordem") == "aguardando"]
+    H.append(T2(f"Mensal RAPF + 9.1: {len(ordn)} gatilho(s) com o mês fechado, {len(form)} formando"))
+    if ms:
+        H.append(P(f"<b>{len(ms)} ordem(ns) do DIDI no semanal em aberto.</b> Compra stop 1 centavo acima da máxima do candle semanal, válida só na semana seguinte a ele. São operações de vários meses."))
+        H.append(tabela(["Ativo", "Setup", "Semana do DIDI", "Compra", "Stop", "2:1", "3:1", "Risco"], [[link(x), " + ".join(x["setups"]), dm(x["niveis"]["data"])] + [n2(x["niveis"][k]) for k in ("entrada", "stop", "alvo2", "alvo3")] + [f"{x['niveis']['r_pct']:.1f}%"] for x in ms]))
+    elif ordn: H.append(P("Nenhuma ordem do DIDI no semanal em aberto."))
+    if ordn: H.append(P("Gatilhos do último mês fechado: " + ", ".join(f"{link(a)} (DIDI: {didi(M.get(a['ticker']), W1)})" for a in ordn) + "."))
+    if form: H.append(P("Formando, só vale se o mês fechar assim: " + ", ".join(link(a) for a in form) + "."))
+    H.append(f'<p style="margin:24px 0 6px"><a href="{SITE}TradeDeskMensalRAPF.html" style="color:#0969da">Abrir o Mensal</a> &nbsp; <a href="{SITE}TradeDeskSemanalRAPF.html" style="color:#0969da">Abrir o Semanal</a> &nbsp; <a href="{SITE}TradeDeskRAPF.html" style="color:#0969da">Abrir o Diário</a></p><p style="font-size:12px;color:#57606a">Sinais técnicos para análise própria. Não é recomendação de investimento.</p></div></body></html>')
     nd = len([a for a in (D.get("ativos") or []) if a["status"] == "ORDEM"])
-    assunto = ("[dados antigos] " if velho else "") + f"TradeDesk {dm(hoje)}: {len(novas)} entrada(s) no semanal, {nd} no diário"
+    assunto = ("[dados antigos] " if velho else "") + f"TradeDesk {dm(hoje)}: {len(novas)} entrada(s) no semanal, {nd} no diário" + (f", {len(ms)} no mensal" if ms else "")
     return assunto, "".join(H), imgs
 
 
