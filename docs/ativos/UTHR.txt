@@ -2,7 +2,7 @@ FICHA DO ATIVO UTHR | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 562.42 | variacao: 1 mes -4.8%, 3 meses +15.8%, 6 meses +3.2%, 12 meses +9.3%
+preco: 562.36 | variacao: 1 mes -4.8%, 3 meses +15.8%, 6 meses +3.2%, 12 meses +9.3%
 topo mais alto do historico (ate 10 anos): 614.23 em 2026-11-04, ha 36 pregoes; preco -8.4% em relacao a ele
 ATR de 14 dias: 14.33 (2.5% do preco) | volume medio de 20 dias: 0.46M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 13 toques | estrutura do mensal: subindo
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;514.20;557.37;468.97;541.89;18.37M;516.60;456.42;362.49
 2026-10;557.53;609.99;523.95;598.72;16.62M;533.03;469.36;371.75
 2026-11;596.54;614.23;551.77;554.35;9.59M;537.29;477.09;378.91
-2026-12;554.81;573.10;525.00;562.42;8.27M;542.32;484.84;386.11
+2026-12;554.81;573.10;525.00;562.36;8.27M;542.30;484.84;386.11
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-12-26 519.99 | 2026-05-08 609.35 | 2026-07-10 563.70 | 2026-11-06 614.23
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;559.87;569.90;538.57;539.97;1.62M;560.49;548.78;519.89
 2026-12-18;553.88;573.10;540.19;561.23;2.81M;560.63;549.91;521.51
 2026-12-25;562.03;569.63;553.77;562.72;1.50M;561.05;551.08;523.12
-2027-01-01;563.96;568.38;560.93;562.42;0.08M;561.33;552.11;524.67
+2027-01-01;563.96;568.38;560.93;562.36;0.08M;561.31;552.10;524.66
 
 == DIARIO
 topos: 2026-11-30 601.49 | 2026-12-04 571.69 | 2026-12-14 573.10 | 2026-12-21 569.63
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;565.66;566.33;553.77;556.34;0.54M;557.31;560.02;559.19;532.32
 2026-12-23;559.66;564.12;556.57;563.28;0.37M;558.51;560.32;559.35;532.62
 2026-12-24;559.04;565.08;558.41;562.72;0.24M;559.35;560.53;559.48;532.92
-2026-12-28;563.96;568.38;560.93;562.42;0.08M;559.96;560.71;559.60;533.22
+2026-12-28;563.96;568.38;560.93;562.36;0.08M;559.95;560.70;559.59;533.22

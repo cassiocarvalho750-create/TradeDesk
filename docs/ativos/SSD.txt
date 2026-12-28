@@ -2,7 +2,7 @@ FICHA DO ATIVO SSD | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 182.34 | variacao: 1 mes -8.5%, 3 meses +4.5%, 6 meses -12.6%, 12 meses +10.2%
+preco: 182.20 | variacao: 1 mes -8.5%, 3 meses +4.4%, 6 meses -12.6%, 12 meses +10.1%
 topo mais alto do historico (ate 10 anos): 214.44 em 2024-03-08, ha 703 pregoes; preco -15.0% em relacao a ele
 ATR de 14 dias: 4.81 (2.6% do preco) | volume medio de 20 dias: 0.29M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 94% de 17 toques | estrutura do mensal: subindo
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;180.71;181.68;169.91;170.58;6.38M;182.01;176.62;158.11
 2026-10;170.00;197.36;168.68;193.34;7.63M;184.28;178.14;159.50
 2026-11;195.58;208.49;187.09;197.23;6.60M;186.87;179.88;160.97
-2026-12;196.24;203.26;178.81;182.34;5.45M;185.96;180.10;161.81
+2026-12;196.24;203.26;178.81;182.20;5.45M;185.94;180.09;161.81
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-13 210.94 | 2026-05-01 199.11 | 2026-06-26 212.80 | 2026-11-06 208.49
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;198.79;203.26;186.85;190.21;1.41M;191.65;188.37;184.50
 2026-12-18;191.40;191.69;178.81;181.88;2.01M;189.70;187.78;184.39
 2026-12-25;181.79;186.33;180.57;182.37;0.88M;188.23;187.29;184.31
-2027-01-01;182.84;183.50;181.52;182.34;0.06M;187.06;186.84;184.24
+2027-01-01;182.84;183.50;181.52;182.20;0.06M;187.03;186.83;184.23
 
 == DIARIO
 topos: 2026-11-05 208.49 | 2026-11-27 203.81 | 2026-12-07 203.26 | 2026-12-21 186.33
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;182.18;182.31;180.57;181.62;0.17M;184.51;188.49;189.15;185.43
 2026-12-23;182.95;183.21;181.09;182.69;0.30M;184.15;187.96;188.90;185.40
 2026-12-24;183.35;183.59;181.28;182.37;0.08M;183.79;187.46;188.64;185.37
-2026-12-28;182.84;183.50;181.52;182.34;0.06M;183.50;186.99;188.40;185.34
+2026-12-28;182.84;183.50;181.52;182.20;0.06M;183.48;186.98;188.39;185.34

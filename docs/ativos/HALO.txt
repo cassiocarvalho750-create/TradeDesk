@@ -2,9 +2,9 @@ FICHA DO ATIVO HALO | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 102.62 | variacao: 1 mes +7.9%, 3 meses -9.1%, 6 meses +33.0%, 12 meses +50.0%
-topo mais alto do historico (ate 10 anos): 134.00 em 2026-10-30, ha 39 pregoes; preco -23.4% em relacao a ele
-ATR de 14 dias: 2.18 (2.1% do preco) | volume medio de 20 dias: 1.44M
+preco: 102.57 | variacao: 1 mes +7.8%, 3 meses -9.1%, 6 meses +32.9%, 12 meses +49.9%
+topo mais alto do historico (ate 10 anos): 134.00 em 2026-10-30, ha 39 pregoes; preco -23.5% em relacao a ele
+ATR de 14 dias: 2.18 (2.1% do preco) | volume medio de 20 dias: 1.45M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 94% de 18 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 54
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;107.45;116.85;105.48;110.40;50.61M;84.78;72.66;59.07
 2026-10;109.93;134.00;106.65;130.91;47.15M;94.00;77.95;61.88
 2026-11;130.50;131.89;90.79;94.79;44.31M;94.16;79.48;63.17
-2026-12;94.30;104.11;92.57;102.62;27.40M;95.85;81.59;64.72
+2026-12;94.30;104.11;92.57;102.57;27.41M;95.84;81.58;64.72
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-11-28 74.25 | 2026-02-13 82.22 | 2026-05-15 73.89 | 2026-10-30 134.00
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;99.10;103.05;98.80;100.24;10.01M;102.86;100.73;89.35
 2026-12-18;100.94;102.66;98.61;101.92;7.44M;102.67;100.84;89.84
 2026-12-25;101.80;103.63;100.32;103.28;2.87M;102.79;101.06;90.37
-2027-01-01;102.62;104.11;102.55;102.62;0.44M;102.76;101.20;90.85
+2027-01-01;102.62;104.11;102.46;102.57;0.45M;102.75;101.20;90.85
 
 == DIARIO
 topos: 2026-09-23 116.85 | 2026-10-07 114.00 | 2026-10-30 134.00 | 2026-12-08 103.05
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;101.89;102.89;101.24;102.44;0.97M;101.18;101.02;103.61;93.28
 2026-12-23;103.10;103.63;101.70;102.17;0.73M;101.38;101.12;103.56;93.37
 2026-12-24;102.46;103.49;102.40;103.28;0.34M;101.76;101.32;103.55;93.47
-2026-12-28;102.62;104.11;102.55;102.62;0.44M;101.93;101.44;103.51;93.56
+2026-12-28;102.62;104.11;102.46;102.57;0.45M;101.92;101.43;103.51;93.56

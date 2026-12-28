@@ -2,11 +2,11 @@ FICHA DO ATIVO KEPL3 | mercado: B3 | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 7.13 | variacao: 1 mes +2.6%, 3 meses +9.7%, 6 meses +7.2%, 12 meses -26.0%
-topo mais alto do historico (ate 10 anos): 10.50 em 2026-01-29, ha 225 pregoes; preco -32.1% em relacao a ele
-ATR de 14 dias: 0.3257 (4.6% do preco) | volume medio de 20 dias: 2.25M
+preco: 7.11 | variacao: 1 mes +2.3%, 3 meses +9.4%, 6 meses +6.9%, 12 meses -26.2%
+topo mais alto do historico (ate 10 anos): 10.50 em 2026-01-29, ha 225 pregoes; preco -32.3% em relacao a ele
+ATR de 14 dias: 0.3271 (4.6% do preco) | volume medio de 20 dias: 2.25M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: nao | respeito as medias no semanal: 40% de 10 toques | estrutura do mensal: lateral
-forca da tendencia longa (0 a 100): 3
+forca da tendencia longa (0 a 100): 2
 
 == MENSAL
 topos: 2023-09 10.10 | 2024-09 10.38 | 2025-06 8.32 | 2026-01 10.50
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;6.58;6.80;6.29;6.51;26.59M;7.27;7.76;7.45
 2026-10;6.59;8.06;5.92;6.27;53.53M;7.07;7.62;7.40
 2026-11;6.19;8.02;6.15;7.64;36.45M;7.18;7.62;7.41
-2026-12;7.62;8.45;7.07;7.13;31.45M;7.17;7.58;7.40
+2026-12;7.62;8.45;7.07;7.11;31.46M;7.17;7.58;7.40
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-09-05 7.74 | 2025-11-07 10.21 | 2026-01-30 10.50 | 2026-10-23 8.06
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;7.85;8.45;7.71;8.22;17.96M;7.36;7.14;7.36
 2026-12-18;8.21;8.21;7.13;7.13;6.03M;7.32;7.14;7.35
 2026-12-25;7.15;7.59;7.07;7.49;1.59M;7.35;7.17;7.35
-2027-01-01;7.41;7.52;7.12;7.13;0.41M;7.31;7.17;7.34
+2027-01-01;7.41;7.52;7.10;7.11;0.42M;7.30;7.16;7.34
 
 == DIARIO
 topos: 2026-10-21 8.06 | 2026-11-13 7.41 | 2026-11-30 8.02 | 2026-12-11 8.45
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-21;7.15;7.25;7.12;7.14;0.39M;7.50;7.47;7.22;7.22
 2026-12-22;7.12;7.36;7.07;7.30;0.60M;7.46;7.45;7.22;7.22
 2026-12-23;7.28;7.59;7.26;7.49;0.61M;7.47;7.45;7.24;7.22
-2026-12-28;7.41;7.52;7.12;7.13;0.41M;7.40;7.43;7.23;7.22
+2026-12-28;7.41;7.52;7.10;7.11;0.42M;7.40;7.42;7.23;7.22

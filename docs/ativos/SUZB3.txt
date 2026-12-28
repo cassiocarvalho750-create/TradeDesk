@@ -2,7 +2,7 @@ FICHA DO ATIVO SUZB3 | mercado: B3 | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 48.40 | variacao: 1 mes -11.1%, 3 meses +3.7%, 6 meses +17.3%, 12 meses +1.1%
+preco: 48.38 | variacao: 1 mes -11.1%, 3 meses +3.7%, 6 meses +17.3%, 12 meses +1.1%
 topo mais alto do historico (ate 10 anos): 68.46 em 2021-03-10, ha 1446 pregoes; preco -29.3% em relacao a ele
 ATR de 14 dias: 1.30 (2.7% do preco) | volume medio de 20 dias: 6.04M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 64% de 11 toques | estrutura do mensal: caindo
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;44.63;47.83;43.15;43.42;120.31M;44.75;47.00;47.04
 2026-10;44.23;49.57;39.89;49.26;226.82M;45.65;47.21;47.13
 2026-11;49.40;55.50;49.22;52.13;183.59M;46.94;47.65;47.32
-2026-12;51.72;52.37;46.21;48.40;95.08M;47.24;47.72;47.36
+2026-12;51.72;52.37;46.21;48.38;95.11M;47.23;47.72;47.36
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-08-08 53.15 | 2026-02-27 58.59 | 2026-06-19 43.59 | 2026-11-20 55.50
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;51.48;52.37;49.23;49.94;28.05M;49.84;47.58;46.93
 2026-12-18;49.89;50.33;46.21;47.50;37.32M;49.37;47.57;46.95
 2026-12-25;47.35;48.47;47.11;48.37;10.50M;49.17;47.64;47.01
-2027-01-01;48.16;48.60;48.02;48.40;1.85M;49.02;47.71;47.06
+2027-01-01;48.16;48.60;48.02;48.38;1.88M;49.01;47.71;47.06
 
 == DIARIO
 topos: 2026-10-05 44.35 | 2026-10-14 42.93 | 2026-11-17 55.50 | 2026-12-08 52.37
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-21;47.35;48.05;47.11;47.87;3.92M;48.58;49.75;49.18;46.83
 2026-12-22;47.49;47.84;47.11;47.67;3.68M;48.40;49.56;49.12;46.84
 2026-12-23;47.67;48.47;47.23;48.37;2.89M;48.39;49.45;49.09;46.85
-2026-12-28;48.16;48.60;48.02;48.40;1.85M;48.40;49.36;49.06;46.87
+2026-12-28;48.16;48.60;48.02;48.38;1.88M;48.39;49.35;49.06;46.87

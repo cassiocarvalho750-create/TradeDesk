@@ -2,9 +2,9 @@ FICHA DO ATIVO PEP | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 141.84 | variacao: 1 mes -0.4%, 3 meses +11.6%, 6 meses +4.5%, 12 meses +2.8%
+preco: 141.92 | variacao: 1 mes -0.3%, 3 meses +11.6%, 6 meses +4.5%, 12 meses +2.8%
 topo mais alto do historico (ate 10 anos): 172.37 em 2023-05-15, ha 908 pregoes; preco -17.7% em relacao a ele
-ATR de 14 dias: 2.73 (1.9% do preco) | volume medio de 20 dias: 9.16M
+ATR de 14 dias: 2.73 (1.9% do preco) | volume medio de 20 dias: 9.17M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: nao | respeito as medias no semanal: 68% de 19 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 7
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;138.22;138.72;125.08;125.38;192.63M;137.69;140.50;140.20
 2026-10;125.59;137.53;122.16;135.88;224.79M;137.33;140.08;140.03
 2026-11;136.81;146.68;135.64;140.68;189.14M;138.00;140.13;140.05
-2026-12;140.29;142.49;132.44;141.84;173.77M;138.77;140.29;140.12
+2026-12;140.29;142.49;132.44;141.92;173.81M;138.78;140.29;140.13
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-13 164.65 | 2026-07-10 145.90 | 2026-08-28 142.83 | 2026-11-20 146.68
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;139.67;139.91;132.44;133.97;45.39M;137.04;136.83;138.73
 2026-12-18;135.57;141.58;133.92;139.37;73.08M;137.51;137.06;138.76
 2026-12-25;138.88;142.09;136.51;141.93;23.45M;138.39;137.50;138.88
-2027-01-01;141.70;142.49;141.45;141.84;2.08M;139.08;137.89;139.00
+2027-01-01;141.70;142.49;141.45;141.92;2.11M;139.10;137.90;139.00
 
 == DIARIO
 topos: 2026-11-05 144.01 | 2026-11-16 146.68 | 2026-11-25 143.88 | 2026-12-18 141.58
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;139.04;139.28;137.82;139.21;5.65M;137.67;137.86;137.08;138.11
 2026-12-23;139.82;140.16;139.24;139.70;4.97M;138.08;138.03;137.19;138.13
 2026-12-24;140.01;142.09;139.90;141.93;3.15M;138.85;138.38;137.37;138.17
-2026-12-28;141.70;142.49;141.45;141.84;2.08M;139.45;138.70;137.55;138.20
+2026-12-28;141.70;142.49;141.45;141.92;2.11M;139.46;138.70;137.55;138.20

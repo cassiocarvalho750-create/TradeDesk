@@ -2,7 +2,7 @@ FICHA DO ATIVO EXEL | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 67.42 | variacao: 1 mes +0.2%, 3 meses +15.5%, 6 meses +24.2%, 12 meses +45.0%
+preco: 67.43 | variacao: 1 mes +0.3%, 3 meses +15.5%, 6 meses +24.2%, 12 meses +45.0%
 topo mais alto do historico (ate 10 anos): 73.69 em 2026-11-05, ha 35 pregoes; preco -8.5% em relacao a ele
 ATR de 14 dias: 1.52 (2.2% do preco) | volume medio de 20 dias: 2.32M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 28 toques | estrutura do mensal: rompeu
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;54.75;61.14;54.55;58.41;46.53M;50.72;44.25;35.43
 2026-10;58.54;72.10;57.02;69.39;51.59M;54.45;46.53;36.76
 2026-11;69.53;73.69;64.45;67.38;55.76M;57.04;48.43;37.96
-2026-12;67.34;70.58;65.64;67.42;44.17M;59.12;50.15;39.12
+2026-12;67.34;70.58;65.64;67.43;44.18M;59.12;50.15;39.12
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-12-26 47.24 | 2026-02-27 45.87 | 2026-07-10 57.57 | 2026-11-06 73.69
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;70.34;70.48;67.34;67.78;11.57M;66.41;62.01;54.94
 2026-12-18;67.97;68.94;65.64;68.42;18.05M;66.81;62.59;55.47
 2026-12-25;68.50;68.76;66.71;67.57;6.16M;66.96;63.04;55.94
-2027-01-01;67.63;67.86;66.98;67.42;0.58M;67.05;63.44;56.39
+2027-01-01;67.63;67.86;66.98;67.43;0.59M;67.06;63.44;56.39
 
 == DIARIO
 topos: 2026-09-30 61.14 | 2026-11-05 73.69 | 2026-12-04 70.58 | 2026-12-18 68.94
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;68.50;68.70;67.25;67.29;2.25M;67.80;67.83;66.30;57.34
 2026-12-23;67.58;68.27;66.71;67.13;1.08M;67.67;67.76;66.33;57.44
 2026-12-24;67.56;68.10;67.25;67.57;0.64M;67.65;67.75;66.38;57.54
-2026-12-28;67.63;67.86;66.98;67.42;0.58M;67.60;67.72;66.42;57.64
+2026-12-28;67.63;67.86;66.98;67.43;0.59M;67.60;67.72;66.42;57.64

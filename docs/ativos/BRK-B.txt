@@ -2,7 +2,7 @@ FICHA DO ATIVO BRK-B | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 589.81 | variacao: 1 mes +1.8%, 3 meses +17.2%, 6 meses +18.9%, 12 meses +17.6%
+preco: 589.76 | variacao: 1 mes +1.8%, 3 meses +17.2%, 6 meses +18.9%, 12 meses +17.6%
 topo mais alto do historico (ate 10 anos): 596.92 em 2026-11-12, ha 30 pregoes; preco -1.2% em relacao a ele
 ATR de 14 dias: 7.25 (1.2% do preco) | volume medio de 20 dias: 5.14M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 93% de 27 toques | estrutura do mensal: rompeu
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;506.00;523.74;497.95;497.95;96.64M;495.83;483.37;430.76
 2026-10;497.25;550.47;495.96;542.49;94.49M;505.16;488.74;435.14
 2026-11;545.00;596.92;544.44;574.12;109.72M;518.95;496.50;440.59
-2026-12;574.09;591.52;549.59;589.81;95.42M;533.12;504.98;446.44
+2026-12;574.09;591.53;549.59;589.76;95.44M;533.11;504.98;446.44
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-11-28 516.85 | 2026-02-06 512.13 | 2026-08-14 537.74 | 2026-11-13 596.92
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;585.79;587.87;559.62;560.72;19.52M;561.02;539.05;516.19
 2026-12-18;563.00;578.69;549.59;576.17;46.27M;564.05;542.43;518.54
 2026-12-25;575.04;588.50;574.80;587.84;12.55M;568.81;546.56;521.26
-2027-01-01;588.33;591.52;588.63;589.81;1.19M;573.01;550.49;523.94
+2027-01-01;588.33;591.53;588.63;589.76;1.20M;573.00;550.48;523.94
 
 == DIARIO
 topos: 2026-10-22 549.96 | 2026-11-12 596.92 | 2026-11-27 583.73 | 2026-12-07 587.87
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;582.96;585.00;580.60;584.17;3.81M;572.25;570.81;560.61;523.54
 2026-12-23;587.39;588.49;584.87;585.42;3.19M;574.89;572.13;561.59;524.15
 2026-12-24;586.80;588.50;585.76;587.84;1.25M;577.48;573.56;562.62;524.79
-2026-12-28;588.33;591.52;588.63;589.81;1.19M;579.94;575.04;563.68;525.43
+2026-12-28;588.33;591.53;588.63;589.76;1.20M;579.93;575.03;563.68;525.43

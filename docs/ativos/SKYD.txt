@@ -2,9 +2,9 @@ FICHA DO ATIVO SKYD | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 8.78 | variacao: 1 mes +34.5%, 3 meses -14.6%, 6 meses -10.2%, 12 meses -35.2%
+preco: 8.80 | variacao: 1 mes +34.7%, 3 meses -14.4%, 6 meses -10.0%, 12 meses -35.0%
 topo mais alto do historico (ate 10 anos): 89.60 em 2021-03-15, ha 1454 pregoes; preco -90.2% em relacao a ele
-ATR de 14 dias: 0.4371 (5.0% do preco) | volume medio de 20 dias: 22.62M
+ATR de 14 dias: 0.4371 (5.0% do preco) | volume medio de 20 dias: 22.63M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: plena | respeito as medias no semanal: 82% de 22 toques | estrutura do mensal: perdeu
 forca da tendencia longa (0 a 100): 1
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;10.76;11.49;9.77;10.33;490.65M;10.62;11.62;15.20
 2026-10;10.11;10.26;6.61;7.95;744.98M;10.09;11.29;14.92
 2026-11;8.05;8.80;6.17;6.54;316.62M;9.38;10.86;14.59
-2026-12;6.52;8.82;6.29;8.78;436.66M;9.26;10.67;14.36
+2026-12;6.52;8.82;6.29;8.80;436.76M;9.26;10.67;14.36
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-09-26 20.48 | 2026-03-06 13.90 | 2026-04-17 11.86 | 2026-09-25 11.49
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;6.42;7.21;6.32;7.06;95.16M;7.35;8.32;9.67
 2026-12-18;7.33;8.82;7.29;8.35;203.95M;7.55;8.32;9.61
 2026-12-25;8.35;8.81;8.01;8.77;85.08M;7.80;8.36;9.58
-2027-01-01;8.66;8.82;8.66;8.78;4.95M;7.99;8.40;9.55
+2027-01-01;8.66;8.82;8.66;8.80;5.05M;8.00;8.40;9.55
 
 == DIARIO
 topos: 2026-10-22 8.46 | 2026-11-09 8.80 | 2026-11-30 6.77 | 2026-12-18 8.82
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;8.42;8.72;8.42;8.64;23.59M;7.95;7.51;7.69;9.32
 2026-12-23;8.66;8.77;8.37;8.48;15.65M;8.06;7.59;7.72;9.31
 2026-12-24;8.55;8.81;8.52;8.77;14.08M;8.20;7.70;7.76;9.31
-2026-12-28;8.66;8.82;8.66;8.78;4.95M;8.32;7.80;7.80;9.30
+2026-12-28;8.66;8.82;8.66;8.80;5.05M;8.32;7.80;7.80;9.30

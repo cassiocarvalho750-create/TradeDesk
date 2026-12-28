@@ -2,7 +2,7 @@ FICHA DO ATIVO YUM | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 166.83 | variacao: 1 mes +0.3%, 3 meses +21.2%, 6 meses +6.4%, 12 meses +10.2%
+preco: 166.86 | variacao: 1 mes +0.3%, 3 meses +21.2%, 6 meses +6.5%, 12 meses +10.2%
 topo mais alto do historico (ate 10 anos): 171.65 em 2026-12-14, ha 9 pregoes; preco -2.8% em relacao a ele
 ATR de 14 dias: 2.97 (1.8% do preco) | volume medio de 20 dias: 1.89M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 90% de 21 toques | estrutura do mensal: subindo
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;152.18;153.12;133.66;135.73;47.60M;148.80;145.78;134.04
 2026-10;136.28;156.78;134.74;154.70;51.32M;149.98;146.59;134.85
 2026-11;156.08;167.92;155.42;164.62;46.18M;152.91;148.23;136.02
-2026-12;164.10;171.65;161.98;166.83;35.23M;155.69;149.92;137.22
+2026-12;164.10;171.65;161.98;166.86;35.24M;155.70;149.92;137.22
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-07-11 148.90 | 2025-10-03 151.41 | 2026-02-27 166.97 | 2026-07-10 168.53
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;170.12;171.33;165.72;169.13;8.12M;160.83;155.42;152.06
 2026-12-18;170.71;171.65;163.12;165.65;14.49M;161.80;156.35;152.59
 2026-12-25;164.89;168.12;161.98;167.88;6.26M;163.01;157.40;153.19
-2027-01-01;167.27;168.31;166.83;166.83;0.38M;163.78;158.26;153.72
+2027-01-01;167.27;168.31;166.80;166.86;0.39M;163.78;158.26;153.73
 
 == DIARIO
 topos: 2026-11-05 167.92 | 2026-11-16 163.91 | 2026-11-25 167.39 | 2026-12-14 171.65
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;163.52;164.55;162.52;164.29;2.18M;165.39;164.93;160.44;153.24
 2026-12-23;165.25;166.59;164.93;165.73;1.41M;165.46;165.01;160.65;153.36
 2026-12-24;166.19;168.12;165.45;167.88;0.44M;165.94;165.27;160.93;153.51
-2026-12-28;167.27;168.31;166.83;166.83;0.38M;166.12;165.41;161.16;153.64
+2026-12-28;167.27;168.31;166.80;166.86;0.39M;166.13;165.41;161.17;153.64
