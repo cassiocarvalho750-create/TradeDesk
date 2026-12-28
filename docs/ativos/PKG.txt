@@ -2,9 +2,9 @@ FICHA DO ATIVO PKG | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 232.33 | variacao: 1 mes -5.9%, 3 meses -0.9%, 6 meses -1.6%, 12 meses +14.2%
-topo mais alto do historico (ate 10 anos): 262.59 em 2026-11-04, ha 36 pregoes; preco -11.5% em relacao a ele
-ATR de 14 dias: 4.48 (1.9% do preco) | volume medio de 20 dias: 0.75M
+preco: 232.54 | variacao: 1 mes -5.8%, 3 meses -0.8%, 6 meses -1.5%, 12 meses +14.3%
+topo mais alto do historico (ate 10 anos): 262.59 em 2026-11-04, ha 36 pregoes; preco -11.4% em relacao a ele
+ATR de 14 dias: 4.48 (1.9% do preco) | volume medio de 20 dias: 0.76M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 96% de 23 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 9
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;232.30;242.63;223.88;229.26;13.12M;224.54;211.13;183.45
 2026-10;227.53;257.23;224.80;256.82;14.56M;231.00;215.28;186.33
 2026-11;259.15;262.59;233.65;252.07;14.82M;235.21;218.63;188.91
-2026-12;251.74;251.84;226.33;232.33;13.83M;234.64;219.87;190.61
+2026-12;251.74;251.84;226.33;232.54;13.86M;234.68;219.89;190.62
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-13 244.84 | 2026-05-08 228.27 | 2026-08-14 258.31 | 2026-11-06 262.59
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;247.52;248.11;238.25;240.99;3.60M;244.13;240.42;230.15
 2026-12-18;242.67;242.67;228.34;228.61;4.89M;241.03;239.35;230.09
 2026-12-25;228.83;233.56;226.33;232.89;2.30M;239.40;238.76;230.20
-2027-01-01;230.57;232.62;230.44;232.33;0.20M;237.99;238.17;230.28
+2027-01-01;230.57;232.65;230.44;232.54;0.23M;238.03;238.19;230.29
 
 == DIARIO
 topos: 2026-09-08 236.64 | 2026-09-21 242.63 | 2026-11-04 262.59 | 2026-11-30 252.97
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;229.31;229.31;227.42;227.71;0.67M;232.84;237.99;240.78;232.39
 2026-12-23;228.95;231.17;228.31;230.23;0.53M;232.32;237.29;240.36;232.37
 2026-12-24;231.68;233.56;230.04;232.89;0.22M;232.43;236.89;240.07;232.37
-2026-12-28;230.57;232.62;230.44;232.33;0.20M;232.41;236.47;239.77;232.37
+2026-12-28;230.57;232.65;230.44;232.54;0.23M;232.45;236.49;239.77;232.38

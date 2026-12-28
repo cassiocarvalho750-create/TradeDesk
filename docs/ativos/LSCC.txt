@@ -2,9 +2,9 @@ FICHA DO ATIVO LSCC | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 178.61 | variacao: 1 mes +81.8%, 3 meses +44.0%, 6 meses +21.7%, 12 meses +133.3%
-topo mais alto do historico (ate 10 anos): 190.79 em 2026-12-21, ha 4 pregoes; preco -6.4% em relacao a ele
-ATR de 14 dias: 10.74 (6.0% do preco) | volume medio de 20 dias: 5.34M
+preco: 178.48 | variacao: 1 mes +81.7%, 3 meses +43.9%, 6 meses +21.6%, 12 meses +133.1%
+topo mais alto do historico (ate 10 anos): 190.79 em 2026-12-21, ha 4 pregoes; preco -6.5% em relacao a ele
+ATR de 14 dias: 10.74 (6.0% do preco) | volume medio de 20 dias: 5.35M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 89% de 18 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 89
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;113.60;128.36;103.82;125.62;35.42M;115.55;95.97;77.25
 2026-10;126.19;137.03;90.69;92.97;43.08M;111.04;95.70;77.86
 2026-11;95.00;123.18;89.99;114.41;61.27M;111.71;97.40;79.30
-2026-12;117.65;190.79;113.72;178.61;103.15M;125.09;104.78;83.19
+2026-12;117.65;190.79;113.72;178.48;103.29M;125.06;104.77;83.19
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-09-26 76.61 | 2026-02-13 108.08 | 2026-06-26 157.01 | 2026-10-02 137.03
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;144.65;151.66;135.10;149.03;24.62M;121.39;118.68;110.52
 2026-12-18;150.77;190.11;149.20;185.09;35.05M;134.13;124.72;113.44
 2026-12-25;186.45;190.79;178.57;185.40;14.69M;144.38;130.24;116.26
-2027-01-01;183.95;183.95;175.52;178.61;3.25M;151.23;134.63;118.71
+2027-01-01;183.95;183.95;175.52;178.48;3.40M;151.20;134.62;118.70
 
 == DIARIO
 topos: 2026-11-11 123.18 | 2026-11-19 118.67 | 2026-12-03 155.74 | 2026-12-21 190.79
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;181.69;188.07;180.20;187.38;3.87M;170.95;150.84;133.12;117.67
 2026-12-23;185.02;190.57;180.83;183.90;5.33M;173.54;153.85;135.11;118.33
 2026-12-24;182.67;188.25;181.01;185.40;1.66M;175.91;156.72;137.08;119.00
-2026-12-28;183.95;183.95;175.52;178.61;3.25M;176.45;158.71;138.71;119.59
+2026-12-28;183.95;183.95;175.52;178.48;3.40M;176.43;158.69;138.71;119.59

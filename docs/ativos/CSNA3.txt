@@ -2,9 +2,9 @@ FICHA DO ATIVO CSNA3 | mercado: B3 | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 3.11 | variacao: 1 mes -9.9%, 3 meses -48.6%, 6 meses -35.5%, 12 meses -67.5%
+preco: 3.09 | variacao: 1 mes -10.4%, 3 meses -48.9%, 6 meses -35.9%, 12 meses -67.7%
 topo mais alto do historico (ate 10 anos): 35.24 em 2021-05-10, ha 1405 pregoes; preco -91.2% em relacao a ele
-ATR de 14 dias: 0.2014 (6.5% do preco) | volume medio de 20 dias: 22.24M
+ATR de 14 dias: 0.2014 (6.5% do preco) | volume medio de 20 dias: 22.25M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: plena | respeito as medias no semanal: 92% de 12 toques | estrutura do mensal: caindo
 forca da tendencia longa (0 a 100): 0
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;5.37;7.26;5.24;5.77;555.23M;6.26;7.67;9.63
 2026-10;5.79;6.83;3.88;3.88;505.34M;5.78;7.33;9.40
 2026-11;3.80;4.79;3.24;4.01;497.71M;5.43;7.03;9.19
-2026-12;4.02;4.07;2.46;3.11;401.65M;4.96;6.67;8.95
+2026-12;4.02;4.07;2.46;3.09;401.79M;4.96;6.67;8.95
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-07-25 8.80 | 2026-01-30 11.32 | 2026-06-05 7.30 | 2026-09-11 7.26
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;3.41;3.43;2.77;2.83;120.06M;4.00;4.78;5.89
 2026-12-18;2.79;2.82;2.46;2.77;119.57M;3.75;4.60;5.76
 2026-12-25;2.75;3.11;2.72;2.97;59.00M;3.60;4.45;5.65
-2027-01-01;2.95;3.16;2.89;3.11;16.70M;3.50;4.33;5.55
+2027-01-01;2.95;3.16;2.89;3.09;16.85M;3.50;4.33;5.55
 
 == DIARIO
 topos: 2026-10-09 6.74 | 2026-10-23 6.08 | 2026-11-09 4.79 | 2026-11-27 4.12
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-21;2.75;3.07;2.72;3.06;26.17M;2.90;3.22;3.93;5.51
 2026-12-22;3.00;3.11;2.95;2.96;19.86M;2.91;3.20;3.89;5.48
 2026-12-23;2.96;3.00;2.89;2.97;12.98M;2.92;3.18;3.86;5.46
-2026-12-28;2.95;3.16;2.89;3.11;16.70M;2.96;3.17;3.83;5.43
+2026-12-28;2.95;3.16;2.89;3.09;16.85M;2.96;3.17;3.83;5.43

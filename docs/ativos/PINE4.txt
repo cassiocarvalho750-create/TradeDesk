@@ -2,8 +2,8 @@ FICHA DO ATIVO PINE4 | mercado: B3 | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 11.22 | variacao: 1 mes +7.5%, 3 meses -5.0%, 6 meses -5.6%, 12 meses +2.0%
-topo mais alto do historico (ate 10 anos): 17.71 em 2026-10-21, ha 44 pregoes; preco -36.6% em relacao a ele
+preco: 11.19 | variacao: 1 mes +7.2%, 3 meses -5.3%, 6 meses -5.9%, 12 meses +1.7%
+topo mais alto do historico (ate 10 anos): 17.71 em 2026-10-21, ha 44 pregoes; preco -36.8% em relacao a ele
 ATR de 14 dias: 0.4164 (3.7% do preco) | volume medio de 20 dias: 0.94M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: retracao | respeito as medias no semanal: 93% de 14 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 3
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;11.02;12.68;10.77;12.40;18.90M;11.87;9.82;6.78
 2026-10;12.66;17.71;9.87;9.99;37.33M;11.49;9.83;6.91
 2026-11;9.77;12.30;9.54;11.72;21.24M;11.54;10.01;7.10
-2026-12;11.83;12.15;9.77;11.22;16.20M;11.47;10.12;7.26
+2026-12;11.83;12.15;9.77;11.19;16.24M;11.47;10.11;7.26
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-01-30 14.30 | 2026-04-24 15.65 | 2026-08-07 13.77 | 2026-10-23 17.71
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;10.53;10.74;9.77;10.43;4.36M;11.39;11.84;11.47
 2026-12-18;10.49;11.09;10.05;11.09;4.12M;11.33;11.78;11.45
 2026-12-25;11.14;11.67;10.88;11.50;1.97M;11.36;11.75;11.45
-2027-01-01;11.50;11.61;11.15;11.22;0.38M;11.34;11.70;11.44
+2027-01-01;11.50;11.61;11.15;11.19;0.41M;11.33;11.70;11.44
 
 == DIARIO
 topos: 2026-09-23 11.96 | 2026-10-21 17.71 | 2026-11-11 12.30 | 2026-11-27 12.21
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-21;11.14;11.29;11.03;11.17;0.46M;10.69;10.80;11.31;11.60
 2026-12-22;11.11;11.26;10.88;11.17;0.51M;10.79;10.83;11.31;11.60
 2026-12-23;11.22;11.67;11.08;11.50;1.00M;10.93;10.89;11.32;11.60
-2026-12-28;11.50;11.61;11.15;11.22;0.38M;10.99;10.92;11.31;11.59
+2026-12-28;11.50;11.61;11.15;11.19;0.41M;10.98;10.92;11.31;11.59

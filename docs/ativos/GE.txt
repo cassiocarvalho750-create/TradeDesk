@@ -2,9 +2,9 @@ FICHA DO ATIVO GE | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 359.19 | variacao: 1 mes +13.3%, 3 meses +13.0%, 6 meses -3.6%, 12 meses +14.0%
-topo mais alto do historico (ate 10 anos): 388.25 em 2026-08-06, ha 99 pregoes; preco -7.5% em relacao a ele
-ATR de 14 dias: 9.50 (2.6% do preco) | volume medio de 20 dias: 4.41M
+preco: 359.59 | variacao: 1 mes +13.4%, 3 meses +13.2%, 6 meses -3.5%, 12 meses +14.1%
+topo mais alto do historico (ate 10 anos): 388.25 em 2026-08-06, ha 99 pregoes; preco -7.4% em relacao a ele
+ATR de 14 dias: 9.50 (2.6% do preco) | volume medio de 20 dias: 4.42M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 90% de 20 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 38
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;333.20;342.21;306.33;311.82;89.32M;321.67;283.80;212.05
 2026-10;309.72;321.17;278.37;301.80;112.87M;317.70;285.43;215.57
 2026-11;309.20;343.59;306.02;331.70;87.92M;320.50;289.64;220.12
-2026-12;333.00;361.61;320.08;359.19;83.89M;328.24;295.96;225.58
+2026-12;333.00;361.61;320.08;359.59;83.99M;328.32;296.00;225.59
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-10-31 314.98 | 2026-01-09 331.39 | 2026-02-27 347.01 | 2026-08-07 388.25
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;333.47;349.15;324.41;346.19;20.26M;326.73;325.76;315.91
 2026-12-18;340.00;346.33;320.08;339.44;34.13M;329.27;327.00;316.84
 2026-12-25;341.46;361.61;340.00;360.12;12.92M;335.44;330.01;318.53
-2027-01-01;358.08;360.84;357.65;359.19;1.63M;340.19;332.66;320.13
+2027-01-01;358.08;360.84;357.65;359.59;1.73M;340.27;332.70;320.14
 
 == DIARIO
 topos: 2026-10-16 321.17 | 2026-11-12 343.59 | 2026-12-02 341.97 | 2026-12-11 349.15
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;344.73;349.54;342.50;347.91;2.86M;339.19;334.59;328.84;321.38
 2026-12-23;349.95;356.47;348.86;356.07;2.90M;342.57;336.54;329.91;321.73
 2026-12-24;356.46;361.61;355.29;360.12;1.64M;346.08;338.68;331.09;322.11
-2026-12-28;358.08;360.84;357.65;359.19;1.63M;348.70;340.55;332.19;322.48
+2026-12-28;358.08;360.84;357.65;359.59;1.73M;348.78;340.59;332.21;322.48

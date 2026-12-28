@@ -2,9 +2,9 @@ FICHA DO ATIVO MZTI | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 117.11 | variacao: 1 mes +4.4%, 3 meses +16.9%, 6 meses +3.3%, 12 meses -26.8%
-topo mais alto do historico (ate 10 anos): 201.54 em 2023-05-05, ha 914 pregoes; preco -41.9% em relacao a ele
-ATR de 14 dias: 3.35 (2.9% do preco) | volume medio de 20 dias: 0.30M
+preco: 117.69 | variacao: 1 mes +4.9%, 3 meses +17.5%, 6 meses +3.8%, 12 meses -26.4%
+topo mais alto do historico (ate 10 anos): 201.54 em 2023-05-05, ha 914 pregoes; preco -41.6% em relacao a ele
+ATR de 14 dias: 3.38 (2.9% do preco) | volume medio de 20 dias: 0.30M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: retracao | respeito as medias no semanal: 100% de 19 toques | estrutura do mensal: caindo
 forca da tendencia longa (0 a 100): 3
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;110.63;111.26;96.90;98.27;9.59M;120.52;138.69;149.42
 2026-10;98.47;112.38;96.10;108.73;8.43M;118.16;135.97;147.83
 2026-11;109.17;113.98;96.21;111.48;6.49M;116.82;133.74;146.40
-2026-12;110.92;121.47;106.09;117.11;5.68M;116.88;132.23;145.25
+2026-12;110.92;121.47;106.09;117.69;5.69M;117.00;132.28;145.28
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-11-07 169.24 | 2026-02-06 170.31 | 2026-07-03 115.75 | 2026-08-28 118.73
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;119.90;121.47;111.15;113.82;1.30M;110.13;109.93;121.06
 2026-12-18;115.24;115.24;106.09;110.91;2.15M;110.28;110.02;120.66
 2026-12-25;111.00;113.51;108.76;113.09;0.81M;110.85;110.30;120.36
-2027-01-01;112.68;117.56;112.68;117.11;0.13M;112.10;110.91;120.24
+2027-01-01;112.68;117.88;112.68;117.69;0.14M;112.21;110.97;120.26
 
 == DIARIO
 topos: 2026-11-05 113.74 | 2026-11-16 112.46 | 2026-11-27 113.98 | 2026-12-07 121.47
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;110.26;110.99;108.80;110.62;0.23M;110.83;111.02;109.46;117.03
 2026-12-23;111.40;111.40;109.57;110.67;0.24M;110.80;110.99;109.51;116.97
 2026-12-24;110.41;113.51;110.26;113.09;0.09M;111.26;111.18;109.65;116.93
-2026-12-28;112.68;117.56;112.68;117.11;0.13M;112.43;111.72;109.94;116.93
+2026-12-28;112.68;117.88;112.68;117.69;0.14M;112.54;111.77;109.96;116.93

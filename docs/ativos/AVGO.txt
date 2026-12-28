@@ -2,11 +2,11 @@ FICHA DO ATIVO AVGO | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 400.99 | variacao: 1 mes +33.5%, 3 meses +14.9%, 6 meses +8.1%, 12 meses +15.3%
-topo mais alto do historico (ate 10 anos): 492.41 em 2026-06-03, ha 143 pregoes; preco -18.6% em relacao a ele
-ATR de 14 dias: 16.72 (4.2% do preco) | volume medio de 20 dias: 33.38M
+preco: 402.54 | variacao: 1 mes +34.0%, 3 meses +15.4%, 6 meses +8.5%, 12 meses +15.8%
+topo mais alto do historico (ate 10 anos): 492.41 em 2026-06-03, ha 143 pregoes; preco -18.3% em relacao a ele
+ATR de 14 dias: 16.79 (4.2% do preco) | volume medio de 20 dias: 33.41M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 89% de 9 toques | estrutura do mensal: subindo
-forca da tendencia longa (0 a 100): 42
+forca da tendencia longa (0 a 100): 43
 
 == MENSAL
 topos: 2024-06 180.51 | 2024-12 247.14 | 2025-12 410.79 | 2026-06 492.41
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;362.92;371.34;334.58;350.54;569.95M;363.11;316.31;226.91
 2026-10;351.50;380.14;318.71;325.48;493.68M;355.58;317.14;230.77
 2026-11;327.77;369.14;277.49;323.70;646.96M;349.21;317.74;234.42
-2026-12;331.90;403.00;300.20;400.99;631.95M;359.56;325.31;240.95
+2026-12;331.90;403.00;300.20;402.54;632.42M;359.87;325.45;241.01
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-12-12 410.79 | 2026-06-05 492.41 | 2026-08-14 431.15 | 2026-10-09 380.14
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;306.07;352.57;300.20;350.15;201.01M;329.68;342.87;344.51
 2026-12-18;352.37;394.27;347.43;390.33;250.17M;341.81;347.19;346.30
 2026-12-25;393.81;403.00;378.66;398.38;82.78M;353.12;351.84;348.35
-2027-01-01;398.54;401.56;393.62;400.99;9.06M;362.69;356.31;350.41
+2027-01-01;398.54;402.55;393.62;402.54;9.54M;363.00;356.45;350.47
 
 == DIARIO
 topos: 2026-11-12 369.14 | 2026-11-19 368.58 | 2026-12-01 345.42 | 2026-12-21 403.00
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;385.10;389.69;378.66;388.94;25.82M;370.55;351.71;344.48;351.99
 2026-12-23;385.31;400.68;384.00;399.65;18.21M;376.37;356.07;346.64;352.46
 2026-12-24;400.01;401.18;396.32;398.38;9.75M;380.77;359.92;348.67;352.92
-2026-12-28;398.54;401.56;393.62;400.99;9.06M;384.82;363.65;350.72;353.40
+2026-12-28;398.54;402.55;393.62;402.54;9.54M;385.13;363.79;350.78;353.41

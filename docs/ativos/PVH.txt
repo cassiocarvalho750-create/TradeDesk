@@ -2,11 +2,11 @@ FICHA DO ATIVO PVH | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 90.14 | variacao: 1 mes -7.0%, 3 meses +19.1%, 6 meses +23.1%, 12 meses +31.1%
-topo mais alto do historico (ate 10 anos): 167.04 em 2018-06-11, ha 2148 pregoes; preco -46.0% em relacao a ele
+preco: 90.03 | variacao: 1 mes -7.1%, 3 meses +18.9%, 6 meses +23.0%, 12 meses +30.9%
+topo mais alto do historico (ate 10 anos): 167.04 em 2018-06-11, ha 2148 pregoes; preco -46.1% em relacao a ele
 ATR de 14 dias: 3.50 (3.9% do preco) | volume medio de 20 dias: 0.88M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 50% de 12 toques | estrutura do mensal: subindo
-forca da tendencia longa (0 a 100): 33
+forca da tendencia longa (0 a 100): 32
 
 == MENSAL
 topos: 2024-12 113.04 | 2025-05 87.65 | 2025-09 89.58 | 2026-06 100.66
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;72.60;77.49;67.59;74.02;22.82M;78.12;80.61;84.92
 2026-10;73.77;91.02;73.00;90.15;17.78M;80.53;81.47;85.12
 2026-11;91.30;100.32;89.19;96.27;15.41M;83.68;82.82;85.56
-2026-12;95.85;100.60;86.98;90.14;16.34M;84.97;83.49;85.74
+2026-12;95.85;100.60;86.98;90.03;16.37M;84.95;83.48;85.74
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-20 72.23 | 2026-04-24 100.02 | 2026-06-05 100.66 | 2026-08-07 91.05
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;97.26;97.80;92.30;94.23;3.76M;91.40;86.39;82.43
 2026-12-18;95.63;96.61;87.38;93.35;4.30M;91.79;87.03;82.86
 2026-12-25;93.01;94.36;86.98;88.75;2.18M;91.18;87.18;83.09
-2027-01-01;88.06;91.06;88.57;90.14;0.29M;90.97;87.45;83.36
+2027-01-01;88.06;91.06;88.57;90.03;0.31M;90.95;87.44;83.36
 
 == DIARIO
 topos: 2026-11-05 98.12 | 2026-11-18 98.03 | 2026-12-04 100.60 | 2026-12-11 97.00
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;88.32;89.31;86.98;88.11;0.59M;91.07;92.46;90.45;83.45
 2026-12-23;88.57;89.28;87.48;89.01;0.44M;90.66;92.15;90.39;83.51
 2026-12-24;88.74;89.85;88.41;88.75;0.26M;90.27;91.84;90.33;83.56
-2026-12-28;88.06;91.06;88.57;90.14;0.29M;90.25;91.68;90.32;83.62
+2026-12-28;88.06;91.06;88.57;90.03;0.31M;90.23;91.67;90.32;83.62
