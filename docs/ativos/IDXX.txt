@@ -2,9 +2,9 @@ FICHA DO ATIVO IDXX | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 731.73 | variacao: 1 mes +3.1%, 3 meses +38.3%, 6 meses +36.5%, 12 meses +6.3%
-topo mais alto do historico (ate 10 anos): 769.98 em 2025-11-26, ha 271 pregoes; preco -5.0% em relacao a ele
-ATR de 14 dias: 13.48 (1.8% do preco) | volume medio de 20 dias: 0.50M
+preco: 730.10 | variacao: 1 mes +2.9%, 3 meses +38.0%, 6 meses +36.2%, 12 meses +6.1%
+topo mais alto do historico (ate 10 anos): 769.98 em 2025-11-26, ha 271 pregoes; preco -5.2% em relacao a ele
+ATR de 14 dias: 13.53 (1.9% do preco) | volume medio de 20 dias: 0.50M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 64% de 11 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 54
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;555.95;558.42;500.61;522.19;10.68M;563.70;559.22;518.04
 2026-10;521.58;586.00;501.17;551.21;11.85M;561.20;558.50;519.34
 2026-11;625.00;734.13;620.20;709.24;14.01M;590.81;572.20;526.79
-2026-12;711.30;735.00;684.00;731.73;8.77M;618.99;586.70;534.82
+2026-12;711.30;735.00;684.00;730.10;8.85M;618.67;586.55;534.76
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-08-08 688.12 | 2025-11-28 769.98 | 2026-01-16 726.41 | 2026-08-07 624.15
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;725.59;728.43;701.88;710.58;2.11M;662.93;616.37;594.99
 2026-12-18;715.77;721.24;684.00;710.73;3.55M;672.49;624.95;599.52
 2026-12-25;712.40;732.97;712.40;732.14;1.21M;684.42;634.69;604.72
-2027-01-01;732.14;735.00;730.22;731.73;0.08M;693.88;643.51;609.71
+2027-01-01;732.14;735.00;729.45;730.10;0.15M;693.55;643.37;609.64
 
 == DIARIO
 topos: 2026-11-04 713.74 | 2026-11-16 713.11 | 2026-11-30 734.13 | 2026-12-04 729.85
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;724.99;726.50;717.74;724.95;0.36M;711.81;703.64;667.04;606.20
 2026-12-23;726.04;729.55;720.31;724.43;0.31M;714.33;705.53;669.29;607.38
 2026-12-24;726.98;732.97;726.39;732.14;0.11M;717.89;707.95;671.76;608.62
-2026-12-28;732.14;735.00;730.22;731.73;0.08M;720.66;710.11;674.11;609.84
+2026-12-28;732.14;735.00;729.45;730.10;0.15M;720.34;709.96;674.05;609.83

@@ -2,11 +2,11 @@ FICHA DO ATIVO PK | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 16.30 | variacao: 1 mes +2.5%, 3 meses +5.3%, 6 meses +16.0%, 12 meses +62.5%
-topo mais alto do historico (ate 10 anos): 19.68 em 2019-05-03, ha 1923 pregoes; preco -17.2% em relacao a ele
-ATR de 14 dias: 0.4275 (2.6% do preco) | volume medio de 20 dias: 3.30M
+preco: 16.36 | variacao: 1 mes +3.0%, 3 meses +5.8%, 6 meses +16.4%, 12 meses +63.2%
+topo mais alto do historico (ate 10 anos): 19.68 em 2019-05-03, ha 1923 pregoes; preco -16.9% em relacao a ele
+ATR de 14 dias: 0.4296 (2.6% do preco) | volume medio de 20 dias: 3.35M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 83% de 24 toques | estrutura do mensal: rompeu
-forca da tendencia longa (0 a 100): 65
+forca da tendencia longa (0 a 100): 66
 
 == MENSAL
 topos: 2023-06 10.07 | 2024-04 14.21 | 2024-12 13.35 | 2025-09 11.18
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;15.28;15.65;14.39;15.42;70.77M;13.18;11.93;11.42
 2026-10;15.60;17.14;14.88;16.60;94.23M;13.87;12.36;11.62
 2026-11;16.80;17.13;15.40;15.84;65.36M;14.26;12.67;11.79
-2026-12;15.95;17.52;15.68;16.30;61.00M;14.67;13.00;11.96
+2026-12;15.95;17.52;15.68;16.36;62.03M;14.68;13.01;11.97
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-09-19 11.18 | 2026-02-13 11.31 | 2026-08-28 15.94 | 2026-10-23 17.14
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;17.26;17.52;16.69;16.87;16.25M;16.24;15.44;13.83
 2026-12-18;16.96;17.00;15.68;16.11;21.20M;16.22;15.50;13.92
 2026-12-25;16.12;16.31;15.73;16.11;8.20M;16.20;15.56;14.01
-2027-01-01;16.06;16.33;16.00;16.30;0.89M;16.22;15.63;14.10
+2027-01-01;16.06;16.36;16.00;16.36;1.92M;16.23;15.63;14.10
 
 == DIARIO
 topos: 2026-11-02 17.13 | 2026-11-18 16.52 | 2026-12-09 17.52 | 2026-12-18 16.43
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;15.87;16.13;15.75;16.13;2.04M;16.23;16.34;16.17;14.35
 2026-12-23;16.16;16.31;16.05;16.10;2.48M;16.21;16.32;16.17;14.37
 2026-12-24;16.10;16.18;16.01;16.11;1.14M;16.19;16.30;16.17;14.38
-2026-12-28;16.06;16.33;16.00;16.30;0.89M;16.21;16.30;16.17;14.40
+2026-12-28;16.06;16.36;16.00;16.36;1.92M;16.22;16.31;16.17;14.40

@@ -2,9 +2,9 @@ FICHA DO ATIVO TGT | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 162.46 | variacao: 1 mes -5.7%, 3 meses +3.3%, 6 meses +23.1%, 12 meses +74.2%
-topo mais alto do historico (ate 10 anos): 228.57 em 2021-11-15, ha 1283 pregoes; preco -28.9% em relacao a ele
-ATR de 14 dias: 5.07 (3.1% do preco) | volume medio de 20 dias: 3.91M
+preco: 162.17 | variacao: 1 mes -5.8%, 3 meses +3.1%, 6 meses +22.9%, 12 meses +73.8%
+topo mais alto do historico (ate 10 anos): 228.57 em 2021-11-15, ha 1283 pregoes; preco -29.1% em relacao a ele
+ATR de 14 dias: 5.07 (3.1% do preco) | volume medio de 20 dias: 3.99M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 86% de 29 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 62
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;160.61;164.49;152.48;155.59;69.44M;133.65;122.68;122.48
 2026-10;155.50;158.44;144.30;153.30;87.39M;137.58;125.46;123.69
 2026-11;154.05;176.73;150.99;170.99;95.63M;144.26;129.60;125.54
-2026-12;170.84;180.86;157.00;162.46;72.16M;147.90;132.59;126.99
+2026-12;170.84;180.86;157.00;162.17;73.68M;147.84;132.56;126.98
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-10-31 94.95 | 2026-03-06 123.00 | 2026-04-24 129.93 | 2026-08-28 169.56
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;178.78;179.49;164.24;164.30;19.71M;163.84;155.55;139.55
 2026-12-18;166.49;168.19;157.00;166.83;22.02M;164.44;156.58;140.62
 2026-12-25;166.82;166.86;157.82;157.95;12.96M;163.14;156.70;141.30
-2027-01-01;160.26;163.89;159.00;162.46;2.42M;163.00;157.23;142.13
+2027-01-01;160.26;163.89;159.00;162.17;3.94M;162.95;157.20;142.12
 
 == DIARIO
 topos: 2026-11-18 171.91 | 2026-11-24 176.73 | 2026-12-04 180.86 | 2026-12-18 168.19
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;160.94;161.94;159.14;160.64;2.68M;163.61;165.38;162.86;144.30
 2026-12-23;161.28;161.32;158.88;160.39;3.57M;162.97;164.93;162.76;144.46
 2026-12-24;160.76;161.38;157.82;157.95;2.19M;161.97;164.29;162.58;144.60
-2026-12-28;160.26;163.89;159.00;162.46;2.42M;162.06;164.13;162.57;144.77
+2026-12-28;160.26;163.89;159.00;162.17;3.94M;162.01;164.10;162.56;144.77

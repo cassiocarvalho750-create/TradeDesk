@@ -2,11 +2,11 @@ FICHA DO ATIVO GNRC | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 239.65 | variacao: 1 mes +17.5%, 3 meses +16.8%, 6 meses -15.6%, 12 meses +70.2%
-topo mais alto do historico (ate 10 anos): 524.31 em 2021-11-02, ha 1292 pregoes; preco -54.3% em relacao a ele
-ATR de 14 dias: 10.38 (4.3% do preco) | volume medio de 20 dias: 0.87M
+preco: 242.21 | variacao: 1 mes +18.7%, 3 meses +18.0%, 6 meses -14.7%, 12 meses +72.0%
+topo mais alto do historico (ate 10 anos): 524.31 em 2021-11-02, ha 1292 pregoes; preco -53.8% em relacao a ele
+ATR de 14 dias: 10.38 (4.3% do preco) | volume medio de 20 dias: 0.88M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 94% de 17 toques | estrutura do mensal: subindo
-forca da tendencia longa (0 a 100): 55
+forca da tendencia longa (0 a 100): 57
 
 == MENSAL
 topos: 2023-12 133.15 | 2024-11 195.94 | 2025-08 203.25 | 2026-06 296.44
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;182.21;231.89;173.25;206.95;29.78M;212.04;193.08;177.88
 2026-10;206.00;228.78;181.00;197.93;25.65M;209.22;193.52;178.66
 2026-11;200.61;223.79;168.79;219.48;25.78M;211.27;195.88;180.26
-2026-12;224.38;244.25;202.27;239.65;16.11M;216.95;199.86;182.59
+2026-12;224.38;244.25;202.27;242.21;16.37M;217.46;200.09;182.69
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-12-12 168.12 | 2026-02-27 241.09 | 2026-06-26 296.44 | 2026-09-18 231.89
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;220.00;221.91;202.27;205.56;4.18M;205.60;207.41;204.64
 2026-12-18;206.24;238.92;203.88;232.65;4.37M;211.01;209.70;205.73
 2026-12-25;234.34;241.90;219.31;239.55;3.16M;216.72;212.41;207.06
-2027-01-01;236.99;244.25;237.00;239.65;0.61M;221.30;214.89;208.34
+2027-01-01;236.99;244.25;237.00;242.21;0.88M;221.82;215.12;208.44
 
 == DIARIO
 topos: 2026-11-12 198.34 | 2026-11-19 218.74 | 2026-12-03 237.99 | 2026-12-18 238.92
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;222.06;224.53;220.06;221.53;0.56M;220.78;215.62;209.60;207.93
 2026-12-23;221.00;225.56;219.31;225.12;0.55M;221.65;216.48;210.21;208.10
 2026-12-24;228.78;241.90;228.72;239.55;1.19M;225.23;218.58;211.36;208.42
-2026-12-28;236.99;244.25;237.00;239.65;0.61M;228.11;220.50;212.47;208.73
+2026-12-28;236.99;244.25;237.00;242.21;0.88M;228.63;220.73;212.57;208.75

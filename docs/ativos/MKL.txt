@@ -2,8 +2,8 @@ FICHA DO ATIVO MKL | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 1889.81 | variacao: 1 mes -4.5%, 3 meses +8.6%, 6 meses -3.4%, 12 meses -13.4%
-topo mais alto do historico (ate 10 anos): 2207.59 em 2025-12-24, ha 252 pregoes; preco -14.4% em relacao a ele
+preco: 1887.02 | variacao: 1 mes -4.7%, 3 meses +8.4%, 6 meses -3.5%, 12 meses -13.6%
+topo mais alto do historico (ate 10 anos): 2207.59 em 2025-12-24, ha 252 pregoes; preco -14.5% em relacao a ele
 ATR de 14 dias: 27.57 (1.5% do preco) | volume medio de 20 dias: 0.06M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: nao | respeito as medias no semanal: 79% de 14 toques | estrutura do mensal: caindo
 forca da tendencia longa (0 a 100): 4
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;1808.28;1849.11;1712.45;1712.45;1.46M;1858.98;1852.77;1688.74
 2026-10;1710.00;1909.28;1704.17;1869.82;1.54M;1861.15;1854.32;1695.84
 2026-11;1885.51;1999.91;1875.00;1954.10;1.35M;1879.74;1863.39;1705.97
-2026-12;1955.93;1967.60;1790.27;1889.81;1.13M;1881.75;1865.79;1713.18
+2026-12;1955.93;1967.60;1790.27;1887.02;1.15M;1881.20;1865.54;1713.07
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-12-26 2207.59 | 2026-04-24 2011.54 | 2026-07-31 2054.37 | 2026-11-20 1999.91
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;1928.39;1934.78;1835.47;1836.93;0.31M;1893.97;1879.98;1891.26
 2026-12-18;1852.64;1861.77;1790.27;1834.52;0.32M;1882.08;1875.85;1889.04
 2026-12-25;1838.35;1885.89;1830.37;1885.89;0.24M;1882.84;1876.76;1888.91
-2027-01-01;1889.07;1896.04;1881.99;1889.81;0.02M;1884.24;1877.95;1888.95
+2027-01-01;1889.07;1896.04;1881.99;1887.02;0.03M;1883.68;1877.70;1888.84
 
 == DIARIO
 topos: 2026-10-22 1909.28 | 2026-11-05 1997.98 | 2026-11-16 1999.91 | 2026-11-27 1990.99
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;1856.53;1862.87;1836.75;1858.09;0.07M;1846.56;1873.63;1880.61;1885.81
 2026-12-23;1871.22;1873.89;1859.25;1863.03;0.05M;1849.85;1872.67;1879.92;1885.58
 2026-12-24;1865.98;1885.89;1861.06;1885.89;0.04M;1857.06;1873.87;1880.16;1885.58
-2026-12-28;1889.07;1896.04;1881.99;1889.81;0.02M;1863.61;1875.32;1880.53;1885.63
+2026-12-28;1889.07;1896.04;1881.99;1887.02;0.03M;1863.05;1875.06;1880.42;1885.60

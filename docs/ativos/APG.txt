@@ -2,9 +2,9 @@ FICHA DO ATIVO APG | mercado: EUA | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 46.97 | variacao: 1 mes +3.9%, 3 meses +22.5%, 6 meses +14.5%, 12 meses +19.2%
-topo mais alto do historico (ate 10 anos): 49.99 em 2026-04-30, ha 166 pregoes; preco -6.0% em relacao a ele
-ATR de 14 dias: 1.05 (2.2% do preco) | volume medio de 20 dias: 2.90M
+preco: 46.92 | variacao: 1 mes +3.8%, 3 meses +22.3%, 6 meses +14.4%, 12 meses +19.1%
+topo mais alto do historico (ate 10 anos): 49.99 em 2026-04-30, ha 166 pregoes; preco -6.1% em relacao a ele
+ATR de 14 dias: 1.05 (2.2% do preco) | volume medio de 20 dias: 2.93M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 95% de 20 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 43
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;39.02;40.56;35.57;38.60;78.77M;39.81;36.34;28.79
 2026-10;38.66;45.18;38.12;44.34;65.34M;40.72;37.07;29.40
 2026-11;44.94;47.13;39.76;45.81;68.54M;41.74;37.87;30.05
-2026-12;45.84;48.50;42.82;46.97;54.99M;42.78;38.69;30.71
+2026-12;45.84;48.50;42.82;46.92;55.59M;42.77;38.69;30.71
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-08-01 36.55 | 2026-02-27 46.89 | 2026-05-01 49.99 | 2026-08-21 44.95
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;47.18;47.18;42.82;43.94;17.50M;43.51;42.26;40.76
 2026-12-18;44.04;45.90;42.97;45.46;17.25M;43.90;42.55;40.94
 2026-12-25;45.72;47.09;45.30;46.89;7.65M;44.50;42.95;41.17
-2027-01-01;46.92;47.25;46.78;46.97;0.61M;44.99;43.31;41.40
+2027-01-01;46.92;47.25;46.76;46.92;1.20M;44.98;43.31;41.40
 
 == DIARIO
 topos: 2026-10-14 40.88 | 2026-11-03 47.13 | 2026-11-12 44.51 | 2026-12-03 48.50
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;45.61;45.99;45.30;45.89;2.45M;45.16;44.81;43.65;41.54
 2026-12-23;46.02;46.58;45.76;46.37;1.59M;45.40;44.95;43.75;41.58
 2026-12-24;46.61;47.09;46.55;46.89;1.41M;45.70;45.12;43.88;41.64
-2026-12-28;46.92;47.25;46.78;46.97;0.61M;45.95;45.29;44.00;41.69
+2026-12-28;46.92;47.25;46.76;46.92;1.20M;45.94;45.29;44.00;41.69
