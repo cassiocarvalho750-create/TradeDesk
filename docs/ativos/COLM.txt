@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 67.08 | variacao: 1 mes -16.9%, 3 meses +14.7%, 6 meses +9.8%, 12 meses +22.9%
 topo mais alto do historico (ate 10 anos): 104.98 em 2021-04-29, ha 1422 pregoes; preco -36.1% em relacao a ele
-ATR de 14 dias: 2.31 (3.4% do preco) | volume medio de 20 dias: 0.71M
+ATR de 14 dias: 2.31 (3.4% do preco) | volume medio de 20 dias: 0.72M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 42% de 19 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 23
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;56.58;58.80;54.79;57.18;14.01M;58.57;61.30;67.22
 2026-10;57.05;67.51;55.28;67.27;16.10M;60.31;61.84;67.22
 2026-11;67.22;81.60;66.71;78.03;17.13M;63.85;63.31;67.65
-2026-12;77.86;79.09;64.05;67.08;13.62M;64.50;63.65;67.62
+2026-12;77.86;79.09;64.05;67.08;13.70M;64.50;63.65;67.62
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-12-12 57.37 | 2026-02-06 66.63 | 2026-06-19 68.45 | 2026-11-27 81.60
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;75.22;77.01;69.33;69.94;4.16M;70.56;66.05;62.75
 2026-12-18;70.76;71.04;64.59;67.15;4.77M;69.88;66.15;62.93
 2026-12-25;66.80;67.77;64.05;66.76;1.87M;69.25;66.21;63.08
-2027-01-01;66.87;68.21;66.87;67.08;0.43M;68.82;66.29;63.23
+2027-01-01;66.87;68.21;66.87;67.08;0.51M;68.82;66.29;63.23
 
 == DIARIO
 topos: 2026-10-16 61.54 | 2026-10-22 62.01 | 2026-11-18 77.36 | 2026-11-27 81.60
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;65.08;66.03;64.05;64.49;0.45M;67.27;69.58;68.54;63.06
 2026-12-23;65.22;66.35;64.91;66.04;0.36M;67.02;69.26;68.44;63.09
 2026-12-24;65.81;67.15;65.65;66.76;0.19M;66.97;69.03;68.38;63.12
-2026-12-28;66.87;68.21;66.87;67.08;0.43M;66.99;68.85;68.33;63.16
+2026-12-28;66.87;68.21;66.87;67.08;0.51M;66.99;68.85;68.33;63.16

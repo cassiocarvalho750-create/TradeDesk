@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 22.34 | variacao: 1 mes +10.9%, 3 meses +1.4%, 6 meses +1.4%, 12 meses -4.4%
 topo mais alto do historico (ate 10 anos): 69.51 em 2022-04-18, ha 1178 pregoes; preco -67.9% em relacao a ele
-ATR de 14 dias: 0.8650 (3.9% do preco) | volume medio de 20 dias: 12.73M
+ATR de 14 dias: 0.8650 (3.9% do preco) | volume medio de 20 dias: 12.74M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: plena | respeito as medias no semanal: 94% de 17 toques | estrutura do mensal: caindo
 forca da tendencia longa (0 a 100): 4
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;23.50;26.46;21.31;21.43;174.42M;23.40;25.49;27.88
 2026-10;21.09;21.79;16.82;18.21;232.82M;22.36;24.83;27.50
 2026-11;18.43;23.49;18.11;20.82;191.57M;22.05;24.47;27.24
-2026-12;20.84;23.13;19.98;22.34;245.03M;22.11;24.27;27.04
+2026-12;20.84;23.13;19.98;22.34;245.18M;22.11;24.27;27.04
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-09-26 35.32 | 2026-03-13 31.34 | 2026-09-11 26.46 | 2026-11-13 23.49
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;21.24;21.59;19.98;20.67;39.00M;20.62;21.22;22.83
 2026-12-18;20.66;21.89;20.24;21.41;142.35M;20.78;21.24;22.77
 2026-12-25;21.39;23.13;21.36;22.42;34.59M;21.11;21.35;22.76
-2027-01-01;22.06;22.50;21.69;22.34;4.26M;21.36;21.44;22.74
+2027-01-01;22.06;22.51;21.70;22.34;4.40M;21.36;21.44;22.74
 
 == DIARIO
 topos: 2026-10-27 18.69 | 2026-11-09 23.49 | 2026-12-04 22.31 | 2026-12-11 21.59
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;21.98;22.22;21.55;21.76;8.57M;21.25;20.97;20.85;22.37
 2026-12-23;21.89;23.13;21.88;22.52;10.31M;21.51;21.11;20.91;22.37
 2026-12-24;22.34;22.58;22.16;22.42;2.42M;21.69;21.23;20.97;22.37
-2026-12-28;22.06;22.50;21.69;22.34;4.26M;21.82;21.33;21.02;22.37
+2026-12-28;22.06;22.51;21.70;22.34;4.40M;21.82;21.33;21.02;22.37

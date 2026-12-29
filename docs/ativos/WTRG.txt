@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 46.69 | variacao: 1 mes +1.0%, 3 meses +20.8%, 6 meses +23.6%, 12 meses +25.4%
 topo mais alto do historico (ate 10 anos): 48.54 em 2026-12-14, ha 9 pregoes; preco -3.8% em relacao a ele
-ATR de 14 dias: 0.7618 (1.6% do preco) | volume medio de 20 dias: 2.56M
+ATR de 14 dias: 0.7621 (1.6% do preco) | volume medio de 20 dias: 2.57M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 96% de 24 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 49
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;40.92;42.17;38.18;38.88;53.38M;38.50;37.63;36.81
 2026-10;38.59;43.74;37.88;43.17;51.15M;39.44;38.14;37.06
 2026-11;43.03;46.71;42.69;46.04;48.55M;40.76;38.86;37.42
-2026-12;46.07;48.54;45.48;46.69;47.40M;41.94;39.57;37.78
+2026-12;46.07;48.54;45.48;46.69;47.42M;41.94;39.57;37.78
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-04-04 39.17 | 2025-10-24 40.54 | 2026-03-13 40.75 | 2026-09-11 42.17
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;47.80;48.26;46.86;47.58;13.17M;45.11;42.73;40.42
 2026-12-18;47.89;48.54;45.75;46.52;16.49M;45.39;43.08;40.66
 2026-12-25;46.46;46.83;45.86;46.74;7.47M;45.66;43.41;40.89
-2027-01-01;46.91;47.10;46.50;46.69;1.16M;45.87;43.71;41.12
+2027-01-01;46.91;47.10;46.50;46.69;1.18M;45.87;43.71;41.12
 
 == DIARIO
 topos: 2026-11-05 45.99 | 2026-11-16 45.96 | 2026-11-27 46.71 | 2026-12-14 48.54
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;46.49;46.66;46.22;46.49;2.13M;46.64;46.39;44.87;41.05
 2026-12-23;46.79;46.83;46.17;46.23;1.79M;46.55;46.38;44.93;41.10
 2026-12-24;46.33;46.77;46.27;46.74;0.89M;46.59;46.41;45.00;41.16
-2026-12-28;46.91;47.10;46.50;46.69;1.16M;46.61;46.44;45.06;41.21
+2026-12-28;46.91;47.10;46.50;46.69;1.18M;46.61;46.44;45.06;41.21

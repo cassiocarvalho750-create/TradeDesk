@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 68.47 | variacao: 1 mes +4.8%, 3 meses +12.9%, 6 meses +1.4%, 12 meses +14.2%
 topo mais alto do historico (ate 10 anos): 78.24 em 2022-04-21, ha 1175 pregoes; preco -12.5% em relacao a ele
-ATR de 14 dias: 1.02 (1.5% do preco) | volume medio de 20 dias: 5.28M
+ATR de 14 dias: 1.02 (1.5% do preco) | volume medio de 20 dias: 5.29M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 56% de 25 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 23
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;64.24;65.67;59.84;60.05;130.34M;62.86;62.45;60.98
 2026-10;59.76;64.08;58.64;61.90;99.64M;62.67;62.40;61.01
 2026-11;61.97;66.76;61.12;65.13;112.96M;63.16;62.65;61.18
-2026-12;64.85;68.79;63.83;68.47;94.19M;64.22;63.18;61.46
+2026-12;64.85;68.79;63.83;68.47;94.36M;64.22;63.18;61.46
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-05-02 67.77 | 2025-09-12 63.47 | 2026-02-13 63.98 | 2026-07-10 70.66
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;67.05;67.22;64.71;66.17;27.39M;64.58;64.01;63.33
 2026-12-18;66.84;67.05;65.12;65.72;31.48M;64.81;64.17;63.42
 2026-12-25;65.50;68.72;65.47;68.72;11.33M;65.59;64.58;63.63
-2027-01-01;68.68;68.79;68.43;68.47;2.40M;66.17;64.93;63.82
+2027-01-01;68.68;68.79;68.43;68.47;2.57M;66.17;64.93;63.82
 
 == DIARIO
 topos: 2026-11-09 66.76 | 2026-11-25 65.98 | 2026-12-07 67.22 | 2026-12-15 67.05
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;66.64;66.78;66.11;66.71;3.35M;66.12;65.58;64.62;63.56
 2026-12-23;66.83;67.67;66.73;67.56;2.82M;66.41;65.76;64.74;63.60
 2026-12-24;67.62;68.72;67.35;68.72;1.07M;66.87;66.03;64.89;63.65
-2026-12-28;68.68;68.79;68.43;68.47;2.40M;67.19;66.25;65.03;63.70
+2026-12-28;68.68;68.79;68.43;68.47;2.57M;67.19;66.25;65.03;63.70

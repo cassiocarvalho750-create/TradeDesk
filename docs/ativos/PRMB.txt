@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 21.22 | variacao: 1 mes -8.5%, 3 meses +9.4%, 6 meses -13.4%, 12 meses +31.3%
 topo mais alto do historico (ate 10 anos): 34.63 em 2025-03-31, ha 438 pregoes; preco -38.7% em relacao a ele
-ATR de 14 dias: 0.7196 (3.4% do preco) | volume medio de 20 dias: 4.64M
+ATR de 14 dias: 0.7207 (3.4% do preco) | volume medio de 20 dias: 4.64M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 69% de 16 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 10
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;22.67;23.21;18.90;18.95;96.47M;21.57;22.01;20.19
 2026-10;19.25;20.22;18.50;19.64;104.81M;21.19;21.79;20.16
 2026-11;19.93;24.62;19.89;22.94;138.43M;21.54;21.90;20.27
-2026-12;22.79;24.48;21.19;21.22;85.90M;21.47;21.83;20.31
+2026-12;22.79;24.48;21.19;21.22;85.91M;21.47;21.83;20.31
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-11-07 22.51 | 2026-03-06 22.90 | 2026-08-07 25.94 | 2026-11-20 24.62
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;24.28;24.43;22.28;23.28;22.42M;22.51;22.02;21.91
 2026-12-18;23.46;23.55;21.44;22.18;27.84M;22.44;22.04;21.92
 2026-12-25;22.18;22.34;21.52;21.69;13.54M;22.29;22.01;21.91
-2027-01-01;21.64;21.75;21.19;21.22;4.23M;22.08;21.93;21.88
+2027-01-01;21.64;21.77;21.19;21.22;4.23M;22.08;21.93;21.88
 
 == DIARIO
 topos: 2026-11-09 24.03 | 2026-11-16 24.62 | 2026-11-24 23.99 | 2026-12-04 24.48
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;21.84;22.24;21.52;21.71;5.54M;22.24;22.54;22.23;21.83
 2026-12-23;21.81;21.87;21.52;21.63;2.00M;22.12;22.46;22.21;21.83
 2026-12-24;21.59;21.86;21.57;21.69;1.38M;22.03;22.39;22.19;21.83
-2026-12-28;21.64;21.75;21.19;21.22;4.23M;21.87;22.28;22.15;21.82
+2026-12-28;21.64;21.77;21.19;21.22;4.23M;21.87;22.28;22.15;21.82

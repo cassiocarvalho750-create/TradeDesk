@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 31.36 | variacao: 1 mes -13.5%, 3 meses -4.9%, 6 meses -10.6%, 12 meses -28.7%
 topo mais alto do historico (ate 10 anos): 77.12 em 2023-05-15, ha 908 pregoes; preco -59.3% em relacao a ele
-ATR de 14 dias: 0.8743 (2.8% do preco) | volume medio de 20 dias: 11.17M
+ATR de 14 dias: 0.8750 (2.8% do preco) | volume medio de 20 dias: 11.17M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 18 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 0
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;40.78;41.41;31.40;31.56;214.19M;37.02;42.52;48.42
 2026-10;31.57;35.25;30.60;34.29;218.10M;36.47;41.77;47.87
 2026-11;34.63;37.02;33.50;34.39;172.13M;36.06;41.10;47.34
-2026-12;34.23;34.54;29.49;31.36;210.80M;35.12;40.21;46.71
+2026-12;34.23;34.54;29.49;31.36;210.89M;35.12;40.21;46.71
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-12-19 46.07 | 2026-02-13 47.04 | 2026-09-04 41.41 | 2026-11-06 37.02
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;34.07;34.19;31.20;31.54;47.58M;34.02;34.71;37.12
 2026-12-18;31.85;31.96;29.93;29.93;76.36M;33.21;34.27;36.83
 2026-12-25;29.89;31.02;29.49;30.93;39.47M;32.75;33.97;36.60
-2027-01-01;30.88;31.53;30.80;31.36;9.55M;32.47;33.73;36.40
+2027-01-01;30.88;31.53;30.79;31.36;9.64M;32.47;33.73;36.40
 
 == DIARIO
 topos: 2026-11-05 37.02 | 2026-11-16 35.87 | 2026-11-25 36.68 | 2026-12-04 34.54
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;30.59;30.94;30.14;30.32;10.63M;30.88;32.05;33.19;35.84
 2026-12-23;30.56;30.77;30.11;30.25;8.91M;30.75;31.89;33.08;35.79
 2026-12-24;30.28;31.02;30.25;30.93;4.31M;30.79;31.80;32.99;35.74
-2026-12-28;30.88;31.53;30.80;31.36;9.55M;30.90;31.76;32.93;35.69
+2026-12-28;30.88;31.53;30.79;31.36;9.64M;30.90;31.76;32.93;35.69

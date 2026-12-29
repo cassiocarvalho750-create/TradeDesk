@@ -2,9 +2,9 @@ FICHA DO ATIVO HAPV3 | mercado: B3 | ultimo candle: 2026-12-28
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 4.92 | variacao: 1 mes -19.3%, 3 meses -26.0%, 6 meses -51.4%, 12 meses -66.1%
+preco: 4.96 | variacao: 1 mes -18.7%, 3 meses -25.4%, 6 meses -51.0%, 12 meses -65.8%
 topo mais alto do historico (ate 10 anos): 276.46 em 2021-01-11, ha 1485 pregoes; preco -98.2% em relacao a ele
-ATR de 14 dias: 0.4464 (9.1% do preco) | volume medio de 20 dias: 11.82M
+ATR de 14 dias: 0.4414 (8.9% do preco) | volume medio de 20 dias: 11.66M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 13 toques | estrutura do mensal: caindo
 forca da tendencia longa (0 a 100): 0
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;6.61;7.48;6.11;6.67;184.17M;11.99;23.04;50.47
 2026-10;6.68;9.77;3.95;4.20;334.41M;10.43;21.32;48.65
 2026-11;4.14;7.42;3.98;7.32;282.52M;9.81;20.05;47.03
-2026-12;7.34;7.60;4.88;4.92;210.56M;8.83;18.67;45.38
+2026-12;7.34;7.60;4.95;4.96;207.25M;8.84;18.68;45.38
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-01-09 16.68 | 2026-05-15 14.42 | 2026-08-07 12.20 | 2026-10-23 9.77
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;7.40;7.57;5.95;5.95;55.99M;6.59;7.55;11.89
 2026-12-18;5.95;5.97;5.20;5.63;62.82M;6.39;7.38;11.64
 2026-12-25;5.68;6.01;5.16;5.16;37.30M;6.15;7.18;11.39
-2027-01-01;5.17;5.17;4.88;4.92;8.96M;5.90;6.97;11.13
+2027-01-01;5.17;5.17;4.95;4.96;5.65M;5.91;6.97;11.14
 
 == DIARIO
 topos: 2026-10-21 9.77 | 2026-11-19 6.54 | 2026-12-04 7.60 | 2026-12-21 6.01
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-21;5.68;6.01;5.61;5.88;10.00M;5.94;6.16;6.43;10.27
 2026-12-22;5.78;5.83;5.23;5.36;14.64M;5.83;6.09;6.39;10.22
 2026-12-23;5.41;5.56;5.16;5.16;12.67M;5.69;6.00;6.34;10.17
-2026-12-28;5.17;5.17;4.88;4.92;8.96M;5.54;5.91;6.28;10.12
+2026-12-28;5.17;5.17;4.95;4.96;5.65M;5.55;5.91;6.29;10.12

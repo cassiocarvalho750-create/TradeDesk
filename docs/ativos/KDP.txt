@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 33.35 | variacao: 1 mes -6.4%, 3 meses +6.0%, 6 meses +0.3%, 12 meses +22.9%
 topo mais alto do historico (ate 10 anos): 38.29 em 2026-11-11, ha 31 pregoes; preco -12.9% em relacao a ele
-ATR de 14 dias: 0.8332 (2.5% do preco) | volume medio de 20 dias: 14.76M
+ATR de 14 dias: 0.8336 (2.5% do preco) | volume medio de 20 dias: 14.79M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 73% de 22 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 21
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;31.73;32.93;30.06;30.34;214.84M;30.04;29.80;29.53
 2026-10;30.58;36.13;30.20;35.84;308.82M;31.20;30.35;29.78
 2026-11;36.03;38.29;33.49;34.11;480.13M;31.78;30.69;29.95
-2026-12;34.30;35.97;31.68;33.35;259.16M;32.10;30.93;30.08
+2026-12;34.30;35.97;31.68;33.35;259.61M;32.10;30.93;30.08
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-27 30.78 | 2026-07-03 33.58 | 2026-09-04 32.93 | 2026-11-13 38.29
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;35.53;35.70;32.74;32.94;78.46M;34.38;33.21;31.45
 2026-12-18;33.15;33.89;31.68;33.32;76.30M;34.17;33.22;31.53
 2026-12-25;33.07;33.57;32.52;33.41;33.18M;34.02;33.24;31.60
-2027-01-01;33.44;33.81;33.33;33.35;6.66M;33.89;33.25;31.67
+2027-01-01;33.44;33.82;33.33;33.35;7.11M;33.89;33.25;31.67
 
 == DIARIO
 topos: 2026-11-11 38.29 | 2026-11-24 36.24 | 2026-12-04 35.97 | 2026-12-18 33.73
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;33.01;33.17;32.68;32.81;13.30M;33.06;33.73;33.94;31.77
 2026-12-23;32.96;33.21;32.86;33.16;6.05M;33.08;33.68;33.91;31.79
 2026-12-24;33.18;33.47;33.17;33.41;3.51M;33.14;33.65;33.89;31.80
-2026-12-28;33.44;33.81;33.33;33.35;6.66M;33.19;33.63;33.87;31.82
+2026-12-28;33.44;33.82;33.33;33.35;7.11M;33.19;33.63;33.87;31.82

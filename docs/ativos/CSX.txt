@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 49.82 | variacao: 1 mes -2.4%, 3 meses +6.8%, 6 meses +4.3%, 12 meses +37.1%
 topo mais alto do historico (ate 10 anos): 53.31 em 2026-12-04, ha 15 pregoes; preco -6.5% em relacao a ele
-ATR de 14 dias: 0.9843 (2.0% do preco) | volume medio de 20 dias: 10.68M
+ATR de 14 dias: 0.9843 (2.0% do preco) | volume medio de 20 dias: 10.74M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 22 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 32
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;49.97;50.35;45.67;46.38;226.42M;44.95;40.32;35.35
 2026-10;46.10;52.76;45.73;51.85;240.34M;46.33;41.37;35.99
 2026-11;51.86;52.48;48.86;51.26;223.77M;47.32;42.27;36.59
-2026-12;51.48;53.31;46.25;49.82;200.80M;47.82;42.96;37.11
+2026-12;51.48;53.31;46.25;49.82;202.12M;47.82;42.96;37.11
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-08-22 36.53 | 2025-10-17 36.62 | 2026-03-06 42.98 | 2026-07-31 53.31
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;52.55;52.55;47.83;48.37;62.67M;50.01;49.12;45.76
 2026-12-18;48.40;48.60;46.25;48.13;68.04M;49.64;49.03;45.86
 2026-12-25;47.62;49.55;47.62;49.51;26.72M;49.61;49.07;46.00
-2027-01-01;49.44;49.96;49.44;49.82;4.93M;49.65;49.14;46.15
+2027-01-01;49.62;49.96;49.44;49.82;6.25M;49.65;49.14;46.15
 
 == DIARIO
 topos: 2026-10-29 52.76 | 2026-11-05 52.46 | 2026-11-12 52.48 | 2026-12-04 53.31
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;48.25;48.62;48.25;48.46;8.19M;48.32;49.19;49.59;46.82
 2026-12-23;48.46;49.12;48.46;49.09;6.57M;48.48;49.18;49.57;46.84
 2026-12-24;49.33;49.55;49.00;49.51;3.55M;48.68;49.21;49.57;46.87
-2026-12-28;49.44;49.96;49.44;49.82;4.93M;48.91;49.27;49.58;46.90
+2026-12-28;49.62;49.96;49.44;49.82;6.25M;48.91;49.27;49.58;46.90
