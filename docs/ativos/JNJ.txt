@@ -2,9 +2,9 @@ FICHA DO ATIVO JNJ | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 259.69 | variacao: 1 mes -5.7%, 3 meses -2.5%, 6 meses +3.3%, 12 meses +27.7%
-topo mais alto do historico (ate 10 anos): 288.81 em 2026-11-16, ha 29 pregoes; preco -10.1% em relacao a ele
-ATR de 14 dias: 4.60 (1.8% do preco) | volume medio de 20 dias: 7.14M
+preco: 259.80 | variacao: 1 mes -5.7%, 3 meses -2.4%, 6 meses +3.3%, 12 meses +27.8%
+topo mais alto do historico (ate 10 anos): 288.81 em 2026-11-16, ha 29 pregoes; preco -10.0% em relacao a ele
+ATR de 14 dias: 4.62 (1.8% do preco) | volume medio de 20 dias: 7.22M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 23 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 22
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;269.49;279.68;259.39;263.43;132.31M;240.68;211.64;179.91
 2026-10;262.37;280.62;243.95;271.84;171.69M;246.92;217.11;183.51
 2026-11;270.71;288.81;263.37;270.96;167.95M;251.73;222.01;186.94
-2026-12;271.60;273.11;249.91;259.69;142.73M;253.32;225.43;189.79
+2026-12;271.60;273.11;249.91;259.80;144.38M;253.34;225.44;189.80
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-03-07 162.82 | 2026-03-06 247.81 | 2026-09-04 279.68 | 2026-11-20 288.81
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;270.35;270.93;256.70;258.48;35.80M;267.69;262.65;243.86
 2026-12-18;256.06;262.10;249.91;254.11;52.68M;264.98;261.87;244.27
 2026-12-25;252.79;258.90;251.55;257.76;17.06M;263.53;261.50;244.79
-2027-01-01;258.11;260.74;257.71;259.69;5.86M;262.76;261.33;245.38
+2027-01-01;258.11;260.74;257.71;259.80;7.51M;262.79;261.34;245.38
 
 == DIARIO
 topos: 2026-10-12 263.08 | 2026-10-30 280.62 | 2026-11-16 288.81 | 2026-11-25 279.88
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;256.07;256.41;254.42;256.17;4.67M;256.55;260.93;264.02;249.48
 2026-12-24;257.00;257.89;256.24;257.76;1.50M;256.79;260.64;263.77;249.56
 2026-12-28;258.11;260.74;257.71;259.13;3.90M;257.26;260.50;263.59;249.66
-2026-12-29;258.19;259.69;257.77;259.69;1.97M;257.74;260.43;263.43;249.76
+2026-12-29;258.19;259.93;257.77;259.80;3.61M;257.77;260.44;263.44;249.76

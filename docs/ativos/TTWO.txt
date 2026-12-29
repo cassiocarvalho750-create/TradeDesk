@@ -2,9 +2,9 @@ FICHA DO ATIVO TTWO | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 207.74 | variacao: 1 mes -9.8%, 3 meses +2.4%, 6 meses -16.9%, 12 meses -18.9%
-topo mais alto do historico (ate 10 anos): 265.94 em 2026-07-07, ha 122 pregoes; preco -21.9% em relacao a ele
-ATR de 14 dias: 8.21 (4.0% do preco) | volume medio de 20 dias: 3.06M
+preco: 208.82 | variacao: 1 mes -9.3%, 3 meses +3.0%, 6 meses -16.5%, 12 meses -18.5%
+topo mais alto do historico (ate 10 anos): 265.94 em 2026-07-07, ha 122 pregoes; preco -21.5% em relacao a ele
+ATR de 14 dias: 8.21 (3.9% do preco) | volume medio de 20 dias: 3.08M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: nao | respeito as medias no semanal: 74% de 19 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 1
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;217.01;224.26;199.46;207.50;52.85M;224.32;217.32;191.99
 2026-10;207.50;215.66;183.86;190.17;51.55M;217.49;214.85;191.92
 2026-11;191.01;238.34;190.34;237.61;115.04M;221.51;216.92;193.71
-2026-12;238.49;244.81;197.54;207.74;61.12M;218.76;216.09;194.26
+2026-12;238.49;244.81;197.54;208.82;61.52M;218.98;216.19;194.30
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-06-27 245.08 | 2025-10-17 264.79 | 2026-01-02 260.04 | 2026-07-10 265.94
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;232.94;244.81;224.40;231.96;13.74M;221.72;220.53;221.72
 2026-12-18;230.75;232.05;197.54;210.01;22.78M;219.38;219.57;221.26
 2026-12-25;209.33;216.98;205.73;211.25;8.11M;217.75;218.82;220.86
-2027-01-01;209.55;211.92;206.31;207.74;2.16M;215.75;217.81;220.35
+2027-01-01;209.55;211.92;206.31;208.82;2.56M;215.96;217.91;220.39
 
 == DIARIO
 topos: 2026-11-11 237.41 | 2026-12-02 244.54 | 2026-12-09 244.81 | 2026-12-21 216.98
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;212.76;213.84;209.18;211.30;1.85M;213.25;217.24;217.16;220.74
 2026-12-24;212.44;213.31;210.66;211.25;0.85M;212.85;216.69;216.93;220.65
 2026-12-28;209.55;211.92;207.95;210.20;1.40M;212.32;216.10;216.66;220.54
-2026-12-29;210.00;210.89;206.31;207.74;0.75M;211.41;215.34;216.31;220.42
+2026-12-29;210.00;210.89;206.31;208.82;1.15M;211.62;215.44;216.35;220.43

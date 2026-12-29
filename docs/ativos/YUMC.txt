@@ -2,9 +2,9 @@ FICHA DO ATIVO YUMC | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 53.01 | variacao: 1 mes +1.1%, 3 meses +30.6%, 6 meses +31.2%, 12 meses +10.5%
-topo mais alto do historico (ate 10 anos): 64.66 em 2021-06-02, ha 1400 pregoes; preco -18.0% em relacao a ele
-ATR de 14 dias: 0.8061 (1.5% do preco) | volume medio de 20 dias: 1.64M
+preco: 53.09 | variacao: 1 mes +1.3%, 3 meses +30.9%, 6 meses +31.4%, 12 meses +10.7%
+topo mais alto do historico (ate 10 anos): 64.66 em 2021-06-02, ha 1400 pregoes; preco -17.9% em relacao a ele
+ATR de 14 dias: 0.8061 (1.5% do preco) | volume medio de 20 dias: 1.65M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 82% de 11 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 41
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;44.28;45.50;40.09;40.87;27.53M;44.41;44.64;44.63
 2026-10;40.84;46.32;39.49;45.52;36.57M;44.64;44.72;44.67
 2026-11;46.23;52.80;44.74;51.49;46.48M;46.01;45.33;44.93
-2026-12;52.45;53.84;50.31;53.01;32.77M;47.41;46.03;45.25
+2026-12;52.45;53.84;50.31;53.09;33.02M;47.42;46.04;45.25
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-03-21 52.42 | 2025-07-25 48.20 | 2026-02-06 57.01 | 2026-08-21 49.15
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;53.59;53.84;51.55;52.25;8.75M;49.52;47.24;46.19
 2026-12-18;52.41;53.35;51.21;51.60;7.57M;49.94;47.63;46.40
 2026-12-25;51.50;53.03;51.38;52.87;3.84M;50.52;48.11;46.66
-2027-01-01;52.66;53.50;52.62;53.01;1.32M;51.02;48.55;46.91
+2027-01-01;52.66;53.50;52.62;53.09;1.57M;51.04;48.56;46.91
 
 == DIARIO
 topos: 2026-11-16 52.01 | 2026-11-27 52.80 | 2026-12-07 53.84 | 2026-12-15 53.35
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;52.91;52.91;52.49;52.55;0.88M;52.09;51.56;49.59;46.66
 2026-12-24;52.75;53.03;52.47;52.87;0.36M;52.24;51.68;49.72;46.73
 2026-12-28;52.66;53.50;52.62;53.17;0.89M;52.43;51.81;49.86;46.79
-2026-12-29;53.15;53.29;52.86;53.01;0.43M;52.54;51.92;49.98;46.85
+2026-12-29;53.15;53.29;52.86;53.09;0.68M;52.56;51.93;49.98;46.85

@@ -2,9 +2,9 @@ FICHA DO ATIVO LULU | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 97.91 | variacao: 1 mes -9.4%, 3 meses +1.1%, 6 meses -14.2%, 12 meses -53.1%
-topo mais alto do historico (ate 10 anos): 516.39 em 2023-12-29, ha 751 pregoes; preco -81.0% em relacao a ele
-ATR de 14 dias: 3.88 (4.0% do preco) | volume medio de 20 dias: 4.16M
+preco: 97.78 | variacao: 1 mes -9.5%, 3 meses +0.9%, 6 meses -14.4%, 12 meses -53.2%
+topo mais alto do historico (ate 10 anos): 516.39 em 2023-12-29, ha 751 pregoes; preco -81.1% em relacao a ele
+ATR de 14 dias: 3.88 (4.0% do preco) | volume medio de 20 dias: 4.20M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 17 toques | estrutura do mensal: caindo
 forca da tendencia longa (0 a 100): 0
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;118.06;122.67;95.35;96.19;161.12M;136.44;188.79;247.04
 2026-10;96.30;111.76;90.38;107.24;89.93M;130.60;181.38;241.55
 2026-11;107.48;114.73;101.00;101.06;55.24M;124.69;174.08;236.04
-2026-12;100.27;105.54;87.81;97.91;83.23M;119.34;167.15;230.63
+2026-12;100.27;105.54;87.81;97.78;83.93M;119.31;167.14;230.62
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-12-19 225.98 | 2026-04-24 170.20 | 2026-08-07 128.86 | 2026-11-06 114.73
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;103.30;103.30;91.44;95.68;36.28M;102.72;108.49;133.89
 2026-12-18;97.40;97.50;87.81;90.66;18.07M;100.30;106.87;132.19
 2026-12-25;89.56;96.71;88.40;96.18;13.23M;99.48;105.90;130.78
-2027-01-01;95.78;99.70;95.58;97.91;4.97M;99.17;105.17;129.49
+2027-01-01;95.78;99.70;95.58;97.78;5.67M;99.14;105.16;129.49
 
 == DIARIO
 topos: 2026-11-18 112.81 | 2026-11-27 108.93 | 2026-12-04 105.54 | 2026-12-11 100.75
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;92.55;95.74;91.44;95.47;3.61M;93.32;96.48;100.39;123.58
 2026-12-24;95.68;96.71;95.02;96.18;1.40M;93.89;96.46;100.22;123.31
 2026-12-28;95.78;99.35;95.58;99.08;3.16M;94.93;96.70;100.18;123.07
-2026-12-29;98.97;99.70;97.51;97.91;1.81M;95.52;96.81;100.09;122.82
+2026-12-29;98.97;99.70;97.51;97.78;2.51M;95.50;96.79;100.08;122.82

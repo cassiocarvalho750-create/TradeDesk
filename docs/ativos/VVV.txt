@@ -2,11 +2,11 @@ FICHA DO ATIVO VVV | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 36.24 | variacao: 1 mes -6.1%, 3 meses +22.2%, 6 meses -8.3%, 12 meses +20.5%
-topo mais alto do historico (ate 10 anos): 48.26 em 2024-07-17, ha 615 pregoes; preco -24.9% em relacao a ele
-ATR de 14 dias: 1.12 (3.1% do preco) | volume medio de 20 dias: 2.61M
+preco: 36.40 | variacao: 1 mes -5.7%, 3 meses +22.8%, 6 meses -7.9%, 12 meses +21.0%
+topo mais alto do historico (ate 10 anos): 48.26 em 2024-07-17, ha 615 pregoes; preco -24.6% em relacao a ele
+ATR de 14 dias: 1.12 (3.1% do preco) | volume medio de 20 dias: 2.64M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 56% de 16 toques | estrutura do mensal: subindo
-forca da tendencia longa (0 a 100): 16
+forca da tendencia longa (0 a 100): 17
 
 == MENSAL
 topos: 2024-07 48.26 | 2025-09 41.33 | 2026-02 39.42 | 2026-07 41.08
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;31.98;32.36;26.21;30.14;59.87M;34.07;34.96;34.39
 2026-10;30.12;33.09;29.41;32.29;57.73M;33.71;34.72;34.31
 2026-11;32.75;39.47;32.37;37.98;69.42M;34.56;35.02;34.45
-2026-12;37.59;39.67;35.88;36.24;52.14M;34.90;35.13;34.52
+2026-12;37.59;39.67;35.88;36.40;52.71M;34.93;35.14;34.53
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-09-19 41.33 | 2026-02-13 39.42 | 2026-02-27 39.42 | 2026-07-17 41.08
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;39.26;39.67;37.44;38.37;14.46M;35.97;34.74;34.65
 2026-12-18;38.85;38.85;35.88;36.78;13.38M;36.13;34.92;34.74
 2026-12-25;37.01;39.07;36.76;37.03;9.10M;36.31;35.11;34.83
-2027-01-01;36.76;37.41;36.12;36.24;2.91M;36.30;35.22;34.88
+2027-01-01;36.76;37.41;36.12;36.40;3.47M;36.33;35.23;34.89
 
 == DIARIO
 topos: 2026-11-12 36.25 | 2026-11-27 39.47 | 2026-12-07 39.67 | 2026-12-22 39.07
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;37.46;37.54;36.76;37.31;2.45M;37.33;37.22;35.89;34.67
 2026-12-24;37.44;37.44;36.78;37.03;1.82M;37.27;37.20;35.93;34.69
 2026-12-28;36.76;37.41;36.61;36.94;1.89M;37.21;37.18;35.97;34.71
-2026-12-29;36.96;36.96;36.12;36.24;1.02M;37.01;37.09;35.98;34.73
+2026-12-29;36.96;36.96;36.12;36.40;1.59M;37.04;37.10;35.99;34.73

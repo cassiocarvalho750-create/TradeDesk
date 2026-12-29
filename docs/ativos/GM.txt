@@ -2,11 +2,11 @@ FICHA DO ATIVO GM | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 90.59 | variacao: 1 mes +6.6%, 3 meses +12.8%, 6 meses +18.0%, 12 meses +10.0%
+preco: 90.62 | variacao: 1 mes +6.6%, 3 meses +12.9%, 6 meses +18.1%, 12 meses +10.1%
 topo mais alto do historico (ate 10 anos): 93.49 em 2026-11-04, ha 37 pregoes; preco -3.1% em relacao a ele
-ATR de 14 dias: 2.90 (3.2% do preco) | volume medio de 20 dias: 10.67M
+ATR de 14 dias: 2.90 (3.2% do preco) | volume medio de 20 dias: 10.75M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 95% de 22 toques | estrutura do mensal: subindo
-forca da tendencia longa (0 a 100): 40
+forca da tendencia longa (0 a 100): 41
 
 == MENSAL
 topos: 2023-07 39.63 | 2024-11 59.95 | 2026-02 86.85 | 2026-07 91.46
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;85.95;87.67;76.74;76.83;156.39M;78.53;69.55;57.10
 2026-10;76.33;87.83;74.43;87.21;183.34M;80.27;71.15;58.28
 2026-11;88.30;93.49;78.14;84.24;126.69M;81.06;72.34;59.30
-2026-12;83.86;92.35;79.91;90.59;213.40M;82.97;74.00;60.53
+2026-12;83.86;92.35;79.91;90.62;214.96M;82.97;74.00;60.53
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-04-17 82.14 | 2026-06-19 85.05 | 2026-07-31 91.46 | 2026-11-06 93.49
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;84.39;85.80;80.77;84.13;29.10M;83.58;82.81;78.72
 2026-12-18;85.55;86.37;80.33;85.10;115.08M;83.89;83.02;78.97
 2026-12-25;86.56;92.35;86.38;91.67;37.02M;85.44;83.81;79.47
-2027-01-01;91.50;91.50;90.36;90.59;5.90M;86.47;84.42;79.91
+2027-01-01;91.50;91.50;90.36;90.62;7.46M;86.48;84.43;79.91
 
 == DIARIO
 topos: 2026-11-04 93.49 | 2026-12-01 85.94 | 2026-12-07 85.36 | 2026-12-14 85.97
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;89.36;91.10;89.36;90.61;8.25M;86.78;85.13;84.23;80.61
 2026-12-24;90.81;92.35;90.55;91.67;2.15M;87.76;85.73;84.52;80.72
 2026-12-28;91.50;91.50;90.36;90.83;3.92M;88.37;86.19;84.77;80.82
-2026-12-29;90.72;91.14;90.44;90.59;1.99M;88.81;86.59;85.00;80.92
+2026-12-29;90.72;91.14;90.42;90.62;3.54M;88.82;86.59;85.00;80.92
