@@ -2,7 +2,7 @@ FICHA DO ATIVO HSIC | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 85.23 | variacao: 1 mes -4.5%, 3 meses +0.3%, 6 meses +2.0%, 12 meses +12.0%
+preco: 85.25 | variacao: 1 mes -4.5%, 3 meses +0.3%, 6 meses +2.1%, 12 meses +12.0%
 topo mais alto do historico (ate 10 anos): 92.68 em 2022-04-14, ha 1180 pregoes; preco -8.0% em relacao a ele
 ATR de 14 dias: 1.68 (2.0% do preco) | volume medio de 20 dias: 1.25M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 19 toques | estrutura do mensal: subindo
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;89.80;91.69;83.86;83.97;23.25M;81.19;77.16;74.48
 2026-10;83.96;88.13;79.37;84.88;26.92M;81.93;77.86;74.88
 2026-11;85.93;89.83;81.03;85.88;38.96M;82.72;78.59;75.32
-2026-12;86.01;87.67;82.82;85.23;25.07M;83.22;79.19;75.70
+2026-12;86.01;87.67;82.82;85.25;24.94M;83.23;79.19;75.71
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-27 89.29 | 2026-04-24 81.10 | 2026-08-07 92.18 | 2026-11-27 89.83
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;86.00;87.42;84.47;86.68;7.28M;86.03;85.28;81.95
 2026-12-18;87.36;87.67;83.09;85.19;7.27M;85.86;85.27;82.08
 2026-12-25;85.11;86.81;84.75;86.53;3.43M;86.00;85.39;82.26
-2027-01-01;86.60;87.11;85.00;85.23;1.13M;85.84;85.37;82.37
+2027-01-01;86.60;87.11;85.00;85.25;1.00M;85.85;85.37;82.37
 
 == DIARIO
 topos: 2026-10-16 88.13 | 2026-11-05 89.68 | 2026-11-25 89.83 | 2026-12-14 87.67
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;86.18;86.23;85.53;85.94;0.69M;85.40;85.42;85.58;82.92
 2026-12-24;86.32;86.81;85.70;86.53;0.28M;85.63;85.52;85.62;82.96
 2026-12-28;86.60;87.11;85.75;86.00;0.61M;85.70;85.56;85.64;82.99
-2026-12-29;86.01;86.01;85.00;85.23;0.52M;85.61;85.53;85.62;83.01
+2026-12-29;86.01;86.01;85.00;85.25;0.39M;85.61;85.53;85.62;83.01

@@ -3,8 +3,8 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 
 == RESUMO
 preco: 16.73 | variacao: 1 mes +1.8%, 3 meses +5.0%, 6 meses +8.0%, 12 meses +38.6%
-topo mais alto do historico (ate 10 anos): 16.73 em 2026-12-29, ha 0 pregoes; preco 0.0% em relacao a ele
-ATR de 14 dias: 0.0664 (0.4% do preco) | volume medio de 20 dias: 1.16M
+topo mais alto do historico (ate 10 anos): 16.70 em 2026-12-28, ha 1 pregoes; preco 0.2% em relacao a ele
+ATR de 14 dias: 1.26 (7.5% do preco) | volume medio de 20 dias: 1.15M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 14 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 47
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;15.72;16.00;15.69;15.90;15.41M;14.56;12.77;10.53
 2026-10;15.89;16.31;14.90;15.58;40.12M;14.76;13.02;10.72
 2026-11;15.45;16.66;15.45;16.46;19.75M;15.10;13.34;10.95
-2026-12;16.46;16.73;16.42;16.73;21.76M;15.43;13.64;11.18
+2026-12;16.46;16.70;0.0000;16.73;21.56M;15.43;13.64;11.18
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2024-08-16 9.91 | 2025-09-05 11.40 | 2026-02-06 14.42 | 2026-08-07 15.94
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;16.50;16.60;16.42;16.57;12.60M;16.29;15.87;14.63
 2026-12-18;16.55;16.66;16.53;16.61;3.62M;16.36;15.94;14.71
 2026-12-25;16.61;16.66;16.59;16.64;1.19M;16.41;16.00;14.79
-2027-01-01;16.63;16.73;16.63;16.73;0.74M;16.48;16.07;14.86
+2027-01-01;16.63;16.70;0.0000;16.73;0.54M;16.48;16.07;14.86
 
 == DIARIO
 topos: 2026-10-21 16.27 | 2026-11-12 16.51 | 2026-11-27 16.66 | 2026-12-17 16.66
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;16.59;16.64;16.59;16.64;0.30M;16.60;16.52;16.32;15.08
 2026-12-23;16.62;16.66;16.62;16.64;0.35M;16.60;16.53;16.34;15.10
 2026-12-28;16.63;16.70;16.63;16.69;0.54M;16.62;16.54;16.35;15.11
-2026-12-29;16.70;16.73;16.69;16.73;0.20M;16.64;16.56;16.37;15.13
+2026-12-29;0.0000;0.0000;0.0000;16.73;-;16.64;16.56;16.37;15.13

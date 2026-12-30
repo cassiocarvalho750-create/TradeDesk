@@ -2,9 +2,9 @@ FICHA DO ATIVO PEG | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 75.42 | variacao: 1 mes +1.1%, 3 meses +12.4%, 6 meses -5.4%, 12 meses -2.9%
+preco: 75.40 | variacao: 1 mes +1.1%, 3 meses +12.4%, 6 meses -5.4%, 12 meses -2.9%
 topo mais alto do historico (ate 10 anos): 88.50 em 2024-11-27, ha 521 pregoes; preco -14.8% em relacao a ele
-ATR de 14 dias: 1.26 (1.7% do preco) | volume medio de 20 dias: 3.24M
+ATR de 14 dias: 1.26 (1.7% do preco) | volume medio de 20 dias: 3.21M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: nao | respeito as medias no semanal: 60% de 25 toques | estrutura do mensal: perdeu
 forca da tendencia longa (0 a 100): 5
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;72.37;73.32;65.56;66.74;72.01M;75.00;75.56;69.48
 2026-10;66.44;73.76;66.13;73.63;89.32M;74.73;75.38;69.65
 2026-11;71.57;75.72;71.06;73.98;61.77M;74.58;75.26;69.82
-2026-12;74.24;76.66;70.76;75.42;64.81M;74.75;75.27;70.04
+2026-12;74.24;76.66;70.76;75.40;64.14M;74.74;75.27;70.04
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-08-08 86.77 | 2025-10-24 82.50 | 2026-02-27 84.65 | 2026-06-26 82.21
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;75.59;76.15;71.83;71.92;13.53M;73.16;73.44;75.04
 2026-12-18;72.42;73.82;70.76;73.47;21.02M;73.22;73.44;74.98
 2026-12-25;73.34;75.62;73.09;75.58;11.52M;73.69;73.64;75.00
-2027-01-01;75.68;75.99;74.64;75.42;4.30M;74.04;73.80;75.02
+2027-01-01;75.68;75.99;74.64;75.40;3.64M;74.04;73.80;75.02
 
 == DIARIO
 topos: 2026-11-02 73.85 | 2026-11-09 74.75 | 2026-11-16 75.72 | 2026-12-04 76.66
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;74.62;75.18;74.51;75.02;4.28M;73.78;73.75;73.31;74.58
 2026-12-24;75.15;75.62;74.98;75.58;1.47M;74.14;73.92;73.40;74.59
 2026-12-28;75.68;75.99;75.33;75.50;2.38M;74.41;74.06;73.48;74.59
-2026-12-29;75.32;75.47;74.64;75.42;1.92M;74.61;74.18;73.56;74.60
+2026-12-29;75.32;75.47;74.64;75.40;1.26M;74.61;74.18;73.56;74.60

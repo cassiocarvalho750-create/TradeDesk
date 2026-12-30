@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 117.61 | variacao: 1 mes -1.2%, 3 meses +15.6%, 6 meses +2.4%, 12 meses +15.3%
 topo mais alto do historico (ate 10 anos): 121.50 em 2026-12-04, ha 16 pregoes; preco -3.2% em relacao a ele
-ATR de 14 dias: 1.63 (1.4% do preco) | volume medio de 20 dias: 2.16M
+ATR de 14 dias: 1.63 (1.4% do preco) | volume medio de 20 dias: 2.14M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 95% de 21 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 20
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;105.88;106.66;99.33;99.96;58.73M;106.99;103.59;93.96
 2026-10;99.96;115.86;98.99;115.13;59.32M;108.62;104.64;94.79
 2026-11;114.71;119.64;113.90;117.89;64.58M;110.47;105.84;95.70
-2026-12;117.80;121.50;112.51;117.61;43.18M;111.90;106.91;96.56
+2026-12;117.80;121.50;112.51;117.61;42.84M;111.90;106.91;96.56
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-08-08 106.45 | 2025-10-24 113.35 | 2026-04-10 116.63 | 2026-07-10 117.91
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;119.92;120.03;115.01;115.05;11.54M;114.73;111.90;109.50
 2026-12-18;115.94;116.05;112.51;114.63;13.96M;114.71;112.15;109.70
 2026-12-25;114.18;117.91;113.39;117.86;5.52M;115.34;112.67;110.02
-2027-01-01;118.42;118.74;116.55;117.61;3.02M;115.79;113.12;110.32
+2027-01-01;118.42;118.74;116.55;117.61;2.67M;115.79;113.12;110.32
 
 == DIARIO
 topos: 2026-11-05 119.18 | 2026-11-16 118.95 | 2026-11-25 119.64 | 2026-12-04 121.50
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;116.39;116.81;115.74;116.63;1.67M;115.60;115.96;114.31;110.34
 2026-12-24;116.87;117.91;116.32;117.86;0.67M;116.05;116.13;114.45;110.42
 2026-12-28;118.42;118.74;117.77;117.90;2.00M;116.42;116.29;114.59;110.49
-2026-12-29;117.53;117.89;116.55;117.61;1.02M;116.66;116.41;114.71;110.56
+2026-12-29;117.53;117.89;116.55;117.61;0.67M;116.66;116.41;114.71;110.56

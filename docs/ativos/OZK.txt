@@ -2,9 +2,9 @@ FICHA DO ATIVO OZK | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 44.17 | variacao: 1 mes -10.5%, 3 meses -3.3%, 6 meses -13.5%, 12 meses -2.5%
+preco: 44.16 | variacao: 1 mes -10.6%, 3 meses -3.4%, 6 meses -13.5%, 12 meses -2.6%
 topo mais alto do historico (ate 10 anos): 53.06 em 2026-11-05, ha 36 pregoes; preco -16.8% em relacao a ele
-ATR de 14 dias: 0.7543 (1.7% do preco) | volume medio de 20 dias: 1.56M
+ATR de 14 dias: 0.7543 (1.7% do preco) | volume medio de 20 dias: 1.54M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: retracao | respeito as medias no semanal: 90% de 29 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 1
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;48.49;49.97;45.26;45.46;23.98M;47.34;45.65;41.81
 2026-10;45.40;51.64;42.83;50.65;44.60M;48.00;46.10;42.16
 2026-11;50.98;53.06;47.80;48.36;23.31M;48.07;46.31;42.40
-2026-12;48.36;48.61;42.07;44.17;31.10M;47.29;46.11;42.47
+2026-12;48.36;48.61;42.07;44.16;30.89M;47.29;46.11;42.47
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-13 50.10 | 2026-04-17 48.70 | 2026-07-17 52.61 | 2026-11-06 53.06
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;46.50;46.61;43.83;43.86;8.10M;47.57;48.07;47.58
 2026-12-18;44.30;44.36;42.07;43.08;10.47M;46.67;47.62;47.40
 2026-12-25;43.11;44.21;42.87;44.21;4.33M;46.18;47.31;47.28
-2027-01-01;44.25;44.49;43.93;44.17;2.16M;45.78;47.02;47.16
+2027-01-01;44.25;44.49;43.93;44.16;1.95M;45.77;47.02;47.16
 
 == DIARIO
 topos: 2026-10-02 46.70 | 2026-11-05 53.06 | 2026-11-16 51.11 | 2026-11-27 49.69
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;43.76;43.85;43.40;43.82;1.06M;43.70;45.03;46.64;47.45
 2026-12-24;43.99;44.21;43.74;44.21;0.45M;43.81;44.96;46.54;47.42
 2026-12-28;44.25;44.49;44.03;44.37;1.08M;43.92;44.90;46.46;47.39
-2026-12-29;44.37;44.42;43.93;44.17;1.08M;43.97;44.84;46.37;47.36
+2026-12-29;44.37;44.42;43.93;44.16;0.87M;43.97;44.84;46.37;47.36

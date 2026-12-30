@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 95.80 | variacao: 1 mes -4.0%, 3 meses +11.4%, 6 meses +5.7%, 12 meses +23.0%
 topo mais alto do historico (ate 10 anos): 103.70 em 2024-09-05, ha 580 pregoes; preco -7.6% em relacao a ele
-ATR de 14 dias: 1.70 (1.8% do preco) | volume medio de 20 dias: 5.22M
+ATR de 14 dias: 1.70 (1.8% do preco) | volume medio de 20 dias: 5.18M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 87% de 23 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 20
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;89.86;90.92;84.57;84.84;112.06M;87.29;85.98;81.59
 2026-10;84.31;98.38;83.51;95.29;108.68M;88.89;86.83;82.13
 2026-11;96.31;101.81;94.98;98.70;111.17M;90.85;87.91;82.78
-2026-12;98.23;100.41;92.93;95.80;104.40M;91.84;88.62;83.29
+2026-12;98.23;100.41;92.93;95.80;103.69M;91.84;88.62;83.29
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-11-21 79.44 | 2026-02-27 97.60 | 2026-07-10 94.92 | 2026-11-20 101.81
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;100.11;100.41;95.81;96.65;29.26M;96.37;93.46;90.13
 2026-12-18;97.42;97.60;92.93;95.20;33.99M;96.14;93.62;90.33
 2026-12-25;94.69;96.35;93.83;96.31;18.04M;96.17;93.86;90.56
-2027-01-01;96.41;96.68;94.86;95.80;5.43M;96.10;94.04;90.77
+2027-01-01;96.41;96.68;94.86;95.80;4.72M;96.10;94.04;90.77
 
 == DIARIO
 topos: 2026-11-05 101.18 | 2026-11-16 101.81 | 2026-11-25 100.50 | 2026-12-07 100.41
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;95.86;96.35;95.53;95.81;3.43M;95.61;96.43;95.64;91.00
 2026-12-24;95.72;96.35;95.69;96.31;1.23M;95.75;96.42;95.67;91.05
 2026-12-28;96.41;96.68;95.64;95.72;2.84M;95.74;96.35;95.67;91.10
-2026-12-29;95.55;95.86;94.86;95.80;2.59M;95.76;96.30;95.67;91.15
+2026-12-29;95.55;95.88;94.86;95.80;1.88M;95.76;96.30;95.67;91.15

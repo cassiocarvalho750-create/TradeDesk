@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 37.62 | variacao: 1 mes -0.2%, 3 meses +3.1%, 6 meses -0.1%, 12 meses +4.6%
 topo mais alto do historico (ate 10 anos): 42.16 em 2026-07-17, ha 114 pregoes; preco -10.8% em relacao a ele
-ATR de 14 dias: 0.6046 (1.6% do preco) | volume medio de 20 dias: 1.29M
+ATR de 14 dias: 0.6046 (1.6% do preco) | volume medio de 20 dias: 1.27M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: retracao | respeito as medias no semanal: 87% de 23 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 7
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;36.86;37.60;35.80;35.81;36.22M;36.67;35.76;33.43
 2026-10;35.65;37.37;35.14;36.86;32.08M;36.70;35.86;33.56
 2026-11;37.07;38.19;35.88;37.29;23.76M;36.82;35.99;33.71
-2026-12;37.23;38.06;35.69;37.62;25.74M;36.98;36.14;33.86
+2026-12;37.23;38.06;35.69;37.62;25.48M;36.98;36.14;33.86
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-27 38.75 | 2026-04-24 39.18 | 2026-07-17 42.16 | 2026-11-06 38.19
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;37.33;37.47;35.77;36.01;5.46M;36.69;36.86;36.75
 2026-12-18;36.44;37.16;35.69;36.22;8.27M;36.60;36.80;36.73
 2026-12-25;36.17;37.92;36.12;37.91;4.44M;36.86;36.90;36.77
-2027-01-01;37.91;38.06;37.51;37.62;1.80M;37.01;36.97;36.81
+2027-01-01;37.91;38.06;37.51;37.62;1.53M;37.01;36.97;36.81
 
 == DIARIO
 topos: 2026-11-05 38.19 | 2026-11-25 38.17 | 2026-12-07 37.47 | 2026-12-15 37.16
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;37.06;37.65;36.97;37.64;1.00M;36.77;36.73;36.75;36.84
 2026-12-24;37.52;37.92;37.41;37.91;0.51M;37.00;36.84;36.80;36.85
 2026-12-28;37.91;38.06;37.83;37.95;0.81M;37.19;36.94;36.84;36.87
-2026-12-29;37.84;37.89;37.51;37.62;0.99M;37.28;37.00;36.87;36.87
+2026-12-29;37.84;37.89;37.51;37.62;0.72M;37.28;37.00;36.87;36.87

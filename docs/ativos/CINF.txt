@@ -2,7 +2,7 @@ FICHA DO ATIVO CINF | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 181.17 | variacao: 1 mes -5.7%, 3 meses +13.0%, 6 meses -1.1%, 12 meses +12.4%
+preco: 181.22 | variacao: 1 mes -5.7%, 3 meses +13.1%, 6 meses -1.0%, 12 meses +12.5%
 topo mais alto do historico (ate 10 anos): 194.69 em 2026-11-05, ha 36 pregoes; preco -6.9% em relacao a ele
 ATR de 14 dias: 3.08 (1.7% do preco) | volume medio de 20 dias: 0.51M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 20 toques | estrutura do mensal: subindo
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;169.22;173.17;158.36;158.53;14.41M;163.41;153.60;133.38
 2026-10;159.01;184.19;158.50;180.23;14.08M;166.77;156.02;135.22
 2026-11;180.25;194.69;179.68;188.89;12.54M;171.20;159.01;137.32
-2026-12;188.52;190.62;170.11;181.17;10.27M;173.19;161.02;139.04
+2026-12;188.52;190.62;170.11;181.22;10.16M;173.20;161.03;139.04
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-11-28 165.25 | 2026-02-06 170.42 | 2026-07-10 192.68 | 2026-11-06 194.69
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;190.62;190.62;175.28;175.53;2.40M;181.07;176.34;168.74
 2026-12-18;176.64;179.34;170.11;175.64;3.67M;179.99;176.28;169.01
 2026-12-25;175.92;180.68;174.68;180.55;1.60M;180.10;176.66;169.46
-2027-01-01;181.30;181.99;180.30;181.17;0.65M;180.31;177.07;169.92
+2027-01-01;181.30;181.99;180.30;181.22;0.54M;180.32;177.08;169.92
 
 == DIARIO
 topos: 2026-11-05 194.69 | 2026-11-16 191.67 | 2026-11-30 192.99 | 2026-12-07 190.62
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;178.29;178.66;177.70;178.65;0.31M;177.34;179.85;179.61;171.16
 2026-12-24;179.26;180.68;178.92;180.55;0.19M;177.98;179.91;179.64;171.25
 2026-12-28;181.30;181.83;180.30;181.18;0.33M;178.62;180.03;179.70;171.35
-2026-12-29;181.31;181.99;180.61;181.17;0.31M;179.13;180.13;179.76;171.45
+2026-12-29;181.31;181.99;180.61;181.22;0.21M;179.14;180.13;179.76;171.45

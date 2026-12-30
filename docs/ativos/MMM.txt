@@ -2,9 +2,9 @@ FICHA DO ATIVO MMM | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 190.66 | variacao: 1 mes -0.3%, 3 meses +13.6%, 6 meses +18.8%, 12 meses +19.8%
-topo mais alto do historico (ate 10 anos): 196.08 em 2026-11-05, ha 36 pregoes; preco -2.8% em relacao a ele
-ATR de 14 dias: 4.00 (2.1% do preco) | volume medio de 20 dias: 2.71M
+preco: 190.70 | variacao: 1 mes -0.3%, 3 meses +13.7%, 6 meses +18.8%, 12 meses +19.8%
+topo mais alto do historico (ate 10 anos): 196.08 em 2026-11-05, ha 36 pregoes; preco -2.7% em relacao a ele
+ATR de 14 dias: 4.01 (2.1% do preco) | volume medio de 20 dias: 2.68M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 94% de 18 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 45
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;171.24;171.71;159.60;163.46;63.39M;160.68;150.16;132.49
 2026-10;163.01;178.04;158.54;173.61;74.48M;163.27;152.29;134.10
 2026-11;175.58;196.08;174.07;190.04;77.18M;168.62;155.73;136.30
-2026-12;187.50;194.50;175.73;190.66;54.13M;173.03;158.90;138.43
+2026-12;187.50;194.50;175.73;190.70;53.65M;173.04;158.91;138.43
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-13 174.21 | 2026-04-24 155.98 | 2026-07-31 183.32 | 2026-11-06 196.08
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;191.32;193.75;184.34;186.55;15.84M;181.94;174.64;165.44
 2026-12-18;187.62;187.82;175.73;185.43;16.39M;182.64;175.62;166.22
 2026-12-25;185.63;187.60;183.84;186.99;7.01M;183.51;176.65;167.03
-2027-01-01;186.28;191.01;186.25;190.66;3.85M;184.94;177.93;167.96
+2027-01-01;186.28;191.03;186.25;190.70;3.38M;184.95;177.93;167.96
 
 == DIARIO
 topos: 2026-10-22 175.44 | 2026-11-05 196.08 | 2026-12-04 194.50 | 2026-12-18 187.82
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;185.45;185.71;184.24;185.48;1.67M;184.60;184.90;181.64;169.03
 2026-12-24;185.77;187.60;185.33;186.99;0.85M;185.08;185.09;181.85;169.20
 2026-12-28;186.28;189.37;186.25;189.33;1.91M;185.93;185.48;182.14;169.40
-2026-12-29;189.27;191.01;188.85;190.66;1.95M;186.87;185.95;182.47;169.62
+2026-12-29;189.27;191.03;188.81;190.70;1.47M;186.88;185.95;182.48;169.62
