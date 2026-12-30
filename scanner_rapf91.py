@@ -16,6 +16,9 @@ RAPF + 9.1 DIARIO NUMA LISTA SO, COM A ENTRADA DO DIDI NOS GRAFICOS DE 1 HORA E 
   COMPRA     compra stop 1 centavo acima da maxima do candle de 1h do DIDI, valida so no candle seguinte (desde 26/12/2026).
              teste_1h_maxima.py, com o stop abaixo: 483 operacoes, +0,08R no 2:1 e +0,15R no 3:1, contra +0,06R e +0,05R
              comprando na abertura seguinte (663). Diferenca nao conclusiva.
+  ROMPEU     etiqueta e coluna do historico (desde 30/12/2026), NAO e filtro: o candle de 1h do DIDI fechou acima da maxima dos
+             10 candles anteriores de 1h e/ou de 4h? teste_confirma4h.py, 3:1: 1h e 4h +0,25R (143), so 1h +0,08R (111),
+             sem romper no 1h +0,13R (229). A diferenca pode ser acaso (-0,20R a +0,53R); os sinais novos vao dizer.
   STOP       ultimo fundo do 1h; se ele fica a menos de 2% da entrada, passa para o stop do diario e os alvos sao
              refeitos (teste_1h_stops.py, 129 casos no RAPF: 2:1 de -0,30R para +0,10R; com 2% ou mais, tanto faz)
 
@@ -34,6 +37,7 @@ ATRASO = {"EUA": 0, "B3": 15}          # minutos: o Yahoo entrega a B3 com atras
 ESC4 = 0.7                             # idem para o candle de 4h
 ESC = 0.4                              # um candle de 1h anda ~0,4 do que anda um diario: tolerancias das figuras
 MIN_CANDLES = 120
+ROMPE_N = 10                           # candles anteriores que a etiqueta "rompeu" compara, no 1h e no 4h
 STOP_MIN = 2.0                         # % da entrada: abaixo disso o stop do 1h da lugar ao do diario
 RISCO_MAX = 15.0                       # % (mesmo teto do RAPF e do 9.1)
 GRUPO = {"entrada": 0, "formando": 1, "recente": 2, "radar": 3, "nao": 4}
@@ -141,6 +145,16 @@ def agrupa(d, tk, horas=4):
     r.index.name = None; return r
 
 
+def rompeu(d, tk, data):
+    """O candle de 1h 'data' fechou acima da maxima dos ROMPE_N candles anteriores? "1h4h", "1h", "4h" ou "nao" ("" se faltam candles).
+    No 4h compara so com candles de 4h ja fechados: o que esta em formacao nessa hora fica de fora."""
+    t = pd.Timestamp(data)
+    if t not in d.index: return ""
+    j = int(d.index.get_loc(t)); h = d["High"].values; q = agrupa(d.iloc[max(0, j-150):j+1], tk)["High"].values[:-1]
+    if j < ROMPE_N or len(q) < ROMPE_N: return ""
+    c = float(d["Close"].values[j]); return ("1h" if c > h[j-ROMPE_N:j].max() else "") + ("4h" if c > q[-ROMPE_N:].max() else "") or "nao"
+
+
 def fim_do_prazo(d, dia):
     """(inicio, fim) do prazo do gatilho diario 'dia'. fim = None enquanto o pregao seguinte nao apareceu nos dados."""
     dias = d.index.normalize(); g = pd.Timestamp(dia); no = d.index[dias == g]; dep = sorted(set(dias[dias > g]))
@@ -226,7 +240,7 @@ def monta_hora(lista, ant, dados, agora, ents=None):
         r.pop("entradas")
         if h4: h4.pop("entradas"); h4["tempo"] = "4h"; r["h4"] = h4
         if a["status"] == "ANTERIOR" and not (r["vale"] or h4 and h4["vale"]): continue              # gatilho velho sem entrada do DIDI no prazo
-        if r.get("niveis"): r["niveis"] = ds.executa(ajusta_stop(r["niveis"], a["stop"]), d, r["aberto"])
+        if r.get("niveis"): r["niveis"] = {**ds.executa(ajusta_stop(r["niveis"], a["stop"]), d, r["aberto"]), "rompeu": rompeu(d, t, r["niveis"]["data"])}
         if h4 and h4.get("niveis"): h4["niveis"] = ds.executa(ajusta_stop(h4["niveis"], a["stop"], "4h"), d4, h4["aberto"])
         # DIDI num candle de 1h fechado, com o candle do DIARIO ainda em formacao e ja dando o gatilho (teste_dia_formando.py)
         for y in (r, h4):

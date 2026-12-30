@@ -93,6 +93,7 @@
   .gtit{margin:6px 0 -4px;font-size:14px;font-weight:600;color:#e6edf3} .gtit small{font-size:12.5px;font-weight:400;color:#9fb0c3;margin-left:6px}
   .badge.didi{background:#58a6ff;color:#04182f}
   .badge.fig{border:1px solid currentColor;background:transparent}
+  .badge.rmp{border:1px solid #58a6ff;color:#79b8ff;background:transparent}
   .wrap .badge{display:inline-block;margin:1px 0}
   .velho{max-width:1200px;margin:12px auto 0;padding:10px 24px;font-size:13px;line-height:1.5;color:var(--gold)}
   footer{padding:16px 24px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);text-align:center}
@@ -202,6 +203,7 @@
 <footer>
   <b>DIDI no 1 hora</b> (160 ativos, fev/2024 a dez/2026, com slippage de 0,10% por lado): comprando 1 centavo acima da máxima do candle do DIDI, +0,15R no 3:1 e +0,08R no 2:1 (483 operações). Comprando na abertura seguinte, +0,05R e +0,06R (663). Nos mesmos gatilhos, a ordem normal do diário deu +0,04R nos dois alvos (594). <b>Nenhum desses resultados se afasta de zero com segurança</b>, então ainda não dá para dizer que o 1 hora melhora a operação. <b>Stop a menos de 2% da entrada perdeu cerca de 0,4R por operação</b>; com 2% ou mais, +0,05R. Por isso, quando o fundo do 1h está a menos de 2%, o card usa o stop do diário e refaz os alvos: nos 129 casos do RAPF, isso levou o 2:1 de −0,30R para +0,10R. Use o 1 hora como leitura, não como motivo para entrar.<br>
   <b>DIDI no 4 horas</b> (mesmos ativos e gatilhos): +0,22R no 3:1 e +0,15R no 2:1 (364 operações). A vantagem sobre o 1 hora pode ser acaso: com os candles montados com uma hora de diferença, caiu para +0,12R e +0,06R. No 2 e no 3 horas o resultado ficou perto de zero.<br>
+  <b>Rompimento no 1 hora e no 4 horas</b> (as mesmas 483 operações, no 3:1): quem fechou acima da máxima dos 10 candles anteriores nos dois tempos rendeu +0,25R (143); só no 1 hora, +0,08R (111); sem romper no 1 hora, +0,13R (229). A diferença entre os dois primeiros vai de −0,20R a +0,53R, ou seja, <b>pode ser acaso</b>. A etiqueta é informativa.<br>
   <b>Entrada pelo diário</b> (225 ativos, nov/2020 a set/2026, com slippage de 0,10% por lado): <b>RAPF</b> +0,20R no 3:1 e +0,11R no 2:1 (1.963 operações); <b>9.1</b> +0,15R e +0,07R (1.988). 8 em cada 10 sinais do 9.1 também são RAPF, com a mesma entrada e o mesmo stop. Em 2022 os dois perderam, e em 2025 e 2026 ficaram perto de zero.<br>
   <b>Ordem do diário:</b> topo de 10 anos mais antigo primeiro; dentro da faixa, quem está respirando; depois a Força. No RAPF, topo há mais de 3 meses rendeu +0,40R (468 sinais); de 1 a 3 meses, +0,15R (832); até 1 mês, +0,01R (663). Embolado vai para o fim do grupo, mas não é barrado.<br>
   <b>Atenção:</b> a cesta só tem empresas que existem hoje, o que melhora qualquer resultado de compra. As figuras são detecção automática, só para leitura.<br>
@@ -275,6 +277,12 @@ function tagDidi(a,t="1h"){
   if(a.estado==="radar") return `<span class="badge form" title="Cruzamento e Bollinger prontos; falta o ADX confirmar">radar do DIDI</span>`;
   return `<span class="badge agu">sem DIDI</span>`;
 }
+// etiqueta, nao filtro: o candle de 1h do DIDI fechou acima da maxima dos 10 anteriores no 1h e no 4h? (scanner_rapf91.rompeu)
+function tagRompeu(a){
+  const v=(a.niveis||{}).rompeu; if(v!=="1h4h"&&v!=="1h") return "";
+  return v==="1h4h"?`<span class="badge rmp" title="O candle de 1 hora do DIDI fechou acima da máxima dos 10 candles anteriores de 1 hora e também de 4 horas. No backtest, +0,25R no 3:1 (143), contra +0,08R de quem rompeu só no 1 hora (111). A diferença pode ser acaso: é informação, não filtro.">rompeu 1h e 4h</span>`
+    :`<span class="badge agu" title="Fechou acima da máxima dos 10 candles anteriores de 1 hora, mas não dos 10 de 4 horas. No backtest, +0,08R no 3:1 (111). É informação, não filtro.">rompeu só 1h</span>`;
+}
 const tagsFig=a=>(a.figuras||[]).map(f=>`<span class="badge fig" style="color:${corFigura(f)}" title="${f.lado==="venda"?"Figura de topo: alerta contra a compra":"Figura a favor da compra"}. Detecção automática, confira no gráfico.">${f.nome} ${f.estado==="ROMPEU"?(f.ha?"rompeu há "+candles(f.ha):"rompeu"):"formando"}</span>`).join(" ");
 function situacao(a){
   const t=[], n=a.niveis, h4=a.tempo==="4 horas", T=h4?"4h":"1h";
@@ -299,9 +307,13 @@ function renderHist(h,filtro){
   const N={"1h":"1 hora","4h":"4 horas"}, B=h.backtest, cor=v=>v>0?"up":v<0?"down":"", ops=h.ops.filter(filtro);
   const c=(r)=>`<td>${r.n}</td><td>${r.n?r.acerto+"%":"—"}</td><td class="${cor(r.media)}">${r.n?sinalR(r.media):"—"}</td>`;
   const res=`<table class="res"><thead><tr><th>DIDI no</th><th>Saída</th><th>Encerradas</th><th>Acerto</th><th>Ganho médio</th><th>Backtest</th></tr></thead><tbody>${["1h","4h"].map(t=>[["alvo2","2:1"],["alvo3","3:1"]].map(([s,n])=>`<tr><td>${N[t]}</td><td>${n}</td>${c(h.resumo[t][s])}<td>${B[t][s][0]}%, ${sinalR(B[t][s][1])} (${B[t].n})</td></tr>`).join("")).join("")}</tbody></table>`;
+  // as entradas do 1 hora separadas pelo rompimento
+  const R=h.rompeu, BR=h.backtest_rompeu, NR={dois:"Rompeu 1h e 4h",so1h:"Rompeu só 1h",nao:"Não rompeu no 1h"}, VR={"1h4h":"1h e 4h","1h":"só 1h","4h":"só 4h",nao:"não"};
+  const rom=R&&BR?`<h3 class="gtit">DIDI no 1 hora: rompeu também no 4 horas?</h3><p class="sit">Rompeu = o candle do DIDI fechou acima da máxima dos 10 candles anteriores daquele tempo. No backtest, quem rompeu nos dois foi melhor, mas a diferença pode ser acaso. Esta tabela mede a ideia com sinais novos; ninguém sai da lista por causa dela.</p>
+    <table class="res"><thead><tr><th>Grupo</th><th>Saída</th><th>Encerradas</th><th>Acerto</th><th>Ganho médio</th><th>Backtest</th></tr></thead><tbody>${["dois","so1h","nao"].map(g=>[["alvo2","2:1"],["alvo3","3:1"]].map(([s,n])=>`<tr><td>${NR[g]}</td><td>${n}</td>${c(R[g][s])}<td>${BR[g][s][0]}%, ${sinalR(BR[g][s][1])} (${BR[g].n})</td></tr>`).join("")).join("")}</tbody></table>`:"";
   const st={aguardando:["agu","ordem no próximo candle"],"nao disparou":["cons","não disparou"],aberta:["ativ","aberta"],parcial:["didi","2:1 feito"],encerrada:["cons","encerrada"],cancelada:["stp","abriu abaixo do stop"]};
   const cel=(x,s)=>x.r[s]==null?"<td>—</td>":`<td class="${cor(x.r[s])}${x.fechada[s]?"":" ab"}" title="${x.fechada[s]?"Encerrada em "+hm(x.fechada[s]):"Em aberto, pelo último candle"}">${sinalR(x.r[s])}</td>`, p=v=>v==null?"—":fmt(v);
-  el.innerHTML=res+(ops.length?`<table><thead><tr><th>Ativo</th><th class="e">DIDI no</th><th class="e">Situação</th><th>Sinal</th><th title="1 centavo acima da máxima do candle do DIDI">Ordem em</th><th title="Preço da compra. Se abriu acima da ordem, é o da abertura.">Entrada</th><th>Stop</th><th>Alvo 2:1</th><th>Alvo 3:1</th><th>Risco</th><th>Saída 2:1</th><th>Saída 3:1</th></tr></thead><tbody>${ops.map(x=>{const s=st[x.situacao]||["agu",x.situacao||"—"]; return `<tr><td>${x.ticker.replace(".SA","")} <span class="mkt">${x.market}</span></td><td class="e">${N[x.tempo]}</td><td class="e"><span class="badge ${s[0]}">${s[1]}</span></td><td>${hm(x.data_sinal)}</td><td>${x.maxima==null?"—":fmt(x.maxima+.01)}</td><td>${p(x.entrada)}</td><td>${p(x.stop)}</td><td>${p(x.alvo_2r)}</td><td>${p(x.alvo_3r)}</td><td>${x.r_pct==null?"—":x.r_pct.toFixed(1)+"%"}</td>${cel(x,"alvo2")}${cel(x,"alvo3")}</tr>`;}).join("")}</tbody></table>${h.total>h.ops.length?`<p class="sit">A página mostra as que estão em andamento e as últimas 60 terminadas. As ${h.total} estão em historico_intradia.csv.</p>`:""}`
+  el.innerHTML=res+rom+(ops.length?`<table><thead><tr><th>Ativo</th><th class="e">DIDI no</th><th class="e" title="O candle de 1 hora do DIDI fechou acima da máxima dos 10 anteriores no 1 hora, no 4 horas ou nos dois?">Rompeu</th><th class="e">Situação</th><th>Sinal</th><th title="1 centavo acima da máxima do candle do DIDI">Ordem em</th><th title="Preço da compra. Se abriu acima da ordem, é o da abertura.">Entrada</th><th>Stop</th><th>Alvo 2:1</th><th>Alvo 3:1</th><th>Risco</th><th>Saída 2:1</th><th>Saída 3:1</th></tr></thead><tbody>${ops.map(x=>{const s=st[x.situacao]||["agu",x.situacao||"—"]; return `<tr><td>${x.ticker.replace(".SA","")} <span class="mkt">${x.market}</span></td><td class="e">${N[x.tempo]}</td><td class="e">${VR[x.rompeu]||"—"}</td><td class="e"><span class="badge ${s[0]}">${s[1]}</span></td><td>${hm(x.data_sinal)}</td><td>${x.maxima==null?"—":fmt(x.maxima+.01)}</td><td>${p(x.entrada)}</td><td>${p(x.stop)}</td><td>${p(x.alvo_2r)}</td><td>${p(x.alvo_3r)}</td><td>${x.r_pct==null?"—":x.r_pct.toFixed(1)+"%"}</td>${cel(x,"alvo2")}${cel(x,"alvo3")}</tr>`;}).join("")}</tbody></table>${h.total>h.ops.length?`<p class="sit">A página mostra as que estão em andamento e as últimas 60 terminadas. As ${h.total} estão em historico_intradia.csv.</p>`:""}`
     :`<p class="sit">Ainda sem entradas registradas.</p>`);
 }
 const DIARIO={ORDEM:"com ordem",FORMANDO:"formando",ANTERIOR:"de antes"};
@@ -321,7 +333,7 @@ function render1h(list){
     g.appendChild(c); const lado=c.querySelector(".lado");
     [["1 hora","1h",a],["4 horas","4h",a.h4&&{...a,niveis:null,forca_ent:null,...a.h4,h4:null}]].forEach(([nome,tp,y])=>{ if(!y) return; y.tempo=nome;
       const d=document.createElement("div"), ant=y.antecipada?`<span class="badge gap" title="Os dois gatilhos apareceram com o candle do diário ainda em formação. Fora da regra principal.">antecipada${tp==="1h"?", 86% confirmam":""}</span>`:"";
-      d.innerHTML=`<h3>${nome} ${tagDidi(y,tp)} ${ant} ${tagsFig(y)}</h3>${tagsDesde(y,true)}<p class="sit">${situacao(y)}</p><div></div>${legendaCores([["#e6edf3","MM3"],["#e3b341","MM8"],["#f778ba","MM20"],["#8aa0b8","Bollinger 8,2"]])}
+      d.innerHTML=`<h3>${nome} ${tagDidi(y,tp)} ${tp==="1h"?tagRompeu(y):""} ${ant} ${tagsFig(y)}</h3>${tagsDesde(y,true)}<p class="sit">${situacao(y)}</p><div></div>${legendaCores([["#e6edf3","MM3"],["#e3b341","MM8"],["#f778ba","MM20"],["#8aa0b8","Bollinger 8,2"]])}
         <h4>Médias de 9, 21 e 50 e figuras, ${nome}</h4><div></div>${legendaCores([["#b58af4","MME9"],["#d29922","MME21"],["#7c8cf0","MME50"],...(y.figuras||[]).map(f=>[corFigura(f),f.nome])])}`;
       lado.appendChild(d); const v=[...d.children].filter(e=>e.tagName==="DIV"&&!e.className); desenhaDidi(v[0],y); desenhaFiguras(v[1],y); });
   });

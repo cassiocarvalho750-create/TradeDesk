@@ -6,6 +6,8 @@ Serve para comparar os dois tempos com sinais novos. Cada tempo e contado separa
           compra na abertura). Se nao disparar, vale o proximo DIDI dentro do prazo. Uma compra por gatilho e por tempo
   STOP    1 centavo abaixo do ultimo fundo do proprio tempo; a menos de 2% da compra, o stop do diario
   SAIDA   tudo no 2:1 (alvo2) ou tudo no 3:1 (alvo3), lado a lado, acompanhadas nas barras de 1h
+  ROMPEU  so no 1h: o candle do DIDI fechou acima da maxima dos 10 anteriores no 1h, no 4h ou nos dois (scanner_rapf91.rompeu).
+          Serve para medir se o rompimento nos dois tempos melhora o resultado. Nao tira ninguem da lista
 Resultado em R, com slippage de 0,10% por lado. Se stop e alvo caem na mesma barra, conta o stop.
 """
 import csv, datetime, os
@@ -14,11 +16,15 @@ import numpy as np, pandas as pd
 ARQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "historico_intradia.csv")
 TEMPOS, SAIDAS, SLIP = ("1h", "4h"), ("alvo2", "alvo3"), 0.001
 R_MIN, R_MAX = 0.001, 0.15
-FIXOS = ["tempo", "data_sinal", "ticker", "market", "data_gatilho", "setups", "fechamento", "maxima", "stop", "stop_de", "registrado_em"]
+FIXOS = ["tempo", "data_sinal", "ticker", "market", "data_gatilho", "setups", "fechamento", "maxima", "stop", "stop_de", "registrado_em", "rompeu"]
 CALC = ["situacao", "data_entrada", "entrada", "alvo_2r", "alvo_3r", "r_pct"] + [f"{k}_{s}" for s in SAIDAS for k in ("r", "fechada")] + ["atualizado"]
 FIM = ("cancelada", "encerrada", "nao disparou")
 # teste_tempos.py: 160 ativos, fev/2024 a dez/2026
 BACKTEST = {"1h": {"n": 483, "alvo2": [39, 0.08], "alvo3": [31, 0.15]}, "4h": {"n": 364, "alvo2": [41, 0.15], "alvo3": [34, 0.22]}}
+# teste_confirma4h.py: as mesmas 483 entradas do 1h, separadas pelo rompimento
+ROMPEU = {"dois": ("1h4h",), "so1h": ("1h",), "nao": ("4h", "nao")}
+BACKTEST_ROMPEU = {"dois": {"n": 143, "alvo2": [43, 0.17], "alvo3": [35, 0.25]}, "so1h": {"n": 111, "alvo2": [39, 0.09], "alvo3": [30, 0.08]},
+                   "nao": {"n": 229, "alvo2": [37, 0.03], "alvo3": [30, 0.13]}}
 
 
 def _le():
@@ -80,20 +86,27 @@ def calcula(x, d, agora):
 
 def atualiza(L, dados, agora):
     carimbo = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    falta = sorted({x["ticker"] for x in L if _pendente(x)} - set(dados))
+    sem = lambda x: x["tempo"] == "1h" and not x.get("rompeu")          # linhas de antes da coluna: preenche uma vez
+    falta = sorted({x["ticker"] for x in L if _pendente(x) or sem(x)} - set(dados))
     if falta:
         from scanner_rapf91 import baixa
         dados.update({t: None for t in falta}); dados.update(baixa(falta))
     for x in L:
         d = dados.get(x["ticker"])
-        if not _pendente(x) or d is None: continue
+        if d is None: continue
+        if sem(x):
+            try:
+                from scanner_rapf91 import rompeu
+                x["rompeu"] = rompeu(d, x["ticker"], x["data_sinal"]) or ("-" if pd.Timestamp(x["data_sinal"]) < d.index[0] else "")      # "-" = velha demais para os dados do 1h
+            except Exception as ex: print(f"  [historico intradia] {x['ticker']}, rompimento: {ex}")
+        if not _pendente(x): continue
         try: calcula(x, d, agora); x["atualizado"] = carimbo
         except Exception as ex: print(f"  [historico intradia] {x['ticker']}: {ex}")
 
 
 def para_pagina(L):
     num = lambda v: None if v in (None, "") else float(v)
-    ops = [{**{k: x.get(k) or "" for k in ("tempo", "data_sinal", "ticker", "market", "data_gatilho", "setups", "stop_de", "situacao", "data_entrada")},
+    ops = [{**{k: x.get(k) or "" for k in ("tempo", "data_sinal", "ticker", "market", "data_gatilho", "setups", "stop_de", "situacao", "data_entrada", "rompeu")},
             **{k: num(x.get(k)) for k in ("maxima", "stop", "entrada", "alvo_2r", "alvo_3r", "r_pct")},
             "r": {s: num(x.get(f"r_{s}")) for s in SAIDAS}, "fechada": {s: x.get(f"fechada_{s}") or "" for s in SAIDAS}} for x in L]
     ops.sort(key=lambda o: o["data_sinal"], reverse=True); ops.sort(key=lambda o: o["situacao"] in FIM); res = {}
@@ -102,8 +115,14 @@ def para_pagina(L):
         for s in SAIDAS:
             v = [o["r"][s] for o in ops if o["tempo"] == tp and o["fechada"][s]]
             res[tp][s] = {"n": len(v), "acerto": round(100*sum(z > 0 for z in v)/len(v)) if v else None, "media": round(sum(v)/len(v), 2) if v else None}
+    rom = {}
+    for g, V in ROMPEU.items():
+        rom[g] = {}
+        for s in SAIDAS:
+            v = [o["r"][s] for o in ops if o["tempo"] == "1h" and o["rompeu"] in V and o["fechada"][s]]
+            rom[g][s] = {"n": len(v), "acerto": round(100*sum(z > 0 for z in v)/len(v)) if v else None, "media": round(sum(v)/len(v), 2) if v else None}
     vivas = [o for o in ops if o["situacao"] not in FIM]; mortas = [o for o in ops if o["situacao"] in FIM][:60]          # a pagina mostra as ultimas 60 terminadas; o CSV tem todas
-    return {"ops": vivas + mortas, "total": len(ops), "resumo": res, "backtest": BACKTEST}
+    return {"ops": vivas + mortas, "total": len(ops), "resumo": res, "backtest": BACKTEST, "rompeu": rom, "backtest_rompeu": BACKTEST_ROMPEU}
 
 
 def roda(ents, dados, agora):
