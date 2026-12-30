@@ -2,9 +2,9 @@ FICHA DO ATIVO GRND3 | mercado: B3 | ultimo candle: 2026-12-30
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 3.56 | variacao: 1 mes -13.4%, 3 meses -4.0%, 6 meses -3.6%, 12 meses -10.6%
-topo mais alto do historico (ate 10 anos): 6.17 em 2021-08-12, ha 1341 pregoes; preco -42.3% em relacao a ele
-ATR de 14 dias: 0.0843 (2.4% do preco) | volume medio de 20 dias: 2.26M
+preco: 3.52 | variacao: 1 mes -14.4%, 3 meses -5.1%, 6 meses -4.6%, 12 meses -11.6%
+topo mais alto do historico (ate 10 anos): 6.17 em 2021-08-12, ha 1341 pregoes; preco -43.0% em relacao a ele
+ATR de 14 dias: 0.0850 (2.4% do preco) | volume medio de 20 dias: 2.32M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: nao | respeito as medias no semanal: 50% de 10 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 0
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;3.43;3.81;3.43;3.74;54.38M;3.84;3.90;3.91
 2026-10;3.78;4.77;3.44;3.50;87.82M;3.77;3.87;3.90
 2026-11;3.48;4.18;3.40;4.18;58.52M;3.85;3.89;3.91
-2026-12;4.17;4.19;3.37;3.56;45.15M;3.79;3.86;3.89
+2026-12;4.17;4.19;3.37;3.52;46.44M;3.78;3.86;3.89
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-09-05 3.96 | 2026-02-27 4.80 | 2026-04-17 4.59 | 2026-10-23 4.77
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;3.76;3.76;3.50;3.60;11.32M;3.82;3.84;3.88
 2026-12-18;3.61;3.62;3.37;3.49;12.85M;3.75;3.81;3.86
 2026-12-25;3.49;3.56;3.46;3.53;5.32M;3.71;3.79;3.85
-2027-01-01;3.52;3.56;3.45;3.56;3.21M;3.68;3.77;3.84
+2027-01-01;3.52;3.56;3.45;3.52;4.51M;3.67;3.76;3.84
 
 == DIARIO
 topos: 2026-11-17 3.81 | 2026-12-01 4.19 | 2026-12-21 3.56 | 2026-12-22 3.56
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;3.55;3.55;3.46;3.53;2.09M;3.53;3.61;3.72;3.82
 2026-12-28;3.52;3.52;3.45;3.51;1.64M;3.53;3.60;3.71;3.82
 2026-12-29;3.50;3.54;3.50;3.53;1.36M;3.53;3.60;3.70;3.82
-2026-12-30;3.54;3.56;3.53;3.56;0.22M;3.53;3.59;3.70;3.81
+2026-12-30;3.54;3.56;3.52;3.52;1.51M;3.53;3.59;3.70;3.81

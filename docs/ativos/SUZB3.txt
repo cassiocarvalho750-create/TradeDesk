@@ -2,11 +2,11 @@ FICHA DO ATIVO SUZB3 | mercado: B3 | ultimo candle: 2026-12-30
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 48.83 | variacao: 1 mes -4.4%, 3 meses +10.5%, 6 meses +25.3%, 12 meses -3.1%
-topo mais alto do historico (ate 10 anos): 68.46 em 2021-03-10, ha 1448 pregoes; preco -28.7% em relacao a ele
-ATR de 14 dias: 1.15 (2.3% do preco) | volume medio de 20 dias: 4.88M
+preco: 48.73 | variacao: 1 mes -4.6%, 3 meses +10.2%, 6 meses +25.0%, 12 meses -3.3%
+topo mais alto do historico (ate 10 anos): 68.46 em 2021-03-10, ha 1448 pregoes; preco -28.8% em relacao a ele
+ATR de 14 dias: 1.18 (2.4% do preco) | volume medio de 20 dias: 4.99M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 64% de 11 toques | estrutura do mensal: caindo
-forca da tendencia longa (0 a 100): 10
+forca da tendencia longa (0 a 100): 9
 
 == MENSAL
 topos: 2023-10 53.73 | 2024-04 61.00 | 2024-12 62.22 | 2026-02 58.59
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;44.63;47.83;43.15;43.42;120.31M;44.75;47.00;47.04
 2026-10;44.23;49.57;39.89;49.26;226.82M;45.65;47.21;47.13
 2026-11;49.40;55.50;49.22;52.13;183.59M;46.94;47.65;47.32
-2026-12;51.72;52.37;46.21;48.83;97.67M;47.32;47.76;47.38
+2026-12;51.72;52.37;46.21;48.73;99.87M;47.30;47.75;47.38
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-08-08 53.15 | 2026-02-27 58.59 | 2026-06-19 43.59 | 2026-11-20 55.50
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;51.48;52.37;49.23;49.94;28.05M;49.84;47.58;46.93
 2026-12-18;49.89;50.33;46.21;47.50;37.32M;49.37;47.57;46.95
 2026-12-25;47.35;48.47;47.11;48.37;10.50M;49.17;47.64;47.01
-2027-01-01;48.16;48.97;48.02;48.83;4.44M;49.10;47.75;47.08
+2027-01-01;48.16;49.44;48.02;48.73;6.64M;49.08;47.74;47.07
 
 == DIARIO
 topos: 2026-10-05 44.35 | 2026-10-14 42.93 | 2026-11-17 55.50 | 2026-12-08 52.37
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;47.67;48.47;47.23;48.37;2.89M;48.39;49.45;49.09;46.85
 2026-12-28;48.16;48.60;48.02;48.44;2.59M;48.40;49.36;49.06;46.87
 2026-12-29;48.48;48.75;48.28;48.49;1.68M;48.42;49.28;49.04;46.88
-2026-12-30;48.70;48.97;48.42;48.83;0.17M;48.50;49.24;49.03;46.90
+2026-12-30;48.70;49.44;48.42;48.73;2.37M;48.48;49.23;49.03;46.90
