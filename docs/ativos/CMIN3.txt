@@ -1,10 +1,10 @@
-FICHA DO ATIVO CMIN3 | mercado: B3 | ultimo candle: 2026-12-29
+FICHA DO ATIVO CMIN3 | mercado: B3 | ultimo candle: 2026-12-30
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 4.91 | variacao: 1 mes -3.2%, 3 meses -1.4%, 6 meses +15.5%, 12 meses -6.4%
-topo mais alto do historico (ate 10 anos): 7.07 em 2026-09-11, ha 72 pregoes; preco -30.6% em relacao a ele
-ATR de 14 dias: 0.5086 (10.4% do preco) | volume medio de 20 dias: 4.49M
+preco: 4.94 | variacao: 1 mes -5.2%, 3 meses -0.2%, 6 meses +18.8%, 12 meses -1.9%
+topo mais alto do historico (ate 10 anos): 7.07 em 2026-09-11, ha 73 pregoes; preco -30.1% em relacao a ele
+ATR de 14 dias: 0.1736 (3.5% do preco) | volume medio de 20 dias: 4.42M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: nao | respeito as medias no semanal: 82% de 11 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 2
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;5.96;7.07;4.70;5.01;199.60M;5.15;5.01;4.68
 2026-10;5.01;5.30;4.34;4.86;196.96M;5.09;4.99;4.69
 2026-11;4.66;5.44;4.51;5.29;146.29M;5.13;5.02;4.71
-2026-12;5.30;5.31;0.0000;4.91;84.41M;5.09;5.01;4.72
+2026-12;5.30;5.31;4.70;4.94;88.44M;5.09;5.01;4.72
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-01-30 6.37 | 2026-04-24 5.05 | 2026-09-11 7.07 | 2026-11-13 5.44
@@ -124,13 +124,12 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;4.87;5.00;4.76;4.83;23.58M;4.99;5.10;5.10
 2026-12-18;4.80;5.11;4.75;4.90;24.36M;4.97;5.08;5.09
 2026-12-25;4.90;5.10;4.76;4.84;15.57M;4.94;5.06;5.08
-2027-01-01;4.78;4.82;0.0000;4.91;2.98M;4.94;5.04;5.07
+2027-01-01;4.78;4.97;4.70;4.94;7.00M;4.94;5.05;5.07
 
 == DIARIO
 topos: 2026-11-09 5.44 | 2026-11-18 5.19 | 2026-11-27 5.36 | 2026-12-16 5.11
 fundos: 2026-11-16 4.52 | 2026-11-24 4.69 | 2026-12-14 4.75 | 2026-12-15 4.75
 data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
-2026-09-16;6.20;6.20;5.85;6.08;14.35M;6.39;6.24;5.84;5.26
 2026-09-17;6.11;6.13;5.63;5.74;13.76M;6.26;6.20;5.83;5.26
 2026-09-18;5.70;5.71;5.46;5.46;12.95M;6.10;6.13;5.82;5.26
 2026-09-21;5.46;5.60;5.38;5.38;7.26M;5.95;6.06;5.80;5.26
@@ -199,4 +198,5 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-22;4.91;4.96;4.77;4.81;5.41M;4.92;4.94;5.01;5.11
 2026-12-23;4.80;4.86;4.76;4.84;3.90M;4.90;4.93;5.00;5.11
 2026-12-28;4.78;4.82;4.70;4.78;2.98M;4.88;4.91;4.99;5.11
-2026-12-29;0.0000;0.0000;0.0000;4.91;-;4.88;4.91;4.99;5.10
+2026-12-29;4.78;4.96;4.75;4.91;3.87M;4.88;4.91;4.99;5.10
+2026-12-30;4.97;4.97;4.91;4.94;0.15M;4.90;4.92;4.99;5.10

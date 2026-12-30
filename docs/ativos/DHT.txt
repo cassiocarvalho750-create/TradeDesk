@@ -2,9 +2,9 @@ FICHA DO ATIVO DHT | mercado: EUA | ultimo candle: 2026-12-29
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 25.41 | variacao: 1 mes +16.4%, 3 meses +21.5%, 6 meses +75.8%, 12 meses +152.6%
+preco: 25.42 | variacao: 1 mes +16.4%, 3 meses +21.5%, 6 meses +75.8%, 12 meses +152.7%
 topo mais alto do historico (ate 10 anos): 25.51 em 2026-12-29, ha 0 pregoes; preco -0.4% em relacao a ele
-ATR de 14 dias: 0.9607 (3.8% do preco) | volume medio de 20 dias: 3.80M
+ATR de 14 dias: 0.9607 (3.8% do preco) | volume medio de 20 dias: 3.82M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 21 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 89
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;18.34;21.98;18.14;21.05;86.37M;16.10;13.28;10.10
 2026-10;20.89;25.10;20.86;23.34;113.61M;17.54;14.19;10.62
 2026-11;22.89;23.12;17.96;22.21;103.84M;18.48;14.92;11.08
-2026-12;22.50;25.51;19.48;25.41;75.97M;19.86;15.88;11.64
+2026-12;22.50;25.51;19.48;25.42;76.37M;19.87;15.88;11.64
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-03-06 17.34 | 2026-05-08 16.75 | 2026-06-26 17.66 | 2026-10-16 25.10
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;22.33;23.52;21.25;21.54;24.66M;21.30;20.11;17.34
 2026-12-18;21.10;22.40;19.48;22.34;21.10M;21.51;20.31;17.54
 2026-12-25;22.29;24.11;22.29;23.87;10.55M;21.98;20.63;17.79
-2027-01-01;23.87;25.51;23.58;25.41;6.41M;22.67;21.07;18.09
+2027-01-01;23.87;25.51;23.58;25.42;6.82M;22.67;21.07;18.09
 
 == DIARIO
 topos: 2026-10-28 23.67 | 2026-11-13 21.17 | 2026-12-01 22.85 | 2026-12-09 23.52
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;23.06;23.60;23.05;23.58;2.70M;22.28;21.87;21.43;18.29
 2026-12-24;23.70;24.11;23.70;23.87;1.33M;22.60;22.05;21.52;18.34
 2026-12-28;23.87;24.44;23.58;24.35;2.68M;22.95;22.26;21.63;18.40
-2026-12-29;24.50;25.51;24.47;25.41;3.73M;23.44;22.55;21.78;18.47
+2026-12-29;24.50;25.51;24.47;25.42;4.14M;23.44;22.55;21.78;18.47

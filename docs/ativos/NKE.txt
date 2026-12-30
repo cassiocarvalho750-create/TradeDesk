@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 33.42 | variacao: 1 mes -9.4%, 3 meses -5.7%, 6 meses -16.8%, 12 meses -43.1%
 topo mais alto do historico (ate 10 anos): 161.57 em 2021-11-05, ha 1290 pregoes; preco -79.3% em relacao a ele
-ATR de 14 dias: 0.9925 (3.0% do preco) | volume medio de 20 dias: 24.54M
+ATR de 14 dias: 0.9929 (3.0% do preco) | volume medio de 20 dias: 24.67M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 16 toques | estrutura do mensal: caindo
 forca da tendencia longa (0 a 100): 0
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;37.93;38.49;34.76;35.00;697.67M;44.88;55.70;71.07
 2026-10;35.05;38.80;31.61;38.23;853.81M;43.55;54.11;69.78
 2026-11;38.56;40.64;32.52;35.86;519.58M;42.01;52.45;68.45
-2026-12;35.57;36.32;31.33;33.42;490.86M;40.29;50.72;67.08
+2026-12;35.57;36.32;31.33;33.42;493.34M;40.29;50.72;67.08
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-12-12 66.60 | 2026-02-20 65.97 | 2026-05-29 46.20 | 2026-11-06 40.64
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;34.83;35.43;33.88;34.16;107.67M;35.70;37.65;43.95
 2026-12-18;34.65;35.14;31.71;31.75;185.48M;34.91;37.11;43.47
 2026-12-25;31.63;33.42;31.33;33.29;89.39M;34.59;36.76;43.07
-2027-01-01;32.89;34.04;32.88;33.42;33.60M;34.36;36.46;42.69
+2027-01-01;32.89;34.05;32.88;33.42;36.08M;34.36;36.46;42.69
 
 == DIARIO
 topos: 2026-11-17 40.22 | 2026-11-27 37.01 | 2026-12-04 36.32 | 2026-12-10 35.43
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-23;32.69;33.01;32.32;33.01;17.01M;33.26;34.16;35.36;41.59
 2026-12-24;32.98;33.42;32.89;33.29;8.60M;33.26;34.08;35.28;41.51
 2026-12-28;32.89;33.84;32.88;33.69;19.17M;33.35;34.04;35.22;41.43
-2026-12-29;33.58;34.04;33.42;33.42;14.43M;33.36;33.99;35.15;41.35
+2026-12-29;33.58;34.05;33.42;33.42;16.92M;33.36;33.99;35.15;41.35
