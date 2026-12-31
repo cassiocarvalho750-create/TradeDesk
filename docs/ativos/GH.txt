@@ -2,11 +2,11 @@ FICHA DO ATIVO GH | mercado: EUA | ultimo candle: 2026-12-30
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 171.92 | variacao: 1 mes +4.3%, 3 meses -3.6%, 6 meses +0.7%, 12 meses +69.6%
-topo mais alto do historico (ate 10 anos): 191.05 em 2026-10-06, ha 59 pregoes; preco -10.0% em relacao a ele
-ATR de 14 dias: 6.49 (3.8% do preco) | volume medio de 20 dias: 1.72M
+preco: 173.58 | variacao: 1 mes +5.3%, 3 meses -2.7%, 6 meses +1.6%, 12 meses +71.2%
+topo mais alto do historico (ate 10 anos): 191.05 em 2026-10-06, ha 59 pregoes; preco -9.1% em relacao a ele
+ATR de 14 dias: 6.49 (3.7% do preco) | volume medio de 20 dias: 1.73M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 93% de 15 toques | estrutura do mensal: subindo
-forca da tendencia longa (0 a 100): 75
+forca da tendencia longa (0 a 100): 77
 
 == MENSAL
 topos: 2023-08 41.06 | 2024-07 37.04 | 2025-01 50.89 | 2026-01 120.74
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;158.50;183.51;154.00;178.36;38.48M;136.23;103.00;77.14
 2026-10;177.17;191.05;155.00;178.80;39.20M;144.75;109.89;81.13
 2026-11;179.50;180.05;136.42;164.89;46.05M;148.77;114.89;84.41
-2026-12;164.70;180.00;153.24;171.92;36.79M;153.40;120.08;87.84
+2026-12;164.70;180.00;153.24;173.58;37.01M;153.74;120.23;87.91
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-11-28 112.43 | 2026-01-23 120.74 | 2026-07-31 176.58 | 2026-10-09 191.05
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;163.52;169.99;153.24;162.03;9.31M;160.21;156.65;135.57
 2026-12-18;162.01;179.99;159.64;175.98;13.17M;163.36;158.41;137.16
 2026-12-25;176.92;180.00;170.76;176.51;3.72M;165.99;160.05;138.70
-2027-01-01;174.81;176.98;171.63;171.92;2.71M;167.18;161.13;140.00
+2027-01-01;174.81;176.98;171.63;173.58;2.93M;167.51;161.28;140.07
 
 == DIARIO
 topos: 2026-11-11 163.39 | 2026-12-03 173.44 | 2026-12-09 169.99 | 2026-12-21 180.00
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-24;175.87;177.47;173.09;176.51;0.30M;173.55;168.77;165.42;144.82
 2026-12-28;174.81;176.98;172.48;175.23;0.99M;173.89;169.36;165.81;145.13
 2026-12-29;173.12;176.53;173.00;173.55;1.11M;173.82;169.74;166.11;145.41
-2026-12-30;174.28;176.37;171.63;171.92;0.61M;173.44;169.94;166.34;145.67
+2026-12-30;174.28;176.37;171.63;173.58;0.82M;173.77;170.09;166.40;145.69
