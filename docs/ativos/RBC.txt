@@ -1,12 +1,12 @@
-FICHA DO ATIVO RBC | mercado: EUA | ultimo candle: 2026-12-30
+FICHA DO ATIVO RBC | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 531.39 | variacao: 1 mes +6.1%, 3 meses +6.4%, 6 meses -14.4%, 12 meses +16.3%
-topo mais alto do historico (ate 10 anos): 667.69 em 2026-06-25, ha 130 pregoes; preco -20.4% em relacao a ele
-ATR de 14 dias: 11.82 (2.2% do preco) | volume medio de 20 dias: 0.25M
+preco: 520.79 | variacao: 1 mes +1.2%, 3 meses +2.4%, 6 meses -13.9%, 12 meses +15.0%
+topo mais alto do historico (ate 10 anos): 667.69 em 2026-06-25, ha 131 pregoes; preco -22.0% em relacao a ele
+ATR de 14 dias: 11.37 (2.2% do preco) | volume medio de 20 dias: 0.24M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: retracao | respeito as medias no semanal: 100% de 11 toques | estrutura do mensal: subindo
-forca da tendencia longa (0 a 100): 12
+forca da tendencia longa (0 a 100): 9
 
 == MENSAL
 topos: 2022-08 264.51 | 2023-12 288.16 | 2024-07 309.01 | 2026-06 667.69
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;490.75;510.33;471.57;499.23;6.70M;524.92;467.60;370.49
 2026-10;497.50;521.97;457.90;462.21;6.56M;512.38;467.11;374.09
 2026-11;470.34;510.69;457.34;500.89;6.26M;510.08;470.18;379.06
-2026-12;504.72;543.73;484.38;531.39;5.35M;514.34;475.75;385.04
+2026-12;504.72;543.73;484.38;520.79;5.45M;512.22;474.79;384.62
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-08-08 416.33 | 2026-05-08 632.00 | 2026-06-26 667.69 | 2026-10-09 521.97
@@ -124,13 +124,12 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;508.47;510.82;484.38;508.93;0.97M;494.56;507.57;507.07
 2026-12-18;513.12;532.74;504.75;526.07;2.28M;500.86;509.25;507.82
 2026-12-25;527.69;543.73;515.86;541.86;0.78M;509.06;512.21;509.15
-2027-01-01;539.90;543.42;525.66;531.39;0.44M;513.53;513.96;510.02
+2027-01-01;539.90;543.42;515.97;520.79;0.55M;511.41;512.99;509.61
 
 == DIARIO
 topos: 2026-11-03 500.93 | 2026-11-11 499.93 | 2026-12-03 529.07 | 2026-12-24 543.73
 fundos: 2026-11-06 462.24 | 2026-11-20 457.34 | 2026-12-10 484.38 | 2026-12-22 515.86
 data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
-2026-09-22;495.45;502.58;492.56;499.88;0.40M;493.44;500.37;526.28;528.47
 2026-09-23;497.01;507.99;496.50;500.26;0.37M;494.81;500.36;525.26;528.19
 2026-09-24;496.48;507.34;494.63;503.85;0.21M;496.61;500.68;524.42;527.95
 2026-09-25;505.80;510.33;501.72;506.10;0.27M;498.51;501.17;523.70;527.73
@@ -199,4 +198,5 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-24;539.24;543.73;537.30;541.86;0.09M;527.71;515.11;505.89;514.25
 2026-12-28;539.90;543.42;538.45;541.17;0.12M;530.41;517.48;507.27;514.52
 2026-12-29;538.54;539.70;528.79;534.11;0.18M;531.15;518.99;508.32;514.72
-2026-12-30;531.86;532.88;525.66;531.39;0.14M;531.20;520.12;509.23;514.88
+2026-12-30;531.86;532.88;525.66;531.38;0.15M;531.19;520.11;509.23;514.88
+2026-12-31;529.26;530.48;515.97;520.79;0.10M;529.11;520.18;509.68;514.94
