@@ -2,9 +2,9 @@ FICHA DO ATIVO CL | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 94.01 | variacao: 1 mes -3.2%, 3 meses +11.8%, 6 meses -0.0%, 12 meses +21.1%
+preco: 94.06 | variacao: 1 mes -3.2%, 3 meses +11.9%, 6 meses +0.0%, 12 meses +21.1%
 topo mais alto do historico (ate 10 anos): 103.70 em 2024-09-05, ha 582 pregoes; preco -9.3% em relacao a ele
-ATR de 14 dias: 1.63 (1.7% do preco) | volume medio de 20 dias: 4.99M
+ATR de 14 dias: 1.63 (1.7% do preco) | volume medio de 20 dias: 5.03M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 87% de 23 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 14
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;89.86;90.92;84.57;84.84;112.06M;87.29;85.98;81.59
 2026-10;84.31;98.38;83.51;95.29;108.68M;88.89;86.83;82.12
 2026-11;96.31;101.81;94.98;98.70;111.17M;90.85;87.91;82.77
-2026-12;98.23;100.41;92.93;94.01;108.87M;91.48;88.46;83.21
+2026-12;98.23;100.41;92.93;94.06;109.70M;91.49;88.47;83.22
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-11-21 79.44 | 2026-02-27 97.60 | 2026-07-10 94.92 | 2026-11-20 101.81
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;100.11;100.41;95.81;96.65;29.26M;96.37;93.46;90.13
 2026-12-18;97.42;97.60;92.93;95.20;33.99M;96.14;93.62;90.33
 2026-12-25;94.69;96.35;93.83;96.31;18.04M;96.17;93.86;90.56
-2027-01-01;96.41;96.68;93.60;94.01;9.90M;95.74;93.88;90.70
+2027-01-01;96.41;96.68;93.60;94.06;10.73M;95.75;93.88;90.70
 
 == DIARIO
 topos: 2026-11-16 101.81 | 2026-11-25 100.50 | 2026-12-07 100.41 | 2026-12-28 96.68
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;96.41;96.68;95.64;95.72;2.84M;95.74;96.35;95.67;91.10
 2026-12-29;95.55;95.88;94.87;95.80;2.64M;95.76;96.30;95.67;91.15
 2026-12-30;95.66;95.87;94.04;94.20;2.62M;95.44;96.11;95.62;91.18
-2026-12-31;94.02;94.28;93.60;94.01;1.79M;95.16;95.92;95.55;91.21
+2026-12-31;94.02;94.28;93.60;94.06;2.62M;95.17;95.93;95.55;91.21

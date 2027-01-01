@@ -2,9 +2,9 @@ FICHA DO ATIVO SYRE | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 98.33 | variacao: 1 mes -5.6%, 3 meses +9.3%, 6 meses +13.5%, 12 meses +208.4%
+preco: 98.44 | variacao: 1 mes -5.5%, 3 meses +9.5%, 6 meses +13.6%, 12 meses +208.8%
 topo mais alto do historico (ate 10 anos): 300.00 em 2018-06-01, ha 2157 pregoes; preco -67.2% em relacao a ele
-ATR de 14 dias: 4.36 (4.4% do preco) | volume medio de 20 dias: 0.97M
+ATR de 14 dias: 4.36 (4.4% do preco) | volume medio de 20 dias: 0.99M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 17 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 81
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;87.06;95.19;82.93;89.03;26.78M;73.38;53.90;53.43
 2026-10;89.13;100.42;76.87;96.56;29.29M;78.02;57.78;55.12
 2026-11;97.11;110.64;92.77;106.20;20.92M;83.66;62.18;57.12
-2026-12;105.88;111.13;96.60;98.33;21.21M;86.59;65.47;58.74
+2026-12;105.88;111.13;96.59;98.44;21.70M;86.61;65.48;58.74
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-06-13 19.20 | 2025-07-25 18.31 | 2025-12-12 35.31 | 2026-08-21 110.18
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;102.70;104.63;97.81;100.12;4.84M;98.58;93.38;77.26
 2026-12-18;101.04;111.13;101.04;106.34;6.80M;100.14;94.55;78.40
 2026-12-25;106.17;107.68;101.38;105.72;3.03M;101.25;95.57;79.47
-2027-01-01;105.29;106.57;96.60;98.33;2.78M;100.67;95.82;80.21
+2027-01-01;105.29;106.57;96.59;98.44;3.27M;100.69;95.83;80.21
 
 == DIARIO
 topos: 2026-11-09 110.64 | 2026-12-02 108.99 | 2026-12-17 111.13 | 2026-12-24 107.68
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;105.29;106.57;102.08;102.57;0.86M;104.42;103.46;100.40;83.98
 2026-12-29;102.43;103.93;101.59;102.17;0.63M;103.97;103.35;100.47;84.17
 2026-12-30;101.80;103.81;96.78;99.23;0.75M;103.02;102.97;100.42;84.32
-2026-12-31;98.82;98.93;96.60;98.33;0.54M;102.08;102.55;100.34;84.46
+2026-12-31;98.82;98.95;96.59;98.44;1.03M;102.11;102.56;100.35;84.46

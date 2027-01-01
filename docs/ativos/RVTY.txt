@@ -2,9 +2,9 @@ FICHA DO ATIVO RVTY | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 156.24 | variacao: 1 mes +2.8%, 3 meses +4.9%, 6 meses +37.5%, 12 meses +60.8%
-topo mais alto do historico (ate 10 anos): 200.73 em 2021-12-31, ha 1254 pregoes; preco -22.2% em relacao a ele
-ATR de 14 dias: 3.83 (2.5% do preco) | volume medio de 20 dias: 0.91M
+preco: 156.31 | variacao: 1 mes +2.8%, 3 meses +4.9%, 6 meses +37.6%, 12 meses +60.8%
+topo mais alto do historico (ate 10 anos): 200.73 em 2021-12-31, ha 1254 pregoes; preco -22.1% em relacao a ele
+ATR de 14 dias: 3.83 (2.4% do preco) | volume medio de 20 dias: 0.92M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 85% de 20 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 75
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;127.40;158.21;120.85;152.82;48.31M;116.53;109.31;110.93
 2026-10;155.41;169.06;146.63;157.00;38.17M;124.63;113.64;112.74
 2026-11;160.07;171.74;143.61;153.86;31.23M;130.47;117.30;114.35
-2026-12;155.37;160.45;144.49;156.24;20.11M;135.63;120.84;116.00
+2026-12;155.37;160.45;144.49;156.31;20.24M;135.64;120.85;116.00
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-11-28 106.26 | 2026-01-23 118.08 | 2026-06-26 116.04 | 2026-11-06 171.74
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;155.53;158.01;144.49;147.57;4.73M;150.34;140.67;124.25
 2026-12-18;148.88;160.17;145.32;158.05;6.97M;151.89;142.25;125.58
 2026-12-25;158.85;160.45;155.68;158.55;2.62M;153.22;143.73;126.87
-2027-01-01;157.71;160.00;154.41;156.24;2.13M;153.82;144.87;128.02
+2027-01-01;157.71;160.00;154.41;156.31;2.26M;153.84;144.88;128.02
 
 == DIARIO
 topos: 2026-11-11 163.29 | 2026-11-24 156.91 | 2026-12-02 158.22 | 2026-12-21 160.45
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;157.71;159.79;157.40;158.08;0.48M;156.58;155.03;152.47;130.66
 2026-12-29;157.55;160.00;157.28;158.08;0.60M;156.88;155.31;152.69;130.94
 2026-12-30;157.81;159.73;155.89;156.12;0.75M;156.73;155.38;152.82;131.19
-2026-12-31;155.37;157.65;154.41;156.24;0.30M;156.63;155.46;152.96;131.44
+2026-12-31;155.37;157.65;154.41;156.31;0.43M;156.65;155.47;152.96;131.44

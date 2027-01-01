@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 17.06 | variacao: 1 mes -10.4%, 3 meses +16.5%, 6 meses -13.8%, 12 meses -23.9%
 topo mais alto do historico (ate 10 anos): 61.48 em 2017-08-08, ha 2362 pregoes; preco -72.3% em relacao a ele
-ATR de 14 dias: 0.7636 (4.5% do preco) | volume medio de 20 dias: 14.75M
+ATR de 14 dias: 0.7636 (4.5% do preco) | volume medio de 20 dias: 14.86M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: retracao | respeito as medias no semanal: 88% de 16 toques | estrutura do mensal: caindo
 forca da tendencia longa (0 a 100): 1
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;15.97;16.10;13.63;14.66;401.19M;18.43;19.75;21.19
 2026-10;14.60;18.47;14.34;17.57;490.80M;18.26;19.55;21.05
 2026-11;18.20;19.09;15.94;17.52;348.01M;18.11;19.37;20.91
-2026-12;17.79;19.65;16.83;17.06;344.34M;17.90;19.16;20.76
+2026-12;17.79;19.65;16.83;17.06;346.54M;17.90;19.16;20.76
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-01-09 25.13 | 2026-02-27 25.10 | 2026-04-17 22.22 | 2026-07-03 21.95
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;18.62;19.57;18.00;19.09;62.81M;17.45;17.33;18.38
 2026-12-18;19.15;19.65;17.39;19.51;93.37M;17.86;17.53;18.43
 2026-12-25;19.36;19.60;18.28;18.45;44.46M;17.98;17.61;18.43
-2027-01-01;17.92;18.09;16.83;17.06;68.08M;17.80;17.56;18.38
+2027-01-01;17.92;18.09;16.83;17.06;70.28M;17.80;17.56;18.38
 
 == DIARIO
 topos: 2026-11-18 18.50 | 2026-12-02 19.60 | 2026-12-11 19.57 | 2026-12-18 19.65
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;17.92;18.09;17.46;17.90;20.56M;18.42;18.30;17.76;18.16
 2026-12-29;17.80;17.82;17.34;17.61;15.93M;18.26;18.24;17.75;18.16
 2026-12-30;17.62;18.08;17.44;17.97;16.01M;18.20;18.22;17.76;18.16
-2026-12-31;17.59;17.59;16.83;17.06;15.58M;17.97;18.11;17.74;18.14
+2026-12-31;17.59;17.59;16.83;17.06;17.77M;17.97;18.11;17.74;18.14

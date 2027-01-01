@@ -2,9 +2,9 @@ FICHA DO ATIVO TWST | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 118.43 | variacao: 1 mes +2.9%, 3 meses -37.0%, 6 meses +19.3%, 12 meses +268.4%
+preco: 118.50 | variacao: 1 mes +3.0%, 3 meses -37.0%, 6 meses +19.4%, 12 meses +268.6%
 topo mais alto do historico (ate 10 anos): 219.71 em 2026-10-06, ha 60 pregoes; preco -46.1% em relacao a ele
-ATR de 14 dias: 9.28 (7.8% do preco) | volume medio de 20 dias: 2.34M
+ATR de 14 dias: 9.28 (7.8% do preco) | volume medio de 20 dias: 2.38M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 72% de 18 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 64
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;134.94;197.19;120.19;193.24;45.17M;102.74;71.93;55.52
 2026-10;193.10;219.71;130.68;152.78;66.02M;112.75;79.28;59.33
 2026-11;153.17;154.23;93.68;116.55;45.71M;113.51;82.67;61.58
-2026-12;120.00;144.89;94.78;118.43;49.29M;114.49;85.92;63.81
+2026-12;120.00;144.89;94.78;118.50;50.05M;114.51;85.92;63.81
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-07-11 39.37 | 2025-10-31 35.13 | 2026-02-20 57.88 | 2026-10-09 219.71
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;105.37;117.23;94.78;98.44;17.92M;117.62;118.82;97.08
 2026-12-18;100.25;131.50;97.78;130.38;13.06M;120.17;119.87;98.39
 2026-12-25;140.39;144.89;120.10;122.13;7.61M;120.56;120.08;99.32
-2027-01-01;119.57;129.31;116.12;118.43;5.48M;120.14;119.93;100.07
+2027-01-01;119.57;129.31;116.12;118.50;6.24M;120.15;119.94;100.07
 
 == DIARIO
 topos: 2026-11-11 151.50 | 2026-11-19 125.16 | 2026-12-01 123.64 | 2026-12-21 144.89
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;119.57;121.52;117.78;121.40;0.98M;121.55;118.82;123.25;106.55
 2026-12-29;121.75;129.31;121.13;123.05;1.27M;121.85;119.20;123.24;106.71
 2026-12-30;124.62;129.00;118.96;120.20;2.54M;121.52;119.29;123.12;106.84
-2026-12-31;119.57;120.87;116.12;118.43;0.68M;120.90;119.21;122.94;106.96
+2026-12-31;119.13;120.87;116.12;118.50;1.45M;120.92;119.22;122.94;106.96

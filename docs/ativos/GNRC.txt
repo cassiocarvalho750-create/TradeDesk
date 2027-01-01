@@ -2,7 +2,7 @@ FICHA DO ATIVO GNRC | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 235.63 | variacao: 1 mes +2.2%, 3 meses +13.3%, 6 meses -6.7%, 12 meses +70.9%
+preco: 235.59 | variacao: 1 mes +2.2%, 3 meses +13.3%, 6 meses -6.8%, 12 meses +70.9%
 topo mais alto do historico (ate 10 anos): 524.31 em 2021-11-02, ha 1295 pregoes; preco -55.1% em relacao a ele
 ATR de 14 dias: 9.06 (3.8% do preco) | volume medio de 20 dias: 0.79M
 filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 94% de 17 toques | estrutura do mensal: subindo
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;182.21;231.89;173.25;206.95;29.78M;212.04;193.08;177.87
 2026-10;206.00;228.78;181.00;197.93;25.65M;209.22;193.52;178.66
 2026-11;200.61;223.79;168.79;219.48;25.78M;211.27;195.88;180.26
-2026-12;224.38;244.25;202.27;235.63;18.01M;216.14;199.49;182.43
+2026-12;224.38;244.25;202.27;235.59;18.18M;216.14;199.49;182.43
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-12-12 168.12 | 2026-02-27 241.09 | 2026-06-26 296.44 | 2026-09-18 231.89
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;220.00;221.91;202.27;205.56;4.18M;205.60;207.41;204.64
 2026-12-18;206.24;238.92;203.88;232.65;4.37M;211.01;209.70;205.73
 2026-12-25;234.34;241.90;219.31;239.55;3.16M;216.72;212.41;207.06
-2027-01-01;236.99;244.25;232.72;235.63;2.51M;220.50;214.52;208.18
+2027-01-01;236.99;244.25;232.72;235.59;2.68M;220.49;214.52;208.18
 
 == DIARIO
 topos: 2026-11-19 218.74 | 2026-12-03 237.99 | 2026-12-18 238.92 | 2026-12-28 244.25
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;236.99;244.25;236.99;242.21;0.88M;228.63;220.73;212.57;208.75
 2026-12-29;242.00;243.78;237.65;239.06;0.68M;230.71;222.40;213.61;209.05
 2026-12-30;239.10;241.99;234.72;238.77;0.56M;232.32;223.88;214.60;209.35
-2026-12-31;236.60;237.68;232.72;235.63;0.38M;232.99;224.95;215.42;209.61
+2026-12-31;236.60;237.68;232.72;235.59;0.56M;232.98;224.95;215.42;209.61

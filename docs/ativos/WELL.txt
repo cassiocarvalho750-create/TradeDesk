@@ -2,9 +2,9 @@ FICHA DO ATIVO WELL | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 257.10 | variacao: 1 mes +6.2%, 3 meses +13.7%, 6 meses +9.7%, 12 meses +38.7%
-topo mais alto do historico (ate 10 anos): 267.67 em 2026-12-28, ha 3 pregoes; preco -3.9% em relacao a ele
-ATR de 14 dias: 4.63 (1.8% do preco) | volume medio de 20 dias: 2.90M
+preco: 257.01 | variacao: 1 mes +6.2%, 3 meses +13.6%, 6 meses +9.7%, 12 meses +38.7%
+topo mais alto do historico (ate 10 anos): 267.67 em 2026-12-28, ha 3 pregoes; preco -4.0% em relacao a ele
+ATR de 14 dias: 4.63 (1.8% do preco) | volume medio de 20 dias: 2.97M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 22 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 56
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;237.23;242.14;227.22;229.45;55.69M;215.23;187.54;145.28
 2026-10;228.14;240.11;216.97;233.79;62.64M;218.94;191.75;148.75
 2026-11;233.85;251.26;233.38;245.35;62.05M;224.22;196.62;152.54
-2026-12;245.81;267.67;240.35;257.10;64.19M;230.80;202.12;156.64
+2026-12;245.81;267.67;240.35;257.01;65.57M;230.78;202.11;156.63
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-11-28 206.11 | 2026-02-20 213.39 | 2026-05-15 220.09 | 2026-07-31 253.37
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;256.06;258.23;249.57;251.32;12.49M;244.43;236.86;219.69
 2026-12-18;253.01;258.29;248.22;253.47;22.89M;246.24;238.37;221.02
 2026-12-25;252.78;266.83;252.04;266.81;9.36M;250.35;240.95;222.81
-2027-01-01;267.21;267.67;256.88;257.10;8.62M;251.70;242.42;224.16
+2027-01-01;267.21;267.67;256.88;257.01;9.99M;251.68;242.41;224.15
 
 == DIARIO
 topos: 2026-11-30 251.26 | 2026-12-07 258.23 | 2026-12-15 258.29 | 2026-12-28 267.67
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;267.21;267.67;265.20;265.30;2.18M;259.55;254.57;247.62;227.36
 2026-12-29;265.12;265.49;262.77;263.08;3.07M;260.26;255.35;248.22;227.71
 2026-12-30;262.89;264.66;261.50;261.72;1.97M;260.55;255.92;248.75;228.05
-2026-12-31;260.23;261.55;256.88;257.10;1.41M;259.86;256.03;249.08;228.34
+2026-12-31;260.23;261.55;256.88;257.01;2.78M;259.84;256.02;249.08;228.34

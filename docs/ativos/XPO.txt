@@ -2,9 +2,9 @@ FICHA DO ATIVO XPO | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 186.63 | variacao: 1 mes -1.6%, 3 meses +3.8%, 6 meses -9.5%, 12 meses +35.5%
+preco: 186.66 | variacao: 1 mes -1.6%, 3 meses +3.9%, 6 meses -9.5%, 12 meses +35.6%
 topo mais alto do historico (ate 10 anos): 232.05 em 2026-06-12, ha 139 pregoes; preco -19.6% em relacao a ele
-ATR de 14 dias: 5.28 (2.8% do preco) | volume medio de 20 dias: 1.00M
+ATR de 14 dias: 5.28 (2.8% do preco) | volume medio de 20 dias: 1.01M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: retracao | respeito as medias no semanal: 91% de 23 toques | estrutura do mensal: lateral
 forca da tendencia longa (0 a 100): 15
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;193.38;196.56;170.45;175.98;23.61M;186.56;163.62;124.52
 2026-10;173.78;191.63;169.11;189.57;26.87M;187.16;165.98;127.07
 2026-11;191.62;197.67;167.08;182.97;22.13M;186.32;167.52;129.27
-2026-12;183.79;204.39;179.14;186.63;21.87M;186.39;169.26;131.52
+2026-12;183.79;204.39;179.14;186.66;22.07M;186.39;169.26;131.52
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-07-25 141.57 | 2026-03-06 220.50 | 2026-04-17 231.46 | 2026-06-12 232.05
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;200.72;204.39;186.50;194.10;6.77M;188.29;189.65;184.15
 2026-12-18;195.39;195.81;179.14;186.82;6.76M;187.99;189.39;184.25
 2026-12-25;186.84;195.77;185.37;192.55;2.39M;188.91;189.68;184.58
-2027-01-01;192.52;196.53;185.57;186.63;1.79M;188.45;189.40;184.66
+2027-01-01;192.52;196.53;185.57;186.66;1.99M;188.46;189.41;184.66
 
 == DIARIO
 topos: 2026-11-12 193.05 | 2026-11-18 193.03 | 2026-12-09 204.39 | 2026-12-28 196.53
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;192.52;196.53;192.03;195.44;0.53M;191.11;189.73;188.31;186.90
 2026-12-29;195.19;195.60;192.39;193.19;0.43M;191.52;190.04;188.50;186.96
 2026-12-30;192.98;193.64;189.60;190.19;0.47M;191.26;190.06;188.57;186.99
-2026-12-31;189.03;190.40;185.57;186.63;0.35M;190.33;189.74;188.49;186.99
+2026-12-31;189.03;190.40;185.57;186.66;0.55M;190.34;189.75;188.49;186.99

@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 72.54 | variacao: 1 mes -11.2%, 3 meses -8.8%, 6 meses -30.7%, 12 meses -30.9%
 topo mais alto do historico (ate 10 anos): 223.98 em 2025-01-30, ha 482 pregoes; preco -67.6% em relacao a ele
-ATR de 14 dias: 1.85 (2.5% do preco) | volume medio de 20 dias: 3.54M
+ATR de 14 dias: 1.85 (2.5% do preco) | volume medio de 20 dias: 3.56M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 16 toques | estrutura do mensal: perdeu
 forca da tendencia longa (0 a 100): 0
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;86.34;86.93;77.20;78.14;72.24M;96.63;106.64;103.02
 2026-10;78.69;88.40;77.94;81.99;76.56M;93.70;104.40;102.19
 2026-11;82.03;91.70;77.65;83.42;81.60M;91.64;102.49;101.45
-2026-12;83.20;84.37;71.44;72.54;77.75M;87.82;99.77;100.32
+2026-12;83.20;84.37;71.44;72.54;78.06M;87.82;99.77;100.32
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-20 122.29 | 2026-04-17 113.87 | 2026-06-12 116.50 | 2026-11-06 91.70
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;79.92;80.33;74.13;75.66;23.09M;81.85;86.27;94.75
 2026-12-18;77.08;77.44;71.44;75.70;23.04M;80.62;85.31;94.01
 2026-12-25;76.37;77.54;74.84;76.37;10.06M;79.77;84.50;93.31
-2027-01-01;75.89;76.21;72.23;72.54;7.88M;78.33;83.41;92.50
+2027-01-01;75.89;76.21;72.23;72.54;8.18M;78.32;83.41;92.50
 
 == DIARIO
 topos: 2026-10-19 88.40 | 2026-11-05 91.70 | 2026-11-27 88.27 | 2026-12-21 77.54
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;75.89;76.21;74.75;74.92;2.11M;75.58;77.19;80.19;90.97
 2026-12-29;74.80;74.95;73.98;74.19;1.96M;75.30;76.92;79.95;90.80
 2026-12-30;74.00;74.35;72.68;73.45;2.16M;74.93;76.60;79.70;90.63
-2026-12-31;72.72;73.00;72.23;72.54;1.64M;74.46;76.23;79.42;90.45
+2026-12-31;72.72;73.00;72.23;72.54;1.95M;74.45;76.23;79.42;90.45

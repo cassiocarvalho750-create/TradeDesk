@@ -2,9 +2,9 @@ FICHA DO ATIVO LKQ | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 18.69 | variacao: 1 mes -3.7%, 3 meses -16.6%, 6 meses -27.6%, 12 meses -36.3%
+preco: 18.68 | variacao: 1 mes -3.8%, 3 meses -16.7%, 6 meses -27.7%, 12 meses -36.3%
 topo mais alto do historico (ate 10 anos): 52.53 em 2023-07-12, ha 872 pregoes; preco -64.4% em relacao a ele
-ATR de 14 dias: 0.4889 (2.6% do preco) | volume medio de 20 dias: 3.03M
+ATR de 14 dias: 0.4893 (2.6% do preco) | volume medio de 20 dias: 3.05M
 filtro de tendencia liberou para: venda | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 21 toques | estrutura do mensal: caindo
 forca da tendencia longa (0 a 100): 0
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;24.56;25.32;22.08;22.47;67.85M;26.03;29.67;33.87
 2026-10;22.57;22.78;16.59;18.27;119.74M;24.48;28.63;33.26
 2026-11;18.30;20.85;18.26;19.90;76.40M;23.56;27.84;32.74
-2026-12;19.77;19.81;17.40;18.69;66.25M;22.59;27.01;32.19
+2026-12;19.77;19.81;17.40;18.68;66.73M;22.59;27.01;32.19
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-10-31 30.66 | 2026-01-30 35.36 | 2026-05-01 31.27 | 2026-07-31 26.54
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;19.40;19.65;18.41;18.90;17.19M;19.70;21.46;24.63
 2026-12-18;19.23;19.23;17.40;18.19;19.14M;19.39;21.16;24.38
 2026-12-25;18.01;19.30;18.01;19.26;9.50M;19.37;20.99;24.18
-2027-01-01;19.14;19.29;18.36;18.69;10.04M;19.23;20.78;23.96
+2027-01-01;19.14;19.29;18.36;18.68;10.51M;19.23;20.78;23.96
 
 == DIARIO
 topos: 2026-11-30 20.02 | 2026-12-07 19.65 | 2026-12-11 19.32 | 2026-12-24 19.30
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;19.14;19.29;19.08;19.12;4.74M;18.81;18.86;19.54;23.38
 2026-12-29;19.15;19.20;19.00;19.17;1.90M;18.88;18.89;19.53;23.33
 2026-12-30;19.08;19.16;18.68;18.71;1.51M;18.85;18.87;19.50;23.29
-2026-12-31;18.56;18.73;18.36;18.69;1.88M;18.82;18.86;19.46;23.24
+2026-12-31;18.56;18.73;18.36;18.68;2.36M;18.82;18.85;19.46;23.24

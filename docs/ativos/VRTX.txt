@@ -2,9 +2,9 @@ FICHA DO ATIVO VRTX | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 512.34 | variacao: 1 mes -1.4%, 3 meses +1.1%, 6 meses -3.0%, 12 meses +12.9%
+preco: 512.51 | variacao: 1 mes -1.4%, 3 meses +1.1%, 6 meses -2.9%, 12 meses +13.0%
 topo mais alto do historico (ate 10 anos): 571.75 em 2026-11-25, ha 24 pregoes; preco -10.4% em relacao a ele
-ATR de 14 dias: 10.47 (2.0% do preco) | volume medio de 20 dias: 1.10M
+ATR de 14 dias: 10.48 (2.0% do preco) | volume medio de 20 dias: 1.11M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 93% de 27 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 11
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;548.60;560.25;501.01;522.81;21.34M;487.03;463.46;411.60
 2026-10;522.39;563.80;484.08;558.88;30.02M;501.40;472.14;417.38
 2026-11;560.88;571.75;502.90;517.73;32.82M;504.66;476.28;421.31
-2026-12;515.00;548.42;510.08;512.34;25.37M;506.20;479.56;424.88
+2026-12;515.00;548.42;510.02;512.51;25.66M;506.23;479.57;424.89
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-07-11 484.56 | 2026-03-13 507.92 | 2026-09-04 560.25 | 2026-11-27 571.75
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;539.00;548.29;521.24;521.38;4.28M;529.88;517.85;492.98
 2026-12-18;526.42;536.00;512.55;524.96;8.64M;528.89;518.50;494.23
 2026-12-25;523.23;531.32;513.12;525.41;4.34M;528.20;519.13;495.46
-2027-01-01;525.19;527.00;510.08;512.34;2.43M;525.03;518.51;496.12
+2027-01-01;525.19;527.00;510.02;512.51;2.71M;525.06;518.52;496.12
 
 == DIARIO
 topos: 2026-11-02 568.67 | 2026-11-25 571.75 | 2026-12-04 548.42 | 2026-12-22 531.32
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;525.19;527.00;521.45;522.51;0.66M;524.07;527.69;528.30;501.62
 2026-12-29;522.54;524.08;519.69;522.24;0.69M;523.71;527.20;528.06;501.82
 2026-12-30;521.58;524.68;513.01;513.85;0.65M;521.74;525.98;527.50;501.94
-2026-12-31;514.00;516.57;510.08;512.34;0.44M;519.86;524.74;526.91;502.04
+2026-12-31;513.89;516.57;510.02;512.51;0.73M;519.89;524.76;526.92;502.05

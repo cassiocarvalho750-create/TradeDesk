@@ -4,7 +4,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 == RESUMO
 preco: 19.05 | variacao: 1 mes -2.0%, 3 meses +9.8%, 6 meses +15.6%, 12 meses +56.5%
 topo mais alto do historico (ate 10 anos): 37.96 em 2018-01-23, ha 2247 pregoes; preco -49.8% em relacao a ele
-ATR de 14 dias: 0.4793 (2.5% do preco) | volume medio de 20 dias: 8.33M
+ATR de 14 dias: 0.4793 (2.5% do preco) | volume medio de 20 dias: 8.41M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 21 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 63
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;16.52;18.32;16.05;17.61;186.38M;15.32;13.22;12.16
 2026-10;17.51;19.39;16.79;18.92;189.57M;16.04;13.74;12.42
 2026-11;18.94;21.07;18.53;20.24;207.11M;16.88;14.33;12.73
-2026-12;20.30;20.67;18.58;19.05;185.42M;17.32;14.76;12.98
+2026-12;20.30;20.67;18.58;19.05;187.21M;17.32;14.76;12.98
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2026-02-27 15.99 | 2026-05-08 17.17 | 2026-08-07 18.14 | 2026-11-13 21.07
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;20.47;20.67;19.17;19.20;42.02M;19.34;18.22;16.15
 2026-12-18;19.34;19.92;18.58;19.74;65.40M;19.42;18.35;16.29
 2026-12-25;19.70;19.96;19.48;19.58;23.47M;19.45;18.47;16.42
-2027-01-01;19.52;19.68;18.83;19.05;22.68M;19.37;18.52;16.52
+2027-01-01;19.52;19.68;18.83;19.05;24.47M;19.37;18.52;16.52
 
 == DIARIO
 topos: 2026-11-12 21.07 | 2026-11-30 20.44 | 2026-12-08 20.67 | 2026-12-23 19.96
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;19.52;19.68;19.33;19.38;5.37M;19.55;19.62;19.29;16.92
 2026-12-29;19.31;19.44;18.83;19.29;8.92M;19.50;19.59;19.29;16.95
 2026-12-30;19.21;19.53;18.98;19.12;5.54M;19.42;19.55;19.28;16.97
-2026-12-31;19.06;19.14;18.92;19.05;2.84M;19.35;19.50;19.27;16.99
+2026-12-31;19.06;19.14;18.92;19.05;4.63M;19.35;19.50;19.27;16.99

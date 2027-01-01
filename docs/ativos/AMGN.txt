@@ -2,9 +2,9 @@ FICHA DO ATIVO AMGN | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 470.28 | variacao: 1 mes +0.8%, 3 meses +16.1%, 6 meses +27.2%, 12 meses +46.8%
+preco: 470.33 | variacao: 1 mes +0.8%, 3 meses +16.2%, 6 meses +27.2%, 12 meses +46.9%
 topo mais alto do historico (ate 10 anos): 488.53 em 2026-12-04, ha 18 pregoes; preco -3.7% em relacao a ele
-ATR de 14 dias: 8.42 (1.8% do preco) | volume medio de 20 dias: 2.42M
+ATR de 14 dias: 8.42 (1.8% do preco) | volume medio de 20 dias: 2.46M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 22 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 66
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;432.80;443.26;372.31;419.09;67.02M;372.19;335.83;289.92
 2026-10;419.30;472.92;393.74;463.33;58.28M;390.42;347.42;296.72
 2026-11;460.77;481.21;432.75;466.52;58.87M;405.64;358.24;303.38
-2026-12;466.86;488.53;459.44;470.28;54.78M;418.57;368.43;309.92
+2026-12;466.86;488.53;459.44;470.33;55.67M;418.58;368.43;309.92
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-07-25 298.72 | 2025-12-05 337.49 | 2026-03-06 383.88 | 2026-08-28 444.46
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;484.05;487.59;469.78;472.32;10.59M;456.36;429.16;388.32
 2026-12-18;476.00;478.24;459.44;475.54;21.94M;460.19;433.38;391.74
 2026-12-25;472.53;478.68;466.22;476.44;6.49M;463.44;437.29;395.06
-2027-01-01;477.68;480.67;468.83;470.28;5.39M;464.81;440.29;398.01
+2027-01-01;477.68;480.67;468.83;470.33;6.28M;464.82;440.29;398.01
 
 == DIARIO
 topos: 2026-11-05 481.21 | 2026-11-16 471.68 | 2026-12-04 488.53 | 2026-12-22 478.68
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;477.68;478.31;474.61;474.83;1.58M;473.00;470.64;458.41;404.18
 2026-12-29;473.67;477.93;473.57;476.59;1.36M;473.71;471.18;459.12;404.90
 2026-12-30;476.67;480.67;472.11;472.89;1.65M;473.55;471.33;459.66;405.58
-2026-12-31;472.31;473.77;468.83;470.28;0.81M;472.90;471.24;460.08;406.22
+2026-12-31;472.40;473.77;468.83;470.33;1.70M;472.91;471.24;460.08;406.22

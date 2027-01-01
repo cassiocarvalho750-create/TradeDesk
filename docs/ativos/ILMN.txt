@@ -2,9 +2,9 @@ FICHA DO ATIVO ILMN | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 232.51 | variacao: 1 mes +11.6%, 3 meses -12.5%, 6 meses +23.2%, 12 meses +75.2%
+preco: 232.52 | variacao: 1 mes +11.6%, 3 meses -12.5%, 6 meses +23.2%, 12 meses +75.2%
 topo mais alto do historico (ate 10 anos): 540.63 em 2021-02-12, ha 1477 pregoes; preco -57.0% em relacao a ele
-ATR de 14 dias: 8.26 (3.6% do preco) | volume medio de 20 dias: 1.16M
+ATR de 14 dias: 8.26 (3.6% do preco) | volume medio de 20 dias: 1.17M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 10 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 74
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;212.36;280.17;200.01;273.68;83.60M;187.13;157.26;167.72
 2026-10;273.22;309.35;231.18;235.99;54.55M;196.90;164.41;170.39
 2026-11;236.01;244.05;191.25;212.99;39.04M;200.12;168.83;172.06
-2026-12;217.04;241.14;196.36;232.51;26.73M;206.60;174.62;174.43
+2026-12;217.04;241.14;196.36;232.52;27.01M;206.60;174.62;174.43
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-08-01 111.00 | 2025-09-19 104.22 | 2026-01-23 155.53 | 2026-10-09 309.35
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;207.95;223.47;196.36;198.65;5.52M;215.30;213.42;186.31
 2026-12-18;200.67;239.19;198.57;233.47;8.66M;218.94;215.25;188.16
 2026-12-25;237.30;241.14;227.14;232.75;3.63M;221.70;216.84;189.91
-2027-01-01;232.71;237.99;229.69;232.51;2.24M;223.86;218.26;191.58
+2027-01-01;232.71;237.99;229.69;232.52;2.52M;223.86;218.26;191.58
 
 == DIARIO
 topos: 2026-11-19 216.58 | 2026-12-02 221.48 | 2026-12-08 223.47 | 2026-12-21 241.14
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;232.71;234.78;230.14;234.18;0.64M;228.65;222.63;224.12;198.92
 2026-12-29;234.92;237.99;233.71;234.54;0.65M;229.83;223.71;224.53;199.27
 2026-12-30;234.67;237.18;231.13;233.26;0.62M;230.52;224.58;224.88;199.61
-2026-12-31;232.97;234.70;229.69;232.51;0.34M;230.92;225.30;225.18;199.94
+2026-12-31;232.97;234.70;229.69;232.52;0.62M;230.92;225.30;225.18;199.94

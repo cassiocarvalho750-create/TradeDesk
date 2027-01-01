@@ -2,9 +2,9 @@ FICHA DO ATIVO SLAB | mercado: EUA | ultimo candle: 2026-12-31
 Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela pode estar em formacao.
 
 == RESUMO
-preco: 222.64 | variacao: 1 mes -0.2%, 3 meses +0.1%, 6 meses +2.0%, 12 meses +67.5%
+preco: 222.70 | variacao: 1 mes -0.2%, 3 meses +0.1%, 6 meses +2.1%, 12 meses +67.6%
 topo mais alto do historico (ate 10 anos): 226.00 em 2026-12-17, ha 9 pregoes; preco -1.5% em relacao a ele
-ATR de 14 dias: 0.8593 (0.4% do preco) | volume medio de 20 dias: 0.42M
+ATR de 14 dias: 0.8593 (0.4% do preco) | volume medio de 20 dias: 0.43M
 filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 100% de 28 toques | estrutura do mensal: rompeu
 forca da tendencia longa (0 a 100): 37
 
@@ -59,7 +59,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-09;218.63;222.49;216.88;221.58;6.24M;203.27;175.76;152.22
 2026-10;221.53;223.50;220.56;222.45;6.99M;207.11;180.00;154.98
 2026-11;222.50;223.07;219.98;222.19;10.46M;210.12;183.84;157.61
-2026-12;222.38;226.00;221.63;222.64;9.39M;212.63;187.36;160.16
+2026-12;222.38;226.00;221.63;222.70;9.46M;212.64;187.37;160.16
 
 == SEMANAL (data = sexta-feira da semana)
 topos: 2025-07-04 153.71 | 2026-02-06 208.84 | 2026-06-19 220.90 | 2026-10-02 223.50
@@ -124,7 +124,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-12-11;222.00;225.52;221.63;224.76;2.05M;221.98;219.52;204.46
 2026-12-18;224.83;226.00;224.67;225.84;2.41M;222.75;220.10;205.30
 2026-12-25;225.48;225.79;223.38;224.75;1.86M;223.15;220.52;206.06
-2027-01-01;224.95;224.95;222.64;222.64;1.23M;223.05;220.71;206.71
+2027-01-01;224.95;224.95;222.64;222.70;1.31M;223.06;220.72;206.72
 
 == DIARIO
 topos: 2026-11-23 221.96 | 2026-12-01 223.16 | 2026-12-17 226.00 | 2026-12-18 226.00
@@ -199,4 +199,4 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50;mme200
 2026-12-28;224.95;224.95;223.00;223.51;0.39M;224.50;223.95;222.81;210.71
 2026-12-29;223.51;223.58;222.95;223.30;0.24M;224.26;223.89;222.83;210.84
 2026-12-30;223.21;223.48;222.88;223.10;0.26M;224.03;223.82;222.84;210.96
-2026-12-31;223.02;223.22;222.64;222.64;0.34M;223.75;223.71;222.83;211.08
+2026-12-31;223.14;223.22;222.64;222.70;0.42M;223.76;223.71;222.83;211.08
