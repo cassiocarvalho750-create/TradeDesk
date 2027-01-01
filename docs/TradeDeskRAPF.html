@@ -70,6 +70,10 @@
   .mk b{font-size:13px}
   .mk .on{color:var(--up);font-weight:700} .mk .offt{color:var(--down);font-weight:700} .mk .na{color:var(--muted)}
   .mk small{color:var(--muted)}
+  .qqq{flex:1 1 100%;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.55;color:#c3cfdb;background:var(--panel)}
+  .qqq b{display:block;font-size:14px;color:var(--ink)}
+  .qqq.contra{border-color:rgba(240,96,58,.55);background:rgba(240,96,58,.09)} .qqq.contra b{color:#ff8a66}
+  .qqq.favor{border-color:rgba(63,185,80,.45);background:rgba(63,185,80,.07)} .qqq.favor b{color:#5fd070}
   .regras{max-width:1200px;margin:0 auto;padding:10px 24px 0;font-size:12px;color:var(--muted);line-height:1.6}
   .regras b{color:var(--ink)}
   .graficos{max-width:1200px;margin:0 auto;padding:0 24px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
@@ -205,6 +209,7 @@
   <b>DIDI no 4 horas</b> (mesmos ativos e gatilhos): +0,22R no 3:1 e +0,15R no 2:1 (364 operações). A vantagem sobre o 1 hora pode ser acaso: com os candles montados com uma hora de diferença, caiu para +0,12R e +0,06R. No 2 e no 3 horas o resultado ficou perto de zero.<br>
   <b>Rompimento no 1 hora e no 4 horas</b> (as mesmas 483 operações, no 3:1): quem fechou acima da máxima dos 10 candles anteriores nos dois tempos rendeu +0,25R (143); só no 1 hora, +0,08R (111); sem romper no 1 hora, +0,13R (229). A diferença entre os dois primeiros vai de −0,20R a +0,53R, ou seja, <b>pode ser acaso</b>. A etiqueta é informativa.<br>
   <b>Entrada pelo diário</b> (225 ativos, nov/2020 a set/2026, com slippage de 0,10% por lado): <b>RAPF</b> +0,20R no 3:1 e +0,11R no 2:1 (1.963 operações); <b>9.1</b> +0,15R e +0,07R (1.988). 8 em cada 10 sinais do 9.1 também são RAPF, com a mesma entrada e o mesmo stop. Em 2022 os dois perderam, e em 2025 e 2026 ficaram perto de zero.<br>
+  <b>QQQ e a média de 200 dias</b> (sinais do diário em ações dos EUA, nov/2020 a set/2026, alvo 3:1): com o QQQ acima da média no dia do sinal, o RAPF rendeu +0,31R (1.461) e o 9.1, +0,26R (1.469); abaixo, −0,46R (272) e −0,47R (269). O resultado vem de poucas quedas: o aviso teria ajudado em 2022 e 2025 e atrapalhado em março e abril de 2026. Em outras duas amostras (S&amp;P 500 de 2015 a 2018 e 20 ações de 1994 a 2022) a direção foi a mesma, com ganho menor, e <b>pode ser acaso</b>.<br>
   <b>Ordem do diário:</b> topo de 10 anos mais antigo primeiro; dentro da faixa, quem está respirando; depois a Força. No RAPF, topo há mais de 3 meses rendeu +0,40R (468 sinais); de 1 a 3 meses, +0,15R (832); até 1 mês, +0,01R (663). Embolado vai para o fim do grupo, mas não é barrado.<br>
   <b>Atenção:</b> a cesta só tem empresas que existem hoje, o que melhora qualquer resultado de compra. As figuras são detecção automática, só para leitura.<br>
   Os sinais do diário ficam em historico_rapf.csv e historico_91.csv. Sinais técnicos para análise própria. Não é recomendação de investimento.
@@ -257,13 +262,24 @@ const lado=a=>(a.setups||["RAPF"]).includes("RAPF")?"rapf":"91";
 let H1=new Map();      // ticker -> leitura do 1h
 const tres=a=>a.viraram===3?`<span class="badge ativ" title="As médias de 9, 21 e 50 viraram para cima no mesmo candle">as 3 viraram</span>`:"";
 
+// aviso, nao filtro: o QQQ contra a media de 200 dias (scanner_rapf91.aviso_qqq). So acoes dos EUA.
+const tagQQQ=a=>a.qqq_ok===false?`<span class="tag-fraco" style="color:var(--down)" title="No dia do sinal, o QQQ estava abaixo da média de 200 dias. No backtest, sinais assim perderam cerca de 0,46R por operação no 3:1. É aviso, não filtro.">QQQ &lt; média 200</span>`:"";
+function renderQQQ(q){
+  const el=$("mkts"); if(q===undefined){ el.innerHTML=""; return; }              // painel gerado antes do aviso existir
+  if(!q){ el.innerHTML=`<div class="qqq"><b>QQQ: sem dado nesta rodada</b>Antes de comprar nos EUA, confira no gráfico se ele está acima da média de 200 dias.</div>`; return; }
+  const n=(v,d)=>Math.abs(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d}), dia=q.data.split("-").reverse().slice(0,2).join("/"), onde=q.ok?"acima":"abaixo";
+  el.innerHTML=`<div class="qqq ${q.ok?"favor":"contra"}"><b>QQQ ${onde} da média de 200 dias: mercado ${q.ok?"a favor das":"contra as"} compras nos EUA</b>${q.aberto?`Em ${dia}, com o pregão aberto, estava em`:`Em ${dia} fechou em`} ${n(q.preco,2)}, ${n(q.dif,1)}% ${onde} da média (${n(q.media,2)}).${q.velho?" <b style='display:inline;font-size:13px'>Esta rodada não conseguiu atualizar: confira o valor de hoje no gráfico.</b>":""} `
+    +(q.ok?"No backtest, os sinais dos EUA nessa situação renderam +0,31R no RAPF e +0,26R no 9.1 (alvo 3:1).":"No backtest, os sinais dos EUA nessa situação perderam cerca de 0,46R por operação (alvo 3:1).")
+    +` É aviso, não filtro: ninguém sai da lista. Na B3 não foi testado. O humor do S&amp;P 500, acima, foi medido em outros setups (DIDI e Inside bar) e pode discordar.</div>`;
+}
+
 // um card com o grafico de cada linha da tabela, na mesma ordem
 function renderGraficos(list){
   const g=$("graficos"); g.innerHTML="";
   list.filter(a=>a.graf).forEach(a=>{
     const c=document.createElement("div"); c.className="gcard";
     const gap=a.execucao==="abriu acima"?" · entrada na abertura":"";
-    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagSetup(a)} ${statusAtivo(a)}${tres(a)}${tagTopo(a,lado(a))}${tagForca(a)}${tagCorpo(a,lado(a)==="rapf"?"rapf":undefined)}${tagEmbolado(a)}${tagMensal(a.mensal_tf,"compra")}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaMedias("MME9","MME21","MME50",true)}`;
+    c.innerHTML=`<div class="cab"><span class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||"").replace(".SA","")} ↗</a></span><span class="mkt">${a.market||""}</span>${tagSetup(a)} ${statusAtivo(a)}${tres(a)}${tagTopo(a,lado(a))}${tagForca(a)}${tagCorpo(a,lado(a)==="rapf"?"rapf":undefined)}${tagEmbolado(a)}${tagMensal(a.mensal_tf,"compra")}${tagQQQ(a)}<span class="r">risco ${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%${gap}</span></div><div></div>${legendaMedias("MME9","MME21","MME50",true)}`;
     g.appendChild(c); desenhaTrade(c.children[1],a);
   });
 }
@@ -341,12 +357,10 @@ function render1h(list){
 
 function linhaAtivo(a){
   const st=statusAtivo(a);
-  const off=a.mercado_ok===false;
   const mkt=a.market||"";
   const fraco=a.mom_fraco?`<span class="tag-fraco" title="Momentum de 3 meses negativo: o ativo cumpre o contexto mas vem fraco no trimestre">3M negativo</span>`:"";
-  const offTag=off?`<span class="tag-fraco" style="color:var(--down)" title="Índice abaixo da MM200 na data do sinal: não operar">${a.indice} &lt; MM200</span>`:"";
-  return `<tr class="${off?'off':''}">
-    <td class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||'').replace('.SA','')} ↗</a>${fraco}${offTag}${tagEmbolado(a)}</td>
+  return `<tr>
+    <td class="tk"><a href="${a.tv}" target="_blank" rel="noopener">${(a.ticker||'').replace('.SA','')} ↗</a>${fraco}${tagQQQ(a)}${tagEmbolado(a)}</td>
     <td><span class="mkt">${mkt}</span></td>
     <td>${tagSetup(a)}</td>
     <td>${st}</td>
@@ -361,17 +375,6 @@ function linhaAtivo(a){
     <td class="mono">${((a.ent_graf-a.stop)/a.ent_graf*100).toFixed(1)}%</td>
     <td class="mono">${(a.data_sinal||"").split("-").reverse().slice(0,2).join("/")}</td>
   </tr>`;
-}
-
-function renderMercado(m){
-  const el=$("mkts"); if(!m){el.innerHTML="";return;}
-  el.innerHTML=["EUA","B3"].map(k=>{
-    const x=m[k]; if(!x) return "";
-    const est=x.ok===true?`<span class="on">acima da MM200 · liberado</span>`:x.ok===false?`<span class="offt">abaixo da MM200 · não operar</span>`:`<span class="na">sem dado</span>`;
-    const val=x.close!=null?`<small>${fmt(x.close)} vs MM200 ${fmt(x.mm200)}</small>`:"";
-    const nt=x.validado?"":`<small title="O backtest só validou o filtro do QQQ">(filtro não testado)</small>`;
-    return `<div class="mk"><b>${x.indice}</b>${est}${val}${nt}</div>`;
-  }).join("");
 }
 
 function render(list, gerado){
@@ -396,12 +399,12 @@ function render(list, gerado){
 
 async function loadData(){
   const sel=$("mercado").value;
-  let ativos=[], hora=[], hist=null, gerado=null, merc=null, velho=false;
+  let ativos=[], hora=[], hist=null, gerado=null, qqq, velho=false;
   try{
     const r=await fetch("painel_rapf91.json?t="+Date.now(),{cache:"no-store"});
-    if(r.ok){const d=await r.json(); gerado=br(d.diario_utc)||null; window.__hora=br(d.gerado_utc); window.__funil=d.funil_rapf||null; velho=!!d.diario_velho; hora=d.hora||[]; hist=d.historico||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
+    if(r.ok){const d=await r.json(); gerado=br(d.diario_utc)||null; window.__hora=br(d.gerado_utc); window.__funil=d.funil_rapf||null; velho=!!d.diario_velho; qqq=d.qqq; hora=d.hora||[]; hist=d.historico||null; (d.ativos||[]).forEach(x=>ativos.push(x));}
   }catch(e){}
-  renderMercado(merc);
+  renderQQQ(sel==="b3"?undefined:qqq);
   const doMerc=a=>sel==="us"?a.market!=="B3":sel==="b3"?a.market==="B3":true;
   ativos=ativos.filter(doMerc); hora=hora.filter(doMerc); H1=new Map(hora.map(x=>[x.ticker,x]));
   $("velho").hidden=!velho; $("velho").textContent="A lista do diário foi feita antes do último fechamento. Use \u201cRodar scanner agora\u201d para pegar os gatilhos novos.";

@@ -19,6 +19,10 @@ RAPF + 9.1 DIARIO NUMA LISTA SO, COM A ENTRADA DO DIDI NOS GRAFICOS DE 1 HORA E 
   ROMPEU     etiqueta e coluna do historico (desde 30/12/2026), NAO e filtro: o candle de 1h do DIDI fechou acima da maxima dos
              10 candles anteriores de 1h e/ou de 4h? teste_confirma4h.py, 3:1: 1h e 4h +0,25R (143), so 1h +0,08R (111),
              sem romper no 1h +0,13R (229). A diferenca pode ser acaso (-0,20R a +0,53R); os sinais novos vao dizer.
+  QQQ        aviso no alto da aba (desde 31/12/2026), NAO e filtro: no dia do sinal, o QQQ fechou acima da media simples de 200
+             pregoes? So acoes dos EUA, nov/2020 a set/2026, 3:1 com slippage: acima, RAPF +0,31R (1.461) e 9.1 +0,26R
+             (1.469); abaixo, -0,46R (272) e -0,47R (269). Vem de poucas quedas: ajudou em 2022 e 2025, atrapalhou em
+             mar-abr/2026. S&P 500 2015-2018 e 20 acoes 1994-2022: mesma direcao, ganho menor e sem seguranca. B3 nao testada.
   STOP       ultimo fundo do 1h; se ele fica a menos de 2% da entrada, passa para o stop do diario e os alvos sao
              refeitos (teste_1h_stops.py, 129 casos no RAPF: 2:1 de -0,30R para +0,10R; com 2% ou mais, tanto faz)
 
@@ -40,6 +44,7 @@ MIN_CANDLES = 120
 ROMPE_N = 10                           # candles anteriores que a etiqueta "rompeu" compara, no 1h e no 4h
 STOP_MIN = 2.0                         # % da entrada: abaixo disso o stop do 1h da lugar ao do diario
 RISCO_MAX = 15.0                       # % (mesmo teto do RAPF e do 9.1)
+QQQ_MEDIA = 200                        # pregoes da media simples do aviso do QQQ
 GRUPO = {"entrada": 0, "formando": 1, "recente": 2, "radar": 3, "nao": 4}
 
 
@@ -85,6 +90,23 @@ def anteriores(ja, dias=6):
                 else: M[k] = {"ticker": r["ticker"], "data_sinal": r["data_sinal"], "setups": [nome], "status": "ANTERIOR",
                               "entrada": float(r["entrada"]), "stop": float(r["stop"])}
     return sorted(M.values(), key=lambda x: x["data_sinal"], reverse=True)
+
+
+# ---------------------------------------------------------------- aviso do QQQ
+def aviso_qqq(lista, agora):
+    """QQQ contra a media simples de 200 pregoes. Devolve o quadro do aviso e marca cada sinal dos EUA com a situacao no dia
+    do sinal (qqq_ok). Nao tira nem reordena ninguem. Sem dado novo, repete o ultimo publicado com a marca "velho"."""
+    import scanner as sc
+    try: c = sc.fetch_batch(["QQQ"], timeframe="1d", chunk=1)["QQQ"]["Close"].dropna()
+    except Exception as ex: print(f"  [QQQ] sem dado: {ex}"); c = pd.Series(dtype=float)
+    if len(c) < QQQ_MEDIA: q = _painel("painel_rapf91.json", True).get("qqq"); return {**q, "velho": True} if q else None
+    m = c.rolling(QQQ_MEDIA).mean(); ok = (c > m)[m.notna()]
+    for a in lista:
+        v = ok.loc[:a["data_sinal"]] if mercado(a["ticker"]) == "EUA" else ok.iloc[:0]
+        if len(v): a["qqq_ok"] = bool(v.iloc[-1])
+    f, x, dia = float(c.iloc[-1]), float(m.iloc[-1]), c.index[-1]
+    q = {"ok": bool(f > x), "preco": round(f, 2), "media": round(x, 2), "dif": round((f/x - 1)*100, 1), "data": dia.strftime("%Y-%m-%d"), "aberto": not _pregao_encerrado("QQQ", dia, agora)}
+    print(f"  [QQQ] {q['preco']} x media de {QQQ_MEDIA} {q['media']} ({q['dif']:+.1f}%) em {q['data']}: {'acima' if q['ok'] else 'ABAIXO'}"); return q
 
 
 # ---------------------------------------------------------------- candles de 1 hora
@@ -265,6 +287,8 @@ def main():
     for x in lista:                                                            # a ordem do diario acompanha o dia
         d = dados.get(x["ticker"])
         if d is not None and x["status"] == "ORDEM": x.update(execucao(x, d, agora))
+    try: qqq = aviso_qqq(lista, agora)
+    except Exception as ex: print(f"  [QQQ] falhou: {ex}"); qqq = None
     datas = sorted(p["gerado_utc"] for p in (pr, p9) if p.get("gerado_utc"))
     # a lista do diario ficou velha? = algum pregao terminou depois que ela foi feita
     velha = False
@@ -279,7 +303,7 @@ def main():
             import filtro_tendencia as ft
             rel.update({t: e["graf_rel"] for t, e in ft._le()["estados"].items() if e.get("graf_rel")})
         except Exception as ex: print(f"  [relatorio] {ex}")
-    p = {"graf_rel": {t: rel[t] for t in dict.fromkeys(x["ticker"] for x in lista + hora) if t in rel}, "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "diario_utc": datas[0] if datas else None, "diario_velho": velha,
+    p = {"graf_rel": {t: rel[t] for t in dict.fromkeys(x["ticker"] for x in lista + hora) if t in rel}, "gerado_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "diario_utc": datas[0] if datas else None, "diario_velho": velha, "qqq": qqq,
          "funil_rapf": pr.get("funil"), "funil_91": p9.get("funil"), "n": len(lista), "sem_1h": sorted(t for t in {x["ticker"] for x in lista} if t not in {y["ticker"] for y in hora}),
          "ativos": lista, "hora": hora, "historico": hist}
     with open("painel_rapf91.json", "w", encoding="utf-8") as f: f.write(json.dumps(sc.sem_nan(p), ensure_ascii=False))
