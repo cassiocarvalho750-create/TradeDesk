@@ -5,7 +5,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 preco: 841.02 | variacao: 1 mes +16.6%, 3 meses +38.2%, 6 meses +60.6%, 12 meses +50.6%
 topo mais alto do historico (ate 10 anos): 1095.11 em 2026-04-21, ha 176 pregoes; preco -23.2% em relacao a ele
 ATR de 14 dias: 27.12 (3.2% do preco) | volume medio de 20 dias: 0.07M
-filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 33% de 9 toques | estrutura do mensal: subindo
+filtro de tendencia liberou para: nenhum lado | semanal com medias em ordem: plena | respeito as medias no semanal: 25% de 8 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 73
 
 == MENSAL
@@ -43,7 +43,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2025-05;330.05;460.43;330.05;391.94;2.38M;315.19;263.17;229.36
 2025-06;390.96;414.20;365.30;408.16;2.16M;333.78;276.35;236.37
 2025-07;403.70;469.71;389.98;431.78;2.47M;353.38;290.48;244.04
-2025-08;414.88;539.38;376.78;523.66;4.02M;387.44;311.68;255.00
+2025-08;414.88;539.38;376.78;523.65;4.02M;387.44;311.68;255.00
 2025-09;509.90;671.54;507.44;655.98;3.89M;441.15;342.98;270.73
 2025-10;653.27;790.73;640.51;781.69;4.51M;509.26;382.86;290.76
 2025-11;783.67;798.00;502.93;579.86;3.23M;523.38;400.77;302.10
@@ -86,7 +86,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2026-03-20;761.84;806.40;752.09;761.87;0.41M;705.32;646.60;552.66
 2026-03-27;771.51;850.21;761.62;776.46;0.44M;719.55;658.41;561.44
 2026-04-03;788.79;847.77;716.89;837.17;0.34M;743.07;674.66;572.25
-2026-04-10;841.25;927.46;819.86;921.59;0.44M;778.78;697.11;585.95
+2026-04-10;841.25;927.47;819.86;921.59;0.44M;778.78;697.11;585.95
 2026-04-17;913.34;1083.35;905.96;1079.69;0.61M;838.96;731.89;605.31
 2026-04-24;1088.55;1095.11;981.97;1028.74;0.63M;876.91;758.87;621.92
 2026-05-01;1023.69;1033.77;930.85;1015.22;0.40M;904.58;782.18;637.34

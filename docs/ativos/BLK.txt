@@ -5,7 +5,7 @@ Precos ajustados por desdobramentos e dividendos. O ultimo candle de cada tabela
 preco: 1104.59 | variacao: 1 mes -4.8%, 3 meses +4.3%, 6 meses +12.1%, 12 meses +4.2%
 topo mais alto do historico (ate 10 anos): 1235.84 em 2026-11-05, ha 38 pregoes; preco -10.6% em relacao a ele
 ATR de 14 dias: 19.86 (1.8% do preco) | volume medio de 20 dias: 0.71M
-filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 95% de 21 toques | estrutura do mensal: subindo
+filtro de tendencia liberou para: compra | semanal com medias em ordem: plena | respeito as medias no semanal: 95% de 22 toques | estrutura do mensal: subindo
 forca da tendencia longa (0 a 100): 8
 
 == MENSAL
@@ -19,7 +19,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2023-05;619.17;624.31;572.78;603.09;15.06M;620.60;626.00;576.96
 2023-06;608.61;661.86;605.68;638.56;12.60M;624.19;627.14;579.38
 2023-07;637.51;699.42;623.46;682.64;12.16M;635.88;632.19;583.43
-2023-08;677.53;679.93;614.05;647.25;10.65M;638.15;633.56;585.93
+2023-08;677.53;679.93;614.05;647.25;10.65M;638.15;633.55;585.93
 2023-09;650.63;659.87;595.89;601.64;12.44M;630.85;630.65;586.55
 2023-10;599.98;606.31;554.82;569.80;14.54M;618.64;625.12;585.89
 2023-11;571.86;699.73;565.51;699.12;13.63M;634.74;631.85;590.33
@@ -35,7 +35,7 @@ data;abertura;maxima;minima;fechamento;volume;mme9;mme21;mme50
 2024-09;853.10;909.38;815.28;906.29;9.53M;793.36;731.44;654.95
 2024-10;902.29;985.03;877.13;936.38;11.73M;821.96;750.07;665.99
 2024-11;939.21;1019.71;931.62;976.24;13.32M;852.82;770.63;678.15
-2024-12;979.82;1038.29;961.11;983.29;16.11M;878.91;789.96;690.12
+2024-12;979.82;1038.30;961.11;983.29;16.11M;878.91;789.96;690.12
 2025-01;987.98;1039.99;904.86;1031.63;15.97M;909.46;811.93;703.51
 2025-02;1011.47;1013.44;903.58;937.89;16.82M;915.14;823.39;712.70
 2025-03;939.87;950.37;866.32;912.83;21.56M;914.68;831.52;720.55
